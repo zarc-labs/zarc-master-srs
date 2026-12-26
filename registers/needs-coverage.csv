@@ -1,0 +1,55 @@
+ID,Legacy_Need,Need,Rows,Inherited,Authored,Gates,Parts
+ZRN-001,N01,Repeated non-differentiating software work,6,6,0,D G0 G1 G5,3 9
+ZRN-002,N02,Hardware coupling and silicon migration,11,11,0,D G0 G2 G3 G5,3 4 5 9 10
+ZRN-003,N03,Architecture fragmentation,9,9,0,G0 G2 G3 G5,2 3 4 5
+ZRN-004,N04,Runtime overhead and constrained resources,13,13,0,G1 G2 G3 G5,3 4 5 9
+ZRN-005,N05,Customer-specific variants and supplier integration,6,6,0,G2 G5 H1,3 9
+ZRN-006,N06,Configuration and dependency integration errors,10,10,0,G1 G2 G5 H0,1 2 3 4
+ZRN-007,N07,Debugging and integration effort,9,9,0,G0 G1 G3 G5,1 2 3 4 7 9
+ZRN-008,N08,Late hardware availability,7,7,0,G2 G3 G5,4
+ZRN-009,N09,Repeated validation across products and changes,18,18,0,D G2 G3 G5 H0 H1,1 3 9 10
+ZRN-010,N10,Variant explosion,4,4,0,D G2 G5 H0,1 3 9
+ZRN-011,N11,Toolchain fragmentation and engineering trace loss,5,5,0,D G3 G5 H0 H1,1 2
+ZRN-012,N12,Onboarding and skills barriers,10,10,0,D G0 G3 G5 H0 H1,1 2 5 7 9
+ZRN-013,N13,Migration and coexistence risk,4,4,0,G3 G5 H1,2 6 9
+ZRN-014,N14,Data semantics fragmentation,49,49,0,G0 G1 G2 G3 G4 H1 P,2 4 5 6 8 9
+ZRN-015,N15,Fault propagation and dependence on host,26,26,0,G0 G1 G2 G3 G4,2 3 4 5
+ZRN-016,N16,Timing and isolation in consolidated compute,30,30,0,G0 G1 G2 G3 G4 P,3 4 5 8 9
+ZRN-017,N17,"Network throughput, timing and power constraints",4,4,0,G1 G2 G3,4
+ZRN-018,N18,Host and accelerator dependence,4,4,0,G2 G3,3 5 9
+ZRN-019,N19,Security across open and proprietary components,11,11,0,G3 G4 G5,5 8 10
+ZRN-020,N20,Safety assurance and change-impact expense,13,13,0,D G4 H1 P,4 8 9 10
+ZRN-021,N21,Update compatibility and recovery,10,10,0,G1 G2 G3 G5,1 2 4
+ZRN-022,N22,Long lifecycle and obsolescence,13,13,0,D G2 G3 G4 G5 H1,2 3 4 8 9 10
+ZRN-023,N23,Offline fleet rollout and partial availability,2,2,0,G3,4
+ZRN-024,N24,Diagnostics and repair access,13,13,0,G2 G3 G4 G5,3 4 5 6 8 9
+ZRN-025,N25,"Data rights, privacy and provenance",4,4,0,D G4,2 8 9
+ZRN-026,N26,Factory and end-of-line traceability,1,1,0,G5,1
+ZRN-027,N27,Hardware errata and substitution impact,1,1,0,G2,4
+ZRN-028,N28,"Electrification, energy and thermal budgets",5,5,0,G2 G5,4 9
+ZRN-029,N29,Off-highway cross-manufacturer compatibility,3,3,0,G0 G5 H1,2 9 10
+ZRN-030,N30,Multistage and retrofit responsibilities,1,1,0,G2,1
+ZRN-031,N31,"AI uncertainty, compute budgets and model evolution",17,17,0,G3 G5,4 8 9 10
+ZRN-032,N32,Licensing and lifecycle economics,4,4,0,D H1,9
+ZRN-033,N33,Ecosystem governance and longevity,14,14,0,D G5 H0 R,1 2 6 9 10
+ZRN-034,N34,Regional compliance and assurance,8,8,0,D G4 G5 H1 R,1 8 9 10
+ZRN-035,N35,Future technologies and standards changes,2,2,0,D G2,1 2
+ZRN-036,N36,Incomplete stakeholder evidence,3,3,0,D G5,9 10
+ZRN-037,N37,Supplier substitution and IP,4,4,0,D G2 G3 H1,6 8 9
+ZRN-038,N38,"Configuration, deployment and observation divergence",1,1,0,G1,4
+ZRN-039,N39,Independent evidence acceptance across organizations,4,4,0,G2 G3 H0 H1,10
+ZRN-040,N40,Conflicting engineering changes and parallel integration,2,2,0,G2 H0,1
+ZRN-041,N41,Simulation provider replacement and fidelity,4,4,0,G3,4
+ZRN-042,N42,Field issue reproduction and closed-loop engineering,2,2,0,G2,3 8
+ZRN-043,N43,Evidence applicability under variant changes,3,3,0,H0 H1,1 10
+ZRN-044,N44,Loss of data when changing engineering tools,0,0,0,,
+ZRN-045,N45,Remote and air-gapped engineering environments,1,1,0,G2,5
+ZRN-046,N46,Intellectual property in AI-assisted engineering,2,2,0,G3,8
+ZRN-047,N47,Conformance and extension ecosystem trust,3,3,0,G2 H0,5 9 10
+ZRN-048,N48,Maintenance continuity after dependency end of life,0,0,0,,
+ZRN-049,N49,Customer release approval with incomplete evidence,0,0,0,,
+ZRN-050,N50,End-to-end engineering cost attribution,1,1,0,G5,9
+ZRN-051,N51,Operational availability and maintainability for work vehicles,1,1,0,G5,9
+ZRN-052,N52,Safety of intended functionality and insufficient sensing or judgment,2,2,0,G4,8
+ZRN-053,N53,Controlled reconfiguration in evolving compute architectures,1,1,0,G3,3
+ZRN-054,N54,End-to-end timing and freshness across distributed function chains,1,1,0,G3,3

@@ -1,0 +1,73 @@
+Legacy_ID,Domain,Confidence,Reason
+ZARC-ADOPT-041,TER,high,glossary and translation process
+ZARC-ADOPT-080,ADO,high,pilot acceptance scope
+ZARC-ADOPT-039,ORG,high,contribution and decision authority
+ZARC-ADOPT-043,ORG,high,support matrix from maturity records
+ZARC-ADOPT-082,ADO,high,portfolio adoption evidence before claim
+ZARC-ADOPT-035,SDK,high,pinned reproducible SDK
+ZARC-ADOPT-037,SDK,high,provider and service templates
+ZARC-ADOPT-040,ADO,high,supplier integration checklists
+ZARC-ADOPT-001,ARC,high,target class inclusion criteria
+ZARC-ADOPT-022,ARC,high,ECU and zonal coexistence
+ZARC-ADOPT-036,CFG,high,versioned feature/calibration inputs
+ZARC-ADOPT-044,SDK,high,SDK migration reference
+ZARC-ADOPT-074,ARC,high,framework vs product algorithm separation
+ZARC-ADOPT-004,HWP,high,electrical and board specification
+ZARC-ADOPT-007,HWP,high,typed device status measures
+ZARC-ADOPT-008,CLK,high,wake sources and sleep modes
+ZARC-ADOPT-014,CLK,high,synchronised time uncertainty
+ZARC-ADOPT-015,BUS,high,bandwidth latency queue mapping
+ZARC-ADOPT-023,AIG,high,perception data allocation
+ZARC-ADOPT-048,PRF,high,per-profile performance publication
+ZARC-ADOPT-049,PRF,high,sustained workload endurance budget
+ZARC-ADOPT-050,DBG,high,benign fault case verification
+ZARC-ADOPT-053,PRF,high,profile resource allocation
+ZARC-ADOPT-002,TYP,high,typed sensor samples with units
+ZARC-ADOPT-003,PER,high,actuator services and feedback
+ZARC-ADOPT-006,PER,high,peripheral native interfaces
+ZARC-ADOPT-011,BUS,high,CAN/CAN FD profiles
+ZARC-ADOPT-012,BUS,high,LIN controller bindings
+ZARC-ADOPT-013,BUS,high,Ethernet link configuration
+ZARC-ADOPT-016,BUS,high,10BASE-T1S segment conformance
+ZARC-ADOPT-017,DBG,high,automotive diagnostic service contract
+ZARC-ADOPT-018,STD,high,ASAM SOVD interface
+ZARC-ADOPT-019,STD,high,COVESA VSS mappings
+ZARC-ADOPT-020,STD,high,Eclipse S-CORE boundary
+ZARC-ADOPT-021,STD,high,AUTOSAR/OEM semantic preservation
+ZARC-ADOPT-045,HWP,high,reference kit reproducibility
+ZARC-ADOPT-046,OBS,high,telemetry to visualization
+ZARC-ADOPT-047,SIM,high,virtual ECU deterministic scenario
+ZARC-ADOPT-052,SIM,high,SIL/HIL orchestration
+ZARC-ADOPT-051,EVI,high,publish trace and evidence gaps
+ZARC-ADOPT-005,CFG,high,calibration record versioning
+ZARC-ADOPT-010,HWP,high,silicon errata and substitution
+ZARC-ADOPT-027,UPD,high,regulated update evidence
+ZARC-ADOPT-028,UPD,high,multi-controller update coordination
+ZARC-ADOPT-038,API,high,API compatibility and deprecation
+ZARC-ADOPT-024,SAF,high,assurance argument for safety package
+ZARC-ADOPT-025,SAF,high,ISO 26262 work products
+ZARC-ADOPT-026,SEC,high,ISO/SAE 21434 lifecycle
+ZARC-ADOPT-029,PRV,high,data minimization and retention
+ZARC-ADOPT-030,ORG,high,regulatory applicability assessment
+ZARC-ADOPT-031,SEC,high,vulnerability disclosure process
+ZARC-ADOPT-033,SAF,high,tool confidence qualification
+ZARC-ADOPT-054,AIG,high,advisory AI authority limit
+ZARC-ADOPT-056,AIG,high,model artifact identity
+ZARC-ADOPT-057,AIG,high,model resource declaration
+ZARC-ADOPT-058,AIG,high,AI input provenance
+ZARC-ADOPT-059,AIG,high,AI output metadata
+ZARC-ADOPT-061,AIG,high,model authenticity verification
+ZARC-ADOPT-062,UPD,high,model rollback compatibility
+ZARC-ADOPT-063,AIG,high,dataset and metric definition
+ZARC-ADOPT-064,AIG,high,evaluation at domain boundaries
+ZARC-ADOPT-065,AIG,high,numerical equivalence tolerance
+ZARC-ADOPT-067,AIG,high,model drift summaries
+ZARC-ADOPT-068,AIG,high,model revision change control
+ZARC-ADOPT-069,AIG,high,AI assurance argument
+ZARC-ADOPT-070,AIG,high,AI benchmark evidence
+ZARC-ADOPT-034,DEP,high,dependency change review
+ZARC-ADOPT-032,MET,high,Automotive SPICE work products
+ZARC-ADOPT-009,HWP,high,factory provisioning traceability
+ZARC-ADOPT-077,OBS,medium,service lifecycle tooling access
+ZARC-ADOPT-042,ADO,high,integration effort and cost evidence
+ZARC-ADOPT-081,ADO,high,pilot time to first build

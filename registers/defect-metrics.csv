@@ -1,0 +1,12 @@
+Metric,Value,Meaning
+inherited_rows,382,controlled legacy rows carried under new IDs
+authored_rows,407,new rows closing measured coverage gaps
+multi_obligation_rows,46,rows carrying more than one modal verb; split candidates
+split_candidate_rows,56,explicitly declared split candidates
+applicability_non_grammar_inherited,35,legacy rows whose Applicability is one token or prose
+authored_rows_without_need_link,407,new rows not yet bound to a stakeholder need (owner assignment pending)
+clause_rows_without_parent,0,legacy sub-clauses whose parent is not in the controlled 382
+rows_with_low_confidence_domain,185,domain assignment the lanes were unsure about
+needs_with_zero_rows,3,stakeholder needs no requirement currently serves
+profile_codes_inherited,36,controlled profile codes carried from the legacy register
+profile_codes_unused_by_authored_rows,5,profiles no new row touches

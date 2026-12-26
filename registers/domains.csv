@@ -1,0 +1,45 @@
+Domain,Part,Title,Owning_Role,Intent_of_the_domain
+MET,1,Engineering method and lifecycle,Quality Owner,How engineering work is organised and evidenced irrespective of any artifact
+TER,1,Terminology vocabulary and localisation,Quality Owner,Controlled language shared by every register document and interface
+REG,1,Requirement registers and controlled data,Quality Owner,The artifacts that hold requirements and their controlled grammars
+TRC,1,Identity traceability and impact,Verification Owner,Stable identity and bidirectional links from need to evidence
+CHG,1,Change control baselines and approval,Program Owner,How a register state becomes frozen and who may authorise it
+IFC,2,Universal interface definition,Platform Owner,Machine-readable definition of every externally visible operation and record
+TYP,2,Type unit and range system,Platform Owner,The shared type algebra interfaces are built from
+EXO,2,Exchange and import-export envelopes,Platform Owner,Lossless movement of engineering records between tools and organisations
+API,2,Interface compatibility and deprecation,Platform Owner,Version pairs compatibility windows and removal policy
+ARC,3,Architecture and module boundaries,Platform Owner,Layer separation ownership and replaceability
+IMP,3,Source implementation discipline,Platform Owner,Rules the source tree follows irrespective of target
+SVC,3,Service model and lifecycle,Platform Owner,Descriptor composition readiness and dependency of services
+RTX,3,Real-time execution,Platform Owner,Scheduling allocation bounds and determinism
+CFG,3,Configuration and feature resolution,Platform Owner,Deterministic resolution of policy features and wiring
+DEP,3,Dependencies and pinning,Platform Owner,Resolved inventory hashes and upgrade control
+BLD,3,Build packaging and distribution,Platform Owner,Reproducible build artifact identity and wheel contents
+CLI,3,Command surface and exit contract,Tooling Owner,Verbs arguments exit codes and installed-versus-checkout behaviour
+TST,3,Test architecture and structural guards,Verification Owner,Suite layout structural gates and coverage obligations
+HWP,4,Hardware BSP and board reality,Platform Owner,Target admission errata electrical and component substitution
+PER,4,Peripherals and I/O services,Platform Owner,GPIO ADC PWM SPI I2C ownership and limits
+BUS,4,Vehicle networks and field buses,Platform Owner,CAN LIN Ethernet T1S behaviour and QoS
+CLK,4,Time synchronisation wake and power,Platform Owner,Clock identity sync quality wake and power state
+UPD,4,Update rollback and activation,Safety and Security Owner,Admission compatibility activation and recovery
+DBG,4,Diagnostics and fault reporting,Platform Owner,Diagnostic service contract fault capture and turnaround
+SIM,4,Simulation SIL/HIL and providers,Verification Owner,Virtual execution fidelity correlation and orchestration
+OBS,4,Observability and telemetry,Platform Owner,Streams retention provenance and privacy of telemetry
+SDK,5,SDK surface and offline workflow,Developer Experience Owner,What a developer installs builds and can do with no network
+BND,5,Language bindings and code generation,Tooling Owner,Generated bindings their inputs and their guarantees
+BRG,5,Host to target bridge,Platform Owner,Broker provider protocol VHAL SDV and peer mappings
+PLG,5,Extension and plugin model,Tooling Owner,Third-party extension points and their isolation
+OAIF,6,OAIF contract and conformance,Platform Owner,Contract generations identity and validation against OAIF
+STD,6,External standards alignment,Program Owner,Named external standards and how ZARC claims alignment
+LEG,6,Legacy coexistence and migration,Platform Owner,Existing ECUs gateways tools and data entering the estate
+STU,7,ZARC-Studio,Product Owner,The Studio product its surfaces registers and behaviour
+WEB,7,Public information surfaces,Developer Experience Owner,Documentation sites portals and generated publications
+DXP,7,Developer onboarding experience,Developer Experience Owner,Time to first verified build and effort measurement
+SAF,8,Functional safety,Safety Owner,ASIL allocation FFI safety analysis and safety case inputs
+SEC,8,Cybersecurity,Security Owner,TARA SBOM CVE secure boot keys and incident response
+PRV,8,Privacy and data governance,Security Owner,Personal data minimisation retention and deletion
+AIG,8,AI and model governance,AI Owner,Model identity data evaluation drift and authority
+PRF,9,Profiles performance and conformance,Platform Owner,Profile catalog resource budgets and measured envelopes
+ORG,9,Organisation ownership and licensing,Program Owner,Governance bodies contribution licensing and support policy
+ADO,9,Adoption suppliers pilots and value,Program Owner,Pilots competitor comparison cost evidence and exit paths
+EVI,10,Evidence assurance and publication,Quality Owner,What is claimed as proven and how the claim is packaged

@@ -1,0 +1,383 @@
+Legacy_ID,Master_ID,Legacy_Namespace,Domain,Part,Lane_Domain,Confidence,Adjudication,Split_candidate,Reason,Classified_By
+ZARC-ENG-002,ZRS-CHG-001,ENG,CHG,1,CHG,medium,,no,conflict admission disposition for revised inputs,classify-C2.csv
+ZARC-ENG-004,ZRS-CHG-002,ENG,CHG,1,CHG,medium,,no,change set before-after configuration identity,classify-C2.csv
+ZARC-ENG-030,ZRS-CHG-003,ENG,CHG,1,CHG,medium,,no,change assessment before baseline scope revision,classify-C2.csv
+ZARC-R3-GV-05,ZRS-CHG-004,R3,CHG,1,CHG,high,,no,Pre-baseline change reconciliation record,classify-C3.csv
+ZARC-R3-GV-06,ZRS-CHG-005,R3,CHG,1,CHG,medium,,no,Release scope and evidence owners,classify-C3.csv
+ZARC-R3-GV-07,ZRS-CHG-006,R3,CHG,1,CHG,high,,yes,Frozen snapshot amendment control,classify-C3.csv
+ZARC-STD-036,ZRS-CHG-007,STD,CHG,1,CHG,medium,,no,Normative clause promotion gate,classify-C3.csv
+ZARC-ADOPT-032,ZRS-MET-001,ADOPT,MET,1,MET,medium,,no,Automotive SPICE work products and reviews,classify-C1.csv
+ZARC-OUT-006,ZRS-REG-001,OUT,REG,1,REG,medium,,no,exchangeable engineering record consistency,classify-C2.csv
+ZARC-STD-012,ZRS-REG-002,STD,REG,1,REG,high,,no,Normative versus non-normative text precedence,classify-C3.csv
+ZARC-VER-008,ZRS-REG-003,VER,REG,1,REG,high,,yes,Canonical requirement catalog and execution register,classify-C4.csv
+ZARC-ADOPT-041,ZRS-TER-001,ADOPT,TER,1,TER,high,,no,terminology glossary translation process,classify-C1.csv
+ZARC-ADOPT-009,ZRS-TRC-001,ADOPT,TRC,1,TRC,low,LANE,no,Object is the traceability record linking unit to configuration.,classify-C1.csv
+ZARC-ASR-019,ZRS-TRC-002,ASR,TRC,1,TRC,medium,,no,released inventory controller identity association,classify-C2.csv
+ZARC-ENG-001,ZRS-TRC-003,ENG,TRC,1,TRC,high,,no,provenance identity of imported engineering facts,classify-C2.csv
+ZARC-ENG-025,ZRS-TRC-004,ENG,TRC,1,TRC,medium,,no,retrofit stage component identity preservation,classify-C2.csv
+ZARC-PL-024,ZRS-TRC-005,PL,TRC,1,TRC,medium,,no,intended versus observed identity reconciliation,classify-C2.csv
+ZARC-R3-CH-03,ZRS-TRC-006,R3,TRC,1,TRC,medium,,no,Change history across migration,classify-C3.csv
+ZARC-SYS-018,ZRS-TRC-007,SYS,TRC,1,TRC,medium,,no,Engineering graph linking artifacts and sources,classify-C3.csv
+ZARC-VER-001,ZRS-TRC-008,VER,TRC,1,TRC,high,,no,Bidirectional requirement trace links,classify-C4.csv
+ZARC-VER-021,ZRS-TRC-009,VER,TRC,1,TRC,high,,no,Trace-based change impact assessment,classify-C4.csv
+ZARC-ADOPT-038,ZRS-API-001,ADOPT,API,2,API,high,,no,API compatibility and deprecation policy,classify-C1.csv
+ZARC-ASR-030,ZRS-API-002,ASR,API,2,API,high,,no,state-schema compatibility activation boundaries,classify-C2.csv
+ZARC-CON-003,ZRS-API-003,CON,API,2,API,medium,,no,major contract version compatibility enforcement,classify-C1.csv
+ZARC-GOV-002,ZRS-API-004,GOV,API,2,API,medium,,yes,Release support versioning and backport policy,classify-C4.csv
+ZARC-PL-011,ZRS-API-005,PL,API,2,API,high,,no,public interface API ABI semantics specification,classify-C2.csv
+ZARC-R3-CO-02,ZRS-API-006,R3,API,2,API,high,,no,Version pairs and deprecation windows,classify-C3.csv
+ZARC-CON-033,ZRS-EXO-001,CON,EXO,2,EXO,medium,,no,engineering record export schema declaration,classify-C1.csv
+ZARC-INT-002,ZRS-EXO-002,INT,EXO,2,EXO,high,,no,Import export format round-trip losslessness,classify-C4.csv
+ZARC-R3-AD-01,ZRS-EXO-003,R3,EXO,2,EXO,medium,,no,Local offline export inspection access,classify-C3.csv
+ZARC-STD-028,ZRS-EXO-004,STD,EXO,2,EXO,high,,no,Evidence exchange envelope identity and media types,classify-C3.csv
+ZARC-STD-031,ZRS-EXO-005,STD,EXO,2,EXO,high,,no,Evidence supersession and withdrawal exchange,classify-C3.csv
+ZARC-SUP-014,ZRS-EXO-006,SUP,EXO,2,EXO,high,,no,Engineering exchange identifier round-trip,classify-C3.csv
+ZARC-SUP-018,ZRS-EXO-007,SUP,EXO,2,EXO,high,,no,Component exchange package metadata completeness,classify-C3.csv
+ZARC-CON-001,ZRS-IFC-001,CON,IFC,2,IFC,high,,no,external operation contract semantics,classify-C1.csv
+ZARC-CON-004,ZRS-IFC-002,CON,IFC,2,IFC,high,,no,mandatory value validation in contract,classify-C1.csv
+ZARC-CON-006,ZRS-IFC-003,CON,IFC,2,IFC,medium,,no,idempotent desired-state request semantics,classify-C1.csv
+ZARC-CON-007,ZRS-IFC-004,CON,IFC,2,IFC,medium,,no,acknowledgement separated from feedback confirmation,classify-C1.csv
+ZARC-CON-008,ZRS-IFC-005,CON,IFC,2,IFC,medium,,no,unknown outcome reporting after timeout,classify-C1.csv
+ZARC-CON-015,ZRS-IFC-006,CON,IFC,2,IFC,medium,,no,snapshot event handover gap reconciliation,classify-C1.csv
+ZARC-CON-023,ZRS-IFC-007,CON,IFC,2,IFC,high,,no,wire decoder size and nesting limits,classify-C1.csv
+ZARC-CON-028,ZRS-IFC-008,CON,IFC,2,IFC,medium,,no,grouped signal generation coherence,classify-C1.csv
+ZARC-CON-031,ZRS-IFC-009,CON,IFC,2,IFC,high,,no,packed frame to signal encode decode contract,classify-C1.csv
+ZARC-OUT-005,ZRS-IFC-010,OUT,IFC,2,IFC,medium,,no,peer semantic behavior standards preservation,classify-C2.csv
+ZARC-R3-CO-01,ZRS-IFC-011,R3,IFC,2,IFC,high,,yes,Published contract schema and fixtures,classify-C3.csv
+ZARC-SVC-001,ZRS-IFC-012,SVC,IFC,2,IFC,high,,no,Published versioned service descriptor,classify-C3.csv
+ZARC-SVC-012,ZRS-IFC-013,SVC,IFC,2,IFC,medium,,no,Cancellation versus physical effect semantics,classify-C3.csv
+ZARC-SYS-003,ZRS-IFC-014,SYS,IFC,2,IFC,high,,no,Typed intent request versus raw hardware access,classify-C3.csv
+ZARC-SYS-011,ZRS-IFC-015,SYS,IFC,2,IFC,high,,no,Placement-independent component descriptor schema,classify-C3.csv
+ZARC-ADOPT-002,ZRS-TYP-001,ADOPT,TYP,2,TYP,high,,no,sensor sample type unit quality semantics,classify-C1.csv
+ZARC-SVC-021,ZRS-TYP-002,SVC,TYP,2,TYP,high,,no,Unit and quality preservation in conversion,classify-C3.csv
+ZARC-SYS-004,ZRS-TYP-003,SYS,TYP,2,TYP,medium,,no,Measured value and validity quality semantics,classify-C3.csv
+ZARC-SYS-017,ZRS-TYP-004,SYS,TYP,2,TYP,high,,yes,Typed port units bounds and evolution,classify-C3.csv
+ZARC-TEC-012,ZRS-TYP-005,TEC,TYP,2,TYP,medium,,no,sample admission quality value age domain,classify-C2.csv
+ZARC-TEC-013,ZRS-TYP-006,TEC,TYP,2,TYP,medium,,no,producer epoch sequence ordering semantics,classify-C2.csv
+ZARC-ADOPT-022,ZRS-ARC-001,ADOPT,ARC,3,ARC,medium,,no,ECU zonal topology coexistence portfolio,classify-C1.csv
+ZARC-ADOPT-023,ZRS-ARC-002,ADOPT,ARC,3,ARC,medium,LANE,yes,"Obligation is allocation of data paths to processing stages, not model behaviour.",classify-C1.csv
+ZARC-ADOPT-074,ZRS-ARC-003,ADOPT,ARC,3,ARC,high,,no,framework and domain pack code boundaries,classify-C1.csv
+ZARC-HOST-007,ZRS-ARC-004,HOST,ARC,3,ARC,high,,no,guest lifecycle physical state independence,classify-C2.csv
+ZARC-HOST-008,ZRS-ARC-005,HOST,ARC,3,ARC,medium,,no,guest shutdown readiness coordination,classify-C2.csv
+ZARC-HOST-011,ZRS-ARC-006,HOST,ARC,3,ARC,high,,no,hypervisor resource assignment isolation proof,classify-C2.csv
+ZARC-HOST-013,ZRS-ARC-007,HOST,ARC,3,ARC,medium,,no,host guest independent startup recovery order,classify-C2.csv
+ZARC-NET-004,ZRS-ARC-008,NET,ARC,3,ARC,medium,,no,Zonal endpoint loss containment,classify-C3.csv
+ZARC-OUT-002,ZRS-ARC-009,OUT,ARC,3,ARC,medium,,no,application portability across execution targets,classify-C2.csv
+ZARC-OUT-003,ZRS-ARC-010,OUT,ARC,3,ARC,medium,,no,composition portability across topologies variants,classify-C2.csv
+ZARC-PL-002,ZRS-ARC-011,PL,ARC,3,ARC,high,,no,service boundaries versus vendor-private dependencies,classify-C2.csv
+ZARC-SVC-013,ZRS-ARC-012,SVC,ARC,3,ARC,medium,,no,Failure containment across isolation boundary,classify-C3.csv
+ZARC-SYS-001,ZRS-ARC-013,SYS,ARC,3,ARC,medium,,no,Autonomous operation without host connectivity,classify-C3.csv
+ZARC-SYS-002,ZRS-ARC-014,SYS,ARC,3,ARC,high,,no,Exclusive physical resource ownership assignment,classify-C3.csv
+ZARC-SYS-005,ZRS-ARC-015,SYS,ARC,3,ARC,high,,no,Lifecycle ownership separation by layer,classify-C3.csv
+ZARC-SYS-007,ZRS-ARC-016,SYS,ARC,3,ARC,high,,no,Resource authority across boot and shutdown,classify-C3.csv
+ZARC-SYS-008,ZRS-ARC-017,SYS,ARC,3,ARC,high,,no,Arbitration precedence among authorized requesters,classify-C3.csv
+ZARC-SYS-009,ZRS-ARC-018,SYS,ARC,3,ARC,medium,,yes,Accelerator authority plus resource budgets,classify-C3.csv
+ZARC-SYS-012,ZRS-ARC-019,SYS,ARC,3,ARC,medium,,no,Component placement relocation authority,classify-C3.csv
+ZARC-SYS-015,ZRS-ARC-020,SYS,ARC,3,ARC,medium,,yes,Failover authority plus synchronisation assumptions,classify-C3.csv
+ZARC-TEC-001,ZRS-ARC-021,TEC,ARC,3,ARC,high,,no,portable logic independence from vendor APIs,classify-C2.csv
+ZARC-ENG-021,ZRS-BLD-001,ENG,BLD,3,BLD,high,,no,release reconstruction input inventory,classify-C2.csv
+ZARC-PL-001,ZRS-BLD-002,PL,BLD,3,BLD,high,,no,immutable composition manifest record,classify-C2.csv
+ZARC-PL-003,ZRS-BLD-003,PL,BLD,3,BLD,medium,,no,build-time composition admission rejections,classify-C2.csv
+ZARC-PL-008,ZRS-BLD-004,PL,BLD,3,BLD,high,,no,released target input identity binding,classify-C2.csv
+ZARC-ADOPT-005,ZRS-CFG-001,ADOPT,CFG,3,CFG,medium,,yes,calibration record versioning and atomic activation,classify-C1.csv
+ZARC-ADOPT-036,ZRS-CFG-002,ADOPT,CFG,3,CFG,high,,no,deterministic build-time configuration resolution,classify-C1.csv
+ZARC-ENG-032,ZRS-CFG-003,ENG,CFG,3,CFG,medium,,no,rejected placement constraint disclosure,classify-C2.csv
+ZARC-PL-005,ZRS-CFG-004,PL,CFG,3,CFG,high,,no,product policy configuration independence,classify-C2.csv
+ZARC-PL-009,ZRS-CFG-005,PL,CFG,3,CFG,high,,no,Kconfig devicetree conflict rejection,classify-C2.csv
+ZARC-R3-AD-02,ZRS-CFG-006,R3,CFG,3,CFG,medium,,no,Selectable profile manifest publication,classify-C3.csv
+ZARC-SVC-002,ZRS-CFG-007,SVC,CFG,3,CFG,medium,,no,Composition dependency validation,classify-C3.csv
+ZARC-SYS-006,ZRS-CFG-008,SYS,CFG,3,CFG,medium,,no,Readiness gating on configuration admission,classify-C3.csv
+ZARC-SYS-010,ZRS-CFG-009,SYS,CFG,3,CFG,medium,,yes,Feature graph and profile composition declaration,classify-C3.csv
+ZARC-SYS-014,ZRS-CFG-010,SYS,CFG,3,CFG,high,,no,Machine-readable zonal deployment description,classify-C3.csv
+ZARC-VER-023,ZRS-CFG-011,VER,CFG,3,CFG,medium,,no,Configuration-derived requirement applicability,classify-C4.csv
+ZARC-ADOPT-034,ZRS-DEP-001,ADOPT,DEP,3,DEP,high,,no,dependency inventory upgrade policy review,classify-C1.csv
+ZARC-ENG-022,ZRS-DEP-002,ENG,DEP,3,DEP,medium,,no,critical dependency obsolescence disposition,classify-C2.csv
+ZARC-VER-002,ZRS-DEP-003,VER,DEP,3,DEP,high,,no,Toolchain and build input pinning,classify-C4.csv
+ZARC-RT-001,ZRS-IMP-001,RT,IMP,3,IMP,medium,,no,Native kernel reuse without parallel RTOS,classify-C3.csv
+ZARC-RT-025,ZRS-IMP-002,RT,IMP,3,IMP,medium,,no,Numerical precision and rounding assumptions,classify-C3.csv
+ZARC-ENG-037,ZRS-RTX-001,ENG,RTX,3,RTX,medium,,no,runtime relocation state timing allocation,classify-C2.csv
+ZARC-ENG-038,ZRS-RTX-002,ENG,RTX,3,RTX,medium,,no,distributed chain response freshness budget,classify-C2.csv
+ZARC-OUT-004,ZRS-RTX-003,OUT,RTX,3,RTX,medium,,no,timing resource preservation operating modes,classify-C2.csv
+ZARC-RT-002,ZRS-RTX-004,RT,RTX,3,RTX,high,,no,Runnable context allocation inventory,classify-C3.csv
+ZARC-RT-003,ZRS-RTX-005,RT,RTX,3,RTX,high,,no,Interrupt service work bound,classify-C3.csv
+ZARC-RT-004,ZRS-RTX-006,RT,RTX,3,RTX,high,,no,Local execution independent of host waits,classify-C3.csv
+ZARC-RT-006,ZRS-RTX-007,RT,RTX,3,RTX,high,,yes,Writer ownership plus shared-state concurrency model,classify-C3.csv
+ZARC-RT-007,ZRS-RTX-008,RT,RTX,3,RTX,high,,no,Lock ordering hold time inversion control,classify-C3.csv
+ZARC-RT-009,ZRS-RTX-009,RT,RTX,3,RTX,high,,no,Timing interference analysis per operating mode,classify-C3.csv
+ZARC-RT-014,ZRS-RTX-010,RT,RTX,3,RTX,medium,,no,Reserved core capacity versus bulk work,classify-C3.csv
+ZARC-RT-016,ZRS-RTX-011,RT,RTX,3,RTX,high,,no,Watchdog servicing and progress ownership,classify-C3.csv
+ZARC-RT-017,ZRS-RTX-012,RT,RTX,3,RTX,medium,,no,Critical event count preservation,classify-C3.csv
+ZARC-RT-018,ZRS-RTX-013,RT,RTX,3,RTX,medium,,no,Zbus observer context and wait limits,classify-C3.csv
+ZARC-RT-019,ZRS-RTX-014,RT,RTX,3,RTX,high,,no,Runnable context inventory reconciliation,classify-C3.csv
+ZARC-RT-020,ZRS-RTX-015,RT,RTX,3,RTX,high,,no,Work buffer lifetime until completion,classify-C3.csv
+ZARC-RT-022,ZRS-RTX-016,RT,RTX,3,RTX,high,,no,SMP core and interrupt allocation,classify-C3.csv
+ZARC-RT-023,ZRS-RTX-017,RT,RTX,3,RTX,medium,,no,DMA coherency and buffer ownership rules,classify-C3.csv
+ZARC-RT-034,ZRS-RTX-018,RT,RTX,3,RTX,high,,yes,Deadline-miss response plus supervision independence,classify-C3.csv
+ZARC-ADOPT-077,ZRS-SVC-001,ADOPT,SVC,3,SVC,medium,LANE,yes,Service lifecycle tooling acts on services; OBS is telemetry emission.,classify-C1.csv
+ZARC-SVC-005,ZRS-SVC-002,SVC,SVC,3,SVC,high,,no,Quiescence state work rejection,classify-C3.csv
+ZARC-SVC-006,ZRS-SVC-003,SVC,SVC,3,SVC,high,,no,Resume revalidation and restart readiness,classify-C3.csv
+ZARC-SVC-007,ZRS-SVC-004,SVC,SVC,3,SVC,medium,,no,Session validity across reset,classify-C3.csv
+ZARC-SVC-011,ZRS-SVC-005,SVC,SVC,3,SVC,high,,no,Service transition preconditions and deadlines,classify-C3.csv
+ZARC-ADOPT-050,ZRS-TST-001,ADOPT,TST,3,TST,medium,LANE,no,Obligation is to verify fault cases; the fault model itself is DBG.,classify-C1.csv
+ZARC-ENG-008,ZRS-TST-002,ENG,TST,3,TST,medium,,no,regression selection reducing mandatory verification,classify-C2.csv
+ZARC-ENG-014,ZRS-TST-003,ENG,TST,3,TST,medium,,no,standard test-bench interface portability,classify-C2.csv
+ZARC-ENG-016,ZRS-TST-004,ENG,TST,3,TST,medium,,no,field issue regression scenario linkage,classify-C2.csv
+ZARC-OUT-009,ZRS-TST-005,OUT,TST,3,TST,medium,,yes,problem history reconstruction failure reproduction,classify-C2.csv
+ZARC-VER-004,ZRS-TST-006,VER,TST,3,TST,high,,no,Test report configuration and observations,classify-C4.csv
+ZARC-VER-010,ZRS-TST-007,VER,TST,3,TST,medium,,yes,Coding standard and static analysis review,classify-C4.csv
+ZARC-VER-011,ZRS-TST-008,VER,TST,3,TST,high,,no,Positive negative boundary test cases,classify-C4.csv
+ZARC-VER-012,ZRS-TST-009,VER,TST,3,TST,high,,no,Structural coverage measurement,classify-C4.csv
+ZARC-VER-016,ZRS-TST-010,VER,TST,3,TST,high,,yes,Release configuration CI verification,classify-C4.csv
+ZARC-ADOPT-011,ZRS-BUS-001,ADOPT,BUS,4,BUS,high,,no,CAN and CAN FD bus profiles,classify-C1.csv
+ZARC-ADOPT-012,ZRS-BUS-002,ADOPT,BUS,4,BUS,high,,no,LIN role frame schedule profiles,classify-C1.csv
+ZARC-ADOPT-013,ZRS-BUS-003,ADOPT,BUS,4,BUS,medium,,no,automotive Ethernet PHY link configuration,classify-C1.csv
+ZARC-ADOPT-015,ZRS-BUS-004,ADOPT,BUS,4,BUS,medium,,no,TSN traffic scheduling and queue mapping,classify-C1.csv
+ZARC-ADOPT-016,ZRS-BUS-005,ADOPT,BUS,4,BUS,high,,no,10BASE-T1S physical and access conformance,classify-C1.csv
+ZARC-CON-002,ZRS-BUS-006,CON,BUS,4,BUS,medium,,no,independent session state per physical link,classify-C1.csv
+ZARC-CON-010,ZRS-BUS-007,CON,BUS,4,BUS,medium,,no,transport provider capability and lifecycle exposure,classify-C1.csv
+ZARC-CON-012,ZRS-BUS-008,CON,BUS,4,BUS,medium,,yes,link loss invalidation and local authority,classify-C1.csv
+ZARC-CON-016,ZRS-BUS-009,CON,BUS,4,BUS,medium,,no,pending work capacity retention eviction,classify-C1.csv
+ZARC-CON-018,ZRS-BUS-010,CON,BUS,4,BUS,medium,,no,transport ordering backpressure failure mapping,classify-C1.csv
+ZARC-NET-001,ZRS-BUS-011,NET,BUS,4,BUS,high,,no,Ethernet binding interoperability and profile,classify-C3.csv
+ZARC-NET-005,ZRS-BUS-012,NET,BUS,4,BUS,high,,no,CAN XL and FlexRay binding constraints,classify-C3.csv
+ZARC-NET-007,ZRS-BUS-013,NET,BUS,4,BUS,high,,no,Zonal traffic class admission and congestion policy,classify-C3.csv
+ZARC-NET-010,ZRS-BUS-014,NET,BUS,4,BUS,high,,no,Redundant path delivery and recovery guarantees,classify-C3.csv
+ZARC-SVC-019,ZRS-BUS-015,SVC,BUS,4,BUS,medium,,no,Network-management sleep and wake coordination,classify-C3.csv
+ZARC-ADOPT-008,ZRS-CLK-001,ADOPT,CLK,4,CLK,high,,no,wake sources sleep modes wake reason,classify-C1.csv
+ZARC-ADOPT-014,ZRS-CLK-002,ADOPT,CLK,4,CLK,high,,no,synchronised time uncertainty and sync loss,classify-C1.csv
+ZARC-CON-005,ZRS-CLK-003,CON,CLK,4,CLK,medium,,no,request validity time window enforcement,classify-C1.csv
+ZARC-CON-009,ZRS-CLK-004,CON,CLK,4,CLK,medium,,no,observation boot epoch generation identity,classify-C1.csv
+ZARC-CON-014,ZRS-CLK-005,CON,CLK,4,CLK,high,,no,freshness clock identity and transit age,classify-C1.csv
+ZARC-CON-030,ZRS-CLK-006,CON,CLK,4,CLK,medium,,no,cyclic signal period and deadline policy,classify-C1.csv
+ZARC-RT-008,ZRS-CLK-007,RT,CLK,4,CLK,medium,,no,Monotonic clock identity and counter wrap,classify-C3.csv
+ZARC-RT-021,ZRS-CLK-008,RT,CLK,4,CLK,high,,no,Power transitions preserve time quality,classify-C3.csv
+ZARC-SVC-018,ZRS-CLK-009,SVC,CLK,4,CLK,high,,no,Vehicle-mode wake and shutdown coordination,classify-C3.csv
+ZARC-SVC-023,ZRS-CLK-010,SVC,CLK,4,CLK,high,,no,Power-domain sequencing and inrush constraints,classify-C3.csv
+ZARC-SVC-027,ZRS-CLK-011,SVC,CLK,4,CLK,high,,no,Power-loss notification bounded shutdown response,classify-C3.csv
+ZARC-ADOPT-017,ZRS-DBG-001,ADOPT,DBG,4,DBG,high,,no,diagnostic service catalog and code mapping,classify-C1.csv
+ZARC-ASR-012,ZRS-DBG-002,ASR,DBG,4,DBG,medium,,no,silicon diagnostics vendor facility reporting,classify-C2.csv
+ZARC-ASR-013,ZRS-DBG-003,ASR,DBG,4,DBG,medium,,no,external hardware monitor status reporting,classify-C2.csv
+ZARC-CON-011,ZRS-DBG-004,CON,DBG,4,DBG,medium,,no,UART companion link contract behaviour,classify-C1.csv
+ZARC-CON-019,ZRS-DBG-005,CON,DBG,4,DBG,high,,no,ISO-TP CAN diagnostic segmentation bounds,classify-C1.csv
+ZARC-CON-020,ZRS-DBG-006,CON,DBG,4,DBG,high,,no,DoIP routing activation and authority binding,classify-C1.csv
+ZARC-RT-015,ZRS-DBG-007,RT,DBG,4,DBG,medium,,no,Health report supervision classification,classify-C3.csv
+ZARC-RT-033,ZRS-DBG-008,RT,DBG,4,DBG,medium,,no,Selectable profiling and overhead quantification,classify-C3.csv
+ZARC-SVC-008,ZRS-DBG-009,SVC,DBG,4,DBG,medium,,no,Diagnostic record identity fields,classify-C3.csv
+ZARC-SVC-015,ZRS-DBG-010,SVC,DBG,4,DBG,high,,no,Event to diagnostic-code mapping and aging,classify-C3.csv
+ZARC-SVC-016,ZRS-DBG-011,SVC,DBG,4,DBG,high,,no,Diagnostic session preconditions and authorization,classify-C3.csv
+ZARC-SVC-025,ZRS-DBG-012,SVC,DBG,4,DBG,high,,no,Diagnostic event enable and storage conditions,classify-C3.csv
+ZARC-SVC-026,ZRS-DBG-013,SVC,DBG,4,DBG,medium,,no,Function availability inhibition policy,classify-C3.csv
+ZARC-ADOPT-001,ZRS-HWP-001,ADOPT,HWP,4,HWP,medium,LANE,no,"Object is which silicon targets are admitted, not how layers are separated.",classify-C1.csv
+ZARC-ADOPT-004,ZRS-HWP-002,ADOPT,HWP,4,HWP,high,,no,electrical transceiver and board constraints,classify-C1.csv
+ZARC-ADOPT-010,ZRS-HWP-003,ADOPT,HWP,4,HWP,high,,no,silicon errata and board revision tracking,classify-C1.csv
+ZARC-ADOPT-045,ZRS-HWP-004,ADOPT,HWP,4,HWP,medium,,no,zonal reference kit hardware publication,classify-C1.csv
+ZARC-DX-002,ZRS-HWP-005,DX,HWP,4,HWP,medium,,yes,Reference ports and release support matrix,classify-C4.csv
+ZARC-NET-003,ZRS-HWP-006,NET,HWP,4,HWP,high,,no,Processor-domain ownership and initialization data,classify-C3.csv
+ZARC-NET-006,ZRS-HWP-007,NET,HWP,4,HWP,medium,,no,PCIe mailbox vendor IPC binding limits,classify-C3.csv
+ZARC-PL-004,ZRS-HWP-008,PL,HWP,4,HWP,medium,,no,board wiring description against schematic facts,classify-C2.csv
+ZARC-PL-007,ZRS-HWP-009,PL,HWP,4,HWP,medium,,no,target capability admission classification claims,classify-C2.csv
+ZARC-PL-010,ZRS-HWP-010,PL,HWP,4,HWP,medium,,no,capability maturity target records,classify-C2.csv
+ZARC-PL-012,ZRS-HWP-011,PL,HWP,4,HWP,high,,no,target admission record port ownership,classify-C2.csv
+ZARC-PL-013,ZRS-HWP-012,PL,HWP,4,HWP,medium,,no,memory placement hardware constraint respect,classify-C2.csv
+ZARC-PL-014,ZRS-HWP-013,PL,HWP,4,HWP,medium,,no,lockstep vendor firmware topology reconciliation,classify-C2.csv
+ZARC-PL-019,ZRS-HWP-014,PL,HWP,4,HWP,high,,no,target protection capability declaration,classify-C2.csv
+ZARC-SVC-010,ZRS-HWP-015,SVC,HWP,4,HWP,low,,yes,Persistent block storage and schema contract,classify-C3.csv
+ZARC-ADOPT-046,ZRS-OBS-001,ADOPT,OBS,4,OBS,high,,no,controller telemetry to visualization,classify-C1.csv
+ZARC-CON-032,ZRS-OBS-002,CON,OBS,4,OBS,medium,,yes,distributed trace correlation and loss accounting,classify-C1.csv
+ZARC-HOST-014,ZRS-OBS-003,HOST,OBS,4,OBS,high,,no,fleet telemetry export data policy scope,classify-C2.csv
+ZARC-SVC-009,ZRS-OBS-004,SVC,OBS,4,OBS,high,,no,Log and telemetry retention limits,classify-C3.csv
+ZARC-SVC-028,ZRS-OBS-005,SVC,OBS,4,OBS,medium,,yes,Observation descriptor exposure plus authorization,classify-C3.csv
+ZARC-SVC-029,ZRS-OBS-006,SVC,OBS,4,OBS,high,,no,Health and resource indicator exposure,classify-C3.csv
+ZARC-ADOPT-003,ZRS-PER-001,ADOPT,PER,4,PER,medium,,no,actuator I/O service semantics and fallback,classify-C1.csv
+ZARC-ADOPT-006,ZRS-PER-002,ADOPT,PER,4,PER,high,,no,native peripheral interface support,classify-C1.csv
+ZARC-ADOPT-007,ZRS-PER-003,ADOPT,PER,4,PER,medium,LANE,no,Device status and measurement reporting is a peripheral service surface.,classify-C1.csv
+ZARC-CON-017,ZRS-PER-004,CON,PER,4,PER,medium,,yes,UART peripheral ownership and console split,classify-C1.csv
+ZARC-RT-024,ZRS-PER-005,RT,PER,4,PER,medium,,yes,Hardware-triggered timing accuracy and event age,classify-C3.csv
+ZARC-ADOPT-047,ZRS-SIM-001,ADOPT,SIM,4,SIM,high,,no,virtual ECU deterministic scenario replay,classify-C1.csv
+ZARC-ADOPT-052,ZRS-SIM-002,ADOPT,SIM,4,SIM,high,,no,SIL HIL orchestration fixtures target identity,classify-C1.csv
+ZARC-ENG-010,ZRS-SIM-003,ENG,SIM,4,SIM,high,,no,simulation provider fidelity coverage declaration,classify-C2.csv
+ZARC-ENG-011,ZRS-SIM-004,ENG,SIM,4,SIM,high,,no,virtual provider replacement scenario reuse,classify-C2.csv
+ZARC-ENG-012,ZRS-SIM-005,ENG,SIM,4,SIM,medium,,no,virtual physical comparison tolerance predefinition,classify-C2.csv
+ZARC-ENG-013,ZRS-SIM-006,ENG,SIM,4,SIM,high,,no,co-simulation logical time sync responsibility,classify-C2.csv
+ZARC-OUT-007,ZRS-SIM-007,OUT,SIM,4,SIM,high,,no,virtual physical verification scenario equivalence,classify-C2.csv
+ZARC-VER-005,ZRS-SIM-008,VER,SIM,4,SIM,high,,no,Simulation model limits and correlation,classify-C4.csv
+ZARC-VER-014,ZRS-SIM-009,VER,SIM,4,SIM,medium,,yes,Co-simulation model interface exposure,classify-C4.csv
+ZARC-ADOPT-028,ZRS-UPD-001,ADOPT,UPD,4,UPD,high,,no,multi-controller update activation coordination,classify-C1.csv
+ZARC-ADOPT-062,ZRS-UPD-002,ADOPT,UPD,4,UPD,medium,,no,model rollback compatibility and recovery,classify-C1.csv
+ZARC-ASR-006,ZRS-UPD-003,ASR,UPD,4,UPD,high,,no,update admission authenticity compatibility checks,classify-C2.csv
+ZARC-ASR-007,ZRS-UPD-004,ASR,UPD,4,UPD,high,,no,activation interruption recovery validation,classify-C2.csv
+ZARC-ASR-017,ZRS-UPD-005,ASR,UPD,4,UPD,high,,no,release compatibility anti-rollback epoch fields,classify-C2.csv
+ZARC-ENG-033,ZRS-UPD-006,ENG,UPD,4,UPD,high,,no,activation acceptance versus install completion,classify-C2.csv
+ZARC-HOST-015,ZRS-UPD-007,HOST,UPD,4,UPD,medium,,no,fleet rollout progress reporting coordination,classify-C2.csv
+ZARC-OUT-010,ZRS-UPD-008,OUT,UPD,4,UPD,medium,,no,deployment unit controlled lifecycle evolution,classify-C2.csv
+ZARC-PL-025,ZRS-UPD-009,PL,UPD,4,UPD,medium,,no,deployment unit replacement recovery policy,classify-C2.csv
+ZARC-SVC-003,ZRS-UPD-010,SVC,UPD,4,UPD,medium,,no,Startup readiness after boot dependencies,classify-C3.csv
+ZARC-SVC-004,ZRS-UPD-011,SVC,UPD,4,UPD,medium,,no,Initialization failure resource rollback order,classify-C3.csv
+ZARC-TEC-004,ZRS-UPD-012,TEC,UPD,4,UPD,high,,no,approved update recovery rollback paths,classify-C2.csv
+ZARC-ADOPT-018,ZRS-BRG-001,ADOPT,BRG,5,BRG,medium,LANE,no,"ASAM SOVD appears as a concrete mapping target, not a standardisation process.",classify-C1.csv
+ZARC-ADOPT-019,ZRS-BRG-002,ADOPT,BRG,5,BRG,medium,LANE,no,"VSS appears as a mapping binding with stable identifiers, not a standards-body act.",classify-C1.csv
+ZARC-CON-021,ZRS-BRG-003,CON,BRG,5,BRG,high,,no,SOME-IP service instance availability mapping,classify-C1.csv
+ZARC-CON-022,ZRS-BRG-004,CON,BRG,5,BRG,medium,,no,generated signal routing mapping policies,classify-C1.csv
+ZARC-CON-027,ZRS-BRG-005,CON,BRG,5,BRG,medium,,no,non-automotive binding integration boundary,classify-C1.csv
+ZARC-HOST-001,ZRS-BRG-006,HOST,BRG,5,BRG,high,,no,physical host link broker ownership,classify-C2.csv
+ZARC-HOST-002,ZRS-BRG-007,HOST,BRG,5,BRG,medium,,no,host session validity after restart,classify-C2.csv
+ZARC-HOST-003,ZRS-BRG-008,HOST,BRG,5,BRG,high,,no,broker quota reserved capacity protection,classify-C2.csv
+ZARC-HOST-004,ZRS-BRG-009,HOST,BRG,5,BRG,high,,no,VHAL property power semantics mapping,classify-C2.csv
+ZARC-HOST-005,ZRS-BRG-010,HOST,BRG,5,BRG,high,,no,SDV service physical readiness distinction,classify-C2.csv
+ZARC-HOST-006,ZRS-BRG-011,HOST,BRG,5,BRG,high,,no,SOME/IP host binding identifier selection,classify-C2.csv
+ZARC-HOST-009,ZRS-BRG-012,HOST,BRG,5,BRG,high,,no,VHAL power direction AOSP branch match,classify-C2.csv
+ZARC-HOST-010,ZRS-BRG-013,HOST,BRG,5,BRG,medium,,no,broker identity delegation authority enforcement,classify-C2.csv
+ZARC-HOST-012,ZRS-BRG-014,HOST,BRG,5,BRG,high,,no,replaceable host integration boundaries,classify-C2.csv
+ZARC-NET-002,ZRS-BRG-015,NET,BRG,5,BRG,medium,,no,IPC session invalidation on peer restart,classify-C3.csv
+ZARC-PL-018,ZRS-BRG-016,PL,BRG,5,BRG,medium,,no,accelerator provider contract capabilities,classify-C2.csv
+ZARC-PL-023,ZRS-BRG-017,PL,BRG,5,BRG,medium,,no,virtual device provider application contract,classify-C2.csv
+ZARC-STD-023,ZRS-BRG-018,STD,BRG,5,BRG,medium,,no,SOVD VSS VHAL upstream binding subset,classify-C3.csv
+ZARC-STD-024,ZRS-BRG-019,STD,BRG,5,BRG,medium,,yes,Network versus host binding behaviour scope,classify-C3.csv
+ZARC-SVC-014,ZRS-BRG-020,SVC,BRG,5,BRG,medium,,no,XCP calibration host interface scoping,classify-C3.csv
+ZARC-ENG-019,ZRS-PLG-001,ENG,PLG,5,PLG,medium,,no,component exchange conformance fixture publication,classify-C2.csv
+ZARC-ADOPT-035,ZRS-SDK-001,ADOPT,SDK,5,SDK,high,,no,pinned reproducible SDK workflow,classify-C1.csv
+ZARC-ADOPT-037,ZRS-SDK-002,ADOPT,SDK,5,SDK,medium,,yes,SDK provider and service templates,classify-C1.csv
+ZARC-ADOPT-044,ZRS-SDK-003,ADOPT,SDK,5,LEG,medium,ORCHESTRATOR,no,"Object is an SDK reference; migration is its purpose, not its artifact.",classify-C1.csv
+ZARC-ENG-017,ZRS-SDK-004,ENG,SDK,5,SDK,medium,,no,offline hosted-independent engineering workflow,classify-C2.csv
+ZARC-TEC-011,ZRS-SDK-005,TEC,SDK,5,SDK,high,,no,pinned SDK workflow offline environment manifest,classify-C2.csv
+ZARC-INT-003,ZRS-LEG-001,INT,LEG,6,LEG,high,,no,Legacy ECU CAN LIN coexistence profile,classify-C4.csv
+ZARC-SUP-006,ZRS-LEG-002,SUP,LEG,6,LEG,high,,no,Legacy description migration tooling,classify-C3.csv
+ZARC-INT-001,ZRS-OAIF-001,INT,OAIF,6,OAIF,high,,no,Versioned peer interoperability binding contract,classify-C4.csv
+ZARC-ADOPT-020,ZRS-STD-001,ADOPT,STD,6,STD,medium,,no,service boundary to Eclipse S-CORE release,classify-C1.csv
+ZARC-ADOPT-021,ZRS-STD-002,ADOPT,STD,6,STD,medium,,no,AUTOSAR J1939 ISOBUS gateway semantics,classify-C1.csv
+ZARC-ADOPT-030,ZRS-STD-003,ADOPT,STD,6,STD,medium,LANE,no,Regulatory/standards applicability assessment belongs with the standards ledger.,classify-C1.csv
+ZARC-STD-003,ZRS-STD-004,STD,STD,6,STD,medium,,no,Public comment review disposition record,classify-C3.csv
+ZARC-STD-008,ZRS-STD-005,STD,STD,6,STD,high,,no,Standards body submission package,classify-C3.csv
+ZARC-STD-039,ZRS-STD-006,STD,STD,6,STD,high,,no,Conformance mark registry governance,classify-C3.csv
+ZARC-STD-063,ZRS-STD-007,STD,STD,6,STD,high,,no,External maintenance and withdrawal arrangement,classify-C3.csv
+ZARC-DX-001,ZRS-DXP-001,DX,DXP,7,DXP,high,,yes,Zero to verified build onboarding time,classify-C4.csv
+ZARC-R3-AD-04,ZRS-DXP-002,R3,DXP,7,DXP,medium,,no,Small-supplier first-use executability,classify-C3.csv
+ZARC-VER-024,ZRS-WEB-001,VER,WEB,7,WEB,high,,no,Generated documentation and architecture visualisation,classify-C4.csv
+ZARC-ADOPT-054,ZRS-AIG-001,ADOPT,AIG,8,AIG,medium,,yes,advisory AI authority and degraded operation,classify-C1.csv
+ZARC-ADOPT-056,ZRS-AIG-002,ADOPT,AIG,8,AIG,high,,no,model artifact identity provenance schema,classify-C1.csv
+ZARC-ADOPT-058,ZRS-AIG-003,ADOPT,AIG,8,AIG,medium,,no,AI input provenance quality reporting,classify-C1.csv
+ZARC-ADOPT-059,ZRS-AIG-004,ADOPT,AIG,8,AIG,high,,no,AI output identity validity confidence,classify-C1.csv
+ZARC-ADOPT-061,ZRS-AIG-005,ADOPT,AIG,8,AIG,medium,,no,model authenticity and admission checks,classify-C1.csv
+ZARC-ADOPT-063,ZRS-AIG-006,ADOPT,AIG,8,AIG,high,,no,AI dataset and acceptance metric governance,classify-C1.csv
+ZARC-ADOPT-064,ZRS-AIG-007,ADOPT,AIG,8,AIG,high,,no,model operating domain boundary evaluation,classify-C1.csv
+ZARC-ADOPT-065,ZRS-AIG-008,ADOPT,AIG,8,AIG,high,,no,quantization equivalence across providers,classify-C1.csv
+ZARC-ADOPT-067,ZRS-AIG-009,ADOPT,AIG,8,AIG,medium,,no,model drift monitoring summaries,classify-C1.csv
+ZARC-ADOPT-068,ZRS-AIG-010,ADOPT,AIG,8,AIG,high,,no,model revision evaluation and change approval,classify-C1.csv
+ZARC-ADOPT-070,ZRS-AIG-011,ADOPT,AIG,8,AIG,medium,,no,AI benchmark metric reporting rules,classify-C1.csv
+ZARC-ENG-023,ZRS-AIG-012,ENG,AIG,8,AIG,high,,no,AI tool data confidentiality allocation,classify-C2.csv
+ZARC-ENG-024,ZRS-AIG-013,ENG,AIG,8,AIG,high,,no,AI assessment acceptance verdict limits,classify-C2.csv
+ZARC-OUT-014,ZRS-AIG-014,OUT,AIG,8,AIG,high,,no,AI capability operational boundary enforcement,classify-C2.csv
+ZARC-TEC-005,ZRS-AIG-015,TEC,AIG,8,AIG,high,,no,online learning production configuration disabled,classify-C2.csv
+ZARC-VER-019,ZRS-AIG-016,VER,AIG,8,AIG,medium,,yes,AI artifact verification control parity,classify-C4.csv
+ZARC-ADOPT-029,ZRS-PRV-001,ADOPT,PRV,8,PRV,high,,no,personal data purpose retention deletion,classify-C1.csv
+ZARC-ASR-027,ZRS-PRV-002,ASR,PRV,8,PRV,medium,,no,retained data credential disposal governance,classify-C2.csv
+ZARC-ENG-015,ZRS-PRV-003,ENG,PRV,8,PRV,medium,,no,incident reproduction package data minimization,classify-C2.csv
+ZARC-ENG-018,ZRS-PRV-004,ENG,PRV,8,PRV,medium,,no,shared package organization access boundaries,classify-C2.csv
+ZARC-ADOPT-025,ZRS-SAF-001,ADOPT,SAF,8,SAF,medium,,no,ISO 26262 work products and independence,classify-C1.csv
+ZARC-ADOPT-033,ZRS-SAF-002,ADOPT,SAF,8,SAF,medium,,no,safety tool confidence qualification,classify-C1.csv
+ZARC-ASR-001,ZRS-SAF-003,ASR,SAF,8,SAF,high,,no,safety assumption allocation agreement,classify-C2.csv
+ZARC-ASR-002,ZRS-SAF-004,ASR,SAF,8,SAF,high,,no,freedom from interference mixed-criticality,classify-C2.csv
+ZARC-ASR-009,ZRS-SAF-005,ASR,SAF,8,SAF,high,,no,lifecycle events safety analysis coverage,classify-C2.csv
+ZARC-ASR-010,ZRS-SAF-006,ASR,SAF,8,SAF,high,,no,safety communication fault model residual error,classify-C2.csv
+ZARC-ASR-028,ZRS-SAF-007,ASR,SAF,8,SAF,high,,no,fault reaction FTTI response time budget,classify-C2.csv
+ZARC-CON-029,ZRS-SAF-008,CON,SAF,8,SAF,medium,,no,end-to-end protection safety communication paths,classify-C1.csv
+ZARC-ENG-036,ZRS-SAF-009,ENG,SAF,8,SAF,medium,,no,intended-function safety analysis tracing,classify-C2.csv
+ZARC-SAF-001,ZRS-SAF-010,SAF,SAF,8,SAF,high,,no,ASIL-ready safety profile deliverables,classify-C4.csv
+ZARC-SAF-002,ZRS-SAF-011,SAF,SAF,8,SAF,high,,yes,Intended-functionality applicability decision record,classify-C4.csv
+ZARC-ADOPT-026,ZRS-SEC-001,ADOPT,SEC,8,SEC,medium,,no,ISO SAE 21434 lifecycle work products,classify-C1.csv
+ZARC-ADOPT-031,ZRS-SEC-002,ADOPT,SEC,8,SEC,high,,no,vulnerability disclosure and incident response,classify-C1.csv
+ZARC-ASR-003,ZRS-SEC-003,ASR,SEC,8,SEC,high,,no,cybersecurity risk control traceability,classify-C2.csv
+ZARC-ASR-004,ZRS-SEC-004,ASR,SEC,8,SEC,medium,,no,authorized intent admission enforcement,classify-C2.csv
+ZARC-ASR-005,ZRS-SEC-005,ASR,SEC,8,SEC,high,,no,device identity credential lifecycle providers,classify-C2.csv
+ZARC-ASR-011,ZRS-SEC-006,ASR,SEC,8,SEC,medium,,yes,debug recovery safety security conflict review,classify-C2.csv
+ZARC-ASR-014,ZRS-SEC-007,ASR,SEC,8,SEC,high,,no,cryptographic provider migration policy,classify-C2.csv
+ZARC-ASR-026,ZRS-SEC-008,ASR,SEC,8,SEC,high,,no,verified boot trust-chain image admission,classify-C2.csv
+ZARC-ASR-029,ZRS-SEC-009,ASR,SEC,8,SEC,medium,,no,engineering object access classification enforcement,classify-C2.csv
+ZARC-NET-011,ZRS-SEC-010,NET,SEC,8,SEC,high,,no,In-vehicle network protection key lifecycle,classify-C3.csv
+ZARC-SEC-001,ZRS-SEC-011,SEC,SEC,8,SEC,high,,no,Release security lifecycle services,classify-C4.csv
+ZARC-SEC-002,ZRS-SEC-012,SEC,SEC,8,SEC,medium,,yes,Bounded security-event interface and review path,classify-C4.csv
+ZARC-ADOPT-040,ZRS-ADO-001,ADOPT,ADO,9,ADO,medium,,no,supplier integration checklists and templates,classify-C1.csv
+ZARC-ADOPT-042,ZRS-ADO-002,ADOPT,ADO,9,ADO,high,,no,integration effort and lifecycle cost evidence,classify-C1.csv
+ZARC-ADOPT-080,ZRS-ADO-003,ADOPT,ADO,9,ADO,high,,no,external pilot scope and IP handling,classify-C1.csv
+ZARC-ADOPT-081,ZRS-ADO-004,ADOPT,ADO,9,ADO,medium,,no,supplier pilot first-build time measurement,classify-C1.csv
+ZARC-ADOPT-082,ZRS-ADO-005,ADOPT,ADO,9,ADO,high,,no,portfolio adoption readiness stakeholder review,classify-C1.csv
+ZARC-ADP-001,ZRS-ADO-006,ADP,ADO,9,ADO,high,,no,Paid adoption pilot programme outcomes,classify-C4.csv
+ZARC-ENG-027,ZRS-ADO-007,ENG,ADO,9,ADO,high,,no,competitive effort attribution evidence,classify-C2.csv
+ZARC-ENG-035,ZRS-ADO-008,ENG,ADO,9,ADO,medium,,no,service workflow turnaround measurement,classify-C2.csv
+ZARC-OUT-001,ZRS-ADO-009,OUT,ADO,9,ADO,medium,,no,ownership alternatives exit path justification,classify-C2.csv
+ZARC-OUT-012,ZRS-ADO-010,OUT,ADO,9,ADO,medium,,no,third-party integration replacement enablement,classify-C2.csv
+ZARC-OUT-013,ZRS-ADO-011,OUT,ADO,9,ADO,medium,,no,factory service workflow traceable integration,classify-C2.csv
+ZARC-OUT-015,ZRS-ADO-012,OUT,ADO,9,ADO,high,,no,engineering-value claim comparison evidence,classify-C2.csv
+ZARC-OUT-016,ZRS-ADO-013,OUT,ADO,9,ADO,medium,,no,adoption coverage claim evidence transparency,classify-C2.csv
+ZARC-PL-006,ZRS-ADO-014,PL,ADO,9,ADO,medium,,no,multi-vendor reference demonstration evidence,classify-C2.csv
+ZARC-R3-AD-03,ZRS-ADO-015,R3,ADO,9,ADO,high,,no,Removal and exit path preservation,classify-C3.csv
+ZARC-R3-EC-01,ZRS-ADO-016,R3,ADO,9,ADO,high,,no,Matched incumbent cost measurement,classify-C3.csv
+ZARC-R3-EC-02,ZRS-ADO-017,R3,ADO,9,ADO,medium,,no,Participant cost limit agreement record,classify-C3.csv
+ZARC-R3-EC-03,ZRS-ADO-018,R3,ADO,9,ADO,high,,no,Cost benefit claim substantiation,classify-C3.csv
+ZARC-R3-SU-02,ZRS-ADO-019,R3,ADO,9,ADO,medium,,no,Tool substitution under unchanged contract,classify-C3.csv
+ZARC-SUP-015,ZRS-ADO-020,SUP,ADO,9,ADO,high,,yes,Competitor capability comparison record,classify-C3.csv
+ZARC-TEC-002,ZRS-ADO-021,TEC,ADO,9,ADO,medium,,no,alternatives comparison before ownership authorization,classify-C2.csv
+ZARC-TEC-006,ZRS-ADO-022,TEC,ADO,9,ADO,medium,,no,cross-supplier workflow effort measurement,classify-C2.csv
+ZARC-TEC-007,ZRS-ADO-023,TEC,ADO,9,ADO,medium,,no,repair data-access rights allocation,classify-C2.csv
+ZARC-TEC-008,ZRS-ADO-024,TEC,ADO,9,ADO,medium,,no,third-party repair access boundaries,classify-C2.csv
+ZARC-TEC-009,ZRS-ADO-025,TEC,ADO,9,ADO,high,,no,supplier pilot porting effort measurement,classify-C2.csv
+ZARC-TEC-010,ZRS-ADO-026,TEC,ADO,9,ADO,medium,,no,foreign execution provider admission evidence,classify-C2.csv
+ZARC-VER-017,ZRS-ADO-027,VER,ADO,9,ADO,high,,yes,Competitive benchmark comparability protocol,classify-C4.csv
+ZARC-ADOPT-039,ZRS-ORG-001,ADOPT,ORG,9,ORG,high,,no,contribution rules and ownership governance,classify-C1.csv
+ZARC-ADOPT-043,ZRS-ORG-002,ADOPT,ORG,9,ORG,medium,,no,public support matrix from maturity records,classify-C1.csv
+ZARC-GOV-001,ZRS-ORG-003,GOV,ORG,9,ORG,high,,no,Neutral multi-vendor governance charter,classify-C4.csv
+ZARC-GOV-003,ZRS-ORG-004,GOV,ORG,9,ORG,medium,,yes,Regional compliance kit publication,classify-C4.csv
+ZARC-STD-002,ZRS-ORG-005,STD,ORG,9,ORG,high,,no,Committee voting and recusal rules,classify-C3.csv
+ZARC-STD-004,ZRS-ORG-006,STD,ORG,9,ORG,high,,no,Contributor and essential-patent policy,classify-C3.csv
+ZARC-STD-005,ZRS-ORG-007,STD,ORG,9,ORG,high,,no,Artifact-level rights allocation,classify-C3.csv
+ZARC-STD-059,ZRS-ORG-008,STD,ORG,9,ORG,high,,no,Participation accessibility and cost barriers,classify-C3.csv
+ZARC-STD-062,ZRS-ORG-009,STD,ORG,9,ORG,high,,no,Neutral ownership and participant commitments,classify-C3.csv
+ZARC-SUP-001,ZRS-ORG-010,SUP,ORG,9,ORG,medium,,no,Supplier contribution ownership identification,classify-C3.csv
+ZARC-SUP-003,ZRS-ORG-011,SUP,ORG,9,ORG,high,,yes,Maintenance ownership and support commitments,classify-C3.csv
+ZARC-SUP-004,ZRS-ORG-012,SUP,ORG,9,ORG,high,,no,Supplier maintenance responsibility allocation,classify-C3.csv
+ZARC-SUP-011,ZRS-ORG-013,SUP,ORG,9,ORG,high,,yes,Licensing boundaries and no core fork,classify-C3.csv
+ZARC-SUP-016,ZRS-ORG-014,SUP,ORG,9,ORG,high,,yes,Open-source core licence availability,classify-C3.csv
+ZARC-SUP-017,ZRS-ORG-015,SUP,ORG,9,ORG,medium,,no,Customer obligation allocation records,classify-C3.csv
+ZARC-ADOPT-048,ZRS-PRF-001,ADOPT,PRF,9,PRF,high,,no,per-profile boot latency memory power measurements,classify-C1.csv
+ZARC-ADOPT-049,ZRS-PRF-002,ADOPT,PRF,9,PRF,high,,no,sustained workload endurance budget measurement,classify-C1.csv
+ZARC-ADOPT-053,ZRS-PRF-003,ADOPT,PRF,9,PRF,high,,no,profile resource and timing budget allocation,classify-C1.csv
+ZARC-ADOPT-057,ZRS-PRF-004,ADOPT,PRF,9,PRF,medium,LANE,no,Resource declaration is a measured envelope; AIG governs the model it describes.,classify-C1.csv
+ZARC-CON-013,ZRS-PRF-005,CON,PRF,9,PRF,low,,no,transport capacity and queue overhead budget,classify-C1.csv
+ZARC-ENG-028,ZRS-PRF-006,ENG,PRF,9,PRF,medium,,no,incremental resource energy cost disclosure,classify-C2.csv
+ZARC-PRF-001,ZRS-PRF-007,PRF,PRF,9,PRF,medium,,yes,Versioned profile catalog publication,classify-C4.csv
+ZARC-PRF-002,ZRS-PRF-008,PRF,PRF,9,PRF,high,,yes,Core image minimalism and budget,classify-C4.csv
+ZARC-PRF-003,ZRS-PRF-009,PRF,PRF,9,PRF,high,,yes,Machine-readable conformance declaration,classify-C4.csv
+ZARC-RT-005,ZRS-PRF-010,RT,PRF,9,PRF,medium,,no,Critical-path allocation bound,classify-C3.csv
+ZARC-RT-010,ZRS-PRF-011,RT,PRF,9,PRF,high,,yes,Profile deadline plus re-approval on change,classify-C3.csv
+ZARC-RT-011,ZRS-PRF-012,RT,PRF,9,PRF,medium,,no,UART admission deadline measurement bound,classify-C3.csv
+ZARC-RT-012,ZRS-PRF-013,RT,PRF,9,PRF,high,,no,Flash and RAM headroom budget,classify-C3.csv
+ZARC-RT-013,ZRS-PRF-014,RT,PRF,9,PRF,high,,no,Queue occupancy budget,classify-C3.csv
+ZARC-RT-026,ZRS-PRF-015,RT,PRF,9,PRF,high,,no,Consolidated application resource budgets,classify-C3.csv
+ZARC-RT-029,ZRS-PRF-016,RT,PRF,9,PRF,medium,,no,Accelerator admission and concurrency limits,classify-C3.csv
+ZARC-VER-009,ZRS-PRF-017,VER,PRF,9,PRF,medium,,no,Measurement provenance documentation,classify-C4.csv
+ZARC-ADOPT-024,ZRS-EVI-001,ADOPT,EVI,10,EVI,medium,LANE,no,Assurance argument is an evidence record; SAF carries the safety obligation it argues.,classify-C1.csv
+ZARC-ADOPT-027,ZRS-EVI-002,ADOPT,EVI,10,EVI,medium,LANE,no,"Object is the evidence supporting an obligation, not the update mechanism.",classify-C1.csv
+ZARC-ADOPT-051,ZRS-EVI-003,ADOPT,EVI,10,EVI,medium,,no,published trace test failures evidence gaps,classify-C1.csv
+ZARC-ADOPT-069,ZRS-EVI-004,ADOPT,EVI,10,EVI,medium,LANE,no,"System-level assurance argument is evidence, per rule that process-of-justifying is EVI.",classify-C1.csv
+ZARC-ASR-008,ZRS-EVI-005,ASR,EVI,10,EVI,high,,no,release claim configuration scope statement,classify-C2.csv
+ZARC-ENG-005,ZRS-EVI-006,ENG,EVI,10,EVI,high,,no,evidence item validity boundary declaration,classify-C2.csv
+ZARC-ENG-006,ZRS-EVI-007,ENG,EVI,10,EVI,high,,no,supplier evidence package verification claims,classify-C2.csv
+ZARC-ENG-007,ZRS-EVI-008,ENG,EVI,10,EVI,high,,no,evidence applicability acceptance state,classify-C2.csv
+ZARC-ENG-009,ZRS-EVI-009,ENG,EVI,10,EVI,high,,no,source evidence record versus recipient decision,classify-C2.csv
+ZARC-ENG-020,ZRS-EVI-010,ENG,EVI,10,EVI,medium,,no,conformance versus endorsement record separation,classify-C2.csv
+ZARC-ENG-029,ZRS-EVI-011,ENG,EVI,10,EVI,medium,,no,stakeholder evidence register provenance classes,classify-C2.csv
+ZARC-ENG-034,ZRS-EVI-012,ENG,EVI,10,EVI,medium,,no,interop capability claim disclosure per peer,classify-C2.csv
+ZARC-EVD-001,ZRS-EVI-013,EVD,EVI,10,EVI,high,,no,Executable versioned conformance kit,classify-C4.csv
+ZARC-EVD-002,ZRS-EVI-014,EVD,EVI,10,EVI,high,,no,Evidence reuse contract terms,classify-C4.csv
+ZARC-EVD-003,ZRS-EVI-015,EVD,EVI,10,EVI,high,,yes,Certification evidence pack per profile,classify-C4.csv
+ZARC-OUT-008,ZRS-EVI-016,OUT,EVI,10,EVI,high,,no,evidence reuse contract controlled sharing,classify-C2.csv
+ZARC-OUT-011,ZRS-EVI-017,OUT,EVI,10,EVI,medium,,no,assurance boundary claim constraint enforcement,classify-C2.csv
+ZARC-R3-CO-05,ZRS-EVI-018,R3,EVI,10,EVI,medium,,no,Per-dimension compatibility verdict reporting,classify-C3.csv
+ZARC-R3-GV-04,ZRS-EVI-019,R3,EVI,10,EVI,medium,,no,Independent stakeholder corroboration of evidence,classify-C3.csv
+ZARC-R3-VE-04,ZRS-EVI-020,R3,EVI,10,EVI,high,,no,Evidence execution state preservation,classify-C3.csv
+ZARC-STD-038,ZRS-EVI-021,STD,EVI,10,EVI,high,,no,Conformance harness and assessor qualification,classify-C3.csv
+ZARC-STD-048,ZRS-EVI-022,STD,EVI,10,EVI,high,,no,Assessment accountability and influence boundary,classify-C3.csv
+ZARC-STD-064,ZRS-EVI-023,STD,EVI,10,EVI,medium,,no,Standards claim citation traceability,classify-C3.csv
+ZARC-VER-003,ZRS-EVI-024,VER,EVI,10,EVI,high,,yes,Release evidence package contents and handoff,classify-C4.csv
+ZARC-VER-006,ZRS-EVI-025,VER,EVI,10,EVI,high,,no,Evidence gate admission rejection rule,classify-C4.csv
+ZARC-VER-022,ZRS-EVI-026,VER,EVI,10,EVI,high,,no,Acceptance verdict reviewer independence,classify-C4.csv

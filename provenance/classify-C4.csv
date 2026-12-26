@@ -1,0 +1,39 @@
+Legacy_ID,Domain,Confidence,Split_candidate,Reason
+ZARC-VER-001,TRC,high,no,Bidirectional requirement trace links
+ZARC-VER-003,EVI,high,yes,Release evidence package contents and handoff
+ZARC-VER-008,REG,high,yes,Canonical requirement catalog and execution register
+ZARC-VER-021,TRC,high,no,Trace-based change impact assessment
+ZARC-VER-022,EVI,high,no,Acceptance verdict reviewer independence
+ZARC-VER-017,ADO,high,yes,Competitive benchmark comparability protocol
+ZARC-VER-012,TST,high,no,Structural coverage measurement
+ZARC-VER-002,DEP,high,no,Toolchain and build input pinning
+ZARC-VER-004,TST,high,no,Test report configuration and observations
+ZARC-VER-006,EVI,high,no,Evidence gate admission rejection rule
+ZARC-VER-009,PRF,medium,no,Measurement provenance documentation
+ZARC-VER-010,TST,medium,yes,Coding standard and static analysis review
+ZARC-VER-011,TST,high,no,Positive negative boundary test cases
+ZARC-VER-016,TST,high,yes,Release configuration CI verification
+ZARC-VER-023,CFG,medium,no,Configuration-derived requirement applicability
+ZARC-VER-024,WEB,high,no,Generated documentation and architecture visualisation
+ZARC-VER-005,SIM,high,no,Simulation model limits and correlation
+ZARC-VER-014,SIM,medium,yes,Co-simulation model interface exposure
+ZARC-VER-019,AIG,medium,yes,AI artifact verification control parity
+ZARC-INT-002,EXO,high,no,Import export format round-trip losslessness
+ZARC-INT-001,OAIF,high,no,Versioned peer interoperability binding contract
+ZARC-INT-003,LEG,high,no,Legacy ECU CAN LIN coexistence profile
+ZARC-EVD-002,EVI,high,no,Evidence reuse contract terms
+ZARC-EVD-001,EVI,high,no,Executable versioned conformance kit
+ZARC-EVD-003,EVI,high,yes,Certification evidence pack per profile
+ZARC-GOV-001,ORG,high,no,Neutral multi-vendor governance charter
+ZARC-GOV-002,API,medium,yes,Release support versioning and backport policy
+ZARC-GOV-003,ORG,medium,yes,Regional compliance kit publication
+ZARC-DX-001,DXP,high,yes,Zero to verified build onboarding time
+ZARC-DX-002,HWP,medium,yes,Reference ports and release support matrix
+ZARC-SAF-001,SAF,high,no,ASIL-ready safety profile deliverables
+ZARC-SAF-002,SAF,high,yes,Intended-functionality applicability decision record
+ZARC-SEC-001,SEC,high,no,Release security lifecycle services
+ZARC-SEC-002,SEC,medium,yes,Bounded security-event interface and review path
+ZARC-ADP-001,ADO,high,no,Paid adoption pilot programme outcomes
+ZARC-PRF-003,PRF,high,yes,Machine-readable conformance declaration
+ZARC-PRF-001,PRF,medium,yes,Versioned profile catalog publication
+ZARC-PRF-002,PRF,high,yes,Core image minimalism and budget

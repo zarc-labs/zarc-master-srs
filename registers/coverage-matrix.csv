@@ -1,0 +1,45 @@
+Domain,Part,Title,Rows,G1,G2,G3,D,G4,G5,R,H1,G0,H0,P
+MET,1,Engineering method and lifecycle,8,1,0,0,6,0,1,0,0,0,0,0
+TER,1,Terminology vocabulary and localisation,8,2,0,0,6,0,0,0,0,0,0,0
+REG,1,Requirement registers and controlled data,16,6,0,0,8,0,1,0,0,0,1,0
+TRC,1,Identity traceability and impact,19,3,2,1,7,0,1,0,1,1,3,0
+CHG,1,Change control baselines and approval,19,3,1,0,11,0,0,0,0,0,4,0
+IFC,2,Universal interface definition,56,30,9,10,3,0,1,0,1,2,0,0
+TYP,2,Type unit and range system,18,8,8,0,0,0,0,0,0,2,0,0
+EXO,2,Exchange and import-export envelopes,17,6,4,1,3,0,1,0,0,0,2,0
+API,2,Interface compatibility and deprecation,15,7,3,3,1,0,0,0,1,0,0,0
+ARC,3,Architecture and module boundaries,28,5,6,7,0,1,2,1,0,6,0,0
+IMP,3,Source implementation discipline,12,11,1,0,0,0,0,0,0,0,0,0
+SVC,3,Service model and lifecycle,9,8,0,0,0,0,1,0,0,0,0,0
+RTX,3,Real-time execution,21,13,5,2,0,0,1,0,0,0,0,0
+CFG,3,Configuration and feature resolution,19,6,9,0,0,0,1,0,0,3,0,0
+DEP,3,Dependencies and pinning,10,4,4,0,0,0,1,1,0,0,0,0
+BLD,3,Build packaging and distribution,12,4,4,0,0,0,0,4,0,0,0,0
+CLI,3,Command surface and exit contract,6,6,0,0,0,0,0,0,0,0,0,0
+TST,3,Test architecture and structural guards,20,9,6,1,1,0,1,1,0,0,1,0
+HWP,4,Hardware BSP and board reality,18,2,12,3,0,1,0,0,0,0,0,0
+PER,4,Peripherals and I/O services,8,3,4,1,0,0,0,0,0,0,0,0
+BUS,4,Vehicle networks and field buses,20,5,6,8,0,1,0,0,0,0,0,0
+CLK,4,Time synchronisation wake and power,14,4,6,4,0,0,0,0,0,0,0,0
+UPD,4,Update rollback and activation,15,2,2,10,0,0,1,0,0,0,0,0
+DBG,4,Diagnostics and fault reporting,16,3,2,9,0,2,0,0,0,0,0,0
+SIM,4,Simulation SIL/HIL and providers,13,2,2,8,0,0,1,0,0,0,0,0
+OBS,4,Observability and telemetry,10,4,3,3,0,0,0,0,0,0,0,0
+SDK,5,SDK surface and offline workflow,14,8,3,2,0,0,0,0,0,1,0,0
+BND,5,Language bindings and code generation,11,7,3,0,1,0,0,0,0,0,0,0
+BRG,5,Host to target bridge,45,16,6,21,0,0,0,0,0,0,0,2
+PLG,5,Extension and plugin model,9,5,4,0,0,0,0,0,0,0,0,0
+OAIF,6,OAIF contract and conformance,21,19,1,0,0,0,0,0,1,0,0,0
+STD,6,External standards alignment,14,4,1,2,3,1,0,3,0,0,0,0
+LEG,6,Legacy coexistence and migration,10,7,1,2,0,0,0,0,0,0,0,0
+STU,7,ZARC-Studio,22,13,4,0,0,0,0,5,0,0,0,0
+WEB,7,Public information surfaces,8,4,1,1,0,0,0,2,0,0,0,0
+DXP,7,Developer onboarding experience,8,3,3,1,0,0,0,0,1,0,0,0
+SAF,8,Functional safety,16,2,3,0,0,11,0,0,0,0,0,0
+SEC,8,Cybersecurity,19,4,2,0,0,12,0,1,0,0,0,0
+PRV,8,Privacy and data governance,9,3,4,0,0,2,0,0,0,0,0,0
+AIG,8,AI and model governance,21,3,0,16,0,0,1,1,0,0,0,0
+PRF,9,Profiles performance and conformance,36,11,9,2,12,0,1,0,0,0,1,0
+ORG,9,Organisation ownership and licensing,27,0,0,0,20,0,4,1,2,0,0,0
+ADO,9,Adoption suppliers pilots and value,34,0,2,1,8,0,18,0,5,0,0,0
+EVI,10,Evidence assurance and publication,38,1,5,4,7,9,2,1,5,0,3,1

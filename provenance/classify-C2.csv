@@ -1,0 +1,119 @@
+Legacy_ID,Domain,Confidence,Split_candidate,Reason
+ZARC-ENG-001,TRC,high,no,provenance identity of imported engineering facts
+ZARC-ENG-002,CHG,medium,no,conflict admission disposition for revised inputs
+ZARC-ENG-007,EVI,high,no,evidence applicability acceptance state
+ZARC-ENG-008,TST,medium,no,regression selection reducing mandatory verification
+ZARC-ENG-009,EVI,high,no,source evidence record versus recipient decision
+ZARC-ENG-034,EVI,medium,no,interop capability claim disclosure per peer
+ZARC-ENG-006,EVI,high,no,supplier evidence package verification claims
+ZARC-TEC-002,ADO,medium,no,alternatives comparison before ownership authorization
+ZARC-OUT-015,ADO,high,no,engineering-value claim comparison evidence
+ZARC-ENG-029,EVI,medium,no,stakeholder evidence register provenance classes
+ZARC-ENG-030,CHG,medium,no,change assessment before baseline scope revision
+ZARC-PL-002,ARC,high,no,service boundaries versus vendor-private dependencies
+ZARC-PL-007,HWP,medium,no,target capability admission classification claims
+ZARC-PL-012,HWP,high,no,target admission record port ownership
+ZARC-TEC-001,ARC,high,no,portable logic independence from vendor APIs
+ZARC-PL-003,BLD,medium,no,build-time composition admission rejections
+ZARC-PL-004,HWP,medium,no,board wiring description against schematic facts
+ZARC-PL-005,CFG,high,no,product policy configuration independence
+ZARC-PL-009,CFG,high,no,Kconfig devicetree conflict rejection
+ZARC-ENG-032,CFG,medium,no,rejected placement constraint disclosure
+ZARC-PL-013,HWP,medium,no,memory placement hardware constraint respect
+ZARC-PL-019,HWP,high,no,target protection capability declaration
+ZARC-PL-001,BLD,high,no,immutable composition manifest record
+ZARC-PL-008,BLD,high,no,released target input identity binding
+ZARC-PL-024,TRC,medium,no,intended versus observed identity reconciliation
+ZARC-ENG-004,CHG,medium,no,change set before-after configuration identity
+ZARC-ENG-015,PRV,medium,no,incident reproduction package data minimization
+ZARC-ENG-016,TST,medium,no,field issue regression scenario linkage
+ZARC-PL-025,UPD,medium,no,deployment unit replacement recovery policy
+ZARC-ENG-021,BLD,high,no,release reconstruction input inventory
+ZARC-ENG-022,DEP,medium,no,critical dependency obsolescence disposition
+ZARC-ENG-033,UPD,high,no,activation acceptance versus install completion
+ZARC-ENG-018,PRV,medium,no,shared package organization access boundaries
+ZARC-TEC-011,SDK,high,no,pinned SDK workflow offline environment manifest
+ZARC-ENG-025,TRC,medium,no,retrofit stage component identity preservation
+ZARC-PL-010,HWP,medium,no,capability maturity target records
+ZARC-ASR-008,EVI,high,no,release claim configuration scope statement
+ZARC-PL-018,BRG,medium,no,accelerator provider contract capabilities
+ZARC-PL-023,BRG,medium,no,virtual device provider application contract
+ZARC-HOST-012,BRG,high,no,replaceable host integration boundaries
+ZARC-TEC-010,ADO,medium,no,foreign execution provider admission evidence
+ZARC-ENG-037,RTX,medium,no,runtime relocation state timing allocation
+ZARC-PL-014,HWP,medium,no,lockstep vendor firmware topology reconciliation
+ZARC-HOST-001,BRG,high,no,physical host link broker ownership
+ZARC-HOST-002,BRG,medium,no,host session validity after restart
+ZARC-HOST-003,BRG,high,no,broker quota reserved capacity protection
+ZARC-HOST-007,ARC,high,no,guest lifecycle physical state independence
+ZARC-HOST-008,ARC,medium,no,guest shutdown readiness coordination
+ZARC-HOST-011,ARC,high,no,hypervisor resource assignment isolation proof
+ZARC-HOST-013,ARC,medium,no,host guest independent startup recovery order
+ZARC-ENG-038,RTX,medium,no,distributed chain response freshness budget
+ZARC-HOST-004,BRG,high,no,VHAL property power semantics mapping
+ZARC-HOST-005,BRG,high,no,SDV service physical readiness distinction
+ZARC-HOST-006,BRG,high,no,SOME/IP host binding identifier selection
+ZARC-HOST-009,BRG,high,no,VHAL power direction AOSP branch match
+ZARC-TEC-012,TYP,medium,no,sample admission quality value age domain
+ZARC-TEC-013,TYP,medium,no,producer epoch sequence ordering semantics
+ZARC-ENG-010,SIM,high,no,simulation provider fidelity coverage declaration
+ZARC-ENG-011,SIM,high,no,virtual provider replacement scenario reuse
+ZARC-ENG-012,SIM,medium,no,virtual physical comparison tolerance predefinition
+ZARC-ENG-013,SIM,high,no,co-simulation logical time sync responsibility
+ZARC-ENG-014,TST,medium,no,standard test-bench interface portability
+ZARC-ASR-006,UPD,high,no,update admission authenticity compatibility checks
+ZARC-ASR-007,UPD,high,no,activation interruption recovery validation
+ZARC-ASR-017,UPD,high,no,release compatibility anti-rollback epoch fields
+ZARC-ASR-019,TRC,medium,no,released inventory controller identity association
+ZARC-ASR-026,SEC,high,no,verified boot trust-chain image admission
+ZARC-ASR-027,PRV,medium,no,retained data credential disposal governance
+ZARC-ASR-030,API,high,no,state-schema compatibility activation boundaries
+ZARC-HOST-015,UPD,medium,no,fleet rollout progress reporting coordination
+ZARC-TEC-004,UPD,high,no,approved update recovery rollback paths
+ZARC-HOST-010,BRG,medium,no,broker identity delegation authority enforcement
+ZARC-HOST-014,OBS,high,no,fleet telemetry export data policy scope
+ZARC-ASR-001,SAF,high,no,safety assumption allocation agreement
+ZARC-ASR-002,SAF,high,no,freedom from interference mixed-criticality
+ZARC-ASR-003,SEC,high,no,cybersecurity risk control traceability
+ZARC-ASR-004,SEC,medium,no,authorized intent admission enforcement
+ZARC-ASR-005,SEC,high,no,device identity credential lifecycle providers
+ZARC-ASR-009,SAF,high,no,lifecycle events safety analysis coverage
+ZARC-PL-011,API,high,no,public interface API ABI semantics specification
+ZARC-ASR-010,SAF,high,no,safety communication fault model residual error
+ZARC-ASR-011,SEC,medium,yes,debug recovery safety security conflict review
+ZARC-ASR-012,DBG,medium,no,silicon diagnostics vendor facility reporting
+ZARC-ASR-013,DBG,medium,no,external hardware monitor status reporting
+ZARC-ASR-014,SEC,high,no,cryptographic provider migration policy
+ZARC-ASR-028,SAF,high,no,fault reaction FTTI response time budget
+ZARC-ASR-029,SEC,medium,no,engineering object access classification enforcement
+ZARC-ENG-036,SAF,medium,no,intended-function safety analysis tracing
+ZARC-ENG-023,AIG,high,no,AI tool data confidentiality allocation
+ZARC-ENG-024,AIG,high,no,AI assessment acceptance verdict limits
+ZARC-TEC-005,AIG,high,no,online learning production configuration disabled
+ZARC-OUT-001,ADO,medium,no,ownership alternatives exit path justification
+ZARC-OUT-002,ARC,medium,no,application portability across execution targets
+ZARC-PL-006,ADO,medium,no,multi-vendor reference demonstration evidence
+ZARC-OUT-003,ARC,medium,no,composition portability across topologies variants
+ZARC-OUT-004,RTX,medium,no,timing resource preservation operating modes
+ZARC-OUT-005,IFC,medium,no,peer semantic behavior standards preservation
+ZARC-OUT-006,REG,medium,no,exchangeable engineering record consistency
+ZARC-OUT-007,SIM,high,no,virtual physical verification scenario equivalence
+ZARC-OUT-008,EVI,high,no,evidence reuse contract controlled sharing
+ZARC-ENG-005,EVI,high,no,evidence item validity boundary declaration
+ZARC-OUT-009,TST,medium,yes,problem history reconstruction failure reproduction
+ZARC-OUT-010,UPD,medium,no,deployment unit controlled lifecycle evolution
+ZARC-OUT-011,EVI,medium,no,assurance boundary claim constraint enforcement
+ZARC-OUT-012,ADO,medium,no,third-party integration replacement enablement
+ZARC-ENG-017,SDK,medium,no,offline hosted-independent engineering workflow
+ZARC-ENG-019,PLG,medium,no,component exchange conformance fixture publication
+ZARC-ENG-020,EVI,medium,no,conformance versus endorsement record separation
+ZARC-OUT-013,ADO,medium,no,factory service workflow traceable integration
+ZARC-OUT-014,AIG,high,no,AI capability operational boundary enforcement
+ZARC-OUT-016,ADO,medium,no,adoption coverage claim evidence transparency
+ZARC-TEC-007,ADO,medium,no,repair data-access rights allocation
+ZARC-TEC-008,ADO,medium,no,third-party repair access boundaries
+ZARC-ENG-035,ADO,medium,no,service workflow turnaround measurement
+ZARC-ENG-027,ADO,high,no,competitive effort attribution evidence
+ZARC-ENG-028,PRF,medium,no,incremental resource energy cost disclosure
+ZARC-TEC-006,ADO,medium,no,cross-supplier workflow effort measurement
+ZARC-TEC-009,ADO,high,no,supplier pilot porting effort measurement

@@ -1,0 +1,29 @@
+version = 1
+
+[[annotations]]
+path = [
+  ".gitattributes",
+  ".gitignore",
+  "CHANGELOG.md",
+  "CONTRIBUTING.md",
+  "GOVERNANCE.md",
+  "README.md",
+  "REUSE.toml",
+  "SRS.md",
+  "TAXONOMY.md",
+  "package.json",
+  "annexes/**",
+  "docs/**",
+  "lanes/**",
+  "provenance/**",
+  "registers/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "zarc-labs"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "tools/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "zarc-labs"
+SPDX-License-Identifier = "Apache-2.0"

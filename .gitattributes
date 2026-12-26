@@ -1,0 +1,12 @@
+# Registers are digested and byte-compared; CRLF would silently rewrite every line.
+* text=auto eol=lf
+*.csv text eol=lf
+*.jsonl text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.js text eol=lf
+*.toml text eol=lf
+.gitattributes text export-subst
+
+*.png binary
+*.pdf binary

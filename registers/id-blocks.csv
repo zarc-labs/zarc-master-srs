@@ -1,0 +1,45 @@
+Domain,Part,Title,Inherited_rows,Inherited_max,Authored_rows,Authored_min,Authored_max,Next_free,Headroom,Separator_200_empty
+MET,1,Engineering method and lifecycle,1,001,7,201,207,208,792,ok
+TER,1,Terminology vocabulary and localisation,1,001,7,201,207,208,792,ok
+REG,1,Requirement registers and controlled data,3,003,13,201,213,214,786,ok
+TRC,1,Identity traceability and impact,9,009,10,201,210,211,789,ok
+CHG,1,Change control baselines and approval,7,007,12,201,212,213,787,ok
+IFC,2,Universal interface definition,15,015,41,201,241,242,758,ok
+TYP,2,Type unit and range system,6,006,12,201,212,213,787,ok
+EXO,2,Exchange and import-export envelopes,7,007,10,201,210,211,789,ok
+API,2,Interface compatibility and deprecation,6,006,9,201,209,210,790,ok
+ARC,3,Architecture and module boundaries,21,021,7,201,207,208,792,ok
+IMP,3,Source implementation discipline,2,002,10,201,210,211,789,ok
+SVC,3,Service model and lifecycle,5,005,4,201,204,205,795,ok
+RTX,3,Real-time execution,18,018,3,201,203,204,796,ok
+CFG,3,Configuration and feature resolution,11,011,8,201,208,209,791,ok
+DEP,3,Dependencies and pinning,3,003,7,201,207,208,792,ok
+BLD,3,Build packaging and distribution,4,004,8,201,208,209,791,ok
+CLI,3,Command surface and exit contract,0,-,6,201,206,207,793,ok
+TST,3,Test architecture and structural guards,10,010,10,201,210,211,789,ok
+HWP,4,Hardware BSP and board reality,15,015,3,201,203,204,796,ok
+PER,4,Peripherals and I/O services,5,005,3,201,203,204,796,ok
+BUS,4,Vehicle networks and field buses,15,015,5,201,205,206,794,ok
+CLK,4,Time synchronisation wake and power,11,011,3,201,203,204,796,ok
+UPD,4,Update rollback and activation,12,012,3,201,203,204,796,ok
+DBG,4,Diagnostics and fault reporting,13,013,3,201,203,204,796,ok
+SIM,4,Simulation SIL/HIL and providers,9,009,4,201,204,205,795,ok
+OBS,4,Observability and telemetry,6,006,4,201,204,205,795,ok
+SDK,5,SDK surface and offline workflow,5,005,9,201,209,210,790,ok
+BND,5,Language bindings and code generation,0,-,11,201,211,212,788,ok
+BRG,5,Host to target bridge,20,020,25,201,225,226,774,ok
+PLG,5,Extension and plugin model,1,001,8,201,208,209,791,ok
+OAIF,6,OAIF contract and conformance,1,001,20,201,220,221,779,ok
+STD,6,External standards alignment,7,007,7,201,207,208,792,ok
+LEG,6,Legacy coexistence and migration,2,002,8,201,208,209,791,ok
+STU,7,ZARC-Studio,0,-,22,201,222,223,777,ok
+WEB,7,Public information surfaces,1,001,7,201,207,208,792,ok
+DXP,7,Developer onboarding experience,2,002,6,201,206,207,793,ok
+SAF,8,Functional safety,11,011,5,201,205,206,794,ok
+SEC,8,Cybersecurity,12,012,7,201,207,208,792,ok
+PRV,8,Privacy and data governance,4,004,5,201,205,206,794,ok
+AIG,8,AI and model governance,16,016,5,201,205,206,794,ok
+PRF,9,Profiles performance and conformance,17,017,19,201,219,220,780,ok
+ORG,9,Organisation ownership and licensing,15,015,12,201,212,213,787,ok
+ADO,9,Adoption suppliers pilots and value,27,027,7,201,207,208,792,ok
+EVI,10,Evidence assurance and publication,26,026,12,201,212,213,787,ok

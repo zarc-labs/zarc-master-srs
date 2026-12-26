@@ -1,0 +1,55 @@
+ID,Legacy_Need,Need
+ZRN-001,N01,Repeated non-differentiating software work
+ZRN-002,N02,Hardware coupling and silicon migration
+ZRN-003,N03,Architecture fragmentation
+ZRN-004,N04,Runtime overhead and constrained resources
+ZRN-005,N05,Customer-specific variants and supplier integration
+ZRN-006,N06,Configuration and dependency integration errors
+ZRN-007,N07,Debugging and integration effort
+ZRN-008,N08,Late hardware availability
+ZRN-009,N09,Repeated validation across products and changes
+ZRN-010,N10,Variant explosion
+ZRN-011,N11,Toolchain fragmentation and engineering trace loss
+ZRN-012,N12,Onboarding and skills barriers
+ZRN-013,N13,Migration and coexistence risk
+ZRN-014,N14,Data semantics fragmentation
+ZRN-015,N15,Fault propagation and dependence on host
+ZRN-016,N16,Timing and isolation in consolidated compute
+ZRN-017,N17,"Network throughput, timing and power constraints"
+ZRN-018,N18,Host and accelerator dependence
+ZRN-019,N19,Security across open and proprietary components
+ZRN-020,N20,Safety assurance and change-impact expense
+ZRN-021,N21,Update compatibility and recovery
+ZRN-022,N22,Long lifecycle and obsolescence
+ZRN-023,N23,Offline fleet rollout and partial availability
+ZRN-024,N24,Diagnostics and repair access
+ZRN-025,N25,"Data rights, privacy and provenance"
+ZRN-026,N26,Factory and end-of-line traceability
+ZRN-027,N27,Hardware errata and substitution impact
+ZRN-028,N28,"Electrification, energy and thermal budgets"
+ZRN-029,N29,Off-highway cross-manufacturer compatibility
+ZRN-030,N30,Multistage and retrofit responsibilities
+ZRN-031,N31,"AI uncertainty, compute budgets and model evolution"
+ZRN-032,N32,Licensing and lifecycle economics
+ZRN-033,N33,Ecosystem governance and longevity
+ZRN-034,N34,Regional compliance and assurance
+ZRN-035,N35,Future technologies and standards changes
+ZRN-036,N36,Incomplete stakeholder evidence
+ZRN-037,N37,Supplier substitution and IP
+ZRN-038,N38,"Configuration, deployment and observation divergence"
+ZRN-039,N39,Independent evidence acceptance across organizations
+ZRN-040,N40,Conflicting engineering changes and parallel integration
+ZRN-041,N41,Simulation provider replacement and fidelity
+ZRN-042,N42,Field issue reproduction and closed-loop engineering
+ZRN-043,N43,Evidence applicability under variant changes
+ZRN-044,N44,Loss of data when changing engineering tools
+ZRN-045,N45,Remote and air-gapped engineering environments
+ZRN-046,N46,Intellectual property in AI-assisted engineering
+ZRN-047,N47,Conformance and extension ecosystem trust
+ZRN-048,N48,Maintenance continuity after dependency end of life
+ZRN-049,N49,Customer release approval with incomplete evidence
+ZRN-050,N50,End-to-end engineering cost attribution
+ZRN-051,N51,Operational availability and maintainability for work vehicles
+ZRN-052,N52,Safety of intended functionality and insufficient sensing or judgment
+ZRN-053,N53,Controlled reconfiguration in evolving compute architectures
+ZRN-054,N54,End-to-end timing and freshness across distributed function chains

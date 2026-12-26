@@ -1,0 +1,103 @@
+Legacy_ID,Domain,Confidence,Split_candidate,Reason
+ZARC-ADOPT-001,HWP,medium,no,hardware target classes in reference portfolio
+ZARC-ADOPT-002,TYP,high,no,sensor sample type unit quality semantics
+ZARC-ADOPT-003,PER,medium,no,actuator I/O service semantics and fallback
+ZARC-ADOPT-004,HWP,high,no,electrical transceiver and board constraints
+ZARC-ADOPT-005,CFG,medium,yes,calibration record versioning and atomic activation
+ZARC-ADOPT-006,PER,high,no,native peripheral interface support
+ZARC-ADOPT-007,PER,medium,no,smart switch status and measurement reporting
+ZARC-ADOPT-008,CLK,high,no,wake sources sleep modes wake reason
+ZARC-ADOPT-009,TRC,low,no,factory unit traceability verification records
+ZARC-ADOPT-010,HWP,high,no,silicon errata and board revision tracking
+ZARC-ADOPT-011,BUS,high,no,CAN and CAN FD bus profiles
+ZARC-ADOPT-012,BUS,high,no,LIN role frame schedule profiles
+ZARC-ADOPT-013,BUS,medium,no,automotive Ethernet PHY link configuration
+ZARC-ADOPT-014,CLK,high,no,synchronised time uncertainty and sync loss
+ZARC-ADOPT-015,BUS,medium,no,TSN traffic scheduling and queue mapping
+ZARC-ADOPT-016,BUS,high,no,10BASE-T1S physical and access conformance
+ZARC-ADOPT-017,DBG,high,no,diagnostic service catalog and code mapping
+ZARC-ADOPT-018,BRG,medium,no,diagnostic content mapped to SOVD interface
+ZARC-ADOPT-019,BRG,medium,no,vehicle signal VSS mapping evolution
+ZARC-ADOPT-020,STD,medium,no,service boundary to Eclipse S-CORE release
+ZARC-ADOPT-021,STD,medium,no,AUTOSAR J1939 ISOBUS gateway semantics
+ZARC-ADOPT-022,ARC,medium,no,ECU zonal topology coexistence portfolio
+ZARC-ADOPT-023,ARC,medium,yes,sensor data path allocation and perception scope
+ZARC-ADOPT-024,EVI,medium,no,safety assurance argument record
+ZARC-ADOPT-025,SAF,medium,no,ISO 26262 work products and independence
+ZARC-ADOPT-026,SEC,medium,no,ISO SAE 21434 lifecycle work products
+ZARC-ADOPT-027,EVI,medium,no,regulated vehicle update compliance evidence
+ZARC-ADOPT-028,UPD,high,no,multi-controller update activation coordination
+ZARC-ADOPT-029,PRV,high,no,personal data purpose retention deletion
+ZARC-ADOPT-030,STD,medium,no,regulatory and standards applicability assessment
+ZARC-ADOPT-031,SEC,high,no,vulnerability disclosure and incident response
+ZARC-ADOPT-032,MET,medium,no,Automotive SPICE work products and reviews
+ZARC-ADOPT-033,SAF,medium,no,safety tool confidence qualification
+ZARC-ADOPT-034,DEP,high,no,dependency inventory upgrade policy review
+ZARC-ADOPT-035,SDK,high,no,pinned reproducible SDK workflow
+ZARC-ADOPT-036,CFG,high,no,deterministic build-time configuration resolution
+ZARC-ADOPT-037,SDK,medium,yes,SDK provider and service templates
+ZARC-ADOPT-038,API,high,no,API compatibility and deprecation policy
+ZARC-ADOPT-039,ORG,high,no,contribution rules and ownership governance
+ZARC-ADOPT-040,ADO,medium,no,supplier integration checklists and templates
+ZARC-ADOPT-041,TER,high,no,terminology glossary translation process
+ZARC-ADOPT-042,ADO,high,no,integration effort and lifecycle cost evidence
+ZARC-ADOPT-043,ORG,medium,no,public support matrix from maturity records
+ZARC-ADOPT-044,LEG,medium,no,legacy ECU coexistence and migration reference
+ZARC-ADOPT-045,HWP,medium,no,zonal reference kit hardware publication
+ZARC-ADOPT-046,OBS,high,no,controller telemetry to visualization
+ZARC-ADOPT-047,SIM,high,no,virtual ECU deterministic scenario replay
+ZARC-ADOPT-048,PRF,high,no,per-profile boot latency memory power measurements
+ZARC-ADOPT-049,PRF,high,no,sustained workload endurance budget measurement
+ZARC-ADOPT-050,TST,medium,no,fault-case verification across lifecycle phases
+ZARC-ADOPT-051,EVI,medium,no,published trace test failures evidence gaps
+ZARC-ADOPT-052,SIM,high,no,SIL HIL orchestration fixtures target identity
+ZARC-ADOPT-053,PRF,high,no,profile resource and timing budget allocation
+ZARC-ADOPT-054,AIG,medium,yes,advisory AI authority and degraded operation
+ZARC-ADOPT-056,AIG,high,no,model artifact identity provenance schema
+ZARC-ADOPT-057,PRF,medium,no,model resource budgets on target
+ZARC-ADOPT-058,AIG,medium,no,AI input provenance quality reporting
+ZARC-ADOPT-059,AIG,high,no,AI output identity validity confidence
+ZARC-ADOPT-061,AIG,medium,no,model authenticity and admission checks
+ZARC-ADOPT-062,UPD,medium,no,model rollback compatibility and recovery
+ZARC-ADOPT-063,AIG,high,no,AI dataset and acceptance metric governance
+ZARC-ADOPT-064,AIG,high,no,model operating domain boundary evaluation
+ZARC-ADOPT-065,AIG,high,no,quantization equivalence across providers
+ZARC-ADOPT-067,AIG,medium,no,model drift monitoring summaries
+ZARC-ADOPT-068,AIG,high,no,model revision evaluation and change approval
+ZARC-ADOPT-069,EVI,medium,no,AI safety assurance argument
+ZARC-ADOPT-070,AIG,medium,no,AI benchmark metric reporting rules
+ZARC-ADOPT-074,ARC,high,no,framework and domain pack code boundaries
+ZARC-ADOPT-077,SVC,medium,yes,service lifecycle tooling and repair access
+ZARC-ADOPT-080,ADO,high,no,external pilot scope and IP handling
+ZARC-ADOPT-081,ADO,medium,no,supplier pilot first-build time measurement
+ZARC-ADOPT-082,ADO,high,no,portfolio adoption readiness stakeholder review
+ZARC-CON-001,IFC,high,no,external operation contract semantics
+ZARC-CON-002,BUS,medium,no,independent session state per physical link
+ZARC-CON-003,API,medium,no,major contract version compatibility enforcement
+ZARC-CON-004,IFC,high,no,mandatory value validation in contract
+ZARC-CON-005,CLK,medium,no,request validity time window enforcement
+ZARC-CON-006,IFC,medium,no,idempotent desired-state request semantics
+ZARC-CON-007,IFC,medium,no,acknowledgement separated from feedback confirmation
+ZARC-CON-008,IFC,medium,no,unknown outcome reporting after timeout
+ZARC-CON-009,CLK,medium,no,observation boot epoch generation identity
+ZARC-CON-010,BUS,medium,no,transport provider capability and lifecycle exposure
+ZARC-CON-011,DBG,medium,no,UART companion link contract behaviour
+ZARC-CON-012,BUS,medium,yes,link loss invalidation and local authority
+ZARC-CON-013,PRF,low,no,transport capacity and queue overhead budget
+ZARC-CON-014,CLK,high,no,freshness clock identity and transit age
+ZARC-CON-015,IFC,medium,no,snapshot event handover gap reconciliation
+ZARC-CON-016,BUS,medium,no,pending work capacity retention eviction
+ZARC-CON-017,PER,medium,yes,UART peripheral ownership and console split
+ZARC-CON-018,BUS,medium,no,transport ordering backpressure failure mapping
+ZARC-CON-019,DBG,high,no,ISO-TP CAN diagnostic segmentation bounds
+ZARC-CON-020,DBG,high,no,DoIP routing activation and authority binding
+ZARC-CON-021,BRG,high,no,SOME-IP service instance availability mapping
+ZARC-CON-022,BRG,medium,no,generated signal routing mapping policies
+ZARC-CON-023,IFC,high,no,wire decoder size and nesting limits
+ZARC-CON-027,BRG,medium,no,non-automotive binding integration boundary
+ZARC-CON-028,IFC,medium,no,grouped signal generation coherence
+ZARC-CON-029,SAF,medium,no,end-to-end protection safety communication paths
+ZARC-CON-030,CLK,medium,no,cyclic signal period and deadline policy
+ZARC-CON-031,IFC,high,no,packed frame to signal encode decode contract
+ZARC-CON-032,OBS,medium,yes,distributed trace correlation and loss accounting
+ZARC-CON-033,EXO,medium,no,engineering record export schema declaration
