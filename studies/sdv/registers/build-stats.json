@@ -1,0 +1,428 @@
+{
+  "generated_at": "2026-12-26T20:38:55.401Z",
+  "lane_rows": {
+    "L01": {
+      "lines": 84,
+      "parsed": 84,
+      "repaired": 1,
+      "unparsed": 0
+    },
+    "L02": {
+      "lines": 110,
+      "parsed": 110,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L03": {
+      "lines": 48,
+      "parsed": 48,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L04": {
+      "lines": 74,
+      "parsed": 74,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L05": {
+      "lines": 80,
+      "parsed": 80,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L06": {
+      "lines": 70,
+      "parsed": 70,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L07": {
+      "lines": 95,
+      "parsed": 95,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L08": {
+      "lines": 66,
+      "parsed": 66,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L09": {
+      "lines": 90,
+      "parsed": 90,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L10": {
+      "lines": 64,
+      "parsed": 64,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L11": {
+      "lines": 82,
+      "parsed": 82,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L12": {
+      "lines": 69,
+      "parsed": 69,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L13": {
+      "lines": 84,
+      "parsed": 84,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L14": {
+      "lines": 102,
+      "parsed": 102,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L15": {
+      "lines": 81,
+      "parsed": 81,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L16": {
+      "lines": 54,
+      "parsed": 54,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L17": {
+      "lines": 47,
+      "parsed": 47,
+      "repaired": 0,
+      "unparsed": 0
+    },
+    "L18": {
+      "lines": 32,
+      "parsed": 32,
+      "repaired": 0,
+      "unparsed": 0
+    }
+  },
+  "parsed_rows": 1332,
+  "distinct_active_records": 1259,
+  "merged_away_records": 69,
+  "retired_records": 4,
+  "dropped_records": 1,
+  "groups_merged": 60,
+  "groups_not_merged": 2,
+  "cross_references_emitted": 70,
+  "field_corrections_applied": 98,
+  "id_renames": 22,
+  "layer_normalisations": 69,
+  "confidence_normalisations": 59,
+  "maturity_derivations": 92,
+  "unresolved_fields": 4,
+  "dangling_references": 0,
+  "reference_fixes_applied": 1,
+  "per_layer": {
+    "L01": {
+      "entity": 40,
+      "software": 31,
+      "person": 8,
+      "total": 79,
+      "low_conf": 15,
+      "high_conf": 28,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 14,
+        "null": 39,
+        "ramping": 14,
+        "announced": 5,
+        "internal": 5,
+        "discontinued": 2
+      }
+    },
+    "L02": {
+      "entity": 50,
+      "software": 55,
+      "person": 5,
+      "total": 110,
+      "low_conf": 18,
+      "high_conf": 8,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 36,
+        "null": 60,
+        "announced": 5,
+        "ramping": 6,
+        "roadmap": 1,
+        "discontinued": 1,
+        "piloting": 1
+      }
+    },
+    "L03": {
+      "entity": 31,
+      "software": 16,
+      "person": 0,
+      "total": 47,
+      "low_conf": 4,
+      "high_conf": 13,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 40,
+        "announced": 1,
+        "ramping": 4,
+        "discontinued": 1,
+        "superseded": 1
+      }
+    },
+    "L04": {
+      "entity": 15,
+      "software": 49,
+      "person": 7,
+      "total": 71,
+      "low_conf": 5,
+      "high_conf": 26,
+      "no_source": 0,
+      "maturity": {
+        "null": 23,
+        "shipping": 39,
+        "discontinued": 2,
+        "announced": 3,
+        "certification-in-progress": 2,
+        "not-automotive": 1,
+        "ramping": 1
+      }
+    },
+    "L05": {
+      "entity": 20,
+      "software": 50,
+      "person": 7,
+      "total": 77,
+      "low_conf": 3,
+      "high_conf": 38,
+      "no_source": 0,
+      "maturity": {
+        "null": 52,
+        "shipping": 15,
+        "ramping": 7,
+        "piloting": 1,
+        "superseded": 1,
+        "discontinued": 1
+      }
+    },
+    "L06": {
+      "entity": 54,
+      "software": 14,
+      "person": 0,
+      "total": 68,
+      "low_conf": 10,
+      "high_conf": 19,
+      "no_source": 1,
+      "maturity": {
+        "shipping": 33,
+        "ramping": 3,
+        "null": 18,
+        "announced": 7,
+        "piloting": 4,
+        "discontinued": 2,
+        "unmapped-axis": 1
+      }
+    },
+    "L07": {
+      "entity": 43,
+      "software": 44,
+      "person": 3,
+      "total": 90,
+      "low_conf": 9,
+      "high_conf": 27,
+      "no_source": 0,
+      "maturity": {
+        "superseded": 3,
+        "shipping": 76,
+        "announced": 3,
+        "discontinued": 2,
+        "null": 3,
+        "ramping": 1,
+        "unmapped-axis": 2
+      }
+    },
+    "L08": {
+      "entity": 46,
+      "software": 17,
+      "person": 3,
+      "total": 66,
+      "low_conf": 5,
+      "high_conf": 27,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 37,
+        "ramping": 5,
+        "internal": 1,
+        "announced": 1,
+        "null": 20,
+        "research": 2
+      }
+    },
+    "L09": {
+      "entity": 49,
+      "software": 38,
+      "person": 1,
+      "total": 88,
+      "low_conf": 27,
+      "high_conf": 10,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 34,
+        "null": 39,
+        "discontinued": 2,
+        "ramping": 11,
+        "announced": 2
+      }
+    },
+    "L10": {
+      "entity": 31,
+      "software": 27,
+      "person": 0,
+      "total": 58,
+      "low_conf": 6,
+      "high_conf": 21,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 18,
+        "null": 27,
+        "ramping": 9,
+        "discontinued": 1,
+        "announced": 3
+      }
+    },
+    "L11": {
+      "entity": 24,
+      "software": 47,
+      "person": 2,
+      "total": 73,
+      "low_conf": 3,
+      "high_conf": 36,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 20,
+        "null": 49,
+        "ramping": 1,
+        "unmapped-axis": 3
+      }
+    },
+    "L12": {
+      "entity": 14,
+      "software": 44,
+      "person": 0,
+      "total": 58,
+      "low_conf": 1,
+      "high_conf": 40,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 12,
+        "null": 44,
+        "ramping": 2
+      }
+    },
+    "L13": {
+      "entity": 72,
+      "software": 4,
+      "person": 4,
+      "total": 80,
+      "low_conf": 8,
+      "high_conf": 15,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 65,
+        "null": 8,
+        "announced": 2,
+        "ramping": 5
+      }
+    },
+    "L14": {
+      "entity": 19,
+      "software": 0,
+      "person": 74,
+      "total": 93,
+      "low_conf": 3,
+      "high_conf": 36,
+      "no_source": 0,
+      "maturity": {
+        "null": 74,
+        "internal": 5,
+        "shipping": 10,
+        "ramping": 2,
+        "announced": 1,
+        "discontinued": 1
+      }
+    },
+    "L15": {
+      "entity": 50,
+      "software": 26,
+      "person": 1,
+      "total": 77,
+      "low_conf": 7,
+      "high_conf": 21,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 38,
+        "null": 27,
+        "superseded": 1,
+        "ramping": 9,
+        "announced": 2
+      }
+    },
+    "L16": {
+      "entity": 37,
+      "software": 10,
+      "person": 0,
+      "total": 47,
+      "low_conf": 13,
+      "high_conf": 8,
+      "no_source": 0,
+      "maturity": {
+        "announced": 8,
+        "ramping": 13,
+        "shipping": 14,
+        "internal": 2,
+        "null": 10
+      }
+    },
+    "L17": {
+      "entity": 44,
+      "software": 2,
+      "person": 1,
+      "total": 47,
+      "low_conf": 4,
+      "high_conf": 22,
+      "no_source": 0,
+      "maturity": {
+        "shipping": 29,
+        "superseded": 1,
+        "discontinued": 4,
+        "null": 2,
+        "ramping": 5,
+        "announced": 6
+      }
+    },
+    "L18": {
+      "entity": 11,
+      "software": 19,
+      "person": 0,
+      "total": 30,
+      "low_conf": 1,
+      "high_conf": 14,
+      "no_source": 0,
+      "maturity": {
+        "announced": 10,
+        "shipping": 12,
+        "ramping": 4,
+        "piloting": 2,
+        "unmapped-axis": 2
+      }
+    }
+  }
+}

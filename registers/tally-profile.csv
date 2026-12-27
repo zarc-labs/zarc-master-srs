@@ -1,37 +1,71 @@
 Profile,Rows
-Core,473
-P-INTEROP,86
-Programme,64
-Standard governance and interoperability,55
-Governance,54
-P-PLATFORM,48
-Public specification,42
-P-TOOLING,39
-Engineering handoff,35
-P-SECURITY,28
-P-SAFETY,25
-P-AI,23
-P-VIRTUAL,18
-P-DATA,16
-Adoption,13
-P-UPDATE,12
-Economics,9
-P-DIAG,9
-P-HPC,9
-P-LEGACY,9
-P-MIGRATION,9
-Manufacturing,8
-P-BROKER,5
-P-POWER,5
-P-AAOS,4
-P-SDV,4
-P-ACCEL,3
-P-CALIBRATION,3
-Supplier,3
-P-FLEET,2
-P-PROVIDER,2
-P-SMP,2
-P-ZBUS,2
-P-ZONAL,2
-P-COMPANION,1
-P-INDUSTRIAL,1
+Core,300
+P-PLATFORM,69
+Standard governance and interoperability,56
+P-SAFETY,55
+Programme / Governance,54
+Engineering handoff,47
+Core / P-INTEROP,42
+Public specification,40
+P-INTEROP,34
+Core / P-TOOLING,31
+Programme / Supplier,29
+P-VIRTUAL,28
+P-UPDATE,27
+P-SECURITY,24
+Programme / Adoption,23
+Core / Standard governance and interoperability,22
+P-AI,20
+Programme / Economics,20
+Core / Governance,16
+P-TOOLING,16
+P-INTEROP / P-AAOS,15
+Core / P-DATA,13
+P-INTEROP / P-SDV,13
+P-INTEROP / P-BROKER,12
+Core / Public specification,10
+Core / Standard governance and interoperability / P-INTEROP,10
+P-PLATFORM / P-DATA,10
+Core / P-MIGRATION,8
+Core / P-SECURITY,8
+P-HPC,8
+P-PLATFORM / P-ACCEL,8
+P-SAFETY / P-SECURITY,8
+Programme / Manufacturing,8
+P-INTEROP / P-DIAG,7
+P-INTEROP / P-FLEET,7
+P-ZONAL,7
+Core / Engineering handoff,6
+Core / P-PLATFORM,6
+Core / P-VIRTUAL,6
+Core / P-AI,5
+P-PLATFORM / P-POWER,5
+Core / P-SAFETY,4
+Core / P-LEGACY / P-MIGRATION,3
+Core / P-UPDATE,3
+P-INDUSTRIAL,3
+P-INTEROP / P-LEGACY,3
+P-INTEROP / P-MIGRATION,3
+P-PLATFORM / P-COMPANION,3
+Core / Governance / P-INTEROP,2
+Core / P-DIAG,2
+Core / P-LEGACY,2
+Governance,2
+P-PLATFORM / P-CALIBRATION,2
+P-PLATFORM / P-SMP,2
+Core / Governance / P-MIGRATION,1
+Core / P-DIAG / P-INTEROP,1
+Core / P-INTEROP / P-MIGRATION,1
+Core / P-INTEROP / P-TOOLING,1
+Core / P-PLATFORM / P-INTEROP,1
+Core / P-SAFETY / P-VIRTUAL,1
+Core / P-SECURITY / P-TOOLING,1
+Core / Public specification / Governance,1
+Core / Standard governance and interoperability / Governance,1
+Core / Standard governance and interoperability / P-LEGACY,1
+Core / Standard governance and interoperability / P-MIGRATION,1
+P-PLATFORM / P-PROVIDER,1
+P-PLATFORM / P-ZBUS,1
+P-POWER / P-CALIBRATION / P-DATA / P-PROVIDER / P-ZBUS / P-SMP,1
+P-SECURITY / P-HPC,1
+P-VIRTUAL / P-INTEROP,1

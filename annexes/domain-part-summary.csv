@@ -1,45 +1,58 @@
-Domain,Part,Title,Rows,Inherited,Authored,Gates_used,Owners_used
-MET,1,Engineering method and lifecycle,8,1,7,D G1 G5,Program Owner Quality Owner
-TER,1,Terminology vocabulary and localisation,8,1,7,D G1,Developer Experience Owner Quality Owner
-REG,1,Requirement registers and controlled data,16,3,13,D G1 G5 H0,Product Owner Quality Owner
-TRC,1,Identity traceability and impact,19,9,10,D G0 G1 G2 G3 G5 H0 H1,Platform Owner Product Owner Program Owner Quality Owner Verification Owner
-CHG,1,Change control baselines and approval,19,7,12,D G1 G2 H0,Program Owner Quality Owner Verification Owner
-IFC,2,Universal interface definition,56,15,41,D G0 G1 G2 G3 G5 H1,Platform Owner Product Owner Quality Owner Security Owner Verification Owner
-TYP,2,Type unit and range system,18,6,12,G0 G1 G2,Platform Owner Product Owner
-EXO,2,Exchange and import-export envelopes,17,7,10,D G1 G2 G3 G5 H0,Platform Owner Program Owner Quality Owner Tooling Owner
-API,2,Interface compatibility and deprecation,15,6,9,D G1 G2 G3 H1,Platform Owner Program Owner Quality Owner
-ARC,3,Architecture and module boundaries,28,21,7,G0 G1 G2 G3 G4 G5 R,Platform Owner Product Owner Safety Owner Tooling Owner
-IMP,3,Source implementation discipline,12,2,10,G1 G2,Platform Owner
-SVC,3,Service model and lifecycle,9,5,4,G1 G5,Platform Owner Program Owner
-RTX,3,Real-time execution,21,18,3,G1 G2 G3 G5,Platform Owner Product Owner
-CFG,3,Configuration and feature resolution,19,11,8,G0 G1 G2 G5,Platform Owner Product Owner Program Owner Quality Owner
-DEP,3,Dependencies and pinning,10,3,7,G1 G2 G5 R,Platform Owner Quality Owner Verification Owner
-BLD,3,Build packaging and distribution,12,4,8,G1 G2 R,Platform Owner Program Owner Quality Owner
-CLI,3,Command surface and exit contract,6,0,6,G1,Tooling Owner
-TST,3,Test architecture and structural guards,20,10,10,D G1 G2 G3 G5 H0 R,Platform Owner Product Owner Quality Owner Verification Owner
-HWP,4,Hardware BSP and board reality,18,15,3,G1 G2 G3 G4,Platform Owner Safety Owner
-PER,4,Peripherals and I/O services,8,5,3,G1 G2 G3,Platform Owner
-BUS,4,Vehicle networks and field buses,20,15,5,G1 G2 G3 G4,Platform Owner Safety Owner
-CLK,4,Time synchronisation wake and power,14,11,3,G1 G2 G3,Platform Owner
-UPD,4,Update rollback and activation,15,12,3,G1 G2 G3 G5,AI Owner Platform Owner Product Owner Quality Owner Safety and Security Owner
-DBG,4,Diagnostics and fault reporting,16,13,3,G1 G2 G3 G4,Platform Owner Safety Owner
-SIM,4,Simulation SIL/HIL and providers,13,9,4,G1 G2 G3 G5,Product Owner Verification Owner
-OBS,4,Observability and telemetry,10,6,4,G1 G2 G3,Platform Owner
-SDK,5,SDK surface and offline workflow,14,5,9,G0 G1 G2 G3,Developer Experience Owner Platform Owner Quality Owner
-BND,5,Language bindings and code generation,11,0,11,D G1 G2,Tooling Owner
-BRG,5,Host to target bridge,45,20,25,G1 G2 G3 P,Platform Owner Verification Owner
-PLG,5,Extension and plugin model,9,1,8,G1 G2,Quality Owner Tooling Owner
-OAIF,6,OAIF contract and conformance,21,1,20,G1 G2 H1,Platform Owner
-STD,6,External standards alignment,14,7,7,D G1 G2 G3 G4 R,Platform Owner Program Owner Security Owner
-LEG,6,Legacy coexistence and migration,10,2,8,G1 G2 G3,Platform Owner
-STU,7,ZARC-Studio,22,0,22,G1 G2 R,Product Owner Program Owner Quality Owner Tooling Owner Verification Owner
-WEB,7,Public information surfaces,8,1,7,G1 G2 G3 R,Developer Experience Owner Product Owner Quality Owner
-DXP,7,Developer onboarding experience,8,2,6,G1 G2 G3 H1,Developer Experience Owner Program Owner
-SAF,8,Functional safety,16,11,5,G1 G2 G4,Safety Owner Verification Owner
-SEC,8,Cybersecurity,19,12,7,G1 G2 G4 R,Security Owner
-PRV,8,Privacy and data governance,9,4,5,G1 G2 G4,Quality Owner Security Owner
-AIG,8,AI and model governance,21,16,5,G1 G3 G5 R,AI Owner Product Owner Quality Owner
-PRF,9,Profiles performance and conformance,36,17,19,D G1 G2 G3 G5 H0,AI Owner Platform Owner Product Owner Program Owner Quality Owner Tooling Owner
-ORG,9,Organisation ownership and licensing,27,15,12,D G5 H1 R,Program Owner Quality Owner Safety and Security Owner
-ADO,9,Adoption suppliers pilots and value,34,27,7,D G2 G3 G5 H1,Developer Experience Owner Platform Owner Product Owner Program Owner Quality Owner
-EVI,10,Evidence assurance and publication,38,26,12,D G1 G2 G3 G4 G5 H0 H1 P R,AI Owner Platform Owner Product Owner Program Owner Quality Owner Safety Owner Safety and Security Owner Security Owner Verification Owner
+Domain,Part,Title,Owning_Role,Rows,Adopted,Authored,From_study,Measured,Gates
+MET,1,Engineering method and lifecycle,Quality Owner,15,1,14,7,14,D G1 G5
+TER,1,Terminology vocabulary and localisation,Quality Owner,12,1,11,4,11,D G1
+REG,1,Requirement registers and controlled data,Quality Owner,25,3,22,9,22,D G1 G5 H0
+TRC,1,Identity traceability and impact,Verification Owner,26,9,17,7,17,D G0 G1 G2 G3 G5 H0 H1
+CHG,1,Change control baselines and approval,Program Owner,25,7,18,6,18,D G1 G2 H0 P
+IFC,2,Universal interface definition,Platform Owner,59,15,44,3,27,D G0 G1 G2 G3 G5 H1
+TYP,2,Type unit and range system,Platform Owner,22,6,16,4,15,D G0 G1 G2
+EXO,2,Exchange and import-export envelopes,Platform Owner,27,7,20,10,19,D G1 G2 G3 G5 H0
+API,2,Interface compatibility and deprecation,Platform Owner,21,6,15,6,15,D G1 G2 G3 H1
+ARC,3,Architecture and module boundaries,Platform Owner,34,21,13,6,11,D G0 G1 G2 G3 G4 G5 R
+IMP,3,Source implementation discipline,Platform Owner,12,2,10,0,10,G1 G2
+SVC,3,Service model and lifecycle,Platform Owner,9,5,4,0,4,G1 G5
+RTX,3,Real-time execution,Platform Owner,21,18,3,0,2,G1 G2 G3 G5
+CFG,3,Configuration and feature resolution,Platform Owner,23,11,12,4,9,G0 G1 G2 G5
+DEP,3,Dependencies and pinning,Platform Owner,11,3,8,1,6,G1 G2 G5 R
+BLD,3,Build packaging and distribution,Platform Owner,12,4,8,0,7,G1 G2 R
+CLI,3,Command surface and exit contract,Tooling Owner,6,0,6,0,6,G1
+TST,3,Test architecture and structural guards,Verification Owner,23,10,13,3,9,D G1 G2 G3 G5 H0 R
+HWP,4,Hardware BSP and board reality,Platform Owner,27,15,12,9,10,D G0 G1 G2 G3 G4
+PER,4,Peripherals and I/O services,Platform Owner,12,5,7,4,5,G1 G2 G3
+BUS,4,Vehicle networks and field buses,Platform Owner,26,15,11,6,11,G1 G2 G3 G4
+CLK,4,Time synchronisation wake and power,Platform Owner,18,11,7,4,7,G1 G2 G3
+UPD,4,Update rollback and activation,Safety and Security Owner,21,12,9,6,9,G1 G2 G3 G5 H0
+DBG,4,Diagnostics and fault reporting,Platform Owner,18,13,5,2,5,G0 G1 G2 G3 G4 H0
+SIM,4,Simulation SIL/HIL and providers,Verification Owner,20,9,11,7,9,G1 G2 G3 G5 R
+OBS,4,Observability and telemetry,Platform Owner,10,6,4,0,4,G1 G2 G3
+SDK,5,SDK surface and offline workflow,Developer Experience Owner,14,5,9,0,3,G0 G1 G2 G3
+BND,5,Language bindings and code generation,Tooling Owner,11,0,11,0,6,D G1 G2
+BRG,5,Host to target bridge,Platform Owner,45,20,25,0,25,G1 G2 G3 P
+PLG,5,Extension and plugin model,Tooling Owner,13,1,12,4,10,G1 G2 G3
+OAIF,6,OAIF contract and conformance,Platform Owner,21,1,20,0,16,G1 G2 H1
+STD,6,External standards alignment,Program Owner,23,7,16,9,16,D G1 G2 G3 G4 R
+LEG,6,Legacy coexistence and migration,Platform Owner,10,2,8,0,4,G1 G2 G3
+STU,7,ZARC-Studio,Product Owner,22,0,22,0,22,G1 G2 R
+WEB,7,Public information surfaces,Developer Experience Owner,8,1,7,0,7,G1 G2 G3 R
+DXP,7,Developer onboarding experience,Developer Experience Owner,9,2,7,1,7,G1 G2 G3 H1
+SAF,8,Functional safety,Safety Owner,17,11,6,1,6,G1 G2 G4
+SEC,8,Cybersecurity,Security Owner,20,12,8,1,8,G1 G2 G4 R
+PRV,8,Privacy and data governance,Security Owner,9,4,5,0,5,G1 G2 G4
+AIG,8,AI and model governance,AI Owner,22,16,6,1,5,G1 G2 G3 G5 R
+PRF,9,Profiles performance and conformance,Platform Owner,41,17,24,5,24,D G1 G2 G3 G5 H0
+ORG,9,Organisation ownership and licensing,Program Owner,27,15,12,0,12,D G5 H1 R
+ADO,9,Adoption suppliers pilots and value,Program Owner,39,27,12,5,12,D G1 G2 G3 G5 H1
+EVI,10,Evidence assurance and publication,Quality Owner,47,26,21,9,21,D G1 G2 G3 G4 G5 H0 H1 P R
+VOS,11,Vehicle operating system platform,Platform Owner,18,0,18,18,18,G1 G2
+VTZ,11,Virtualization and partitioning,Platform Owner,13,0,13,13,13,D G1 G2 G3
+SOS,11,Safety operating system admission,Safety Owner,15,0,15,15,15,G1 G2 G3
+MID,11,Middleware and transport conformance,Platform Owner,29,0,29,29,29,G1 G2 G3 R
+VAP,11,Vehicle application framework and lifecycle,Product Owner,17,0,17,17,17,G0 G1 G2 G3
+DAT,11,Vehicle data platform and digital twin,Platform Owner,15,0,15,15,15,D G1 G2 G3 G4
+HMI,11,Cockpit and interaction surfaces,Product Owner,12,0,12,12,12,D G1 G2 G3 H0 P
+ADP,11,ADAS and AD ecosystem alignment,Safety Owner,13,0,13,13,13,G1 G2 G3 H1
+RLG,12,Regional type approval and regulatory conformance,Program Owner,34,0,34,34,34,D G2 G3 G4 H1 P R
+SCP,12,Supplier qualification and continuity,Program Owner,25,0,25,25,25,G1 G2 P R
+OSL,12,Open-source and third-party licence obligations,Program Owner,21,0,21,21,21,G1 G2 G3 P R
+COM,12,Commercial model and entitlement surfaces,Product Owner,17,0,17,17,17,D G1 G2 G4 G5 P R
+ECW,12,Ecosystem surveillance and study control,Quality Owner,21,0,21,21,21,D G1 H0

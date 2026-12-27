@@ -1,12 +1,27 @@
 Metric,Value,Meaning
-inherited_rows,382,controlled legacy rows carried under new IDs
-authored_rows,407,new rows closing measured coverage gaps
-multi_obligation_rows,46,rows carrying more than one modal verb; split candidates
-split_candidate_rows,56,explicitly declared split candidates
-applicability_non_grammar_inherited,35,legacy rows whose Applicability is one token or prose
-authored_rows_without_need_link,407,new rows not yet bound to a stakeholder need (owner assignment pending)
-clause_rows_without_parent,0,legacy sub-clauses whose parent is not in the controlled 382
-rows_with_low_confidence_domain,185,domain assignment the lanes were unsure about
-needs_with_zero_rows,3,stakeholder needs no requirement currently serves
-profile_codes_inherited,36,controlled profile codes carried from the legacy register
-profile_codes_unused_by_authored_rows,5,profiles no new row touches
+rows_total,1183,normative rows in the register
+rows_adopted,382,rows carried in from the estate's controlled register
+rows_authored,801,rows authored against measurement or the ecosystem study
+rows_from_estate_census,407,authored rows closing gaps measured in the estate repositories
+rows_from_ecosystem_study,394,authored rows derived from the SDV ecosystem study
+domains_covered,57 of 57,domains with at least one row
+allocation_ledger_lines,801,"identifiers spent in the authored block, including retired ones that may never be reissued"
+allocations_tombstoned,0,"ledger lines whose row is gone or retitled; their identifiers are retired, not reused"
+rows_owner_differs_from_domain_role,194,rows whose Owner is a deliberate cross-role assignment rather than the domain's owning role
+rows_claim_scope_absent,801,rows that state no publication claim scope
+rows_multi_obligation,45,rows carrying more than one modal verb
+rows_split_candidate,24,rows explicitly declared split candidates
+rows_applicability_out_of_grammar,35,rows whose Applicability is one token or prose rather than activation / qualifier
+rows_need_unassigned,0,rows not yet bound to a stakeholder need
+needs_with_zero_rows,0,stakeholder needs no requirement currently serves
+clauses_without_parent,0,sub-clauses whose parent row is absent
+rows_anchor_measured,741,rows citing a file with a line reference
+rows_anchor_cited,60,rows citing a file without a line reference
+rows_anchor_documentary,0,rows citing prose or a section only
+rows_anchor_register,382,rows whose anchor is the lineage register
+rows_without_rationale,382,rows whose source register states no rationale; carried verbatim rather than back-filled
+profile_codes_used,70,profile tokens appearing on at least one row
+profile_codes_declared,56,profile tokens declared in the vocabulary
+study_objects_uncited,1,study dossiers or study sections no requirement cites
+vocabulary_gap_tokens_declared,1,tokens authors declared instead of using as if published
+vocabulary_gap_rows,5,rows awaiting a vocabulary amendment

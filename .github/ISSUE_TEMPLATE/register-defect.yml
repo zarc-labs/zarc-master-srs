@@ -1,0 +1,69 @@
+name: "Requirement or register defect"
+description: "Report a row, citation, vocabulary value or generated artifact that is wrong."
+labels: ["register"]
+body:
+  - type: markdown
+    value: |
+      This repository holds requirements text and the controlled vocabularies that text may use. It has no
+      authority over implementation, CI, baselines, releases, tags, signatures, conformance verdicts, or the
+      acceptance state of anything in the estate — a report about those belongs in the repository that owns
+      them.
+  - type: input
+    id: ids
+    attributes:
+      label: Affected identifiers
+      description: "One or more `ZRS-…` or `ZRN-…` identifiers, or the register file if no row exists yet."
+      placeholder: "ZRS-IFC-214"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Defect class
+      options:
+        - "Obligation is wrong, ambiguous, or states more than one thing"
+        - "Citation does not resolve, or resolves to the wrong repository"
+        - "Domain, part or need assignment is wrong"
+        - "Vocabulary value is missing or means something else"
+        - "Generated artifact does not match its inputs"
+        - "Prose disagrees with the register"
+        - "Verification method or gate is wrong"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What the register says
+      description: "Quote the row or the sentence, with its file and line."
+      value: |
+        ```
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should say, and on what authority
+      description: |
+        The change you propose, plus the source that supports it: a path in this repository, a path prefixed
+        with the estate repository that holds it, or a study document and line. An unsourced opinion is still
+        worth recording — say that it is unsourced rather than citing something you have not read.
+    validations:
+      required: true
+  - type: textarea
+    id: measured
+    attributes:
+      label: Measurement, if you ran one
+      description: |
+        Paste the exact command and its real output for anything you claim is broken. If you did not run a
+        check, leave this empty — do not describe a result you did not observe.
+      render: shell
+  - type: checkboxes
+    attributes:
+      label: Confirmations
+      options:
+        - label: "I am not asking this repository to record a signature, approval, acceptance run or conformance verdict."
+          required: true
+        - label: "Anything I wrote above as a measurement is output I actually saw."
+          required: true

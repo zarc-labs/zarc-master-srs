@@ -1,0 +1,802 @@
+ID,Key
+ZRS-ADO-201,A8#Competitive Family Evaluation Gate
+ZRS-ADO-202,A8#Cited Target Measured State
+ZRS-ADO-203,A8#Open Item Evidence Admissibility
+ZRS-ADO-204,A8#Manual Gate Run Citation
+ZRS-ADO-205,A8#First Build Claim Host Record
+ZRS-ADO-206,A8#Manufacturing Obligation Label Route
+ZRS-ADO-207,A8#Pilot Withdrawal Record
+ZRS-ADO-208,S9#Unserved Class Readiness Record
+ZRS-ADO-209,S9#Offer Form Registered As Data
+ZRS-ADO-210,S12#Production Presence Claim Source Class
+ZRS-ADO-211,S12#In-Licensed Architecture Element Disposition
+ZRS-ADO-212,S12#Adoption Indicator Behaviour Named
+ZRS-ADP-201,S3#Scenario Asset Provenance Binding
+ZRS-ADP-202,S3#Simulator Artefact Licence Classes
+ZRS-ADP-203,S3#Cross-Simulator Equivalence Run Record
+ZRS-ADP-204,S3#Conformance Checker Output Deliverable
+ZRS-ADP-205,S3#Conformance Tool Version Ceiling
+ZRS-ADP-206,S3#Sensor Interface Boundary Availability Record
+ZRS-ADP-207,S3#Third-Party Safety Claim Reference Capture
+ZRS-ADP-208,S3#Certified Artefact Class Distinction
+ZRS-ADP-209,S3#Compute Figure Measurement Basis
+ZRS-ADP-210,S3#Admission By Part Number Identifier
+ZRS-ADP-211,S3#Gated Evidence Admission List
+ZRS-ADP-212,S3#Shared-Die Change Revalidation Link
+ZRS-ADP-213,S3#Provider Training Loop Data Record
+ZRS-AIG-201,A7#Assistant Audit Event Retention
+ZRS-AIG-202,A7#AI Surface Closed Admit Set Refusal
+ZRS-AIG-203,A7#Release Model Admission Record
+ZRS-AIG-204,A7#Admitted Model Inventory Artifact
+ZRS-AIG-205,A7#Generated Artifact Provenance Row Fields
+ZRS-AIG-206,S12#Generated Code Qualification Instrument State
+ZRS-API-201,A3#Authoritative version token grammar
+ZRS-API-202,A3#Per file supported version pairs
+ZRS-API-203,A3#Major mismatch explicit refusal
+ZRS-API-204,A3#Deprecation window annotation
+ZRS-API-205,A3#Declared keyword extension registration
+ZRS-API-206,A3#Extension namespace registration
+ZRS-API-207,A3#Mandatory capability refusal
+ZRS-API-208,A3#Compatibility dimension declaration
+ZRS-API-209,A3#Unshared artifact citation bar
+ZRS-API-210,S9#Compatibility Window Expiry Record
+ZRS-API-211,S9#Member Removal Consumer Evidence
+ZRS-API-212,S9#Retired Interface Successor Reference
+ZRS-API-213,S9#Absent Upstream Edition Marker
+ZRS-API-214,S9#Negotiation Window Derived From Registry
+ZRS-API-215,S9#Version Statement Source Of Record
+ZRS-ARC-201,A4#Native Runtime Tree Outside Distribution
+ZRS-ARC-202,A4#Single Installed Console Entry Point
+ZRS-ARC-203,A4#Tool Catalog Domain Registration
+ZRS-ARC-204,A4#Website Surface In Same Distribution
+ZRS-ARC-205,A4#Published Portal Content Volume Boundary
+ZRS-ARC-206,A4#Upstream Toolchain Isolation In Image
+ZRS-ARC-207,A4#Short-Lived Listener Ownership
+ZRS-ARC-208,S11#Platform Provenance Tier Recorded
+ZRS-ARC-209,S9#Bundle Level Substitution Boundary
+ZRS-ARC-210,S9#Opaque Component Seam Inventory
+ZRS-ARC-211,S9#Extension Module Base Mapping Field
+ZRS-ARC-212,S9#Canonical Home And Repeatable Tags
+ZRS-ARC-213,S9#Unforeseen Component Intake Procedure
+ZRS-BLD-201,A4#Wheel Content Parity Record
+ZRS-BLD-202,A4#Build Backend Version Agreement
+ZRS-BLD-203,A4#Reproducible Artifact Timestamp Source
+ZRS-BLD-204,A4#Typing Marker Distribution Inclusion
+ZRS-BLD-205,A4#Distribution Licence Expression Agreement
+ZRS-BLD-206,A4#Clean Environment Installation Check
+ZRS-BLD-207,A4#Distribution Name And Version Declaration
+ZRS-BLD-208,A4#Normative Publication Generator Presence
+ZRS-BND-201,A6#Binding Evidence Basis Consistency
+ZRS-BND-202,A6#Planned Row Executability Refusal
+ZRS-BND-203,A6#Catalog Informative Standing
+ZRS-BND-204,A6#Admitted Binding Edition Licence
+ZRS-BND-205,A6#Unassessed Qualification Default
+ZRS-BND-206,A6#Generated Binding Declaration Digest
+ZRS-BND-207,A6#Generated Result Row Shape
+ZRS-BND-208,A6#Generator Byte Determinism
+ZRS-BND-209,A6#Matching Input Count Ceiling
+ZRS-BND-210,A6#Cross Repository Check Admission Statement
+ZRS-BND-211,A6#Catalog Region Scope Statement
+ZRS-BRG-201,A3#Bridge control method inventory
+ZRS-BRG-202,A3#Bridge message shape declaration
+ZRS-BRG-203,A3#Bridge structured error shape
+ZRS-BRG-204,A3#Bridge project identity echo
+ZRS-BRG-205,A3#Negotiation outcome totality
+ZRS-BRG-206,A3#Advertisement byte ceiling publication
+ZRS-BRG-207,A3#Advertisement UTF-8 encoding rule
+ZRS-BRG-208,A3#Duplicate advertisement key refusal
+ZRS-BRG-209,A3#Exact major protocol window
+ZRS-BRG-210,A3#Protocol version syntax strictness
+ZRS-BRG-211,A3#Control method window refusal
+ZRS-BRG-212,A3#Advertisement acceptance non-claim
+ZRS-BRG-213,A3#Transport semantic field declaration
+ZRS-BRG-214,A3#Transport operation vocabulary closure
+ZRS-BRG-215,A3#Transport frame ceiling reconciliation
+ZRS-BRG-216,A3#Fixture scope on conformance claim
+ZRS-BRG-217,A3#Broker host link ownership record
+ZRS-BRG-218,A3#Broker quota contract fields
+ZRS-BRG-219,A3#VHAL mapping pin record
+ZRS-BRG-220,A3#Service and physical readiness split
+ZRS-BRG-221,A3#Telemetry export field enumeration
+ZRS-BRG-222,A3#Guest action state dependency
+ZRS-BRG-223,A3#Carrier index row key set
+ZRS-BRG-224,A3#Carrier outcome non-collapse
+ZRS-BRG-225,A3#Carrier per-file pinning only
+ZRS-BUS-201,A5#Bus Identifier Allocation Record
+ZRS-BUS-202,A5#DDS Profile Schema And Defaults
+ZRS-BUS-203,A5#LDF Importer Conformance Corpus
+ZRS-BUS-204,A5#Fixture Signal Table Digest Pinning
+ZRS-BUS-205,A5#Provider Edition Inventory File
+ZRS-BUS-206,S11#Reserved Element Reason Class
+ZRS-BUS-207,S7#Link Bandwidth Gear Qualifier
+ZRS-BUS-208,S7#Interface Conformance Evidence Attribution
+ZRS-BUS-209,S7#Link Protection Supply Attribution
+ZRS-BUS-210,S7#Second-Source Link Behaviour Capture
+ZRS-BUS-211,S7#Traffic Shaping Claim Provenance
+ZRS-CFG-201,A4#Declared Environment Variable Contract
+ZRS-CFG-202,A4#Peer Repository Root Resolution Refusal
+ZRS-CFG-203,A4#Configuration Source Precedence Order
+ZRS-CFG-204,A4#Ephemeral Default Network Port
+ZRS-CFG-205,A4#Lab Image Variable Namespace Prefix
+ZRS-CFG-206,A4#Pinned Upstream Version-Commit Pair Agreement
+ZRS-CFG-207,A4#Portal Port Single Authority
+ZRS-CFG-208,A4#Optional Peer Dependency Selection Flags
+ZRS-CFG-209,S9#Variant Overlay Rather Than Fork
+ZRS-CFG-210,S9#Admitted Set Derived At Resolution
+ZRS-CFG-211,S9#Claimed Threshold Bound To Instrument
+ZRS-CFG-212,S9#Feature Flag Governing Source Field
+ZRS-CHG-201,A1#Formal approval state enumeration
+ZRS-CHG-202,A1#Owner direction state separation
+ZRS-CHG-203,A1#Prohibited cross-document approval synonym
+ZRS-CHG-204,A1#Pending record null discipline
+ZRS-CHG-205,A1#Approval refusal without anchor
+ZRS-CHG-206,A1#Controlling change request statement
+ZRS-CHG-207,A1#Baseline identity cross-reference
+ZRS-CHG-208,A1#Append-only row supersession
+ZRS-CHG-209,A1#Governance record state ceiling
+ZRS-CHG-210,A1#Signer admission as reviewed change
+ZRS-CHG-211,A1#Agent record provenance token
+ZRS-CHG-212,A1#Approval state in publication front matter
+ZRS-CHG-213,S11#Hardware Action From Software Debt
+ZRS-CHG-214,S8#Pre-Migration Full State Capture
+ZRS-CHG-215,S8#Tool Version Change Evidence Impact
+ZRS-CHG-216,S8#Decommission Inbound Reference Gate
+ZRS-CHG-217,S8#Migration Scope Asset Count
+ZRS-CHG-218,S8#Vocabulary Amendment Change Record
+ZRS-CLI-201,A4#Unknown Route Exit Code Two
+ZRS-CLI-202,A4#Installed Distribution File Target Refusal
+ZRS-CLI-203,A4#Doctor Verb Environment Diagnosis
+ZRS-CLI-204,A4#Version Verb Metadata Agreement
+ZRS-CLI-205,A4#List Verb Catalog Enumeration
+ZRS-CLI-206,A4#Exchange Verb Envelope Conformance
+ZRS-CLK-201,A5#Clock Provider Host Binary Record
+ZRS-CLK-202,A5#Clock Source Identifier Set
+ZRS-CLK-203,A5#Clock Reader Bound Publication
+ZRS-CLK-204,S7#Sync Loss Behaviour Matrix
+ZRS-CLK-205,S7#Network Wake Signal Attribution
+ZRS-CLK-206,S7#Global Time Base Ownership Map
+ZRS-CLK-207,S7#Generated Schedule Constraint Provenance
+ZRS-COM-201,S10#Entitlement Conditions Recorded Per Brand
+ZRS-COM-202,S6#Entitlement class per monetised capability
+ZRS-COM-203,S6#Queryable activation state per entitled capability
+ZRS-COM-204,S6#Activation event record on delivered units
+ZRS-COM-205,S6#Auditable royalty-bearing unit counting
+ZRS-COM-206,S6#Release-record fields for per-unit terms
+ZRS-COM-207,S6#Access tier recorded for gated sources
+ZRS-COM-208,S6#After-market access parity record
+ZRS-COM-209,S6#Unpublished supplier price handling
+ZRS-COM-210,S6#Gated evidence licence recorded
+ZRS-COM-211,S6#Redistribution trigger recorded per artefact
+ZRS-COM-212,S6#Entitlement reconstruction without sales systems
+ZRS-COM-213,S6#Term-driven behaviour difference enumeration
+ZRS-COM-214,S6#Entitlement survival at service end
+ZRS-COM-215,S6#Contracting entity per licensed component
+ZRS-COM-216,S12#Unpublished Cost Input Decision Hold
+ZRS-COM-217,S12#Market Figure Constituent Disclosure State
+ZRS-DAT-201,S3#Retention Window Disclosure Per Data Product
+ZRS-DAT-202,S3#Machine-Readable Signal Inventory
+ZRS-DAT-203,S3#Raw-Signal Preservation Before Export Grant
+ZRS-DAT-204,S3#Third-Party Grant Log Retention Bound
+ZRS-DAT-205,S3#Derived-Data Boundary Declaration
+ZRS-DAT-206,S3#Region-Specific Data Catalogue Separation
+ZRS-DAT-207,S3#Managed Data Service Exit Record
+ZRS-DAT-208,S3#Provider Namespace Exclusion From Contracts
+ZRS-DAT-209,S3#Schema Contract Version Pin
+ZRS-DAT-210,S3#Transport Assumption In Interface Agreement
+ZRS-DAT-211,S3#Provisioning Authority Custody Attribute
+ZRS-DAT-212,S3#Named Second Accredited eIM Entry
+ZRS-DAT-213,S3#Ownership Transfer Provisioning Disposition
+ZRS-DAT-214,S3#Twin Fidelity Limit Statement
+ZRS-DAT-215,S3#Description Artefact Licence Provenance
+ZRS-DBG-201,A5#Diagnostic Tester Input Artifact
+ZRS-DBG-202,A5#Diagnostic Identity Record Definition
+ZRS-DBG-203,A5#DoIP Refusal Set Disclosure
+ZRS-DBG-204,S7#Debug Support Availability Date
+ZRS-DBG-205,S7#Debug Build Variant Declaration
+ZRS-DEP-201,A4#Single Resolved Dependency Inventory
+ZRS-DEP-202,A4#Hash-Pinned Container Dependency Installation
+ZRS-DEP-203,A4#Unpinned Dependency Residual Record
+ZRS-DEP-204,A4#Declared Interpreter Floor Coverage
+ZRS-DEP-205,A4#Dependency File Provenance Header
+ZRS-DEP-206,A4#Non-Package-Manager Toolchain Identity Record
+ZRS-DEP-207,A4#Dependency File Licence Declaration
+ZRS-DEP-208,S10#Subcomponent Swap Triggers Interface Recheck
+ZRS-DXP-201,A7#Machine Readable Runtime Floor Declaration
+ZRS-DXP-202,A7#Second Interpreter Prerequisite Declaration
+ZRS-DXP-203,A7#Clean Clone Reaches Served Workspace
+ZRS-DXP-204,A7#Missing Checkout Refusal Names Revision
+ZRS-DXP-205,A7#Onboarding Sequence Checked Script
+ZRS-DXP-206,A7#Compressed Workspace Without New Dependency
+ZRS-DXP-207,S8#Dependency Access Step Inventory
+ZRS-ECW-201,S10#Negative Finding Lists Search Scope
+ZRS-ECW-202,S11#Single-Source Records Disclosed
+ZRS-ECW-203,S6#As-of date per external claim
+ZRS-ECW-204,S6#Re-measurement command with dated counts
+ZRS-ECW-205,S6#Staleness expiry for external claims
+ZRS-ECW-206,S6#Sponsor counting for corroborated claims
+ZRS-ECW-207,S6#Unpublished marker preserved on citation
+ZRS-ECW-208,S6#Cited text present at anchor line
+ZRS-ECW-209,S6#Re-measurement before inherited claim restatement
+ZRS-ECW-210,S6#Evidence grade carried without inflation
+ZRS-ECW-211,S6#Unit and period on external figures
+ZRS-ECW-212,S6#Merged identifier resolution before citation
+ZRS-ECW-213,S6#Ingest from files not producer messages
+ZRS-ECW-214,S6#Blocked source citation restriction
+ZRS-ECW-215,S6#Unresolved dispute stays visible
+ZRS-ECW-216,S6#Sponsor label on analyst-derived claims
+ZRS-ECW-217,S6#One adjudication ledger for study merges
+ZRS-ECW-218,S6#Disqualified citation source class
+ZRS-ECW-219,S12#Indeterminate Relationship Disposition
+ZRS-ECW-220,S12#Unresolvable Name Disposition Class
+ZRS-ECW-221,S12#Survey Population And Respondent Count
+ZRS-EVI-201,A8#Verdict Scope Limit Statement
+ZRS-EVI-202,A8#Absence Fails Closed State
+ZRS-EVI-203,A8#Gate Inventory Derivation Rule
+ZRS-EVI-204,A8#Allocation Not Run Evidence State
+ZRS-EVI-205,A8#Simulated Verification Label Retention
+ZRS-EVI-206,A8#Derived Safety Budget Trace
+ZRS-EVI-207,A8#Controlled Copy Source Binding
+ZRS-EVI-208,A8#Declared Evidence Artifact Resolution
+ZRS-EVI-209,A8#Conformance Coverage Set Identity
+ZRS-EVI-210,A8#Allocation Interval Binding
+ZRS-EVI-211,A8#Profile Claim Audit Artifact
+ZRS-EVI-212,A8#Withdrawn Claim Replacement Pattern
+ZRS-EVI-213,S10#Supersession Requires Retrieval Dates
+ZRS-EVI-214,S10#Disclosed Figures Cross-Footed Before Citation
+ZRS-EVI-215,S11#Assessed Object Class Recorded
+ZRS-EVI-216,S11#Effort Estimate Source Class
+ZRS-EVI-217,S11#Count Without Denominator Marked
+ZRS-EVI-218,S8#Certification Scope Class Label
+ZRS-EVI-219,S8#Assurance Artefact Type Enumeration
+ZRS-EVI-220,S8#Out Of Scope Is Not Pass
+ZRS-EVI-221,S8#Evidence Capture Without Network
+ZRS-EXO-201,A3#One record naming grammar
+ZRS-EXO-202,A3#Media type enumeration coverage
+ZRS-EXO-203,A3#Per record digest seal
+ZRS-EXO-204,A3#Import loss naming
+ZRS-EXO-205,A3#Record name collision refusal
+ZRS-EXO-206,A3#Envelope supersession reference
+ZRS-EXO-207,A3#Derived package attribution
+ZRS-EXO-208,A3#Change history loss report
+ZRS-EXO-209,A3#Envelope size bound
+ZRS-EXO-210,A3#Cross-organisation identifier map
+ZRS-EXO-211,S8#Link Endpoint Rename Stability
+ZRS-EXO-212,S8#Link Direction Export Completeness
+ZRS-EXO-213,S8#Vendor Extension Content Restriction
+ZRS-EXO-214,S8#Droppable Annotation Content Ban
+ZRS-EXO-215,S8#Producer Release Declaration
+ZRS-EXO-216,S8#Per-Tool Round-Trip Fixture
+ZRS-EXO-217,S8#Re-Import Duplicate Identity Refusal
+ZRS-EXO-218,S8#Import Mapping Revision Pin
+ZRS-EXO-219,S9#Malformed Record Salvage Output
+ZRS-EXO-220,S9#Extension Region Round Trip
+ZRS-HMI-201,S3#Essential Control Physical Actuation
+ZRS-HMI-202,S3#Cockpit Capability Claim Scope Binding
+ZRS-HMI-203,S3#Provider Release Cadence Dependency Record
+ZRS-HMI-204,S3#Wallet Platform Dependency Degradation Entry
+ZRS-HMI-205,S3#Access Device Matrix Currency
+ZRS-HMI-206,S3#Proximity Fallback Fail-Closed Rule
+ZRS-HMI-207,S3#Secure Element Co-Resident Credential Record
+ZRS-HMI-208,S3#Per-Market Radio Profile Record
+ZRS-HMI-209,S3#Ranging Hardware Freeze Trace
+ZRS-HMI-210,S3#Cockpit Market Exclusion Register
+ZRS-HMI-211,S3#Cluster Display API Generation Record
+ZRS-HMI-212,S3#Cockpit Rendering Stack Pin Record
+ZRS-HWP-201,A5#Virtual Target Board Attribution
+ZRS-HWP-202,A5#Verified Host Substrate Declaration
+ZRS-HWP-203,A5#Upstream Checkout Verification Pair
+ZRS-HWP-204,S7#BSP Fork Train Attribution Record
+ZRS-HWP-205,S7#Silicon Qualification Grade Disclosure
+ZRS-HWP-206,S7#Supplier Integrity Wording Fidelity
+ZRS-HWP-207,S7#Accelerator Throughput Measurement Basis
+ZRS-HWP-208,S7#Substitution Cycle Time Record
+ZRS-HWP-209,S7#Architecture Admission Evidence Gap
+ZRS-HWP-210,S7#Probing Access Condition Record
+ZRS-HWP-211,S7#Supplier Entity Attribution
+ZRS-HWP-212,S12#Electronic Control Unit Count Basis
+ZRS-IFC-201,A2#Published Schema Identifier Presence
+ZRS-IFC-202,A2#Duplicate Object Member Refusal
+ZRS-IFC-203,A2#Schema Identifier Grammar Conformance
+ZRS-IFC-204,A2#Schema Registry Enumeration Completeness
+ZRS-IFC-205,A2#Registry Entry Digest Pins
+ZRS-IFC-206,A2#Authoritative Version Precision Grammar
+ZRS-IFC-207,A2#Supported Range Coherence Rules
+ZRS-IFC-208,A2#Negotiation Outcome Enumeration Publication
+ZRS-IFC-209,A2#Bridge Advertisement Field Set Schema
+ZRS-IFC-210,A2#Advertisement Size And Encoding Limits
+ZRS-IFC-211,A2#Bridge Message Shape Inventory
+ZRS-IFC-212,A2#Bridge Identity Echo Declaration
+ZRS-IFC-213,A2#Advertisement Acceptance Constant Refusal
+ZRS-IFC-214,A2#Closed Object Declaration At Every Level
+ZRS-IFC-215,A2#Embedded Record Constraint Parity
+ZRS-IFC-216,A2#Identifier Pattern Unification
+ZRS-IFC-217,A2#Anchored Pattern Matching Semantics
+ZRS-IFC-218,A2#Schema Dialect Keyword Subset Publication
+ZRS-IFC-219,A2#Verification Method Alphabet Alignment
+ZRS-IFC-220,A2#Honesty Marker Vocabulary Publication
+ZRS-IFC-221,A2#Disclosure Default Deny Coverage
+ZRS-IFC-222,A2#Canonicalisation Constant Coverage
+ZRS-IFC-223,A2#Coverage Manifest Self Verification
+ZRS-IFC-224,A2#Manifest Basis Commit Containment
+ZRS-IFC-225,A2#Coverage Ratio Expression
+ZRS-IFC-226,A2#Manifest Count Self Consistency
+ZRS-IFC-227,A2#Unpublished Identifier Gap Declaration
+ZRS-IFC-228,A2#Shared Record Definition Publication
+ZRS-IFC-229,A2#Record Name Collision Prohibition
+ZRS-IFC-230,A2#Metadata Document Validating Schema
+ZRS-IFC-231,A2#Interface Record Schema Publication
+ZRS-IFC-232,A2#Mandatory Error Behaviour Field
+ZRS-IFC-233,A2#Timing Value Restraint
+ZRS-IFC-234,A2#Transport Contract Record Publication
+ZRS-IFC-235,A2#Wire Format Decision Freeze
+ZRS-IFC-236,A2#Referenced Code Vocabulary Publication
+ZRS-IFC-237,A2#File Reference Authority Prefix
+ZRS-IFC-238,A2#File Reference Traversal Rejection
+ZRS-IFC-239,A2#Structured Refusal Error Shape
+ZRS-IFC-240,A2#Artifact Media Type Coverage
+ZRS-IFC-241,A2#Endpoint Scope Declaration
+ZRS-IFC-242,S9#Unknown Member Handling Policy
+ZRS-IFC-243,S9#Vendor Extension Region Declaration
+ZRS-IFC-244,S9#Interface Source Model Registration
+ZRS-IMP-201,A4#Relative Output Anchoring On Repository Root
+ZRS-IMP-202,A4#Tracked Path Write Refusal
+ZRS-IMP-203,A4#Sanctioned Untracked Output Area
+ZRS-IMP-204,A4#Atomic Register File Replacement
+ZRS-IMP-205,A4#Lowercase Source Stem Convention
+ZRS-IMP-206,A4#SPDX Header On Every Tracked Path
+ZRS-IMP-207,A4#Mixed Licence Declaration By Subtree
+ZRS-IMP-208,A4#Assertion Prohibition In Shipping Modules
+ZRS-IMP-209,A4#Typing Marker Consumer Configuration
+ZRS-IMP-210,A4#Library Server Loopback Bind Default
+ZRS-LEG-201,A6#Admissible Generation Declaration
+ZRS-LEG-202,A6#Superseded Pin Record Stability
+ZRS-LEG-203,A6#Legacy Token Disposition Coverage
+ZRS-LEG-204,A6#Retirement Authorization Precondition
+ZRS-LEG-205,A6#Negative Control Expectation
+ZRS-LEG-206,A6#Renamed Path Pointer Census
+ZRS-LEG-207,A6#Superseded Corpus Byte Preservation
+ZRS-LEG-208,A6#Unreviewed Ledger Honesty
+ZRS-MET-201,A1#Shipped publication generator
+ZRS-MET-202,A1#Quantitative claim measurement predicate
+ZRS-MET-203,A1#Numeric allocation register entry
+ZRS-MET-204,A1#Aggregated violation reporting
+ZRS-MET-205,A1#Gate value definition table
+ZRS-MET-206,A1#Rule set version recorded
+ZRS-MET-207,A1#Verification method list as data
+ZRS-MET-208,S11#Unsupported Identifier Minting Refused
+ZRS-MET-209,S8#Output Verified From Disk
+ZRS-MET-210,S8#Cross-Layer Seam Sweep
+ZRS-MET-211,S8#Disagreement Cause Token List
+ZRS-MET-212,S8#Unreachable Source Gate Bar
+ZRS-MET-213,S8#Cited Rulebook Edition Date
+ZRS-MET-214,S12#Briefed Premise Source Attribution
+ZRS-MID-201,S11#Compliance Claim Needs Register Entry
+ZRS-MID-202,S2#SOME/IP Specification Revision Pinning
+ZRS-MID-203,S2#Non-Standard Middleware Behaviour Inventory
+ZRS-MID-204,S2#Declared Transport-Security Gap in Middleware
+ZRS-MID-205,S2#Discovery Default and Watchdog Configuration Record
+ZRS-MID-206,S2#Cross-Vendor DDS Interoperability Evidence
+ZRS-MID-207,S2#Key-Expression Namespace Ownership
+ZRS-MID-208,S2#Frozen Middleware Provenance And Advisory Intake
+ZRS-MID-209,S2#Cloud Transport Delivery-Semantics Boundary
+ZRS-MID-210,S2#Per-Broker Protocol Capability Matrix
+ZRS-MID-211,S2#Licence Election Read From Artefact
+ZRS-MID-212,S2#Pre-Release Specification Tag Binding
+ZRS-MID-213,S2#Pairwise Interoperability Evidence Without Conformance Kit
+ZRS-MID-214,S2#Licence File Presence At Ingest
+ZRS-MID-215,S2#Vehicle Signal Catalogue Tag Pinning
+ZRS-MID-216,S2#Local Ownership Of Safety Signal Semantics
+ZRS-MID-217,S2#Click-Through Specification Redistribution Control
+ZRS-MID-218,S2#Vendor Build Identity For Advisory Mapping
+ZRS-MID-219,S2#Qualified Variant Identity In Dependency Graph
+ZRS-MID-220,S2#Quality-Of-Service Envelope Documented Per Binding
+ZRS-MID-221,S2#Discovery Topology Allocation Per Segment
+ZRS-MID-222,S2#Zero-Copy Claim Under Measurement
+ZRS-MID-223,S2#Unratified In-Vehicle Bus Profile Exclusion
+ZRS-MID-224,S2#Single-Source Bus Interoperability Evidence
+ZRS-MID-225,S2#Protocol Implementation Licence Grant Record
+ZRS-MID-226,S2#Regional Cloud Interface Fragmentation Inventory
+ZRS-MID-227,S2#Regional Trust-Root Portability Constraint Record
+ZRS-MID-228,S2#Assessed Module List Against Integrated Modules
+ZRS-MID-229,S2#Derived Stack Baseline Identity Under Change
+ZRS-OAIF-201,A6#Contract Generation Binding Declaration
+ZRS-OAIF-202,A6#Grammar Authority Exclusivity
+ZRS-OAIF-203,A6#Schema Index Token Agreement
+ZRS-OAIF-204,A6#Dialect Count Derivation
+ZRS-OAIF-205,A6#Vendored Schema Set Delta
+ZRS-OAIF-206,A6#Vendored Copy Self-Verification
+ZRS-OAIF-207,A6#Vendored Non-Authorisation Flag
+ZRS-OAIF-208,A6#Per-File Digest Attribution
+ZRS-OAIF-209,A6#Derived Consumer Pin Identifier
+ZRS-OAIF-210,A6#Pin Staleness Publication
+ZRS-OAIF-211,A6#Requirement Identity Namespace Compatibility
+ZRS-OAIF-212,A6#Identity Grammar Asymmetry Publication
+ZRS-OAIF-213,A6#Cross-Generation Projection Refusal
+ZRS-OAIF-214,A6#Interface-Breaking Change Classification
+ZRS-OAIF-215,A6#Published Path Retention On Relocation
+ZRS-OAIF-216,A6#Type Layer Disposition Consistency
+ZRS-OAIF-217,A6#Publication Ceiling Ordering
+ZRS-OAIF-218,A6#Conformance Vector Byte Pinning
+ZRS-OAIF-219,A6#Revision-Locked Conformance Result
+ZRS-OAIF-220,A6#Consumer Projection Fail-Closed Bound
+ZRS-OBS-201,A5#Retained Output File Inventory
+ZRS-OBS-202,A5#Telemetry Stream Bound Record
+ZRS-OBS-203,A5#Derived Trace Raw Capture
+ZRS-OBS-204,A5#External Viewer Citation Record
+ZRS-ORG-201,A8#Gate Ladder Definition Table
+ZRS-ORG-202,A8#Shared Gate Scope Meaning
+ZRS-ORG-203,A8#Code Owner Rule Fallback Coverage
+ZRS-ORG-204,A8#Repository Owner File Presence
+ZRS-ORG-205,A8#Owner Role Duty Record
+ZRS-ORG-206,A8#Charter Role Owner Mapping
+ZRS-ORG-207,A8#Combined Owner Authority Statement
+ZRS-ORG-208,A8#Primary Alternate Custodian Record
+ZRS-ORG-209,A8#Enforced Control Disclosure
+ZRS-ORG-210,A8#Advisory Branch Protection Obligation
+ZRS-ORG-211,A8#Governing Document Copy Ownership
+ZRS-ORG-212,A8#Licence Obligation Claim Basis
+ZRS-OSL-201,S11#Licence Read Scope Named
+ZRS-OSL-202,S11#Licence Term Cites Clause Text
+ZRS-OSL-203,S5#Published Artefact Rights Basis
+ZRS-OSL-204,S5#Fork And Self-Maintenance Right Record
+ZRS-OSL-205,S5#Upstream Contribution Instrument Binding
+ZRS-OSL-206,S5#Per-File Licence Identifier Coverage
+ZRS-OSL-207,S5#Renamed Vendored Source Record
+ZRS-OSL-208,S5#Licence Basis And Class Per Dependency
+ZRS-OSL-209,S5#Copyleft Determination Before Shipment
+ZRS-OSL-210,S5#Licence Scan Exclusion Register
+ZRS-OSL-211,S5#Third-Party Notice Artefact Pairing
+ZRS-OSL-212,S5#Obligation Origin Shipping Versus Contributing
+ZRS-OSL-213,S5#Trademark Instrument Separate From Code Licence
+ZRS-OSL-214,S5#Undetermined Licence Terms Marker
+ZRS-OSL-215,S5#Royalty-Free Claim Clause Citation
+ZRS-OSL-216,S5#Dual Licence Election Per Deliverable
+ZRS-OSL-217,S5#Evaluation Grant Versus Production Grant
+ZRS-OSL-218,S5#Signed Evidence Subscription Boundary
+ZRS-OSL-219,S5#Standard Text Reproduction Basis
+ZRS-OSL-220,S5#Retrieved Marking Retention In Copies
+ZRS-OSL-221,S5#Licence Name Resolved To Artefact
+ZRS-PER-201,A5#Peripheral Coverage Inventory Artifact
+ZRS-PER-202,A5#Unexercised Peripheral Suite Declaration
+ZRS-PER-203,A5#Peripheral Model Fidelity Record
+ZRS-PER-204,S7#Zone Channel Allocation Inventory
+ZRS-PER-205,S7#Electronic Fuse Tooling Attribution
+ZRS-PER-206,S7#Split Interface Specification Binding
+ZRS-PER-207,S7#Driver Substitution Reimplementation Record
+ZRS-PLG-201,A6#Extension Point Register
+ZRS-PLG-202,A6#Extension Identifier Grammar
+ZRS-PLG-203,A6#Extension Artifact Byte Ceiling
+ZRS-PLG-204,A6#Extension Statement Count Ceiling
+ZRS-PLG-205,A6#Extension Artifact Addressing Scheme
+ZRS-PLG-206,A6#Extension Isolation Posture Record
+ZRS-PLG-207,A6#Extension Version Interval Refusal
+ZRS-PLG-208,A6#Extension Surface Membership
+ZRS-PLG-209,S9#Run Time Extension Registration
+ZRS-PLG-210,S9#Published Extension Conformance Kit
+ZRS-PLG-211,S9#Mediating Extension Removal Proof
+ZRS-PLG-212,S9#Extension Obligation Retention Statement
+ZRS-PRF-201,A8#Non-Functional Allocation Requirement Link
+ZRS-PRF-202,A8#Quantitative Value Source Rule
+ZRS-PRF-203,A8#Measurement Method Environment Owner
+ZRS-PRF-204,A8#Allocation Verification Activity Trace
+ZRS-PRF-205,A8#Allocation Status Vocabulary Ceiling
+ZRS-PRF-206,A8#Fixed Allocation Value Citation
+ZRS-PRF-207,A8#Parameter Row Value Restraint
+ZRS-PRF-208,A8#Allocation Budget Carrier Declaration
+ZRS-PRF-209,A8#Competing Budget Trade-off Record
+ZRS-PRF-210,A8#Parameter Allocation Profile Binding
+ZRS-PRF-211,A8#Profile Code Single Authority Set
+ZRS-PRF-212,A8#Inadmissible Catalogue Profile Marker
+ZRS-PRF-213,A8#Catalogue Definition Row Coverage
+ZRS-PRF-214,A8#Profile Enum Copy Reconciliation
+ZRS-PRF-215,A8#Profile Envelope Measurement Status
+ZRS-PRF-216,A8#Proposed Limit Approval Ceiling
+ZRS-PRF-217,A8#Excluded Capability Binary Evidence
+ZRS-PRF-218,A8#Evaluator Reconciliation Before Admission
+ZRS-PRF-219,A8#Admitted Profile Retirement Path
+ZRS-PRF-220,S9#Profile Registration Without Row Edits
+ZRS-PRF-221,S9#Zero Rule Version Fails Closed
+ZRS-PRF-222,S9#Layered Specification Claim Set
+ZRS-PRF-223,S9#Vehicle Class Profile Binding
+ZRS-PRF-224,S9#Per Cell Measurement Basis Entry
+ZRS-PRV-201,A7#Client Side Storage Key Inventory
+ZRS-PRV-202,A7#Evidence Export Classification Record
+ZRS-PRV-203,A7#Operator Token Memory Only Handling
+ZRS-PRV-204,A7#Served Page Origin Census
+ZRS-PRV-205,A7#Retained Record Class Ceiling
+ZRS-REG-201,A1#Register field hygiene contract
+ZRS-REG-202,A1#Single obligation per row
+ZRS-REG-203,A1#Acceptance decidability predicate
+ZRS-REG-204,A1#Clause normative verb parity
+ZRS-REG-205,A1#Typed applicability slot grammar
+ZRS-REG-206,A1#Single applicability rule source
+ZRS-REG-207,A1#Controlled value set single source
+ZRS-REG-208,A1#Profile code catalogue reconciliation
+ZRS-REG-209,A1#Manufacturing profile label carry-over
+ZRS-REG-210,A1#Derived activation condition declaration
+ZRS-REG-211,A1#One null representation
+ZRS-REG-212,A1#Declared row order sort key
+ZRS-REG-213,A1#Census recomputation at check time
+ZRS-REG-214,S8#Register Export Self Description
+ZRS-REG-215,S8#No Automation-Only Obligation
+ZRS-REG-216,S8#Checked Column Predicate Inventory
+ZRS-REG-217,S8#Malformed Draft Row Reporting
+ZRS-REG-218,S8#Cross-Lane Duplicate Obligation Refusal
+ZRS-REG-219,S8#Unresolved Anchor Path Refusal
+ZRS-REG-220,S8#Unresolved Disagreement State
+ZRS-REG-221,S12#Formatting Repair Writes No Claim
+ZRS-REG-222,S12#Undeclared Field Correction Refusal
+ZRS-RLG-201,S4#Per-RXSWIN update register artefact
+ZRS-RLG-202,S4#RXSWIN register readout interface
+ZRS-RLG-203,S4#Regulation series provenance stamp
+ZRS-RLG-204,S4#Ten-year evidence reconstructability
+ZRS-RLG-205,S4#Supplier evidence allocation pack
+ZRS-RLG-206,S4#Backend path threat enumeration
+ZRS-RLG-207,S4#Certificate reference evidentiary class
+ZRS-RLG-208,S4#Certificate lapse campaign gating
+ZRS-RLG-209,S4#Interrupted-update recovery states
+ZRS-RLG-210,S4#Pre-update notification content record
+ZRS-RLG-211,S4#Filing stage release enablement
+ZRS-RLG-212,S4#Pre-execution campaign identifier
+ZRS-RLG-213,S4#Endpoint and numbering declaration
+ZRS-RLG-214,S4#Autonomy change approval gate
+ZRS-RLG-215,S4#Campaign closure reporting record
+ZRS-RLG-216,S4#Assistance naming compliance
+ZRS-RLG-217,S4#Hands-off combination refusal
+ZRS-RLG-218,S4#Standard text provenance labelling
+ZRS-RLG-219,S4#Catalogue wording for China
+ZRS-RLG-220,S4#Parameter change release triage
+ZRS-RLG-221,S4#Defect linkage disclosure record
+ZRS-RLG-222,S4#Variant signal inventory
+ZRS-RLG-223,S4#Security refusal basis record
+ZRS-RLG-224,S4#Two-regime evidence separation
+ZRS-RLG-225,S4#Pinned regulation revision records
+ZRS-RLG-226,S4#Approval scope tuple record
+ZRS-RLG-227,S4#In-service learning prohibition
+ZRS-RLG-228,S4#DSSAD format market separation
+ZRS-RLG-229,S4#Protocol version pinning record
+ZRS-RLG-230,S4#Attestation class distinction
+ZRS-RLG-231,S4#Boot chain audit manifest
+ZRS-RLG-232,S4#Cadence constraint source record
+ZRS-RLG-233,S12#National Approval State Per Regulation
+ZRS-RLG-234,S12#Legal Instrument Clause Type Record
+ZRS-RTX-201,A5#Timing Figure Substrate Identity
+ZRS-RTX-202,A5#Generated Runtime Context Inventory
+ZRS-RTX-203,A5#Profiling Variant Availability Record
+ZRS-SAF-201,A7#Host Capability Limit Record
+ZRS-SAF-202,A7#Checkpoint Digest Mismatch Refusal
+ZRS-SAF-203,A7#Synthetic Result Substitution Prohibition
+ZRS-SAF-204,A7#Runtime Control Availability Disclosure
+ZRS-SAF-205,A7#Evidence Generator Output Determinism
+ZRS-SAF-206,S12#Claimed Standard Coverage Reconciliation
+ZRS-SCP-201,S10#Release Granularity Of Platform Claims
+ZRS-SCP-202,S10#Errata Feed Required Absent Public Tracker
+ZRS-SCP-203,S11#Transfer Scope Enumerated
+ZRS-SCP-204,S5#Third-Party Tool Qualification Evidence Reference
+ZRS-SCP-205,S5#Authenticated Supplier Evidence Access Condition
+ZRS-SCP-206,S5#Separately Licensed Supplier Assessment Artefact
+ZRS-SCP-207,S5#Supplier End-Of-Support Notice Term
+ZRS-SCP-208,S5#Change-Of-Control Licence Continuity Term
+ZRS-SCP-209,S5#Vendor Ownership Transition Stage Record
+ZRS-SCP-210,S5#Licensor Identity Distinct From Seller
+ZRS-SCP-211,S5#Common Owner Concentration In Quotation
+ZRS-SCP-212,S5#Per-Target Compiler Supplier Count
+ZRS-SCP-213,S5#Qualification Evidence Tool Version Binding
+ZRS-SCP-214,S5#Superseded Tool Version Supply Commitment
+ZRS-SCP-215,S5#Hardware-Bound Debug Licence Replacement Path
+ZRS-SCP-216,S5#Unpublished Supplier Price Retrieval Route
+ZRS-SCP-217,S5#NDA-Gated Evidence Class Classification
+ZRS-SCP-218,S5#Sponsor Count In Supplier Comparison
+ZRS-SCP-219,S5#Engineering Tool Export Capability Class List
+ZRS-SCP-220,S5#Vendor-Private Model State Manifest
+ZRS-SCP-221,S5#Evaluation Access Gate Documentation
+ZRS-SCP-222,S5#Vendor-Hosted Artefact Channel Retention
+ZRS-SCP-223,S5#Source Escrow And Argument Transfer Term
+ZRS-SCP-224,S5#Royalty Versus Seat Obligation Type
+ZRS-SCP-225,S12#Unverifiable Conformance Statement Lever
+ZRS-SDK-201,A6#Manifest Digest Derivation
+ZRS-SDK-202,A6#Reproducible Manifest Provenance
+ZRS-SDK-203,A6#Public Internal Surface Disjointness
+ZRS-SDK-204,A6#Bare Specifier Closure
+ZRS-SDK-205,A6#Mirror Byte Fidelity
+ZRS-SDK-206,A6#Package Non-Qualification Statement
+ZRS-SDK-207,A6#Packaged Version Reconciliation
+ZRS-SDK-208,A6#Sibling-Free Contract Inspection
+ZRS-SDK-209,A6#Record Field Count Ceiling
+ZRS-SEC-201,A7#Release Dependency Inventory Completeness
+ZRS-SEC-202,A7#Serving Entrypoint Threat Boundary Record
+ZRS-SEC-203,A7#Dependency Install Script Disposition Record
+ZRS-SEC-204,A7#Advisory Scan Status Per Install Record
+ZRS-SEC-205,A7#Out Of Lock Install Surface Register
+ZRS-SEC-206,A7#Credential File Mode Platform Guarantee
+ZRS-SEC-207,A7#Signed Manifest Absent Pin Refusal
+ZRS-SEC-208,S12#Inherited Operation Authority Model Record
+ZRS-SIM-201,A5#Hardware Validation Case Floor
+ZRS-SIM-202,A5#Renode Platform And Suite Inventory
+ZRS-SIM-203,A5#Observed Step Exit Preservation
+ZRS-SIM-204,A5#Scenario Format Admitted Subset
+ZRS-SIM-205,S11#Scenario Equivalence Measured Per Pair
+ZRS-SIM-206,S7#HIL Rig Definition Mirror
+ZRS-SIM-207,S7#Rig Artifact Removal Response
+ZRS-SIM-208,S7#Tool Release Change Regression Trigger
+ZRS-SIM-209,S7#Co-Simulation Binary Platform Tag
+ZRS-SIM-210,S7#Emulated Channel Fidelity Record
+ZRS-SIM-211,S7#Bench Automation Edition Attribution
+ZRS-SOS-201,S1#Safety Kernel Certificate Scope Record
+ZRS-SOS-202,S1#Assumptions Of Use Discharge Allocation
+ZRS-SOS-203,S1#Assessor Grade Phrase Reproduction
+ZRS-SOS-204,S1#Qualified Toolchain Version Pinning
+ZRS-SOS-205,S1#Qualification Document Snapshot Hash
+ZRS-SOS-206,S1#Signed Qualification Set Acquisition
+ZRS-SOS-207,S1#Qualified Target Scope Check
+ZRS-SOS-208,S1#Inherited Tool Constraint Register
+ZRS-SOS-209,S1#Certificate Reference Source Pairing
+ZRS-SOS-210,S1#Language Normative Baseline Citation
+ZRS-SOS-211,S1#Kernel Swap Safety Argument Cost
+ZRS-SOS-212,S1#Debugger Classification Decision Record
+ZRS-SOS-213,S1#As Delivered Kernel Qualification Status
+ZRS-SOS-214,S1#Certified Library Subset Enumeration
+ZRS-SOS-215,S10#Qualification Scope Phrasing Preserved
+ZRS-STD-201,A6#Alignment Claim Authorisation
+ZRS-STD-202,A6#Standard Edition Or Acquisition Marker
+ZRS-STD-203,A6#Derived Mapping Clause Restraint
+ZRS-STD-204,A6#Shared Designator Validation
+ZRS-STD-205,A6#Standards Tracking Disposition Window
+ZRS-STD-206,A6#Licensed Text Reproduction Restraint
+ZRS-STD-207,A6#Conformance Mark Withholding
+ZRS-STD-208,S10#Conformity Verb Discipline
+ZRS-STD-209,S10#Presumption Route Names Its Instrument
+ZRS-STD-210,S11#Standard Citation Currency Check
+ZRS-STD-211,S9#Instrument Count Derived Not Declared
+ZRS-STD-212,S9#Missing Profile Admission Marker
+ZRS-STD-213,S9#National Instrument Analogue Pairing
+ZRS-STD-214,S9#Parallel Contract Family Registration
+ZRS-STD-215,S9#Instrument Status Date Separation
+ZRS-STD-216,S9#Edition Designator Lineage Reference
+ZRS-STU-201,A7#Task Ladder Acceptance Evidence Floor
+ZRS-STU-202,A7#Planned And Recorded Artifact Distinction
+ZRS-STU-203,A7#Trace Record Per-Row Verdict Field
+ZRS-STU-204,A7#Trace Matrix Upstream Allocation Rows
+ZRS-STU-205,A7#First Load Census Regression Guard
+ZRS-STU-206,A7#Content Encoding Policy Per Entrypoint
+ZRS-STU-207,A7#Runtime Engine Delivered Artifact Identity
+ZRS-STU-208,A7#Served Route Allowlist Recorded Reasons
+ZRS-STU-209,A7#Locale Loader Closed Set Refusal
+ZRS-STU-210,A7#Catalog Parity Gate Coverage
+ZRS-STU-211,A7#Translation Normativity Declaration Field
+ZRS-STU-212,A7#Accessibility Violation Gate Fails Closed
+ZRS-STU-213,A7#Accessibility Engine Coverage Disclosure
+ZRS-STU-214,A7#Keyboard Workflow Measurement Record
+ZRS-STU-215,A7#Served Document Honesty Marker
+ZRS-STU-216,A7#Single Authoritative Version Declaration
+ZRS-STU-217,A7#Manifest Entrypoint Launchability Consistency
+ZRS-STU-218,A7#Aggregate Licence Declaration Coverage
+ZRS-STU-219,A7#Controlled Copy Source Resolveability
+ZRS-STU-220,A7#Numeric Ceiling Inventory Artifact
+ZRS-STU-221,A7#Render Claim Rasterization Disclosure
+ZRS-STU-222,A7#Tested Row Digest Reverification
+ZRS-SVC-201,A5#Socket Bind And Port Declaration
+ZRS-SVC-202,A5#Composition Mode Omitted Steps
+ZRS-SVC-203,A5#Loopback Host-Pinning Contract Text
+ZRS-SVC-204,A5#Service Access Classification Enumeration
+ZRS-TER-201,A1#Applicability token resolution
+ZRS-TER-202,A1#Declared implication target
+ZRS-TER-203,A1#Single slot per vocabulary token
+ZRS-TER-204,A1#Qualifier token form
+ZRS-TER-205,A1#Terminology check over all paths
+ZRS-TER-206,A1#Naming exception completeness
+ZRS-TER-207,A1#One definition per controlled term
+ZRS-TER-208,S11#Out-Of-Vocabulary Value Mapped Per Record
+ZRS-TER-209,S8#Availability Term Precision
+ZRS-TER-210,S8#Borrowed Term Defining Revision
+ZRS-TER-211,S12#Designation Expansion Matched Publisher
+ZRS-TRC-201,A1#Immutable assigned identifier
+ZRS-TRC-202,A1#Identifier block overflow refusal
+ZRS-TRC-203,A1#Inherited identifier alias
+ZRS-TRC-204,A1#Alias coverage set equality
+ZRS-TRC-205,A1#Namespace prefix non-collision
+ZRS-TRC-206,A1#Document identity outside grammar
+ZRS-TRC-207,A1#Verification identity per clause
+ZRS-TRC-208,A1#Need enumeration held as data
+ZRS-TRC-209,A1#Split candidate identity stability
+ZRS-TRC-210,A1#External mirror identifier retention
+ZRS-TRC-211,S11#Record Merge Needs Corroborated Attributes
+ZRS-TRC-212,S8#Upstream Identifier Rename Map
+ZRS-TRC-213,S8#Product Rename Alias History
+ZRS-TRC-214,S8#Maintainer Concentration Record
+ZRS-TRC-215,S8#Trace Link Portability Class
+ZRS-TRC-216,S8#Link Derivation Class Disclosure
+ZRS-TRC-217,S8#Negative Search Reproducibility Record
+ZRS-TST-201,A4#Structural Guard Population Floor
+ZRS-TST-202,A4#Changed Checkout Refusal Gate
+ZRS-TST-203,A4#Workflow Action Digest Pinning Guard
+ZRS-TST-204,A4#Automated Static Analysis Presence
+ZRS-TST-205,A4#Suite Inventory Publication In Record
+ZRS-TST-206,A4#Guard Registration In Verdict Inventory
+ZRS-TST-207,A4#Gate Inventory Derived Not Restated
+ZRS-TST-208,A4#Verdict Output Non-Acceptance Marker
+ZRS-TST-209,A4#Verdict Preservation Across Rapid Pushes
+ZRS-TST-210,A4#Trigger Declaration And Verdict Treatment
+ZRS-TST-211,S7#Generator Evidence Scope Triple
+ZRS-TST-212,S7#In-House Script Tool Classification
+ZRS-TST-213,S7#Generated Support File Listing
+ZRS-TYP-201,A2#Result State Domain Unification
+ZRS-TYP-202,A2#Shared Vocabulary Reference Reuse
+ZRS-TYP-203,A2#Primitive Value Type Domain
+ZRS-TYP-204,A2#Unit Symbol Registry Publication
+ZRS-TYP-205,A2#Numeric Upper Bound Declaration
+ZRS-TYP-206,A2#Non Finite Value Exclusion
+ZRS-TYP-207,A2#Digest Pattern Single Literal
+ZRS-TYP-208,A2#Timestamp Grammar Pinning
+ZRS-TYP-209,A2#Freshness And Epoch Domain
+ZRS-TYP-210,A2#Integer Width Admissibility Statement
+ZRS-TYP-211,A2#Bounded Comparison Algebra
+ZRS-TYP-212,A2#Outcome Field Naming Alignment
+ZRS-TYP-213,S9#Quantity And Unit Admission Record
+ZRS-TYP-214,S9#Unit Presence Obligation Per Value
+ZRS-TYP-215,S9#Enumerated Value Amendment Traceability
+ZRS-TYP-216,S9#Range Assertion Status Field
+ZRS-UPD-201,A5#Update Qualification Role Coverage
+ZRS-UPD-202,A5#Candidate Authority Limitation Field
+ZRS-UPD-203,A5#Delivery Record Non-Claim Refusal
+ZRS-UPD-204,S11#Claimed Cadence Paired With Delivery
+ZRS-UPD-205,S7#Secure Element Evidence Scope
+ZRS-UPD-206,S7#Boot Path Advisory Channel Record
+ZRS-UPD-207,S7#Secure Element Image Pairing
+ZRS-UPD-208,S7#Dual Update Mechanism Inventory
+ZRS-UPD-209,S7#Supplier Scope Operating System Pin
+ZRS-VAP-201,S2#VHAL Write Status Assumption Record
+ZRS-VAP-202,S2#Production Baseline Release Role Selection
+ZRS-VAP-203,S2#Framework Interface Removal Detection
+ZRS-VAP-204,S2#Maintenance-Mode Interface Refusal
+ZRS-VAP-205,S2#Vendor Property Identifier Registration
+ZRS-VAP-206,S2#Deadline Semantics Ownership Above Transport
+ZRS-VAP-207,S2#Service Discovery String Central Catalogue
+ZRS-VAP-208,S2#Non-Standard Push Distribution Dependency
+ZRS-VAP-209,S2#Unprotected Signal-Read Path Restriction
+ZRS-VAP-210,S2#Deprecated Data-Api Generation Pinning
+ZRS-VAP-211,S2#Least-Privilege Token Scope Allocation
+ZRS-VAP-212,S2#Signal Catalogue Version Support Check
+ZRS-VAP-213,S2#Competing Signal Surface Authority Record
+ZRS-VAP-214,S2#Head-Built Framework Dependency Refusal
+ZRS-VAP-215,S2#Application Sdk Runtime Compatibility Matrix
+ZRS-VAP-216,S2#Unassessed Dependency Qualification Ownership
+ZRS-VAP-217,S2#Upstream Activity Evidence For Framework Dependency
+ZRS-VOS-201,S1#AAOS And GAS Platform Record Separation
+ZRS-VOS-202,S1#GAS Artifact Identity Pinning
+ZRS-VOS-203,S1#Android Production Baseline Selection
+ZRS-VOS-204,S1#VHAL Vendor Property Layout Documentation
+ZRS-VOS-205,S1#VHAL Write Confirmation Compensation
+ZRS-VOS-206,S1#AGL Release Codename Provenance Record
+ZRS-VOS-207,S1#AGL Umbrella Conformance Absence Record
+ZRS-VOS-208,S1#AFB Verb Portability Boundary
+ZRS-VOS-209,S1#Umbrella Build SPDX Generation
+ZRS-VOS-210,S1#HIDL Vehicle Interface Refusal
+ZRS-VOS-211,S1#Display Safety Assumption Allocation
+ZRS-VOS-212,S1#GAS Hardware Floor Decision Record
+ZRS-VOS-213,S1#GAS Certification Burden Record
+ZRS-VOS-214,S1#GAS Market Availability Split
+ZRS-VOS-215,S1#GAS Safety Attribute Omission
+ZRS-VOS-216,S1#Signal Broker Conformance Wording Capture
+ZRS-VOS-217,S1#Untagged Dependency Freeze
+ZRS-VOS-218,S1#Boot Chain Provenance Verification
+ZRS-VTZ-201,S1#Hypervisor Evaluated Configuration Pin
+ZRS-VTZ-202,S1#Per Partition Timing Admission Basis
+ZRS-VTZ-203,S1#Mixed Criticality Guest Interference Register
+ZRS-VTZ-204,S1#Partition Configuration Change Control
+ZRS-VTZ-205,S1#General Purpose Guest Evidence Boundary
+ZRS-VTZ-206,S1#Inter-Guest Shared Memory Test
+ZRS-VTZ-207,S1#Core Isolation Mechanism Measurement
+ZRS-VTZ-208,S1#Hypervisor Fork Train Identification Pin
+ZRS-VTZ-209,S1#Sealed Silicon Debug Path Admission
+ZRS-VTZ-210,S1#Multicore Interference Analysis Basis
+ZRS-VTZ-211,S1#Static Partition Architecture Exit
+ZRS-VTZ-212,S1#Hypervisor Licence Unit Basis
+ZRS-VTZ-213,S1#Zone Tier Hypervisor Support Check
+ZRS-WEB-201,A7#Publication Register Surface Enumeration
+ZRS-WEB-202,A7#Revision Pinned Publication Citations
+ZRS-WEB-203,A7#Documentation Overclaim Scan
+ZRS-WEB-204,A7#Published Honesty Marker Verbatim Rendering
+ZRS-WEB-205,A7#Published Asset Byte Census
+ZRS-WEB-206,A7#Generated Publication Byte Equality Pin
+ZRS-WEB-207,A7#Platform Support Declaration Qualification States

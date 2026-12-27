@@ -1,0 +1,22 @@
+# Every committed text file in this repository uses LF endings and a `tests/registers.test.js` case
+# asserts it, so this file exists to keep an editor from undoing that on the next save. It is a
+# convenience, not the gate. `SRS.md`, `registers/master.csv` and `annexes/*` are generated and compared
+# byte-for-byte by `node tools/build.js --verify` and `node tools/render.js --verify`, so a formatter that
+# re-writes them fails the build instead of silently changing a committed artifact.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{md,json,jsonl,yml,yaml,js,csv,toml,txt}]
+max_line_length = off
+
+[*.md]
+# Two trailing spaces are a Markdown line break, and prose here is wrapped by hand so a diff reads as one
+# sentence rather than as a re-flowed paragraph.
+trim_trailing_whitespace = false

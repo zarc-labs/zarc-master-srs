@@ -1,73 +1,107 @@
 # zarc-master-srs
 
-The complete requirements specification for the **`zarc-labs`** organization — one register, every
-capability, no implementation code.
+The complete software requirements specification for the **`zarc-labs`** organization: one register,
+every capability the organization owns or intends to own, and no implementation code.
 
-This repository exists because the estate's controlled register could not serve as the
-organization-wide one. That is a measured statement, not an opinion:
-
-| Measurement | Result |
-| --- | --- |
-| Legacy controlled rows inherited | 382 |
-| Legacy rows mentioning `oaif` / `studio` / `plugin` / `i18n` / `spdx` / `agent` / `docker` | 0 · 0 · 0 · 0 · 0 · 0 · 0 |
-| Legacy `ADOPT` namespace scattered across master domains | 72 rows → 29 domains |
-| Widest legacy namespace scatter | `ADOPT` 29 · `ENG` 17 · `SVC` 12 · `CON` 11 · `VER` 11 |
-| Master rows after re-baseline + authoring | **789** = 382 inherited + 407 authored |
-| Domains with coverage | 44 of 44, in 10 parts |
-| Stakeholder needs carried | 54 (`ZRN-001…`, the legacy `Parent` column's real target) |
-
-The scatter table is generated in [`annexes/legacy-namespace-scatter.csv`](annexes/legacy-namespace-scatter.csv) —
-a legacy namespace is not a domain, so identifiers had to be re-minted rather than re-used.
+The register answers three questions for each capability: what is required, why it is required, and
+what observable outcome would settle the question. It is written to be consumed by machines as well
+as people — every table in the specification is generated from the CSVs in `registers/`, and a
+fail-closed pipeline refuses a document that disagrees with its data.
 
 ## What is in here
 
 | Path | Contents |
 | --- | --- |
-| [`SRS.md`](SRS.md) | The specification itself: scope, vocabularies, needs, all 789 normative rows, verification model, annexes |
-| [`TAXONOMY.md`](TAXONOMY.md) | The 44-domain boundary definitions and the disambiguation rules that assigned every inherited row |
-| `registers/` | Machine form: `master.csv` plus every derived table (coverage matrix, id blocks, needs coverage, tallies, defect metrics) |
-| `provenance/` | The legacy registers copied unmodified, the four classification lanes, the blind control classification, the adjudications, and the corrections log |
-| `lanes/` | The census evidence every authored row cites — 3,547 lines of measurement from the four estate repositories |
-| `tools/` | `crosswalk.js` → `build.js` → `check.js` → `render.js`, Node standard library only |
-| `docs/briefs/` | The briefs the authoring and classification lanes worked to, kept so the provenance of a row's *wording rules* is auditable |
+| [`SRS.md`](SRS.md) | The specification: scope and method, controlled vocabularies, stakeholder needs, every normative row, the verification model, coverage tables and annexes |
+| [`TAXONOMY.md`](TAXONOMY.md) | The 57 domain boundaries, the part structure they group into, and the rules that assign a row to one |
+| [`GOVERNANCE.md`](GOVERNANCE.md) | What authority a row here carries, what it deliberately does not, and the ceiling on agent-authored change |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | The row contract, the vocabulary rules, and the four reasons contributions get rejected |
+| `registers/` | The machine form: `master.csv` plus the hand-maintained inputs (`domains.csv`, `parts.csv`, `vocabulary.csv`, `needs.csv`, `needs-bindings.csv`, `adopted.csv`, `clauses.csv`, `drafts/*.jsonl`) and every derived table |
+| `annexes/` | Generated annex tables: lineage, domain-part summary, study coverage, vocabulary gaps |
+| `census/` | Measured evidence about the estate repositories that authored rows cite; [`census/README.md`](census/README.md) states the method and the editing law |
+| `studies/sdv/` | The software-defined-vehicle ecosystem study: landscape survey, per-technology dossiers, adjudication ledger and the register data behind them |
+| `tools/` | `csv.js` → `build.js` → `check.js` → `render.js`. Node standard library only, no dependencies |
+| `tests/` | Unit, invariant and fail-closed gate tests for the tools and the register |
+| `.github/` | The verification workflow, the pull-request checklist, and the issue forms a report arrives through |
+
+## Scale of the register
+
+| Measurement | Value |
+| --- | --- |
+| Normative rows | **1,183** |
+| Adopted from the estate's controlled register | 382 |
+| Authored against measurement or the ecosystem study | 801 — 407 estate-census · 394 ecosystem study |
+| Domains, and domains with at least one row | 57 · 57 |
+| Parts | 12 |
+| Controlled vocabulary values | 234 across nine kinds |
+| Stakeholder needs, and needs served by at least one row | 62 · 62 |
+| Sub-clauses | 46 |
+| Verification records | 1,183 — one per row |
+| Ecosystem-study objects cited by at least one row | 60 dossiers and 18 survey layers |
+| Rows anchored to a file with a line reference | 741 |
+| Identifiers issued in the authored block (ledger lines) | 801 |
+
+Every figure above is reproducible: `npm run build` prints the same numbers, and
+`node tools/check.js` fails the run if a generated table stops agreeing with them.
 
 ## Reproducing it
 
 ```bash
-npm run crosswalk   # legacy 382 -> registers/rows-inherited.csv + legacy-map.csv
-npm run build       # -> registers/master.csv and every derived table
-npm run check       # fail-closed validation; exit 1 on any error
-npm run render      # -> SRS.md from the registers
-npm run verify      # drift gate: build --verify && render --verify && check
+npm run build     # registers/master.csv and every derived table, from the register inputs
+npm run check     # fail-closed validation; exit 1 on any error, exit 2 if it could not measure
+npm run render    # SRS.md, from the registers only
+npm test          # unit, invariant and fail-closed gate tests
+npm run verify    # drift gate: build --verify, render --verify, check, test
 ```
 
-Nothing in `SRS.md` is hand-numbered. Every count, range and table in it is computed from the CSVs
-by [`tools/render.js`](tools/render.js), so the document cannot disagree with the register it
-describes, and `npm run verify` fails if anyone tries to make it.
+Nothing in `SRS.md` is hand-numbered and no sentence in it is hand-written. `npm run verify` exits
+non-zero when a committed artifact is not the exact byte output of its inputs, so the document
+cannot quietly disagree with the register it describes.
+
+The same sequence runs on every push to `main`, every pull request and on demand in
+[`.github/workflows/verify.yml`](.github/workflows/verify.yml) — three legs over two operating systems
+and two Node majors, plus a derived verdict job. The toolchain has no dependencies, so there is nothing
+to install and no supply chain to pin beyond the two actions the workflow names by commit.
+
+One difference between a runner and a full workspace is deliberate. The estate repositories are usually
+absent from a runner, and an absent checkout is not an absent file: `tools/check.js` then reports those
+anchors as `citations unmeasured here: N` and still exits 0, because a machine that could not look cannot
+pass or fail the question. Its report always names which repositories it could read, and
+`node tools/check.js --strict-estate` turns the gap into an error for the environments that are supposed to
+hold every checkout.
 
 ## Reading conventions
 
 - `ZRS-<DOM>-<nnn>` requirement · `ZRN-<nnn>` stakeholder need · `<master-id>.<k>` sub-clause · `V-<master-id>` verification record.
-- Identifier blocks never move: `001-199` inherited, `200` reserved and empty, `201-999` authored.
+- Identifier blocks are permanent: `001-199` adopted rows, `200` reserved and always empty,
+  `201-999` authored rows. Numbers are issued from the committed ledger `registers/allocations.csv`,
+  keyed by lane and title, so adding or deleting a row can never renumber an existing identifier;
+  overflow fails the build instead, and a retired number is never reissued.
 - Every row is `Status=DRAFT` and `Evidence=NOT RUN`. **This repository makes no verification,
-  approval, signature or acceptance claim about anything.** See [`GOVERNANCE.md`](GOVERNANCE.md).
-- Authored rows carry a `Source_Anchor`; a `GAP:` prefix means the row closes a measured defect and
-  states it.
+  qualification, approval, signature or acceptance claim about anything in it.** See
+  [`GOVERNANCE.md`](GOVERNANCE.md) §2.
+- Each authored row carries a `Source_Anchor`. A `GAP:` prefix means the row closes a defect that was
+  measured and states where; a row citing the ecosystem study cites a dossier or survey file with a
+  line range. A path outside this repository begins with the repository that holds it, and whether the
+  checker could resolve it here is stated in its report rather than assumed from the path being present.
 
 ## Relationship to the other repositories
 
-| Repository | Role relative to this register |
+| Repository | Relation to this register |
 | --- | --- |
-| `ZARC` | Source of the 382 inherited rows (`zarc-requirements@4499ea7f`) and of every controlled vocabulary |
-| `ZARC-Studio` | Product surface; previously named in zero legacy rows |
-| `OAIF` | Interoperability contract family; previously named in zero legacy rows |
-| `OAIF-verification` | Conformance mechanics whose `qualification: NOT_RUN` state rows here preserve |
+| `ZARC` | Source of the 382 adopted rows and of every controlled vocabulary. `annexes/lineage.csv` maps each adopted identifier to the identifier it carries there. |
+| `ZARC-Studio` | Product surface; `census/studio.md` and `census/interfaces.md` are measured from it |
+| `OAIF` | Interoperability contract family |
+| `OAIF-verification` | Conformance mechanics whose `NOT_RUN` posture the rows here preserve |
+| `.github` | Organization-wide community health files and reusable workflows |
 
-Requirements live here; implementation, CI and evidence stay in those repositories. A row's
-`Source_Anchor` names the file that motivated it — that is a citation, not a claim that the file
-satisfies the row.
+Requirements live here. Implementation, the estate's own CI configuration, baselines, releases and
+evidence stay in those repositories — the workflow in this one verifies this register and has no
+authority over anything else. A `Source_Anchor` names the file that motivated a row — that is a citation,
+not a claim that the file satisfies it.
 
 ## License
 
 Apache-2.0, matching every other repository in the organization. See [`LICENSE`](LICENSE),
-[`NOTICE`](NOTICE) and [`REUSE.toml`](REUSE.toml).
+[`NOTICE`](NOTICE) and [`REUSE.toml`](REUSE.toml). Security reporting is covered by
+[`SECURITY.md`](SECURITY.md).

@@ -6,10 +6,10 @@
   "license": "Apache-2.0",
   "engines": { "node": ">=20" },
   "scripts": {
-    "crosswalk": "node tools/crosswalk.js",
     "build": "node tools/build.js",
     "check": "node tools/check.js",
     "render": "node tools/render.js",
-    "verify": "node tools/build.js --verify && node tools/render.js --verify && node tools/check.js --master"
+    "test": "node --test --test-concurrency=1 tests/",
+    "verify": "node tools/build.js --verify && node tools/render.js --verify && node tools/check.js && node --test --test-concurrency=1 tests/"
   }
 }

@@ -1,0 +1,421 @@
+ID,Needs,Reason
+ZRS-ADO-201,"ZRN-205, ZRN-207",Comparative vendor claims restricted to families actually evaluated
+ZRS-ADO-202,"ZRN-205, ZRN-036","Measured state of every cited target disclosed, gaps included"
+ZRS-ADO-203,"ZRN-036, ZRN-205",Unmeasured or proposed open items barred as claim evidence
+ZRS-ADO-204,"ZRN-032, ZRN-203",Economics claim tied to named workflow and its dated run
+ZRS-ADO-205,"ZRN-205, ZRN-036",Host identity and qualification state behind first-build timing claim
+ZRS-ADO-206,"ZRN-011, ZRN-033",Obligation trace kept under label while profile code inadmissible
+ZRS-ADO-207,"ZRN-037, ZRN-036",Withdrawn pilot records unmet obligations and evidence produced
+ZRS-AIG-201,"ZRN-031, ZRN-019",Audit sink failure halts service so assistant use stays accountable
+ZRS-AIG-202,"ZRN-031, ZRN-046",Closed admitted surface set stops requests reaching unknown providers
+ZRS-AIG-203,"ZRN-031, ZRN-049",Release names admitted endpoint model and digest or states NONE
+ZRS-AIG-204,"ZRN-031, ZRN-025",One inventory carries model digest type version and admitted schema pair
+ZRS-AIG-205,"ZRN-046, ZRN-025",Register row itself names the model and input that produced it
+ZRS-API-201,"ZRN-013, ZRN-014",Authoritative token grammar settles coexisting version notation conflicts
+ZRS-API-202,"ZRN-013, ZRN-014",Machine-readable supported pairs replace prose coexistence assumptions
+ZRS-API-203,"ZRN-013, ZRN-021",Explicit refusal stops silent cross-major translation on update
+ZRS-API-204,"ZRN-021, ZRN-013",Named retirement version enables recovery planning before removal
+ZRS-API-205,"ZRN-047, ZRN-014",Registered keyword extensions keep dialect conformance claims trustworthy
+ZRS-API-206,"ZRN-047, ZRN-033",Owned namespace prevents extension collisions in shared ecosystem
+ZRS-API-207,"ZRN-013, ZRN-006",Mandatory capability refusal stops silent unsatisfied integration
+ZRS-API-208,"ZRN-021, ZRN-205",Dimension statement makes compatibility verdicts comparable across claims
+ZRS-API-209,"ZRN-039, ZRN-036",Bars claims citing artifacts independent parties cannot inspect
+ZRS-ARC-201,ZRN-006,Installed package must not import excluded native-tree code
+ZRS-ARC-202,"ZRN-001, ZRN-011",One entry point avoids scattered per-tool script duplication
+ZRS-ARC-203,"ZRN-003, ZRN-011",Catalog registration prevents untracked tool sprawl across domains
+ZRS-ARC-204,ZRN-003,One distribution binds website and tooling surfaces
+ZRS-ARC-205,ZRN-038,"Content served from volume, not baked image layers"
+ZRS-ARC-206,"ZRN-006, ZRN-048",Identity-pinned upstream toolchain prevents silent build drift
+ZRS-ARC-207,ZRN-004,"Listener lifetime bound to invoking command, no residue"
+ZRS-BLD-201,ZRN-006,Recorded wheel inventory exposes deliberate packaging exclusions
+ZRS-BLD-202,ZRN-006,Isolated build matches declared build system backend
+ZRS-BLD-203,ZRN-001,"Source-date timestamps give comparable rebuilds, not wall-clock"
+ZRS-BLD-204,"ZRN-006, ZRN-011",Shipped markers keep type checking usable downstream
+ZRS-BLD-205,ZRN-208,Metadata licence covers every packaged file SPDX id
+ZRS-BLD-206,ZRN-006,Install-only check catches hidden source-tree coupling
+ZRS-BLD-207,ZRN-006,Single metadata authority prevents divergent version restatements
+ZRS-BLD-208,"ZRN-001, ZRN-011",Checked-in generator replaces out-of-band manual publication work
+ZRS-BND-201,ZRN-036,Cited evidence must be producible from declared row state
+ZRS-BND-202,ZRN-047,Untested rows cannot read as executable integration slices
+ZRS-BND-203,ZRN-033,Informative status stops catalog rows creating obligations
+ZRS-BND-204,"ZRN-208, ZRN-032",Pinned edition and licence expression ground obligation checks
+ZRS-BND-205,ZRN-201,Unassessed default blocks reading absent qualification as passed
+ZRS-BND-206,ZRN-006,Declaration digest catches generated-binding drift
+ZRS-BND-207,ZRN-014,Closed result fields keep generated outputs mutually comparable
+ZRS-BND-208,"ZRN-001, ZRN-040",Reproducible generation avoids rework and phantom diffs
+ZRS-BND-209,ZRN-004,Declared count ceiling bounds matcher resource consumption
+ZRS-BND-210,ZRN-047,Stated absence of admission blocks inherited conformance claims
+ZRS-BND-211,ZRN-034,Scope wording blocks inferring market or regulatory reach
+ZRS-BRG-201,ZRN-038,Published method inventory prevents per-host undocumented behaviour
+ZRS-BRG-202,ZRN-014,Declared request and response shapes stop interpretation drift
+ZRS-BRG-203,ZRN-007,Machine-readable refusal reasons cut bridge fault diagnosis
+ZRS-BRG-204,ZRN-011,Project identity in handshake preserves session attribution trace
+ZRS-BRG-205,ZRN-007,Closed outcome set makes compatibility verdicts actionable
+ZRS-BRG-206,ZRN-011,Enforced size bound becomes visible to counterpart implementors
+ZRS-BRG-207,ZRN-014,Explicit encoding rule prevents silent mis-decoded advertisement fields
+ZRS-BRG-208,ZRN-019,Rejecting duplicated keys closes last-wins interpretation ambiguity
+ZRS-BRG-209,ZRN-013,Declared major window governs mixed-version coexistence
+ZRS-BRG-210,ZRN-014,Fixed version grammar stops counterpart-dependent version readings
+ZRS-BRG-211,ZRN-013,Window-gated refusal blocks mixed-version control invocation
+ZRS-BRG-212,ZRN-047,Forced non-run marker blocks unearned conformance claims
+ZRS-BRG-213,"ZRN-017, ZRN-038",Declared transport semantics bind ordering sizing and backpressure
+ZRS-BRG-214,ZRN-003,Closed operation set blocks per-host transport verb forks
+ZRS-BRG-215,ZRN-038,One published frame bound removes contradictory sizing limits
+ZRS-BRG-216,ZRN-043,Fixture scope keeps conformance evidence from over-generalising
+ZRS-BRG-217,ZRN-016,Named link owner prevents two processes driving one host link
+ZRS-BRG-218,ZRN-016,Numeric quota fields make shared-core admission auditable
+ZRS-BRG-219,ZRN-013,Pinned upstream revision and property set bound substitution risk
+ZRS-BRG-220,ZRN-008,Split readiness fields state service readiness without physical hardware
+ZRS-BRG-221,ZRN-025,Closed export field list limits telemetry leaving the host
+ZRS-BRG-222,ZRN-015,Recorded physical-state dependency prevents host-driven guest faults
+ZRS-BRG-223,ZRN-011,Fixed row keys keep vendored pin evidence machine-traceable
+ZRS-BRG-224,ZRN-201,Distinct outcomes stop an absent file reading as matched
+ZRS-BRG-225,ZRN-011,Per-file pins localise which vendored artifact changed
+ZRS-BUS-201,"ZRN-006, ZRN-029",Published reservations prevent bus identifier integration collisions
+ZRS-BUS-202,ZRN-038,Published domain and discovery posture prevent silent divergence
+ZRS-BUS-203,"ZRN-047, ZRN-029",Shipped LDF fixtures make grammar conformance independently checkable
+ZRS-BUS-204,ZRN-011,Digest-pinned tables make decoded values attributable to version
+ZRS-BUS-205,ZRN-006,Machine-readable admissible editions enable dependency drift checks
+ZRS-CFG-201,ZRN-006,Undeclared variable surface causes integration errors
+ZRS-CFG-202,"ZRN-006, ZRN-007",Named-variable refusal speeds integration failure diagnosis
+ZRS-CFG-203,ZRN-006,Recorded precedence removes last-write-wins configuration ambiguity
+ZRS-CFG-204,ZRN-006,Fixed literal ports collide; ephemeral allocation avoids it
+ZRS-CFG-205,ZRN-006,Namespace prefix prevents inherited variable collisions
+ZRS-CFG-206,ZRN-006,Version label and commit must denote one tree
+ZRS-CFG-207,"ZRN-038, ZRN-006",One port authority keeps compose and entrypoint aligned
+ZRS-CFG-208,"ZRN-010, ZRN-006",Declared flag governs optional peer variants
+ZRS-CHG-201,ZRN-014,"Approval fields admit one controlled state pair, not divergent wording"
+ZRS-CHG-202,"ZRN-014, ZRN-040",Owner direction kept distinct from formal approval status
+ZRS-CHG-203,ZRN-014,Documents cannot relabel a pending decision as approved
+ZRS-CHG-204,ZRN-014,Pending records cannot masquerade as signed approvals
+ZRS-CHG-205,"ZRN-039, ZRN-049",Approval claim fails closed without validated signature
+ZRS-CHG-206,ZRN-040,Every approval names the change request it controls
+ZRS-CHG-207,"ZRN-040, ZRN-011","Baseline ties register revision, publication revision and tag"
+ZRS-CHG-208,"ZRN-011, ZRN-040",Supersession preserves prior row identity instead of silent edits
+ZRS-CHG-209,ZRN-040,Governance or CI records cannot move approval baseline state
+ZRS-CHG-210,"ZRN-033, ZRN-039",Trust-anchor key admission traced to a human authority
+ZRS-CHG-211,"ZRN-025, ZRN-039",Agent-authored records cannot borrow human review attribution
+ZRS-CHG-212,"ZRN-036, ZRN-049",Publications expose current approval and acceptance state
+ZRS-CLI-201,ZRN-007,Distinct exit code localises routing faults for scripts and users
+ZRS-CLI-202,ZRN-012,Named refusal cause replaces tribal install-layout knowledge
+ZRS-CLI-203,"ZRN-007, ZRN-038",Declared configuration resolution exposes environment divergence
+ZRS-CLI-204,ZRN-011,Version single-sourced from distribution metadata preserves run trace
+ZRS-CLI-205,ZRN-012,Enumerated tool inventory removes undocumented discoverability
+ZRS-CLI-206,ZRN-014,Refusing drifted envelopes keeps exchanged data semantics shared
+ZRS-CLK-201,"ZRN-018, ZRN-022",Provider depends on an unnamed host binary and its minimum version
+ZRS-CLK-202,"ZRN-054, ZRN-014",Labels which clock each retained time value came from
+ZRS-CLK-203,"ZRN-015, ZRN-036",Published bounds make host-output truncation visible as a breach
+ZRS-COM-207,"ZRN-025, ZRN-208",Access tier records rights basis of membership-gated specification source
+ZRS-DBG-201,"ZRN-024, ZRN-206",Tester input shipped with the catalog enables repair-side checking
+ZRS-DBG-202,"ZRN-024, ZRN-047",Published record definition lets outsiders validate identity without the module
+ZRS-DBG-203,"ZRN-024, ZRN-036",Refusal set published so fixture limits are not read as conformance
+ZRS-DEP-201,"ZRN-006, ZRN-048",Consolidated resolved inventory reconciles nine divergent pin files
+ZRS-DEP-202,"ZRN-006, ZRN-019",Content-hash pinning refuses unverified dependency intake
+ZRS-DEP-203,"ZRN-048, ZRN-006",Unpinned residual recorded with reason and owner
+ZRS-DEP-204,ZRN-006,Declared interpreter floor needs an admitted verification job
+ZRS-DEP-205,"ZRN-048, ZRN-006",Recorded upstream source enables dependency refresh and recovery
+ZRS-DEP-206,"ZRN-011, ZRN-048",Tools outside package manager still need recorded identity
+ZRS-DEP-207,ZRN-208,Pin files record upstream project licence terms
+ZRS-DXP-201,"ZRN-012, ZRN-038",Machine-readable floors stop conflicting runtime setup for newcomers
+ZRS-DXP-202,"ZRN-012, ZRN-007",Undeclared interpreter turns a setup gap into misleading failure
+ZRS-DXP-203,ZRN-012,Documented start commands must actually reach a served workspace
+ZRS-DXP-204,"ZRN-007, ZRN-006",Refusal naming the pinned revision makes an absent checkout diagnosable
+ZRS-DXP-205,"ZRN-012, ZRN-011",Checked script replaces drift-prone prose setup every newcomer repeats
+ZRS-DXP-206,"ZRN-006, ZRN-032",Compression without new dependencies limits licence and lifecycle load
+ZRS-EVI-201,"ZRN-036, ZRN-049",Verdict states its limit: success implies no acceptance
+ZRS-EVI-202,ZRN-036,"Skipped or absent verification counted failing, not pass"
+ZRS-EVI-203,"ZRN-011, ZRN-036",Gate inventory derived from workflow actually checked out
+ZRS-EVI-204,ZRN-036,"Unrun allocations print NOT RUN, never an implied pass"
+ZRS-EVI-205,"ZRN-036, ZRN-041",Unexecutable measurements keep the simulated label
+ZRS-EVI-206,"ZRN-020, ZRN-011",Derived safety budget traced to parent value and derivation
+ZRS-EVI-207,"ZRN-025, ZRN-201","Out-of-repo authority bound by path, revision and digest"
+ZRS-EVI-208,ZRN-036,Declared evidence must resolve or read NOT RECORDED
+ZRS-EVI-209,"ZRN-043, ZRN-047",Coverage allocations name binding set and kit result
+ZRS-EVI-210,ZRN-011,Numeric interval bound to the requirement text defining it
+ZRS-EVI-211,"ZRN-043, ZRN-047",Profile claims audited against catalogue row and kit result
+ZRS-EVI-212,"ZRN-036, ZRN-201","Withdrawal noted visibly, not reworded into a weaker claim"
+ZRS-EXO-201,"ZRN-014, ZRN-003",One record naming grammar ends divergent envelope family identifiers
+ZRS-EXO-202,"ZRN-014, ZRN-035",Media type coverage keeps contract open to admitted encodings
+ZRS-EXO-203,"ZRN-039, ZRN-025",Per record digests verify copies without re-encoding
+ZRS-EXO-204,"ZRN-044, ZRN-011",Named unresolved types expose record loss on import
+ZRS-EXO-205,ZRN-014,Refusing colliding names stops two field sets sharing one label
+ZRS-EXO-206,"ZRN-013, ZRN-025",Supersession links make replacement lineage explicit during coexistence
+ZRS-EXO-207,"ZRN-025, ZRN-019",Derived package attribution preserves source authority and redaction rights
+ZRS-EXO-208,"ZRN-044, ZRN-040",Change history loss report after tool migration
+ZRS-EXO-209,"ZRN-017, ZRN-004",Declared byte bounds cap transfer load on constrained links
+ZRS-EXO-210,"ZRN-029, ZRN-005",Identifier mapping clears grammar rejection across organisations
+ZRS-HWP-201,"ZRN-041, ZRN-008",States which physical board each virtual stand-in actually represents
+ZRS-HWP-202,"ZRN-039, ZRN-015",Names the CI substrate so build evidence is independently acceptable
+ZRS-HWP-203,"ZRN-019, ZRN-025",Before and after verification gives upstream checkout provenance
+ZRS-IFC-201,"ZRN-014, ZRN-003",Declared schema identity makes published records resolvable and checkable
+ZRS-IFC-202,ZRN-014,Refusing duplicate members stops silent last-wins field loss
+ZRS-IFC-203,"ZRN-014, ZRN-003",One identifier grammar removes competing naming conventions
+ZRS-IFC-204,"ZRN-036, ZRN-014",Complete registry enumeration closes published interface evidence gap
+ZRS-IFC-205,"ZRN-025, ZRN-039",Pinned digests let recipients verify named files independently
+ZRS-IFC-206,"ZRN-013, ZRN-014",One authoritative precision grammar resolves version token ambiguity
+ZRS-IFC-207,"ZRN-021, ZRN-013",Coherent ranges prevent impossible or cross-major support windows
+ZRS-IFC-208,"ZRN-014, ZRN-013",Published negotiation outcomes make version handshake interoperable
+ZRS-IFC-209,"ZRN-003, ZRN-014",Advertisement fields move from code tuple into contract
+ZRS-IFC-210,"ZRN-017, ZRN-004",Byte and encoding limits bound advertisement payload handling
+ZRS-IFC-211,"ZRN-003, ZRN-036",Publishing bridge message shapes closes undocumented contract surface
+ZRS-IFC-212,"ZRN-011, ZRN-025",Echoed counterpart identity ties negotiation to traceable project
+ZRS-IFC-213,"ZRN-036, ZRN-039",Not-run marker blocks unexecuted acceptance claims at validation
+ZRS-IFC-214,"ZRN-014, ZRN-003",Closed objects at every depth stop undeclared field drift
+ZRS-IFC-215,"ZRN-014, ZRN-003",Embedded records keep standalone strictness preventing divergent validation
+ZRS-IFC-216,"ZRN-014, ZRN-003",One pattern per identifier ends per-family constraint divergence
+ZRS-IFC-217,"ZRN-014, ZRN-047",Whole-string matching makes dialect constraint behaviour predictable
+ZRS-IFC-218,"ZRN-047, ZRN-033",Versioned normative keyword subset underpins dialect conformance claims
+ZRS-IFC-219,"ZRN-014, ZRN-036",Aligned method alphabet stops false rejection of register evidence
+ZRS-IFC-220,"ZRN-036, ZRN-014",Shared honesty markers make unresolved states legible across families
+ZRS-IFC-221,"ZRN-025, ZRN-019",Default-deny disclosure prevents classified fields leaking by omission
+ZRS-IFC-222,"ZRN-039, ZRN-025",Pinned digest algorithm and canonicalisation make seals reproducible
+ZRS-IFC-223,"ZRN-036, ZRN-039",Self-verified manifest entry closes coverage evidence inconsistency
+ZRS-IFC-224,"ZRN-039, ZRN-025",Basis commit containment proves published bytes provenance
+ZRS-IFC-225,"ZRN-036, ZRN-039",Ratio over measured identifiers makes coverage independently checkable
+ZRS-IFC-226,ZRN-036,Counts matching their collections keep coverage evidence trustworthy
+ZRS-IFC-227,"ZRN-003, ZRN-036",Declared gaps expose code-only identifiers outside published surface
+ZRS-IFC-228,"ZRN-014, ZRN-036",Publishing ad-hoc shared records removes undefined exchange semantics
+ZRS-IFC-229,ZRN-014,One name per field set prevents cross-family meaning collisions
+ZRS-IFC-230,"ZRN-036, ZRN-003",Validating schema per metadata file closes unchecked artifact gap
+ZRS-IFC-231,"ZRN-003, ZRN-014",Every inventoried interface gets a published record definition
+ZRS-IFC-232,"ZRN-015, ZRN-007",Declared error behaviour exposes how faults cross interfaces
+ZRS-IFC-233,"ZRN-054, ZRN-003",Timing values only where allocated keeps budgets traceable
+ZRS-IFC-234,"ZRN-003, ZRN-039",Interoperability claims barred until transport contract is published
+ZRS-IFC-235,"ZRN-035, ZRN-003",Blocks hardening an encoding the architecture leaves open
+ZRS-IFC-236,"ZRN-014, ZRN-036",Publishing referenced code enumerations stops undefined value references
+ZRS-IFC-237,"ZRN-019, ZRN-014",Declared authority prefixes make file references resolvable and bounded
+ZRS-IFC-238,ZRN-019,Traversal rejection closes published file reference escape paths
+ZRS-IFC-239,"ZRN-007, ZRN-014",Stable refusal codes make integration failures diagnosable
+ZRS-IFC-240,"ZRN-014, ZRN-006",Media type spanning every emitted role stops unlabelable payloads
+ZRS-IFC-241,"ZRN-003, ZRN-036",Addressing published or explicitly out-of-scope instead of code-only
+ZRS-IMP-201,ZRN-011,Predictable output paths keep generated evidence locatable
+ZRS-IMP-202,ZRN-040,Refusal stops generated writes overwriting tracked concurrent work
+ZRS-IMP-203,ZRN-011,Sanctioned area separates artifacts from controlled inputs
+ZRS-IMP-204,ZRN-040,Atomic locked replace prevents lost concurrent register edits
+ZRS-IMP-205,ZRN-014,One filename grammar keeps register tokens resolvable across tools
+ZRS-IMP-206,ZRN-208,Every tracked path carries its licence identifier
+ZRS-IMP-207,ZRN-208,Subtree declarations resolve mixed register and tooling licences
+ZRS-IMP-208,ZRN-007,Stripped asserts turn detected failures into silent ones
+ZRS-IMP-209,ZRN-011,Typing marker only matters once a job checks it
+ZRS-IMP-210,ZRN-019,Loopback bind default limits unintended network exposure
+ZRS-LEG-201,ZRN-013,Published open or closed status bounds generation binding
+ZRS-LEG-202,ZRN-013,Superseded pins keep history byte-stable while superseded
+ZRS-LEG-203,"ZRN-013, ZRN-014",Every token in either estate tree carries a disposition
+ZRS-LEG-204,ZRN-013,Retirement stays loadable until authorisation is recorded
+ZRS-LEG-205,"ZRN-013, ZRN-036",Negative control states its token is expected refused
+ZRS-LEG-206,ZRN-013,Pointer census closes rename breakage in the same wave
+ZRS-LEG-207,ZRN-013,Migration changes standing without mutating superseded corpus bytes
+ZRS-LEG-208,"ZRN-036, ZRN-013",Unreviewed relocation rows may not claim review
+ZRS-MET-201,ZRN-011,Generated register output reproducible from checked-in tooling
+ZRS-MET-202,"ZRN-036, ZRN-207","Quoted figures re-measurable, not assertion alone"
+ZRS-MET-203,ZRN-011,Allocations outside the register lose their identified trace
+ZRS-MET-204,ZRN-036,"One pass lists every violation, not just the first"
+ZRS-MET-205,"ZRN-014, ZRN-036",Gate values state their required evidence unambiguously
+ZRS-MET-206,"ZRN-043, ZRN-011",Applicability rule-set version recorded with each verdict
+ZRS-MET-207,ZRN-014,"Verification method vocabulary published once, checked everywhere"
+ZRS-OAIF-201,"ZRN-003, ZRN-014",Binds one generation so consumers cannot misread interface identity
+ZRS-OAIF-202,"ZRN-003, ZRN-047",One authority per token blocks competing validator dialects
+ZRS-OAIF-203,"ZRN-014, ZRN-036",Index contradicting its own schema misstates declared grammar identity
+ZRS-OAIF-204,ZRN-036,Derived counts keep published dialect statements traceable to authority
+ZRS-OAIF-205,"ZRN-025, ZRN-039",File-level delta lets another organization see what vendoring changed
+ZRS-OAIF-206,"ZRN-025, ZRN-019",Embedded digests prove vendored upstream files arrived unaltered
+ZRS-OAIF-207,"ZRN-039, ZRN-025","Unauthorised carrier status must fail verification, not read as approved"
+ZRS-OAIF-208,"ZRN-025, ZRN-007","Per-file attribution names which vendored file drifted, not a blend"
+ZRS-OAIF-209,"ZRN-001, ZRN-006",One derivation removes repeated hand-copied upstream identifiers
+ZRS-OAIF-210,"ZRN-022, ZRN-036",Published distance from upstream makes dependency drift visible
+ZRS-OAIF-211,"ZRN-014, ZRN-011",Clashing identifier grammars break trace between register and contract
+ZRS-OAIF-212,"ZRN-014, ZRN-036",Published asymmetry stops consumers discovering identity clashes by failure
+ZRS-OAIF-213,"ZRN-044, ZRN-013",Refusal by name prevents silent data loss across generations
+ZRS-OAIF-214,"ZRN-013, ZRN-021",Major-generation placement protects consumers from silent interface breakage
+ZRS-OAIF-215,"ZRN-011, ZRN-013",Retained paths keep external citations and cross-organization trace resolving
+ZRS-OAIF-216,ZRN-036,Ledger and status rows must state one module disposition
+ZRS-OAIF-217,"ZRN-006, ZRN-047",Ceiling above the parser limit makes conforming publications fail
+ZRS-OAIF-218,"ZRN-047, ZRN-039",Pinned fixture bytes let another organization rerun the verdict
+ZRS-OAIF-219,"ZRN-039, ZRN-043","Result qualifies only the revision executed, no other variant"
+ZRS-OAIF-220,"ZRN-015, ZRN-006",Fail-closed bound stops an out-of-range contract value propagating
+ZRS-OBS-201,"ZRN-038, ZRN-036",Distinguishes retained published and absent outputs for every run
+ZRS-OBS-202,"ZRN-017, ZRN-038",Declares stream timeouts and response ceilings a consumer must respect
+ZRS-OBS-203,"ZRN-011, ZRN-025",Raw capture plus command keeps the derivation traceable
+ZRS-OBS-204,"ZRN-011, ZRN-044",Cites the external viewer and revision the artifact needs
+ZRS-ORG-201,"ZRN-033, ZRN-011",Gate entry condition and closing evidence defined once centrally
+ZRS-ORG-202,"ZRN-011, ZRN-014",Overloaded column token split into separate gate and scope meanings
+ZRS-ORG-203,ZRN-033,Cited repositories carry full owner-rule coverage with fallback
+ZRS-ORG-204,ZRN-033,Local owner file replaces ambiguous organisation-level default
+ZRS-ORG-205,ZRN-033,Owner roles publish the decisions that role may take
+ZRS-ORG-206,"ZRN-033, ZRN-012",Owner values anchored to charter roles or recorded amendment
+ZRS-ORG-207,ZRN-033,Hybrid safety-security owner label resolved to stated authority
+ZRS-ORG-208,"ZRN-033, ZRN-022",Primary and alternate custodian secures ownership across lifecycle
+ZRS-ORG-209,"ZRN-036, ZRN-039",Distinguishes platform-enforced controls from documentation-only assertions
+ZRS-ORG-210,"ZRN-033, ZRN-036","Assumed branch protection stated as owned obligation, not premise"
+ZRS-ORG-211,"ZRN-033, ZRN-012",Repository holds governing document copies instead of dormant defaults
+ZRS-ORG-212,"ZRN-208, ZRN-032",Licence-satisfaction claim cites clearance register entry for file set
+ZRS-PER-201,"ZRN-011, ZRN-009",Inventory artifact maps each peripheral to its step and target
+ZRS-PER-202,"ZRN-036, ZRN-009",Uninvoked suites carry reasons instead of silent coverage absence
+ZRS-PER-203,"ZRN-041, ZRN-043",Publishes emulated interface subset and the non-comparable fidelity limit
+ZRS-PLG-201,ZRN-047,Published extension points make third-party attachment predictable
+ZRS-PLG-202,ZRN-014,Contract identity grammar prevents divergent extension naming
+ZRS-PLG-203,ZRN-004,Declared byte ceiling bounds extension payload on targets
+ZRS-PLG-204,ZRN-004,Statement ceiling bounds per-record parsing cost
+ZRS-PLG-205,ZRN-044,Identifier addressing survives repository and engineering tool change
+ZRS-PLG-206,ZRN-019,Named isolation posture contains third-party extension reach
+ZRS-PLG-207,ZRN-021,Interval refusal prevents extension and runtime version mismatch
+ZRS-PLG-208,ZRN-003,Public-module boundary stops extensions coupling to internals
+ZRS-PRF-201,"ZRN-011, ZRN-036","Non-functional allocations trace to active requirements, build-enforced"
+ZRS-PRF-202,"ZRN-011, ZRN-036",Numbers only where linked requirement states or derives them
+ZRS-PRF-203,"ZRN-009, ZRN-039","Measurement method, environment and allocating owner per row"
+ZRS-PRF-204,"ZRN-009, ZRN-011",Allocation tied to the verification campaign record deciding it
+ZRS-PRF-205,"ZRN-011, ZRN-014",Allocation status limited to declared Fixed or Parameter tokens
+ZRS-PRF-206,"ZRN-011, ZRN-036",Fixed budget cites requirement text carrying that number and unit
+ZRS-PRF-207,ZRN-036,Parameter row withholds number until profile allocation supplies it
+ZRS-PRF-208,"ZRN-004, ZRN-011",Budget carrier declared from manifest through admission decision
+ZRS-PRF-209,"ZRN-004, ZRN-040",Trade-off degrading another allocation recorded against both rows
+ZRS-PRF-210,"ZRN-011, ZRN-036",Parameter row names the profile supplying the allocated value
+ZRS-PRF-211,"ZRN-006, ZRN-011",Profile code admissible only when catalogue and checker agree
+ZRS-PRF-212,"ZRN-006, ZRN-036",Catalogue marks rejected-but-published profile unusable pending reconciliation
+ZRS-PRF-213,"ZRN-004, ZRN-011",Purpose and principal limit stated before register selects profile
+ZRS-PRF-214,"ZRN-003, ZRN-006",One authoritative profile enum read by checker and applicability service
+ZRS-PRF-215,"ZRN-004, ZRN-009","Envelope values carry measurement status, date and environment"
+ZRS-PRF-216,"ZRN-004, ZRN-036",Single-environment sample held as proposal until owner accepts it
+ZRS-PRF-217,"ZRN-004, ZRN-009",Profile exclusion proven by binary and link-map image evidence
+ZRS-PRF-218,"ZRN-006, ZRN-038",Admission blocked while catalogue and evaluators disagree on profile
+ZRS-PRF-219,"ZRN-022, ZRN-013",Profile retirement re-allocates selecting rows in a dated entry
+ZRS-PRV-201,"ZRN-025, ZRN-019",Unregistered client state hides stored personal data and retention
+ZRS-PRV-202,"ZRN-025, ZRN-039",Exported evidence lists paths accounts and tokens before sharing
+ZRS-PRV-203,"ZRN-019, ZRN-025",Operator token kept memory-only prevents client credential persistence
+ZRS-PRV-204,"ZRN-019, ZRN-045",Undeclared external origins break isolated and air-gapped engineering use
+ZRS-PRV-205,"ZRN-025, ZRN-022",Retention ceiling declared before records enter the evidence tree
+ZRS-REG-201,"ZRN-011, ZRN-014",Register columns conform to one published header contract
+ZRS-REG-202,"ZRN-011, ZRN-020",One obligation per row keeps change impact decidable
+ZRS-REG-203,"ZRN-036, ZRN-039","Acceptance decided from observable artifact, not reviewer judgement"
+ZRS-REG-204,ZRN-011,Clause text cannot escape the normative-verb law
+ZRS-REG-205,"ZRN-043, ZRN-014",Applicability values parse into one activation and qualifier
+ZRS-REG-206,"ZRN-043, ZRN-038",Register check and configuration resolver share one rule set
+ZRS-REG-207,"ZRN-011, ZRN-014","Controlled value sets published once, consumed by every checker"
+ZRS-REG-208,"ZRN-043, ZRN-014",Undefined profile codes would make variant claims unverifiable
+ZRS-REG-209,"ZRN-026, ZRN-043",Manufacturing obligations stay traceable while profile code unreconciled
+ZRS-REG-210,"ZRN-014, ZRN-043","Derived activation conditions declared as data, not buried in code"
+ZRS-REG-211,ZRN-014,Absence expressed by one token across register and outputs
+ZRS-REG-212,ZRN-014,"Row order declared, not accidentally normative in publications"
+ZRS-REG-213,"ZRN-207, ZRN-011",Recorded census independently recomputed from register files
+ZRS-RLG-209,"ZRN-034, ZRN-021","R156 recovery, power gating and inhibition as distinct testable states"
+ZRS-RLG-213,"ZRN-204, ZRN-034",China filing carries numbering rules and endpoint addresses
+ZRS-RLG-215,"ZRN-204, ZRN-034","Closure dataset inside filing window, interim for long campaigns"
+ZRS-RLG-219,"ZRN-034, ZRN-201",Unmeasured certificate scheme replaced by dated catalogue listing entry
+ZRS-RLG-221,ZRN-034,Update-defect linkage disclosed so filings cannot conceal
+ZRS-RLG-223,"ZRN-034, ZRN-025",Security-based data refusal cites legal requirement and notification step
+ZRS-RLG-225,"ZRN-034, ZRN-035",Assessment artifacts pin regulation and guidance revisions in force
+ZRS-RLG-226,"ZRN-034, ZRN-043",Variant-ODD-applying-party tuple bounds supported approval scope
+ZRS-RLG-227,"ZRN-034, ZRN-031","Behavior change outside issued campaign blocked, keeping approval valid"
+ZRS-RLG-228,"ZRN-204, ZRN-034","Chinese and UN record formats declared separately, no portability claim"
+ZRS-RLG-229,"ZRN-009, ZRN-035","Protocol filename, version and revision pinned per test campaign"
+ZRS-RLG-231,"ZRN-034, ZRN-019",Redacted boot-chain and key manifest for authority audit bundle
+ZRS-RTX-201,"ZRN-016, ZRN-039",Names the measured substrate so timing claims can be independently accepted
+ZRS-RTX-202,"ZRN-011, ZRN-020",Generated inventory keeps build linkage so change impact stays traceable
+ZRS-RTX-203,"ZRN-036, ZRN-043",Marks unbuildable variants so absent measurement is not read as coverage
+ZRS-SAF-201,"ZRN-015, ZRN-020",Host states the isolation and safety functions it does not perform
+ZRS-SAF-202,"ZRN-040, ZRN-044",Digest mismatch refused so history cannot drift from the workspace
+ZRS-SAF-203,"ZRN-036, ZRN-041",Failed native execution stays failed with no synthetic stand-in
+ZRS-SAF-204,"ZRN-052, ZRN-010",Refused controls labelled so operators never judge a dead control live
+ZRS-SAF-205,"ZRN-020, ZRN-039",Byte-identical regeneration lets others accept cited safety evidence
+ZRS-SDK-201,ZRN-011,Derived digests tie packaged files to their source revision
+ZRS-SDK-202,ZRN-022,Recorded commit basis keeps revision traceable across lifecycle
+ZRS-SDK-203,ZRN-012,Disjoint surface lists tell integrators what they may use
+ZRS-SDK-204,ZRN-006,Closed import set prevents undeclared dependency drift
+ZRS-SDK-205,ZRN-040,Byte fidelity stops mirror and source copies drifting apart
+ZRS-SDK-206,ZRN-036,Stated non-qualifications prevent silent assumption of attestation
+ZRS-SDK-207,ZRN-011,Reconciled versions remove ambiguity about the shipped revision
+ZRS-SDK-208,ZRN-045,No-sibling operation works in isolated air-gapped setups
+ZRS-SDK-209,ZRN-004,Field ceiling bounds record parsing cost on constrained targets
+ZRS-SEC-201,"ZRN-019, ZRN-208",Release inventory equals the resolved lockfile component set
+ZRS-SEC-202,"ZRN-019, ZRN-036",Entrypoint records which boundary checks apply and what it misses
+ZRS-SEC-203,"ZRN-019, ZRN-006",Install-script posture recorded so no dependency is admitted unexamined
+ZRS-SEC-204,"ZRN-019, ZRN-048",Advisory scan status recorded per install including NOT RUN
+ZRS-SEC-205,"ZRN-006, ZRN-038",Out-of-lock installs named with purpose instead of drifting silently
+ZRS-SEC-206,ZRN-019,Per-platform credential file mode guaranteed and enforced at run
+ZRS-SEC-207,"ZRN-019, ZRN-036",Absent pins refuse verification instead of reporting success on remainder
+ZRS-SIM-201,"ZRN-036, ZRN-008",Empty entries carry NO_CASES so admission claims stay bounded
+ZRS-SIM-202,"ZRN-041, ZRN-009",Pairs platform scripts to suites and the release they were measured on
+ZRS-SIM-203,"ZRN-036, ZRN-020",Raw exit codes stop a blocked verdict aggregating as a pass
+ZRS-SIM-204,"ZRN-047, ZRN-041",Fixtures per admitted construct record where formats fail admission
+ZRS-STD-201,"ZRN-047, ZRN-033",Alignment claim needs a named authorising owner decision
+ZRS-STD-202,ZRN-035,Pinned edition or not-obtained marker names the owner
+ZRS-STD-203,"ZRN-047, ZRN-036",Unobtained standard text may not yield clause assertions
+ZRS-STD-204,ZRN-047,One shared pattern validates every designator
+ZRS-STD-205,ZRN-035,Overdue standards disposition blocks the release gate it names
+ZRS-STD-206,"ZRN-208, ZRN-032",Licensed standard text stays out of estate registers
+ZRS-STD-207,ZRN-047,Conformance mark withheld until a receiving body exists
+ZRS-STU-201,"ZRN-036, ZRN-049",Release declaration blocked while no accepted evidence record exists
+ZRS-STU-202,ZRN-036,Planned paths must not read as missing or as achieved
+ZRS-STU-203,"ZRN-011, ZRN-036",Rows without a verdict cannot be assessed or traced onward
+ZRS-STU-204,"ZRN-011, ZRN-020",Upstream identifier per row supports change-impact and assurance
+ZRS-STU-205,"ZRN-004, ZRN-036",Measured first-load bytes expose payload overhead before release
+ZRS-STU-206,"ZRN-038, ZRN-004",Distinguishes unhardened default host from configured production serving
+ZRS-STU-207,"ZRN-025, ZRN-208",Recorded delivered artifact identifies the redistributed third-party engine
+ZRS-STU-208,"ZRN-019, ZRN-036",Unexplained served routes widen host exposure without recorded cause
+ZRS-STU-209,ZRN-019,Closed set refuses undeclared locale codes before any network fetch
+ZRS-STU-210,"ZRN-009, ZRN-010","Walkers see one locale, leaving twelve variant catalogs unevidenced"
+ZRS-STU-211,"ZRN-034, ZRN-036",Undecided translation normativity leaves regional assurance unstated
+ZRS-STU-212,"ZRN-036, ZRN-034","Violations or missing artifacts must fail the run, not warn"
+ZRS-STU-213,"ZRN-036, ZRN-047",Published coverage claims may name only engines actually executed
+ZRS-STU-214,"ZRN-036, ZRN-034",Dated keyboard runs or explicit NOT MEASURED per workflow
+ZRS-STU-215,"ZRN-036, ZRN-039",Maturity marker survives publication so readers see unaccepted status
+ZRS-STU-216,"ZRN-011, ZRN-014",One version source keeps records naming the same release baseline
+ZRS-STU-217,"ZRN-012, ZRN-036",Entry point must name a module that actually launches
+ZRS-STU-218,"ZRN-208, ZRN-032",Aggregate declarations make licence posture tool-verifiable
+ZRS-STU-219,"ZRN-025, ZRN-036",Imported copies stay attributable to a resolvable or superseded source
+ZRS-STU-220,"ZRN-004, ZRN-006",Inventoried ceilings make scattered resource bounds auditable
+ZRS-STU-221,"ZRN-205, ZRN-036",Frame-rate claims comparable only with rasterization mode and host
+ZRS-STU-222,"ZRN-043, ZRN-036",Digest mismatch downgrades TESTED when evidence leaves the tree
+ZRS-SVC-201,"ZRN-006, ZRN-038",Undeclared bind and port rules cause integration and collision errors
+ZRS-SVC-202,"ZRN-036, ZRN-049",Publishes omitted steps so a shortened run is not read as complete
+ZRS-SVC-203,"ZRN-019, ZRN-047",Exposes the host-pinning rule outside code for consumer scrutiny
+ZRS-SVC-204,"ZRN-019, ZRN-025",Closed enumeration of disclosure levels prevents mislabelled service access
+ZRS-TER-201,"ZRN-014, ZRN-043",Applicability tokens resolve to declared vocabulary entries
+ZRS-TER-202,ZRN-014,Vocabulary implications point at actually declared conditions
+ZRS-TER-203,ZRN-014,One token cannot mean activation and qualifier simultaneously
+ZRS-TER-204,ZRN-014,Qualifiers stay controlled tokens rather than prose sentences
+ZRS-TER-205,"ZRN-014, ZRN-011",Naming law covers every tracked path and value
+ZRS-TER-206,ZRN-011,Naming exceptions traced to owner and authorising requirement
+ZRS-TER-207,ZRN-014,One definition per term shared by all publications
+ZRS-TRC-201,ZRN-011,"Identifiers never reused, preserving historical engineering trace"
+ZRS-TRC-202,"ZRN-011, ZRN-044",Overflow refuses rather than renumbering existing row identities
+ZRS-TRC-203,"ZRN-011, ZRN-013",Re-baselined rows carry their legacy identifier mapping
+ZRS-TRC-204,"ZRN-013, ZRN-044",Alias table maps both namespaces without loss
+ZRS-TRC-205,"ZRN-013, ZRN-011",Master and inherited identifiers cannot collide in queries
+ZRS-TRC-206,"ZRN-011, ZRN-013",Document identities cannot be mistaken for register identifiers
+ZRS-TRC-207,"ZRN-011, ZRN-036",Every normative clause holds a verification identity
+ZRS-TRC-208,ZRN-011,"New stakeholder needs enter as data, not code edits"
+ZRS-TRC-209,ZRN-040,Pending split rows keep identity until owner disposition
+ZRS-TRC-210,"ZRN-011, ZRN-025",Mirrored obligations retain their source identifier
+ZRS-TST-201,ZRN-036,Published scanned population blocks vacuous guard passes
+ZRS-TST-202,ZRN-011,Measured result stays attributable to its tested revision
+ZRS-TST-203,"ZRN-019, ZRN-006",Digest pinning refuses mutable third-party workflow actions
+ZRS-TST-204,ZRN-009,Automated seeded-defect pass replaces repeated manual review
+ZRS-TST-205,ZRN-036,Recorded suite size states what was actually executed
+ZRS-TST-206,ZRN-011,Unregistered guards cannot evidence register rows
+ZRS-TST-207,ZRN-011,Derived gate list avoids stale restated counts
+ZRS-TST-208,"ZRN-049, ZRN-036",Job exits must not read as product acceptance
+ZRS-TST-209,"ZRN-040, ZRN-036",Parallel pushes must not discard a produced verdict
+ZRS-TST-210,ZRN-036,Manual-only triggers graded unverified rather than passed
+ZRS-TYP-201,"ZRN-014, ZRN-003",One result_state domain across evidence and sealing package
+ZRS-TYP-202,"ZRN-014, ZRN-003",Referencing shared value sets stops inline copies drifting
+ZRS-TYP-203,ZRN-014,Single primitive domain for every typed field resolution
+ZRS-TYP-204,"ZRN-014, ZRN-003",Published unit registry makes quantities comparable not free strings
+ZRS-TYP-205,"ZRN-014, ZRN-004",Declared upper bounds or unlimited markers constrain numeric domains
+ZRS-TYP-206,"ZRN-015, ZRN-014",Excluding non-finite values prevents divergent canonical bytes and verdicts
+ZRS-TYP-207,"ZRN-014, ZRN-039",One referenced digest pattern keeps seal checks consistent
+ZRS-TYP-208,"ZRN-014, ZRN-018",Named timestamp grammar removes host parser dependence
+ZRS-TYP-209,"ZRN-054, ZRN-014",Shared clock identity and sample age domain underpins freshness
+ZRS-TYP-210,"ZRN-014, ZRN-004",Declared bit width and zero admissibility fix numeric domains
+ZRS-TYP-211,"ZRN-014, ZRN-003",Reusable limit comparison algebra record replaces restated inline logic
+ZRS-TYP-212,"ZRN-014, ZRN-003",One outcome field name and state set across families
+ZRS-UPD-201,"ZRN-021, ZRN-036",Every collector role gets a verdict or an explicit unavailable marker
+ZRS-UPD-202,"ZRN-019, ZRN-021",States that metadata admission grants no flash authority anywhere
+ZRS-UPD-203,"ZRN-201, ZRN-021",Refuses delivery records overstating the frozen non-claim markers
+ZRS-WEB-201,"ZRN-036, ZRN-038",Unenumerated published surfaces escape the consistency check
+ZRS-WEB-202,"ZRN-039, ZRN-022",Mutable branch citations silently change beneath a published claim
+ZRS-WEB-203,"ZRN-036, ZRN-039",Scan enforces the declared absence of qualification and acceptance claims
+ZRS-WEB-204,"ZRN-036, ZRN-039",Summaries must not soften NOT RUN or NOT_QUALIFIED records
+ZRS-WEB-205,"ZRN-004, ZRN-036",First-reader download weight measured per asset rather than assumed
+ZRS-WEB-206,"ZRN-039, ZRN-025",Byte equality names generator and revision a reviewer can reproduce
+ZRS-WEB-207,"ZRN-038, ZRN-036","Each platform row states one controlled qualification value, including unqualified"

@@ -1,0 +1,235 @@
+Set,Value,Kind,Meaning
+owner,AI Owner,role,AI responsibilities in the estate role model
+owner,Developer Experience Owner,role,Developer Experience responsibilities in the estate role model
+owner,Platform Owner,role,Platform responsibilities in the estate role model
+owner,Product Owner,role,Product responsibilities in the estate role model
+owner,Program Owner,role,Program responsibilities in the estate role model
+owner,Quality Owner,role,Quality responsibilities in the estate role model
+owner,Safety Owner,role,Safety responsibilities in the estate role model
+owner,Safety and Security Owner,role,Safety and Security responsibilities in the estate role model
+owner,Security Owner,role,Security responsibilities in the estate role model
+owner,Tooling Owner,role,Tooling responsibilities in the estate role model
+owner,Verification Owner,role,Verification responsibilities in the estate role model
+gate,D,gate,Definition freeze
+gate,G0,gate,Gate 0 in the estate allocation sequence
+gate,G1,gate,Gate 1 in the estate allocation sequence
+gate,G2,gate,Gate 2 in the estate allocation sequence
+gate,G3,gate,Gate 3 in the estate allocation sequence
+gate,G4,gate,Gate 4 in the estate allocation sequence
+gate,G5,gate,Gate 5 in the estate allocation sequence
+gate,H0,gate,Hardening gate 0
+gate,H1,gate,Hardening gate 1
+gate,P,gate,Product release gate
+gate,R,gate,Release/rollout gate
+scope,D,scope,Definition scope
+scope,H0,scope,Hardening scope 0
+scope,H1,scope,Hardening scope 1
+scope,LAB,scope,Laboratory scope
+scope,P,scope,Product scope
+scope,PORT,scope,Portfolio scope
+scope,R,scope,Research scope
+profile,Core,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,Engineering handoff,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-AI,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-HPC,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INDUSTRIAL,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INTEROP,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INTEROP / P-AAOS,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INTEROP / P-BROKER,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INTEROP / P-DIAG,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INTEROP / P-FLEET,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INTEROP / P-LEGACY,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INTEROP / P-MIGRATION,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-INTEROP / P-SDV,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM / P-ACCEL,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM / P-CALIBRATION,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM / P-COMPANION,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM / P-DATA,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM / P-POWER,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM / P-PROVIDER,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM / P-SMP,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-PLATFORM / P-ZBUS,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-SAFETY,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-SAFETY / P-SECURITY,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-SECURITY,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-TOOLING,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-UPDATE,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-VIRTUAL,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,P-ZONAL,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,Programme / Adoption,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,Programme / Economics,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,Programme / Governance,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,Programme / Manufacturing,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,Programme / Supplier,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,Public specification,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+profile,Standard governance and interoperability,profile,Catalogue entry inherited from the estate profile set; semantics not documented in the source register
+method,Analysis and Test,method,Verification method phrase inherited verbatim from the estate register
+method,"Analysis, Test and HIL",method,Verification method phrase inherited verbatim from the estate register
+method,Independent review and test when the acceptance criterion specifies a fixture,method,Verification method phrase inherited verbatim from the estate register
+method,Review,method,Verification method phrase inherited verbatim from the estate register
+method,Review and Analysis,method,Verification method phrase inherited verbatim from the estate register
+method,Review and Test,method,Verification method phrase inherited verbatim from the estate register
+method,Simulation,method,Verification method phrase inherited verbatim from the estate register
+method,Test,method,Verification method phrase inherited verbatim from the estate register
+method,Test and Analysis,method,Verification method phrase inherited verbatim from the estate register
+method,Test and HIL,method,Verification method phrase inherited verbatim from the estate register
+method,Test and Inspection,method,Verification method phrase inherited verbatim from the estate register
+method,Test and Review,method,Verification method phrase inherited verbatim from the estate register
+method,Test and Simulation,method,Verification method phrase inherited verbatim from the estate register
+claim,Core configuration,claim,Ceiling on what the row may be claimed against
+claim,Portfolio,claim,Ceiling on what the row may be claimed against
+claim,Profile configuration,claim,Ceiling on what the row may be claimed against
+claim,Public specification or selected profile,claim,Ceiling on what the row may be claimed against
+condition,ALL,qualifier,"Applicable at the row's assigned allocation scope, not every image by default; conditional subcases require approved rationale and unresolved applicability remains OPEN."
+condition,ALL_PROFILES,qualifier,Every approved profile in the assigned scope.
+condition,ASSESS_CHANGE,qualifier,Change-impact assessment capability and its allocated workflow.
+condition,"Any one of the selected safety, safety-communication or cybersecurity scopes",qualifier,Each admitted domain gets a scoped record and its own authority and evidence.
+condition,C:UART,qualifier,Companion profile with admitted UART link.
+condition,CONFIGURATION,qualifier,Every admitted configuration within its allocated scope; selected technical children retain their separate applicability.
+condition,Explicit selection required,qualifier,Allocate the specific capability described in the requirement before applying it.
+condition,G1-C-LAB,qualifier,Benign companion lab allocation only.
+condition,I,qualifier,Integrated real-time island profile.
+condition,I:IPC,qualifier,Integrated island with selected interprocessor communication.
+condition,INSPECT,qualifier,Read-only inspection capability and its allocated workflow.
+condition,PORTFOLIO,qualifier,Project reference portfolio or governance review; cannot be disabled by an individual target profile.
+condition,PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW,qualifier,The approved product programme or engineering workflow.
+condition,REFERENCE,qualifier,The exact engineering reference configuration.
+condition,REFERENCE:NATIVE_ZEPHYR,qualifier,Native Zephyr reference embedded target or SDK as applicable; other providers require separate explicit admission. No universal OS mandate.
+condition,RELEASE,qualifier,Each supported release at its declared scope; no qualification implied.
+condition,SELECTED:ACCELERATOR,activation,"Delegated DSP, NPU, GPU or specialized accelerator used."
+condition,SELECTED:ACTUATORS,activation,Allocated physical actuator service present.
+condition,SELECTED:ADVANCED_NETWORK,activation,CAN XL or FlexRay binding admitted.
+condition,SELECTED:AI,activation,"Derived from selected local AI, external advisory AI, AI-assisted development or AI safety scope; not a separate feature switch."
+condition,SELECTED:AI_ASSISTED_DEV,activation,AI-generated engineering artifacts included in controlled lifecycle.
+condition,SELECTED:AI_SAFETY,activation,Safety-related AI allocated; implies SAFETY_SCOPE and local or external AI.
+condition,SELECTED:ASSESS_CHANGE,activation,Selected Assess Change profile for a declared change and evidence workflow.
+condition,SELECTED:BROKER,activation,Trusted host mediation; implies HOST and TRANSPORT.
+condition,SELECTED:CALIBRATION,activation,Versioned calibration or approved measurement/calibration service; allocate each subcase.
+condition,SELECTED:CAN,activation,Physical CAN or CAN FD selected.
+condition,SELECTED:CANCELLATION,activation,Service supports cancellation of admitted requests.
+condition,SELECTED:CAN_DIAGNOSTICS,activation,"ISO-TP diagnostic profile; implies CAN, AUTOMOTIVE_DIAGNOSTICS and TRANSPORT."
+condition,SELECTED:COLLABORATIVE_ENGINEERING,activation,Engineering artifacts are exchanged across separate organization access domains; allocate rights and responsibility before exchange.
+condition,SELECTED:COMMERCIAL_PILOT,activation,Comparative supplier development-effort pilot; implies INDUSTRY_PILOT.
+condition,SELECTED:COMMERCIAL_SERVICE_PILOT,activation,A scoped commercial/off-highway service pilot is approved by responsible partner; no generic fleet uptime guarantee.
+condition,SELECTED:COMPONENTS,activation,"Reusable typed application component admitted, including a single component."
+condition,SELECTED:COORDINATED_UPDATE,activation,Coordinated multi-node update; implies UPDATE and versioned dependencies.
+condition,SELECTED:CO_SIMULATION,activation,Versioned FMI or equivalent co-simulation interface selected.
+condition,SELECTED:CYCLIC_SIGNALS,activation,Cyclic signal exchange allocated; implies applicable signal transport.
+condition,SELECTED:DATA,activation,Typed data transformation across representation boundaries.
+condition,SELECTED:DECOMMISSION,activation,"Product replacement, retirement or data/identity disposition workflow allocated."
+condition,SELECTED:DIAGNOSTICS,activation,Diagnostic event manager or diagnostic operation/session service; allocate subcases.
+condition,SELECTED:DISTRIBUTED_FUNCTION_CHAIN,activation,An allocated application/function chain crosses multiple execution or communication boundaries; define chain identity and allocated budgets.
+condition,SELECTED:DMA,activation,DMA or shared-memory transfer used.
+condition,SELECTED:DOIP,activation,"Diagnostics over IP admitted; implies AUTOMOTIVE_DIAGNOSTICS, applicable Ethernet and TRANSPORT."
+condition,SELECTED:DOMAIN_PACK,activation,Reusable domain reference pack selected.
+condition,SELECTED:EDGE_AI,activation,On-device model inference selected.
+condition,SELECTED:EDGE_AI_OR_EXTERNAL_AI,activation,Derived OR of on-device inference and external AI advisory input; never a separate toggle.
+condition,SELECTED:ETHERNET,activation,"Ethernet binding admitted, including edge Ethernet."
+condition,SELECTED:EVENTS,activation,Event notification or subscription interface allocated.
+condition,SELECTED:EXISTING_SYSTEM_IMPORT,activation,"Legally authorized import of existing engineering descriptions, with declared semantics and loss handling."
+condition,SELECTED:EXTERNAL_OPERATIONS,activation,External typed operation or request interface exposed.
+condition,SELECTED:FIELD_REPRODUCTION,activation,Authorized field/service issue reproduction is selected; includes data/privacy allocation and an approved reproduction scope.
+condition,SELECTED:FLEET,activation,Fleet-facing host integration selected; implies HOST and allocated transport.
+condition,SELECTED:FUNCTION_INHIBITION,activation,Diagnostic function-availability/inhibition policy allocated.
+condition,SELECTED:GROUPED_SIGNALS,activation,Coherent grouped signal representation or exchange allocated.
+condition,SELECTED:HARDWARE_TIMING,activation,Hardware-triggered acquisition or output timing allocated.
+condition,SELECTED:HOST,activation,Host adapter or host-facing service selected.
+condition,SELECTED:IMPACT_SELECTION,activation,A workflow proposes to reduce regression execution using change-impact selection; applies before any reduction of mandatory verification.
+condition,SELECTED:INDUSTRIAL,activation,Industrial or off-highway integration contract selected.
+condition,SELECTED:INDUSTRY_PILOT,activation,External industry partner evaluation agreed.
+condition,SELECTED:INSPECT,activation,Selected Inspect profile for authorized local engineering exports.
+condition,SELECTED:INTENDED_FUNCTIONALITY_SAFETY,activation,The product owner allocates intended-functionality safety contribution to ZARC; applicable licensed-standard and qualified review required.
+condition,SELECTED:INTEROPERABILITY,activation,A peer capability/profile is selected for independent interoperability claim; derive from actual selected protocol and interface contracts.
+condition,SELECTED:ISOLATION,activation,Protection or isolation allocation requires enforcement.
+condition,SELECTED:LIN,activation,Physical LIN profile selected.
+condition,SELECTED:LOCKSTEP,activation,Lockstep or split-lock configuration allocated.
+condition,SELECTED:MANUFACTURING,activation,Factory provisioning/end-of-line scope; implies SOFTWARE_INVENTORY for traceable units.
+condition,SELECTED:MEMORY,activation,Special target memory placement or initialization constraints apply.
+condition,SELECTED:MIXED_CRITICALITY,activation,Different criticality allocations share resources; implies ISOLATION and applicable SAFETY_SCOPE.
+condition,SELECTED:MULTISTAGE_VEHICLE,activation,"Selected multistage, bodybuilder or retrofit vehicle configuration; product-level responsibilities and selected update/service allocation."
+condition,SELECTED:MULTI_APP,activation,At least two independently allocated consolidated applications; implies COMPONENTS and resource enforcement.
+condition,SELECTED:NETWORK_MANAGEMENT,activation,"Network availability, sleep or wake policy allocated."
+condition,SELECTED:NETWORK_SECURITY,activation,Selected network-protection provider/profile allocated.
+condition,SELECTED:NUMERIC,activation,Portable numerical algorithm has precision/overflow constraints.
+condition,SELECTED:OBSERVATIONS,activation,Versioned external observations exposed; derive from interface contract.
+condition,SELECTED:ORDERED_SAMPLES,activation,A selected stream declares sequence ordering or freshness across a producer epoch; unordered delivery remains governed by its admitted contract. Derive from the resolved port and transport contracts.
+condition,SELECTED:OTHER_EXECUTION_PROVIDER,activation,An execution provider outside native Zephyr is proposed for admission; no supported provider inferred before evidence.
+condition,SELECTED:PACKED_SIGNALS,activation,External packed frame/signal mapping selected.
+condition,SELECTED:PARALLEL_INTEGRATION,activation,Two or more independent parties or branches revise controlled engineering inputs for one selected integration.
+condition,SELECTED:PARTNER,activation,Supplier customer-variant/IP integration deliverable selected.
+condition,SELECTED:PERCEPTION,activation,Raw perception or related supervision allocated across compute domains.
+condition,SELECTED:PERIPHERALS,activation,Physical peripheral interface selected.
+condition,SELECTED:PERSISTENCE,activation,"Persistent configuration, state or block storage allocated."
+condition,SELECTED:PERSONAL_DATA_OR_PRIVACY,activation,Applicable personal-data or privacy obligation derived from assessment.
+condition,SELECTED:PM,activation,Device/system power management including selected frequency transitions.
+condition,SELECTED:POWER,activation,Power-domain control or supervision service selected.
+condition,SELECTED:POWER_LOSS_NOTIFICATION,activation,Allocated notification before loss of supply selected.
+condition,SELECTED:POWER_SUPERVISION,activation,External safety PMIC or voltage/clock/thermal supervision allocated.
+condition,SELECTED:PRODUCT_LIFECYCLE,activation,"Derived from allocated manufacturing, service, retrofit, multistage or product lifecycle responsibility; evaluate each allocated subcase separately."
+condition,SELECTED:REDUNDANT_CONTROL,activation,Redundant physical-resource control/ownership configuration.
+condition,SELECTED:REDUNDANT_NETWORK,activation,Redundant communication paths; does not imply redundant controller ownership.
+condition,SELECTED:REFERENCE_BENCH,activation,Reference kit/bench deliverable selected; portfolio proof separate.
+condition,SELECTED:REGULATED_VEHICLE,activation,Vehicle regulatory/update evidence allocated by responsible approval holder.
+condition,SELECTED:RELOCATABLE_COMPONENTS,activation,Component relocation approved; implies COMPONENTS.
+condition,SELECTED:ROUTING,activation,Signal/service gateway or routing mapping allocated.
+condition,SELECTED:RUNTIME_RELOCATION,activation,A product proposes actual runtime movement of an admitted component; requires selected relocatable component and separately approved authority/state/timing allocation.
+condition,SELECTED:SAFETY_COMMUNICATION,activation,Safety-related communication allocated; implies SAFETY_SCOPE and transport.
+condition,SELECTED:SAFETY_SCOPE,activation,Safety responsibility allocated by item/system analysis.
+condition,SELECTED:SECURITY_MONITORING,activation,Monitoring selected or required by approved cybersecurity risk/control allocation for the exact configuration; unresolved allocation remains open.
+condition,SELECTED:SAMPLE_CONSUMER,activation,"A selected typed consumer admits samples under an allocated value, quality and temporal policy, including local and remote sources; derive from the actual interface contract, not a feature opt-out."
+condition,SELECTED:SDV,activation,High-performance SDV host interface; implies HOST.
+condition,SELECTED:SENSORS,activation,Typed sensor samples from allocated device/provider.
+condition,SELECTED:SERIALIZATION,activation,Encoder/decoder for external serialized data present.
+condition,SELECTED:SERVICE,activation,Service/maintenance interface selected; derive inventory if exposed.
+condition,SELECTED:SHARED_RESOURCE,activation,Multiple authorized requesters share an allocated resource.
+condition,SELECTED:SILICON_DIAGNOSTICS,activation,Vendor silicon diagnostics allocated.
+condition,SELECTED:SMP,activation,SMP or AMP selected; core and resource allocation applies.
+condition,SELECTED:SOC_IPC,activation,SoC mailbox/PCIe/vendor IPC; implies applicable TRANSPORT.
+condition,SELECTED:SOFTWARE_INVENTORY,activation,"Component/version/config inventory required by manufacture, service or update allocation."
+condition,SELECTED:SOME_IP,activation,SOME/IP binding admitted.
+condition,SELECTED:SOME_IP_HOST,activation,Host SOME/IP binding; implies SOME_IP and HOST.
+condition,SELECTED:SUPPLIER_EVIDENCE_EXCHANGE,activation,A supplier offers evidence for independent recipient review; implies selected component or partner exchange where applicable.
+condition,SELECTED:SYSTEM_SLEEP,activation,System-level wake/sleep; implies PM.
+condition,SELECTED:T1S,activation,Physical 10BASE-T1S segment selected; implies ETHERNET.
+condition,SELECTED:TEST_TOOL_EXCHANGE,activation,A test-bench or test-tool exchange interface is selected; versioned tool interoperability allocation.
+condition,SELECTED:TIME_SYNC,activation,Synchronized time quality required by allocated contracts.
+condition,SELECTED:TOOL_INTEROP,activation,Versioned engineering-data exchange selected.
+condition,SELECTED:TRANSPORT,activation,Managed communication link/provider; derive from resolved bindings.
+condition,SELECTED:TSN,activation,TSN traffic policy selected; implies ETHERNET and applicable TIME_SYNC.
+condition,SELECTED:UPDATE,activation,"Firmware or independently activated deployment unit (including selected configuration, calibration or model data) has an allocated update/replacement policy; implies SOFTWARE_INVENTORY. Evaluate every selected artifact class; physical flash/boot and verified-boot evidence applies only to allocated firmware/trust-chain scope. Data-specific verification follows ADOPT-005/061/062 as applicable."
+condition,SELECTED:VALIDATE,activation,Selected Validate profile for a published engineering contract.
+condition,SELECTED:VEHICLE_MODE,activation,Vehicle-mode availability policy selected; distinct from device and host lifecycle.
+condition,SELECTED:VERIFIED_BOOT,activation,Target verified boot/trust-chain configuration allocated.
+condition,SELECTED:VERIFY,activation,Selected Verify profile for a declared native evidence workflow.
+condition,SELECTED:VHAL,activation,AAOS vehicle hardware interface; implies HOST.
+condition,SELECTED:VIRTUALIZATION,activation,Hypervisor or VM deployment selected; allocation and host lifecycle apply.
+condition,SELECTED:VIRTUAL_ECU,activation,Virtual ECU model/provider and deterministic scenarios selected.
+condition,SELECTED:VIRTUAL_PHYSICAL_CORRELATION,activation,A claim compares virtual and physical behavior; requires allocated physical fixture and instrumentation or remains OPEN.
+condition,SELECTED:VIRTUAL_PROVIDER,activation,An execution/simulation provider is selected for virtual engineering; implies selected VIRTUAL_ECU or CO_SIMULATION as allocated.
+condition,SELECTED:ZBUS,activation,Native zbus channel/observer path used.
+condition,SELECTED:ZONE,activation,Derived from Z profile or allocated zonal topology; not a separate opt-out.
+condition,VALIDATE,qualifier,Validation capability and its allocated workflow.
+condition,VERIFY,qualifier,Verification capability and its allocated workflow.
+condition,When the assigned scope is selected,qualifier,Evaluate only at the requirement’s explicitly assigned scope.
+condition,Z,qualifier,Zonal controller profile.
+profile,P-AAOS,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-BROKER,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-DIAG,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-FLEET,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-LEGACY,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-MIGRATION,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-SDV,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-ACCEL,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-CALIBRATION,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-COMPANION,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-DATA,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-POWER,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-PROVIDER,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-SMP,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,P-ZBUS,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,Adoption,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,Economics,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,Governance,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,Manufacturing,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."
+profile,Supplier,profile-atom,"Profile atom, combinable with other atoms using ' / '. Inherited from the estate profile vocabulary; the source register documents no separate semantics for it."

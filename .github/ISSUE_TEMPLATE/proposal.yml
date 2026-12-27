@@ -1,0 +1,60 @@
+name: "Propose a requirement or taxonomy change"
+description: "Add an obligation, domain, part, stakeholder need or vocabulary value."
+labels: ["proposal"]
+body:
+  - type: markdown
+    value: |
+      An issue here records a proposal; it does not create a row. Rows are written in a change that passes
+      the checks described in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), and the identifiers and numbers are
+      assigned by the build, not chosen.
+  - type: dropdown
+    id: scope
+    attributes:
+      label: What is being proposed
+      options:
+        - "A new requirement row"
+        - "A new sub-clause under an existing row"
+        - "A new domain or a domain re-assignment"
+        - "A new stakeholder need"
+        - "A new vocabulary value (role, gate, scope, profile, method, claim, qualifier, activation)"
+        - "Retiring a row"
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: The obligation, in one sentence
+      description: |
+        Write it as the register would: one `shall`, no conjunction binding two obligations, no named
+        person, no claim that anything has been approved, signed, reviewed or run.
+      placeholder: "The register shall reject a lane file that declares its own identifier."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: The need it serves
+      description: |
+        Which `ZRN-…` need this answers, or the need you think is missing. A row that serves no need is
+        refused by the spine gate, so this is not a formality.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source anchor
+      description: |
+        The path that supports it. Inside this repository, a root-relative path. Elsewhere in the estate,
+        the repository name first (`ZARC/…`, `ZARC-Studio/…`, `OAIF/…`, `OAIF-verification/…`, `.github/…`)
+        followed by a path that exists there. A line range is written `path:12-14`.
+      placeholder: "OAIF/docs/spec.md:41-44"
+  - type: textarea
+    id: verification
+    attributes:
+      label: How a reader could falsify it
+      description: |
+        What a verification record for this row would check, and by which method from the `method` set. If
+        nothing could be checked, say so — an uncheckable obligation is a statement of taste, not a
+        requirement.
+    validations:
+      required: true

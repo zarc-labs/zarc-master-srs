@@ -1,55 +1,63 @@
-ID,Legacy_Need,Need,Rows,Inherited,Authored,Gates,Parts
-ZRN-001,N01,Repeated non-differentiating software work,6,6,0,D G0 G1 G5,3 9
-ZRN-002,N02,Hardware coupling and silicon migration,11,11,0,D G0 G2 G3 G5,3 4 5 9 10
-ZRN-003,N03,Architecture fragmentation,9,9,0,G0 G2 G3 G5,2 3 4 5
-ZRN-004,N04,Runtime overhead and constrained resources,13,13,0,G1 G2 G3 G5,3 4 5 9
-ZRN-005,N05,Customer-specific variants and supplier integration,6,6,0,G2 G5 H1,3 9
-ZRN-006,N06,Configuration and dependency integration errors,10,10,0,G1 G2 G5 H0,1 2 3 4
-ZRN-007,N07,Debugging and integration effort,9,9,0,G0 G1 G3 G5,1 2 3 4 7 9
-ZRN-008,N08,Late hardware availability,7,7,0,G2 G3 G5,4
-ZRN-009,N09,Repeated validation across products and changes,18,18,0,D G2 G3 G5 H0 H1,1 3 9 10
-ZRN-010,N10,Variant explosion,4,4,0,D G2 G5 H0,1 3 9
-ZRN-011,N11,Toolchain fragmentation and engineering trace loss,5,5,0,D G3 G5 H0 H1,1 2
-ZRN-012,N12,Onboarding and skills barriers,10,10,0,D G0 G3 G5 H0 H1,1 2 5 7 9
-ZRN-013,N13,Migration and coexistence risk,4,4,0,G3 G5 H1,2 6 9
-ZRN-014,N14,Data semantics fragmentation,49,49,0,G0 G1 G2 G3 G4 H1 P,2 4 5 6 8 9
-ZRN-015,N15,Fault propagation and dependence on host,26,26,0,G0 G1 G2 G3 G4,2 3 4 5
-ZRN-016,N16,Timing and isolation in consolidated compute,30,30,0,G0 G1 G2 G3 G4 P,3 4 5 8 9
-ZRN-017,N17,"Network throughput, timing and power constraints",4,4,0,G1 G2 G3,4
-ZRN-018,N18,Host and accelerator dependence,4,4,0,G2 G3,3 5 9
-ZRN-019,N19,Security across open and proprietary components,11,11,0,G3 G4 G5,5 8 10
-ZRN-020,N20,Safety assurance and change-impact expense,13,13,0,D G4 H1 P,4 8 9 10
-ZRN-021,N21,Update compatibility and recovery,10,10,0,G1 G2 G3 G5,1 2 4
-ZRN-022,N22,Long lifecycle and obsolescence,13,13,0,D G2 G3 G4 G5 H1,2 3 4 8 9 10
-ZRN-023,N23,Offline fleet rollout and partial availability,2,2,0,G3,4
-ZRN-024,N24,Diagnostics and repair access,13,13,0,G2 G3 G4 G5,3 4 5 6 8 9
-ZRN-025,N25,"Data rights, privacy and provenance",4,4,0,D G4,2 8 9
-ZRN-026,N26,Factory and end-of-line traceability,1,1,0,G5,1
-ZRN-027,N27,Hardware errata and substitution impact,1,1,0,G2,4
-ZRN-028,N28,"Electrification, energy and thermal budgets",5,5,0,G2 G5,4 9
-ZRN-029,N29,Off-highway cross-manufacturer compatibility,3,3,0,G0 G5 H1,2 9 10
-ZRN-030,N30,Multistage and retrofit responsibilities,1,1,0,G2,1
-ZRN-031,N31,"AI uncertainty, compute budgets and model evolution",17,17,0,G3 G5,4 8 9 10
-ZRN-032,N32,Licensing and lifecycle economics,4,4,0,D H1,9
-ZRN-033,N33,Ecosystem governance and longevity,14,14,0,D G5 H0 R,1 2 6 9 10
-ZRN-034,N34,Regional compliance and assurance,8,8,0,D G4 G5 H1 R,1 8 9 10
-ZRN-035,N35,Future technologies and standards changes,2,2,0,D G2,1 2
-ZRN-036,N36,Incomplete stakeholder evidence,3,3,0,D G5,9 10
-ZRN-037,N37,Supplier substitution and IP,4,4,0,D G2 G3 H1,6 8 9
-ZRN-038,N38,"Configuration, deployment and observation divergence",1,1,0,G1,4
-ZRN-039,N39,Independent evidence acceptance across organizations,4,4,0,G2 G3 H0 H1,10
-ZRN-040,N40,Conflicting engineering changes and parallel integration,2,2,0,G2 H0,1
-ZRN-041,N41,Simulation provider replacement and fidelity,4,4,0,G3,4
-ZRN-042,N42,Field issue reproduction and closed-loop engineering,2,2,0,G2,3 8
-ZRN-043,N43,Evidence applicability under variant changes,3,3,0,H0 H1,1 10
-ZRN-044,N44,Loss of data when changing engineering tools,0,0,0,,
-ZRN-045,N45,Remote and air-gapped engineering environments,1,1,0,G2,5
-ZRN-046,N46,Intellectual property in AI-assisted engineering,2,2,0,G3,8
-ZRN-047,N47,Conformance and extension ecosystem trust,3,3,0,G2 H0,5 9 10
-ZRN-048,N48,Maintenance continuity after dependency end of life,0,0,0,,
-ZRN-049,N49,Customer release approval with incomplete evidence,0,0,0,,
-ZRN-050,N50,End-to-end engineering cost attribution,1,1,0,G5,9
-ZRN-051,N51,Operational availability and maintainability for work vehicles,1,1,0,G5,9
-ZRN-052,N52,Safety of intended functionality and insufficient sensing or judgment,2,2,0,G4,8
-ZRN-053,N53,Controlled reconfiguration in evolving compute architectures,1,1,0,G3,3
-ZRN-054,N54,End-to-end timing and freshness across distributed function chains,1,1,0,G3,3
+ID,Need,Rows,Adopted,Authored,Gates,Parts
+ZRN-001,Repeated non-differentiating software work,11,6,5,D G0 G1 G5 R,3 5 6 9
+ZRN-002,Hardware coupling and silicon migration,25,11,14,D G0 G1 G2 G3 G5 P,1 3 4 5 6 9 10 11
+ZRN-003,Architecture fragmentation,55,9,46,D G0 G1 G2 G3 G5,2 3 4 5 6 9 11
+ZRN-004,Runtime overhead and constrained resources,34,13,21,D G1 G2 G3 G5 R,2 3 4 5 7 9 11
+ZRN-005,Customer-specific variants and supplier integration,9,6,3,G1 G2 G5 H1,2 3 9 11
+ZRN-006,Configuration and dependency integration errors,59,10,49,D G1 G2 G5 H0 R,1 2 3 4 5 6 7 8 9 11
+ZRN-007,Debugging and integration effort,22,9,13,G0 G1 G2 G3 G5,1 2 3 4 5 6 7 9 11
+ZRN-008,Late hardware availability,13,7,6,G0 G1 G2 G3 G5,4 5
+ZRN-009,Repeated validation across products and changes,30,18,12,D G1 G2 G3 G5 H0 H1,1 3 4 7 9 10 12
+ZRN-010,Variant explosion,16,4,12,D G1 G2 G5 H0,1 3 4 7 8 9 11
+ZRN-011,Toolchain fragmentation and engineering trace loss,99,5,94,D G1 G2 G3 G4 G5 H0 H1 R,1 2 3 4 5 6 7 9 10 11
+ZRN-012,Onboarding and skills barriers,21,10,11,D G0 G1 G2 G3 G5 H0 H1,1 2 3 5 7 9
+ZRN-013,Migration and coexistence risk,61,4,57,D G1 G2 G3 G5 H1,1 2 4 5 6 9 11 12
+ZRN-014,Data semantics fragmentation,145,49,96,D G0 G1 G2 G3 G4 H1 P R,1 2 3 4 5 6 7 8 9 11
+ZRN-015,Fault propagation and dependence on host,40,26,14,G0 G1 G2 G3 G4,2 3 4 5 6 8 11
+ZRN-016,Timing and isolation in consolidated compute,41,30,11,G0 G1 G2 G3 G4 H1 P,3 4 5 8 9 11
+ZRN-017,"Network throughput, timing and power constraints",16,4,12,G1 G2 G3,2 4 5 11
+ZRN-018,Host and accelerator dependence,8,4,4,G1 G2 G3,2 3 4 5 9 11
+ZRN-019,Security across open and proprietary components,51,11,40,G1 G2 G3 G4 G5 H0 P R,2 3 4 5 6 7 8 10 11 12
+ZRN-020,Safety assurance and change-impact expense,42,13,29,D G1 G2 G3 G4 H1 P,1 3 4 5 7 8 9 10 11
+ZRN-021,Update compatibility and recovery,25,10,15,G1 G2 G3 G5 H1,1 2 4 5 6 11 12
+ZRN-022,Long lifecycle and obsolescence,28,13,15,D G1 G2 G3 G4 G5 H0 H1,2 3 4 5 6 7 8 9 10
+ZRN-023,Offline fleet rollout and partial availability,2,2,0,G3,4
+ZRN-024,Diagnostics and repair access,19,13,6,G1 G2 G3 G4 G5 H0,3 4 5 6 8 9 12
+ZRN-025,"Data rights, privacy and provenance",43,4,39,D G1 G2 G3 G4 P R,1 2 3 4 5 6 7 8 9 10 11 12
+ZRN-026,Factory and end-of-line traceability,4,1,3,D G4 G5 P,1 11
+ZRN-027,Hardware errata and substitution impact,5,1,4,G1 G2 G3,4 11
+ZRN-028,"Electrification, energy and thermal budgets",7,5,2,G1 G2 G5,4 9 12
+ZRN-029,Off-highway cross-manufacturer compatibility,7,3,4,G0 G1 G2 G5 H1,2 4 9 10
+ZRN-030,Multistage and retrofit responsibilities,2,1,1,G2 G3,1 11
+ZRN-031,"AI uncertainty, compute budgets and model evolution",23,17,6,G1 G2 G3 G5 H1 R,4 8 9 10 11 12
+ZRN-032,Licensing and lifecycle economics,25,4,21,D G1 G2 G3 G5 H1 R,4 5 6 7 9 11 12
+ZRN-033,Ecosystem governance and longevity,39,14,25,D G1 G2 G5 H0 R,1 2 3 5 6 9 10 11 12
+ZRN-034,Regional compliance and assurance,30,8,22,D G1 G2 G3 G4 G5 H1 P R,1 5 6 7 8 9 10 11 12
+ZRN-035,Future technologies and standards changes,30,2,28,D G1 G2 G3,1 2 3 4 6 8 9 11 12
+ZRN-036,Incomplete stakeholder evidence,118,3,115,D G0 G1 G2 G3 G4 G5 P R,1 2 3 4 5 6 7 8 9 10 11 12
+ZRN-037,Supplier substitution and IP,25,4,21,D G1 G2 G3 G4 G5 H1,3 4 5 6 8 9 11 12
+ZRN-038,"Configuration, deployment and observation divergence",19,1,18,D G1 G2 R,1 3 4 5 7 8 9 11
+ZRN-039,Independent evidence acceptance across organizations,39,4,35,D G1 G2 G3 H0 H1 R,1 2 3 4 6 7 8 9 10 11
+ZRN-040,Conflicting engineering changes and parallel integration,19,2,17,D G1 G2 H0,1 2 3 5 8 9
+ZRN-041,Simulation provider replacement and fidelity,20,4,16,G1 G2 G3 R,4 8 9 10 11
+ZRN-042,Field issue reproduction and closed-loop engineering,2,2,0,G2,3 8
+ZRN-043,Evidence applicability under variant changes,26,3,23,D G1 G2 G3 G4 H0 H1 R,1 2 3 4 5 6 7 10 11 12
+ZRN-044,Loss of data when changing engineering tools,31,0,31,D G1 G2,1 2 4 5 6 8 11 12
+ZRN-045,Remote and air-gapped engineering environments,5,1,4,G1 G2,5 7 8 10
+ZRN-046,Intellectual property in AI-assisted engineering,4,2,2,G1 G3,8
+ZRN-047,Conformance and extension ecosystem trust,40,3,37,D G1 G2 G3 G4 H0,2 3 4 5 6 7 9 10 11 12
+ZRN-048,Maintenance continuity after dependency end of life,30,0,30,G0 G1 G2 G3 P R,1 3 4 8 11 12
+ZRN-049,Customer release approval with incomplete evidence,7,0,7,D G1 G4 R,1 3 7 8 10
+ZRN-050,End-to-end engineering cost attribution,4,1,3,G1 G2 G5,9 10 12
+ZRN-051,Operational availability and maintainability for work vehicles,1,1,0,G5,9
+ZRN-052,Safety of intended functionality and insufficient sensing or judgment,4,2,2,D G2 G4,8 11
+ZRN-053,Controlled reconfiguration in evolving compute architectures,2,1,1,G1 G3,3 4
+ZRN-054,End-to-end timing and freshness across distributed function chains,10,1,9,G0 G1 G2 G3,2 3 4 11
+ZRN-201,Verifiability of third-party safety and security claims,46,0,46,D G1 G2 G3 P,1 2 3 4 5 6 8 10 11 12
+ZRN-202,Stack substitution without full re-qualification,21,0,21,D G1 G2 R,3 4 11 12
+ZRN-203,Evidence cost and royalty exposure visibility,20,0,20,D G1 G2 G3 G5 P R,1 9 10 12
+ZRN-204,Per-market regulatory boundary and release-cadence conformance,28,0,28,D G2 G3 H1 P R,2 3 6 11 12
+ZRN-205,Comparability of vendor architecture and performance claims,28,0,28,D G1 G2 G3 G5 P R,2 4 7 9 11 12
+ZRN-206,Owner entitlement and after-market access parity,9,0,9,D G1 G2 G3 G5 P,4 12
+ZRN-207,Independent corroboration of ecosystem intelligence,38,0,38,D G1 G2 G5 H0,1 9 10 11 12
+ZRN-208,Open-source and third-party licence obligation completeness,39,0,39,D G1 G2 G3 P R,3 5 6 7 8 9 11 12

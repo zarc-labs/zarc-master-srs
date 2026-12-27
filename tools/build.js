@@ -1,60 +1,129 @@
 "use strict";
 // SPDX-License-Identifier: Apache-2.0
-// build.js — assemble the master register and every derived table from CSV/JSONL sources.
+// build.js — assemble the master register and every derived table from the register inputs.
 //
-//   node tools/build.js            # write registers/master.csv + derived tables
+//   node tools/build.js            # write registers/master.csv + every derived table
 //   node tools/build.js --verify   # regenerate in memory, compare bytes, exit 3 on drift
 //
-// Determinism contract: output depends only on the source files and on stable sort keys
-// (part, domain, sequence) — never on mtime, hash order or lane file arrival order. Any
-// number in the SRS is generated from these files, so prose cannot drift from the register.
+// Inputs (hand-maintained, committed):
+//   registers/domains.csv        the domain catalogue: code, part, title, owning role, intent
+//   registers/parts.csv          the twelve parts and the question each answers
+//   registers/vocabulary.csv     the controlled sets: owner, gate, scope, profile, method, claim, condition
+//   registers/needs.csv          stakeholder needs (ZRN-<nnn>)
+//   registers/needs-bindings.csv row -> need bindings for rows whose lane text left the need unstated
+//   registers/adopted.csv        rows carried in from the estate's controlled register
+//   registers/clauses.csv        sub-clauses (<master-id>.<k>)
+//   registers/drafts/*.jsonl     authored rows; A* = measured against the estate, S* = derived from the SDV study
 //
-// Identifier blocks are pre-allocated and never move:
-//   001-199 inherited   200 reserved (stays empty)   201-999 authored
-// Namespaces: ZRS-<DOM>-<nnn> requirements · ZRN-<nnn> needs · <master-id>.<k> clauses ·
-//             V-<master-id> verification records.
+// Also committed, also an input, but generated rather than hand-maintained:
+//   registers/allocations.csv    the permanent identifier ledger (`ID,Key` with Key = `<lane>#<Title>`)
+// It seeds itself from positional numbering on a repository with no ledger, then freezes: every later
+// build resolves an existing row's number from the ledger instead of from its position, so adding a row
+// anywhere cannot renumber a row anywhere else. See the allocation block below `// ---------- assemble`.
+//
+// Determinism contract: output depends only on these files and on stable sort keys
+// (part, domain, sequence) — never on mtime, hash order or file arrival order. Every number in
+// SRS.md is generated from these files, so prose cannot drift from the register it describes.
+//
+// Identifier law: ZRS-<DOM>-<nnn>. Blocks are permanent and never move:
+//   001-199 adopted   200 reserved and empty   201-999 authored
+// so adding or deleting an authored row can never renumber an existing identifier. Overflow fails
+// the build rather than renumbering. Namespaces: ZRN-<nnn> needs (001-199 estate programme,
+// 200 reserved, 201-999 ecosystem-wide) · <master-id>.<k> sub-clauses · V-<master-id> verification.
 
 const fs = require("fs");
 const path = require("path");
+// Deterministic ordering. A sort key in this file is the byte order of a committed artifact, and the
+// stock string comparator consults the runtime's ICU collation: two environments could then build the
+// same register into different bytes, and the drift gate would fire on the toolchain instead of the data.
+// Code-unit comparison has no locale; the numeric variant replaces the collator's numeric option with an
+// explicit digit-run walk.
+const cmp = (a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0);
+const RUNS = /(\d+)|(\D+)/g;
+const cmpNum = (a, b) => {
+  const x = String(a), y = String(b);
+  const rx = x.match(RUNS) || [], ry = y.match(RUNS) || [];
+  for (let i = 0; i < Math.max(rx.length, ry.length); i++) {
+    const p = rx[i], q = ry[i];
+    if (p === undefined) return -1;
+    if (q === undefined) return 1;
+    const bothNum = /^\d/.test(p) && /^\d/.test(q);
+    const c = bothNum ? (Number(p) - Number(q) || p.length - q.length) : cmp(p, q);
+    if (c) return c;
+  }
+  return cmp(x, y);
+};
 const CSV = require("./csv.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const REG = path.join(ROOT, "registers");
-const PROV = path.join(ROOT, "provenance");
 const DRAFTS = path.join(REG, "drafts");
 const verify = process.argv.includes("--verify");
 
 const MASTER_COLS = [
   "ID", "Domain", "Part", "Title", "Requirement", "Rationale", "Acceptance", "Verification_Method",
-  "Gate", "Profile", "Owner", "Scope", "Applicability", "Claim_scope", "Needs", "Parent", "Status",
-  "Evidence", "Origin", "Source_Workstream", "Source_Anchor", "Legacy_ID", "Split_candidate",
-  "Confidence", "Notes",
+  "Gate", "Profile", "Owner", "Scope", "Applicability", "Claim_scope", "Needs", "Status", "Evidence",
+  "Origin", "Basis", "Source_Anchor", "Anchor_grade", "Split_candidate", "Notes",
 ];
 
-const readCsv = (dir, name) => CSV.read(path.join(dir, name)).records;
-const rows = [];
-const say = (m) => { rows.push(m); if (!verify) console.log(m); };
+// Draft basis by file prefix: A<lane> = measured against the estate repositories,
+// S<lane> = derived from the ecosystem study shipped under studies/.
+const BASIS = (lane) => (/^A/.test(lane) ? "estate-census" : /^S/.test(lane) ? "sdv-study" : "unclassified");
+// The profile vocabulary declares combinations as values ("P-INTEROP / P-BROKER"), so spacing is
+// normalized at build time rather than left to each author: one spelling per declared value means a
+// grep, an importer and the tally all agree about which profile a row carries.
+const canonProf = (v) => String(v == null ? "" : v).replace(/\s*\/\s*/g, " / ").trim();
 
-// ---------- sources ----------
+const readCsv = (dir, name) => CSV.read(path.join(dir, name)).records;
+const lines = [];
+const say = (m) => { lines.push(m); if (!verify) console.log(m); };
+
+// ---------- inputs ----------
 const domains = readCsv(REG, "domains.csv");
 const PART = new Map(domains.map((d) => [d.Domain, Number(d.Part)]));
-const inherited = readCsv(REG, "rows-inherited.csv");
-const legacyMap = readCsv(REG, "legacy-map.csv");
-const needsLegacy = readCsv(PROV, "legacy-needs.csv");
-const clausesLegacy = readCsv(PROV, "legacy-clauses.csv");
-const traceLegacy = readCsv(PROV, "legacy-trace.csv");
+const ROLE = new Map(domains.map((d) => [d.Domain, String(d.Owning_Role || "").trim()]));
+const parts = readCsv(REG, "parts.csv");            // part titles and the question each part answers
+const vocab = readCsv(REG, "vocabulary.csv");
+// A domain whose part is undeclared would render into a heading that does not exist, so the
+// catalogue is cross-checked here rather than left for the reader to notice.
+const PART_CODES = new Set(parts.map((x) => Number(x.Part)));
+for (const d of domains) if (!PART_CODES.has(Number(d.Part))) throw new Error(`domains.csv: ${d.Domain} has Part ${d.Part}, which parts.csv does not declare`);
+for (const x of parts) if (!domains.some((d) => Number(d.Part) === Number(x.Part))) throw new Error(`parts.csv: part ${x.Part} (${x.Title}) contains no domain — an empty part is a drafting error`);
+const needs = readCsv(REG, "needs.csv");
+const adopted = readCsv(REG, "adopted.csv");
+const clausesIn = readCsv(REG, "clauses.csv");
+const NEED_IDS = new Set(needs.map((n) => n.ID));
 
-const byLegacy = new Map(legacyMap.map((r) => [r.Legacy_ID, r]));
-const unmapped = inherited.filter((r) => !byLegacy.has(r.Legacy_ID));
-if (unmapped.length) throw new Error(`legacy-map.csv is missing ${unmapped.length} inherited rows: ${unmapped.slice(0, 5).map((r) => r.Legacy_ID).join(", ")}`);
+// ---------- the demand spine ----------
+// `registers/needs-bindings.csv` completes the need column for rows whose source register or lane file
+// states none. It is a register in its own right, and it is deliberately narrower than the row data:
+// one row per requirement, the needs it serves, and the stakeholder condition that justifies it.
+// A lane file or the carried register always wins, so a binding that duplicates a row which already
+// names its own need is a stale row and fails the build rather than being silently ignored.
+const bindings = readCsv(REG, "needs-bindings.csv");
+const BIND = new Map();
+for (const b of bindings) {
+  const list = String(b.Needs || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const id = String(b.ID || "").trim();
+  if (!/^ZRS-[A-Z]{2,4}-\d{3}$/.test(id)) throw new Error(`needs-bindings.csv: '${id}' is not a master identifier`);
+  if (!list.length) throw new Error(`needs-bindings.csv: ${id} binds no need`);
+  if (list.length > 3) throw new Error(`needs-bindings.csv: ${id} binds ${list.length} needs; the spine allows three`);
+  for (const n of list) if (!NEED_IDS.has(n)) throw new Error(`needs-bindings.csv: ${id} names unknown need ${n}`);
+  if (!String(b.Reason || "").trim()) throw new Error(`needs-bindings.csv: ${id} states no stakeholder condition`);
+  if (BIND.has(id)) throw new Error(`needs-bindings.csv: ${id} is bound twice`);
+  BIND.set(id, list);
+}
+const boundFromRegister = new Set();
+function needsFor(id, own) {
+  const list = String(own || "").split(",").map((s) => s.trim()).filter(Boolean);
+  for (const n of list) if (!NEED_IDS.has(n)) throw new Error(`${id}: lane names unknown need ${n}`);
+  if (list.length) return list.join(",");
+  if (!BIND.has(id)) return "";
+  boundFromRegister.add(id);
+  return BIND.get(id).join(",");
+}
 
-// needs: stable ZRN ids in the legacy N-order, so a need number never moves either
-const needId = new Map();
-const needs = needsLegacy.map((n, i) => {
-  const id = `ZRN-${String(i + 1).padStart(3, "0")}`;
-  needId.set(n.ID.trim(), id);
-  return { ID: id, Legacy_Need: n.ID.trim(), Need: n.Need };
-});
+const condSet = new Set(vocab.filter((v) => v.Set === "condition").map((v) => v.Value));
 
 // ---------- authored rows ----------
 const draftFiles = fs.existsSync(DRAFTS) ? fs.readdirSync(DRAFTS).filter((f) => f.endsWith(".jsonl")).sort() : [];
@@ -62,14 +131,19 @@ const authored = [];
 const malformed = [];
 for (const f of draftFiles) {
   const text = fs.readFileSync(path.join(DRAFTS, f), "utf8");
-  if (text.includes("\r\n")) throw new Error(`${f}: CRLF — drafts must be LF`);
-  const lines = text.split("\n").filter((l) => l.trim());
+  if (text.includes("\r\n")) throw new Error(`${f}: CRLF — drafts must use LF endings`);
   const lane = f.replace(/\.jsonl$/, "");
-  lines.forEach((l, i) => {
+  const body = text.split("\n");
+  if (body.length && body[body.length - 1] === "") body.pop();   // a text file ends with one LF
+  body.forEach((l, i) => {
+    if (!l.trim()) { malformed.push(`${f}:${i + 1} blank line inside the file`); return; }
     let o;
     try { o = JSON.parse(l); } catch (e) { malformed.push(`${f}:${i + 1} ${e.message}`); return; }
     const d = String(o.Domain || "").trim().toUpperCase();
     if (!PART.has(d)) { malformed.push(`${f}:${i + 1} unknown Domain '${d}'`); return; }
+    for (const n of String(o.Needs || "").split(",").map((s) => s.trim()).filter(Boolean)) {
+      if (!NEED_IDS.has(n)) malformed.push(`${f}:${i + 1} unknown Need '${n}'`);
+    }
     o._lane = lane; o._seq = i + 1; o._domain = d;
     authored.push(o);
   });
@@ -80,229 +154,375 @@ if (malformed.length) {
   process.exit(2);
 }
 
-// Deterministic order: part, domain, lane, line-in-lane. Independent of readdir surprises.
+// Deterministic order: part, domain, lane file, line-in-lane. Independent of readdir surprises.
 authored.sort((a, b) =>
   (PART.get(a._domain) - PART.get(b._domain)) ||
-  a._domain.localeCompare(b._domain) ||
-  a._lane.localeCompare(b._lane) ||
+  cmp(a._domain, b._domain) ||
+  cmp(a._lane, b._lane) ||
   a._seq - b._seq);
 
-const used = {};
-inherited.forEach((r) => {
-  const n = Number(r.ID.match(/-(\d{3})$/)[1]);
-  used[r.Domain] = Math.max(used[r.Domain] || 0, n);
-});
-const built = [];
-for (const r of inherited) {
-  built.push({
-    ID: r.ID, Domain: r.Domain, Part: PART.get(r.Domain), Title: r.Title, Requirement: r.Requirement,
-    Rationale: r.Rationale, Acceptance: r.Acceptance, Verification_Method: r.Verification_Method,
-    Gate: r.Gate, Profile: r.Profile, Owner: r.Owner, Scope: r.Scope, Applicability: r.Applicability,
-    Claim_scope: r.Claim_scope,
-    Needs: needId.get(r.Parent) || "", Parent: needId.get(r.Parent) || "",
-    Status: r.Status, Evidence: r.Evidence, Origin: "inherited",
-    Source_Workstream: r.Source_Workstream, Source_Anchor: "", Legacy_ID: r.Legacy_ID,
-    Split_candidate: (/split_candidate/.test(r.Notes) ? "yes" : ""),
-    Confidence: (/domain-confidence:(\w+)/.exec(r.Notes) || [])[1] || "high",
-    Notes: [r.Notes, r.Parent ? `legacy-parent:${r.Parent}` : ""].filter(Boolean).join("; "),
-  });
+// ---------- anchor grading ----------
+// A graded anchor says how directly the citation supports the row; it is a statement about the
+// citation, never about whether the obligation is true. Computed from the anchor text only, so the
+// grade cannot depend on which repository happens to be checked out.
+function anchorGrade(anchor) {
+  const t = String(anchor || "");
+  if (!t.trim()) return "none";
+  if (/[\w.)\]/]:\d+(?:-\d+)?/.test(t)) return "measured";
+  if (/[\w-]+\.(md|csv|json|jsonl|py|js|mjs|ts|txt|toml|yaml|yml)\b/.test(t)) return "cited";
+  return "documentary";
 }
+
+// ---------- identifier allocation ----------
+// An identifier is bound to a SENTENCE, not to a position in a file. registers/allocations.csv is the
+// append-only ledger of that binding: `ID,Key`, where `Key` is `<lane>#<Title>`. A row already in the
+// ledger keeps its number whatever else is added, removed or re-sorted; a row that is not in it takes
+// the next free number above the high-water mark of its domain's authored block. Deleting a row leaves
+// its line in the ledger, so the number is never reissued. Without this table the block law in the
+// header is only true while nobody adds a lane file: positional numbering moves every later row in the
+// domain when an earlier one appears.
+//
+// Renaming a Title re-keys the row, which retires its number and issues a new one. That is deliberate:
+// it makes "same identifier, different sentence" impossible, and it is visible as a ledger line whose
+// key no longer resolves (`allocations_tombstoned` in defect-metrics.csv).
+const ALLOC_FILE = "allocations.csv";
+const allocIn = fs.existsSync(path.join(REG, ALLOC_FILE)) ? readCsv(REG, ALLOC_FILE) : null;
+const ALLOC = new Map();
+const high = {};                              // domain -> highest number ever issued (seeded from `used` below)
+const allocKeyOf = (o) => `${o._lane}#${String(o.Title || "").trim()}`;
+const ID_SHAPE = /^ZRS-([A-Z]{2,4})-(\d{3})$/;
+if (allocIn) {
+  for (const a of allocIn) {
+    const m = ID_SHAPE.exec(String(a.ID || ""));
+    if (!m) throw new Error(`${ALLOC_FILE}: '${a.ID}' is not a master identifier`);
+    if (!/^[A-Za-z0-9-]+#.+/.test(String(a.Key || ""))) throw new Error(`${ALLOC_FILE}: '${a.ID}' has no lane#Title key`);
+    if (!PART.has(m[1])) throw new Error(`${ALLOC_FILE}: ${a.ID} names unknown domain ${m[1]}`);
+    if (ALLOC.has(a.Key)) throw new Error(`${ALLOC_FILE}: key '${a.Key}' is allocated twice (${ALLOC.get(a.Key)} and ${a.ID})`);
+    if (+m[2] === 200) throw new Error(`${ALLOC_FILE}: ${a.ID} occupies the reserved separator 200`);
+    ALLOC.set(a.Key, a.ID);
+    high[m[1]] = Math.max(high[m[1]] || 0, Number(m[2]));
+  }
+}
+const newAllocations = [];
+const used = {};
+for (const r of adopted) {
+  const n = Number((r.ID.match(/-(\d{3})$/) || [])[1]);
+  if (!Number.isFinite(n)) throw new Error(`adopted.csv: malformed ID ${r.ID}`);
+  used[r.Domain] = Math.max(used[r.Domain] || 0, n);
+}
+for (const d of Object.keys(used)) high[d] = Math.max(high[d] || 0, used[d]);
+
+const built = adopted.map((r) => ({
+  ID: r.ID, Domain: r.Domain, Part: PART.get(r.Domain), Title: r.Title, Requirement: r.Requirement,
+  Rationale: r.Rationale, Acceptance: r.Acceptance, Verification_Method: r.Verification_Method,
+  Gate: r.Gate, Profile: canonProf(r.Profile), Owner: r.Owner, Scope: r.Scope, Applicability: r.Applicability,
+  Claim_scope: r.Claim_scope, Needs: needsFor(r.ID, r.Needs), Status: "DRAFT", Evidence: "NOT RUN",
+  Origin: "ADOPTED", Basis: "estate-register",
+  Source_Anchor: `annexes/lineage.csv#${r.Prior_ID}`, Anchor_grade: "register",
+  Split_candidate: /^(yes|true)$/i.test(String(r.Split_candidate || "")) ? "yes" : "",
+  Notes: r.Notes,
+}));
+
 const blocks = {};
+const seenKeys = new Map();
+const resolvedKeys = new Set();
 for (const o of authored) {
   const d = o._domain;
-  const n = (blocks[d] = Math.max((blocks[d] || 200), used[d] || 0) + 1);
-  if (n === 200) throw new Error(`domain ${d}: attempted to occupy the reserved separator 200`);
+  const key = allocKeyOf(o);
+  if (seenKeys.has(key)) {
+    throw new Error(`duplicate row identity '${key}' — ${seenKeys.get(key)} and line ${o._seq} of ${o._lane}.jsonl are the same Title twice; a Title must be unique inside its lane, because it is half of the identifier's key`);
+  }
+  seenKeys.set(key, `${o._lane}:${o._seq}`);
+  let n;
+  if (!allocIn) {
+    n = (blocks[d] = Math.max(blocks[d] || 200, used[d] || 0) + 1);   // seeding: positional
+  } else if (ALLOC.has(key)) {
+    const id = ALLOC.get(key);
+    const m = ID_SHAPE.exec(id);
+    resolvedKeys.add(key);
+    if (m[1] !== d) {
+      throw new Error(`allocations.csv: '${key}' is allocated to ${id}, a ${m[1]} row, but its Domain field now says ${d}. An identifier never changes meaning: retire ${id} and let this row take a new number.`);
+    }
+    n = Number(m[2]);
+  } else {
+    n = (high[d] = Math.max(high[d] || 200, used[d] || 0) + 1);       // append above the high-water mark
+  }
+  if (n === 200) throw new Error(`domain ${d}: an authored row attempted to occupy the reserved separator 200`);
   if (n > 999) throw new Error(`domain ${d} overflowed the authored block (999)`);
+  const anchor = String(o.Source_Anchor || "");
+  const id = `ZRS-${d}-${String(n).padStart(3, "0")}`;
+  newAllocations.push({ ID: id, Key: key });
+  const nds = needsFor(id, o.Needs);
   built.push({
-    ID: `ZRS-${d}-${String(n).padStart(3, "0")}`, Domain: d, Part: PART.get(d), Title: o.Title,
+    ID: id, Domain: d, Part: PART.get(d), Title: o.Title,
     Requirement: o.Requirement, Rationale: o.Rationale, Acceptance: o.Acceptance,
-    Verification_Method: o.Verification_Method, Gate: o.Gate, Profile: o.Profile, Owner: o.Owner,
+    Verification_Method: o.Verification_Method, Gate: o.Gate, Profile: canonProf(o.Profile), Owner: o.Owner,
     Scope: o.Scope, Applicability: o.Applicability, Claim_scope: o.Claim_scope || "",
-    Needs: "", Parent: o.Parent || "",
-    Status: "DRAFT", Evidence: "NOT RUN", Origin: `authored:${o._lane}`,
-    Source_Workstream: "zarc-master-srs/0.1.0",
-    Source_Anchor: o.Source_Anchor, Legacy_ID: o.Legacy_ID || "",
+    Needs: nds,
+    Status: "DRAFT", Evidence: "NOT RUN", Origin: "AUTHORED", Basis: BASIS(o._lane),
+    Source_Anchor: anchor, Anchor_grade: anchorGrade(anchor),
     Split_candidate: /^(yes|true)$/i.test(String(o.Split_candidate || "")) ? "yes" : "",
-    Confidence: "authored",
-    Notes: [
-      "authored",
-      (o.Requirement.match(/\b(shall|should|must|will)\b/gi) || []).length > 1
-        ? `multi-obligation:${(o.Requirement.match(/\b(shall|should|must|will)\b/gi) || []).length}` : "",
-    ].filter(Boolean).join("; "),
+    Notes: nds ? o.Notes || "" : [o.Notes, "need-unassigned"].filter(Boolean).join("; "),
   });
 }
-built.sort((a, b) => (a.Part - b.Part) || a.Domain.localeCompare(b.Domain) || Number(a.ID.match(/-(\d{3})$/)[1]) - Number(b.ID.match(/-(\d{3})$/)[1]));
+// A binding whose row already carries its own need, or whose row no longer exists, is a register that
+// has fallen out of step with the data it completes. Failing here is what keeps the spine honest.
+const staleBindings = [...BIND.keys()].filter((id) => !boundFromRegister.has(id));
+if (staleBindings.length) {
+  throw new Error(`needs-bindings.csv binds ${staleBindings.length} row(s) that already state their own need or no longer exist: ${staleBindings.slice(0, 6).join(" ")}`);
+}
+// A ledger line whose key no longer resolves is a tombstone: the number is spent. It is kept so no
+// later row can take it, and counted so a rename cannot pass unnoticed as stability.
+const tombstoned = allocIn ? allocIn.filter((a) => !resolvedKeys.has(a.Key)) : [];
+// The ledger is the union of what was committed and what this run resolved or issued, so it only ever
+// grows. A line whose row was retitled stays forever; the reissued row appears beside it.
+const ledger = new Map();
+if (allocIn) for (const a of allocIn) ledger.set(a.ID, { ID: a.ID, Key: a.Key });
+for (const a of newAllocations) ledger.set(a.ID, a);
+const ledgerRows = [...ledger.values()].sort((a, b) => cmpNum(a.ID, b.ID));
+
+built.sort((a, b) => (a.Part - b.Part) || cmp(a.Domain, b.Domain)
+  || Number(a.ID.match(/-(\d{3})$/)[1]) - Number(b.ID.match(/-(\d{3})$/)[1]));
 
 // ---------- clauses ----------
+const byId = new Map(built.map((r) => [r.ID, r]));
 const clauseOut = [];
 const clauseOrphans = [];
-for (const c of clausesLegacy) {
-  const p = byLegacy.get((c.Parent_ID || "").trim());
-  if (!p) { clauseOrphans.push(c.Clause_ID); continue; }
-  const suffix = (c.Clause_ID || "").split(".")[1] || "";
+for (const c of clausesIn) {
+  const p = byId.get((c.Master_Parent || "").trim());
+  if (!p) { clauseOrphans.push(c.ID); continue; }
   clauseOut.push({
-    ID: `${p.Master_ID}.${suffix}`, Master_Parent: p.Master_ID, Legacy_Clause_ID: c.Clause_ID,
-    Domain: p.Domain, Part: PART.get(p.Domain), Scope: c.Scope, Requirement: c.Requirement,
-    Acceptance: c.Acceptance, Status: "DRAFT", Origin: "inherited",
+    ID: c.ID, Master_Parent: p.ID, Domain: p.Domain, Part: p.Part, Scope: c.Scope,
+    Requirement: c.Requirement, Acceptance: c.Acceptance, Status: "DRAFT",
   });
 }
-clauseOut.sort((a, b) => a.ID.localeCompare(b.ID, undefined, { numeric: true }));
+clauseOut.sort((a, b) => cmpNum(a.ID, b.ID));
 
 // ---------- verification spine ----------
-const traceByLegacy = new Map(traceLegacy.map((t) => [(t.Requirement_ID || "").trim(), t]));
-const verification = built.map((r) => {
-  const t = r.Legacy_ID ? traceByLegacy.get(r.Legacy_ID) : null;
-  return {
-    ID: `V-${r.ID}`, Requirement_ID: r.ID, Domain: r.Domain, Gate: r.Gate,
-    Method: (t && t.Method) || r.Verification_Method,
-    Evidence: (t && t.Evidence) || "NOT RUN",
-    Status: "NOT RUN", Origin: r.Origin,
-    Legacy_Verification_ID: t ? `V-${t.Requirement_ID}` : "",
-  };
-});
+const verification = built.map((r) => ({
+  ID: `V-${r.ID}`, Requirement_ID: r.ID, Domain: r.Domain, Part: r.Part, Gate: r.Gate,
+  Method: r.Verification_Method, Evidence: "NOT RUN", Status: "NOT RUN", Origin: r.Origin,
+}));
 
 // ---------- derived tables ----------
 const tally = (key, subset = built) => {
   const m = new Map();
   for (const r of subset) m.set(r[key] || "(empty)", (m.get(r[key] || "(empty)") || 0) + 1);
-  return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  return [...m.entries()].sort((a, b) => b[1] - a[1] || cmp(a[0], b[0]));
 };
-const profileUsage = () => {
+// Tally the Profile value as written. The vocabulary declares combinations ("P-INTEROP / P-BROKER") as
+// values in their own right, so splitting them here would generate tokens the vocabulary does not
+// contain and the checker would (correctly) refuse the table.
+const profileTokens = () => {
   const m = new Map();
-  for (const r of built) for (const p of String(r.Profile).split("/").map((s) => s.trim()).filter(Boolean)) {
-    m.set(p, (m.get(p) || 0) + 1);
-  }
-  return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  for (const r of built) { const p = String(r.Profile || "").trim(); if (p) m.set(p, (m.get(p) || 0) + 1); }
+  return [...m.entries()].sort((a, b) => b[1] - a[1] || cmp(a[0], b[0]));
 };
 const idBlocks = () => domains.map((d) => {
-  const ns = built.filter((r) => r.Domain === d.Domain).map((r) => Number(r.ID.match(/-(\d{3})$/)[1])).sort((a, b) => a - b);
-  const inh = ns.filter((n) => n <= 199), auth = ns.filter((n) => n >= 201);
+  const ns = built.filter((r) => r.Domain === d.Domain)
+    .map((r) => Number(r.ID.match(/-(\d{3})$/)[1])).sort((a, b) => a - b);
+  const low = ns.filter((n) => n <= 199), high = ns.filter((n) => n >= 201);
+  // The next free number is the high-water mark of the LEDGER, not of the live rows: a retired row has
+  // spent its number, so `Next_free` must not offer it again.
+  const last = Math.max(ns.length ? ns[ns.length - 1] : 0, high[d.Domain] || 0);
   return {
-    Domain: d.Domain, Part: d.Part, Title: d.Title,
-    Inherited_rows: inh.length, Inherited_max: inh.length ? String(inh[inh.length - 1]).padStart(3, "0") : "-",
-    Authored_rows: auth.length, Authored_min: auth.length ? String(auth[0]).padStart(3, "0") : "-",
-    Authored_max: auth.length ? String(auth[auth.length - 1]).padStart(3, "0") : "-",
-    Next_free: String((ns.length ? ns[ns.length - 1] : 0) + 1).padStart(3, "0"),
-    Headroom: 999 - (ns.length ? ns[ns.length - 1] : 0),
+    Domain: d.Domain, Part: d.Part, Title: d.Title, Rows: ns.length,
+    Adopted_rows: low.length, Adopted_max: low.length ? String(low[low.length - 1]).padStart(3, "0") : "-",
+    Authored_rows: high.length, Authored_min: high.length ? String(high[0]).padStart(3, "0") : "-",
+    Authored_max: high.length ? String(high[high.length - 1]).padStart(3, "0") : "-",
+    Next_free: String(last + 1).padStart(3, "0"), Headroom: 999 - last,
     Separator_200_empty: ns.includes(200) ? "VIOLATION" : "ok",
   };
 });
 const needsCoverage = needs.map((n) => {
-  const hits = built.filter((r) => r.Needs === n.ID);
+  const hits = built.filter((r) => String(r.Needs).split(",").map((s) => s.trim()).includes(n.ID));
   return {
-    ID: n.ID, Legacy_Need: n.Legacy_Need, Need: n.Need,
-    Rows: hits.length,
-    Inherited: hits.filter((h) => h.Origin === "inherited").length,
-    Authored: hits.filter((h) => h.Origin !== "inherited").length,
+    ID: n.ID, Need: n.Need, Rows: hits.length,
+    Adopted: hits.filter((h) => h.Origin === "ADOPTED").length,
+    Authored: hits.filter((h) => h.Origin === "AUTHORED").length,
     Gates: [...new Set(hits.map((h) => h.Gate))].sort().join(" "),
     Parts: [...new Set(hits.map((h) => h.Part))].sort((a, b) => a - b).join(" "),
   };
 });
-const matrix = domains.map((d) => {
+const GATE_COLS = tally("Gate").map((x) => x[0]);
+const coverageMatrix = domains.map((d) => {
   const rs = built.filter((r) => r.Domain === d.Domain);
   const row = { Domain: d.Domain, Part: d.Part, Title: d.Title, Rows: rs.length };
-  for (const g of tally("Gate").map((x) => x[0])) row[g] = rs.filter((r) => r.Gate === g).length || 0;
+  for (const g of GATE_COLS) row[g] = rs.filter((r) => r.Gate === g).length || 0;
   return row;
 });
-const GATE_COLS = tally("Gate").map((x) => x[0]);
+
+// ---------- study coverage ----------
+// Proves the register actually consumed the shipped study: one row per dossier and per LANDSCAPE
+// section, with the number of requirements citing it. tools/check.js turns a zero into an error.
+const DOSSIER_DIR = path.join(ROOT, "studies", "sdv", "dossiers");
+const LANDSCAPE = path.join(ROOT, "studies", "sdv", "LANDSCAPE.md");
+const anchorsOf = built.map((r) => `${r.ID}\u0000${r.Source_Anchor}`);
+function citesFile(rel, lineRe) {
+  let n = 0;
+  for (const a of anchorsOf) {
+    const anchor = a.split("\u0000")[1];
+    if (!anchor.includes(rel)) continue;
+    if (lineRe && !lineRe.test(anchor)) continue;
+    n++;
+  }
+  return n;
+}
+const studyCoverage = [];
+if (fs.existsSync(DOSSIER_DIR)) {
+  for (const f of fs.readdirSync(DOSSIER_DIR).filter((x) => /^D\d+.*\.md$/.test(x)).sort()) {
+    const rel = `studies/sdv/dossiers/${f}`;
+    const cited = citesFile(rel);
+    const hits = [...new Set(built.filter((r) => String(r.Source_Anchor).includes(rel)).map((r) => r.Domain))].sort();
+    // A row that cites a dossier must contribute a domain; if the projection is wrong the table is
+    // still well-formed CSV, which is precisely how a generator once shipped six empty tally tables.
+    if (cited && !hits.length) throw new Error(`study-coverage: ${f} has ${cited} citing rows but no domains — the projection is broken`);
+    studyCoverage.push({ Object: f.replace(/\.md$/, ""), Kind: "dossier", Rows_citing: cited, Domains: hits.join(" ") });
+  }
+}
+if (fs.existsSync(LANDSCAPE)) {
+  // Split LANDSCAPE.md into heading spans so a line-ref resolves to the section it sits in.
+  const text = fs.readFileSync(LANDSCAPE, "utf8").split("\n");
+  const spans = [];
+  text.forEach((l, i) => {
+    const m = /^#{2,3} (.+)$/.exec(l);
+    if (m) spans.push({ title: m[1], start: i + 1, end: Infinity });
+    if (spans.length) spans[spans.length - 1].end = i + 1;
+  });
+  for (const s of spans) {
+    if (!/^(L\d\d|##?\s*\d+\.|\d+\.)/.test(s.title) && !/^L\d\d/.test(s.title)) continue;
+    const re = new RegExp(`LANDSCAPE\\.md:(\\d{1,4})`);
+    let n = 0;
+    for (const a of anchorsOf) {
+      for (const mm of String(a.split("\u0000")[1]).matchAll(new RegExp(`studies/sdv/LANDSCAPE\\.md:(\\d+)`, "g"))) {
+        const line = Number(mm[1]);
+        if (line >= s.start && line <= s.end) { n++; break; }
+      }
+    }
+    studyCoverage.push({ Object: `LANDSCAPE ${s.title}`, Kind: "study-section", Rows_citing: n, Domains: "" });
+  }
+}
+studyCoverage.sort((a, b) => cmp(a.Kind, b.Kind) || cmp(a.Object, b.Object));
+
+// Declared vocabulary gaps. A lane that needs a token the estate does not publish declares it inside
+// Source_Anchor instead of using it as if it existed; the census is what an owner decision consumes.
+const GAP_RE = /\b(profile-gap|vocabulary-gap):\s*([A-Za-z0-9_\/ .:-]+?)(?=\s+(?:[A-Z][a-z]+\s|$)|[,;]|$)/g;
+const gapMap = new Map();
+for (const r of built) {
+  const a = String(r.Source_Anchor || "");
+  if (!a.includes("gap:")) continue;
+  for (const m of a.matchAll(GAP_RE)) {
+    const key = `${m[1]}|${m[2].trim().replace(/\s+/g, " ")}`;
+    if (!gapMap.has(key)) gapMap.set(key, { kind: m[1], token: m[2].trim().replace(/\s+/g, " "), rows: [], domains: new Set() });
+    const g = gapMap.get(key);
+    if (!g.rows.includes(r.ID)) g.rows.push(r.ID);
+    g.domains.add(r.Domain);
+  }
+}
+const vocabularyGaps = [...gapMap.values()].map((g) => ({
+  Kind: g.kind, Token: g.Token, Rows: g.rows.length, Domains: [...g.domains].sort().join(" "),
+  Row_ids: g.rows.slice(0, 12).join(" ") + (g.rows.length > 12 ? " …" : ""),
+})).sort((a, b) => b.Rows - a.Rows || cmp(a.Token, b.Token));
+
+const domainPartSummary = domains.map((d) => {
+  const rs = built.filter((r) => r.Domain === d.Domain);
+  return {
+    Domain: d.Domain, Part: d.Part, Title: d.Title, Owning_Role: d.Owning_Role, Rows: rs.length,
+    Adopted: rs.filter((r) => r.Origin === "ADOPTED").length,
+    Authored: rs.filter((r) => r.Origin === "AUTHORED").length,
+    From_study: rs.filter((r) => r.Basis === "sdv-study").length,
+    Measured: rs.filter((r) => r.Anchor_grade === "measured").length,
+    Gates: [...new Set(rs.map((r) => r.Gate))].sort().join(" "),
+  };
+});
+
+const lineage = adopted.map((r) => ({ ID: r.ID, Prior_ID: r.Prior_ID, Domain: r.Domain }));
+lineage.sort((a, b) => cmpNum(a.ID, b.ID));
+
 const defectList = [
-  { Metric: "inherited_rows", Value: inherited.length, Meaning: "controlled legacy rows carried under new IDs" },
-  { Metric: "authored_rows", Value: authored.length, Meaning: "new rows closing measured coverage gaps" },
-  { Metric: "multi_obligation_rows", Value: built.filter((r) => /multi-obligation/.test(r.Notes)).length, Meaning: "rows carrying more than one modal verb; split candidates" },
-  { Metric: "split_candidate_rows", Value: built.filter((r) => r.Split_candidate === "yes").length, Meaning: "explicitly declared split candidates" },
-  { Metric: "applicability_non_grammar_inherited", Value: inherited.filter((r) => String(r.Applicability).split("/").length !== 2).length, Meaning: "legacy rows whose Applicability is one token or prose" },
-  { Metric: "authored_rows_without_need_link", Value: built.filter((r) => r.Origin !== "inherited" && !r.Needs).length, Meaning: "new rows not yet bound to a stakeholder need (owner assignment pending)" },
-  { Metric: "clause_rows_without_parent", Value: clauseOrphans.length, Meaning: "legacy sub-clauses whose parent is not in the controlled 382" },
-  { Metric: "rows_with_low_confidence_domain", Value: built.filter((r) => r.Confidence === "low" || r.Confidence === "medium").length, Meaning: "domain assignment the lanes were unsure about" },
+  { Metric: "rows_total", Value: built.length, Meaning: "normative rows in the register" },
+  { Metric: "rows_adopted", Value: built.filter((r) => r.Origin === "ADOPTED").length, Meaning: "rows carried in from the estate's controlled register" },
+  { Metric: "rows_authored", Value: built.filter((r) => r.Origin === "AUTHORED").length, Meaning: "rows authored against measurement or the ecosystem study" },
+  { Metric: "rows_from_estate_census", Value: built.filter((r) => r.Basis === "estate-census").length, Meaning: "authored rows closing gaps measured in the estate repositories" },
+  { Metric: "rows_from_ecosystem_study", Value: built.filter((r) => r.Basis === "sdv-study").length, Meaning: "authored rows derived from the SDV ecosystem study" },
+  { Metric: "domains_covered", Value: `${domains.filter((d) => built.some((r) => r.Domain === d.Domain)).length} of ${domains.length}`, Meaning: "domains with at least one row" },
+  { Metric: "allocation_ledger_lines", Value: ledgerRows.length, Meaning: "identifiers spent in the authored block, including retired ones that may never be reissued" },
+  { Metric: "allocations_tombstoned", Value: tombstoned.length, Meaning: "ledger lines whose row is gone or retitled; their identifiers are retired, not reused" },
+  { Metric: "rows_owner_differs_from_domain_role", Value: built.filter((r) => r.Owner && ROLE.get(r.Domain) && r.Owner !== ROLE.get(r.Domain)).length, Meaning: "rows whose Owner is a deliberate cross-role assignment rather than the domain's owning role" },
+  { Metric: "rows_claim_scope_absent", Value: built.filter((r) => !String(r.Claim_scope || "").trim()).length, Meaning: "rows that state no publication claim scope" },
+  { Metric: "rows_multi_obligation", Value: built.filter((r) => /multi-obligation/.test(r.Notes)).length, Meaning: "rows carrying more than one modal verb" },
+  { Metric: "rows_split_candidate", Value: built.filter((r) => r.Split_candidate === "yes").length, Meaning: "rows explicitly declared split candidates" },
+  { Metric: "rows_applicability_out_of_grammar", Value: built.filter((r) => String(r.Applicability).split("/").length !== 2).length, Meaning: "rows whose Applicability is one token or prose rather than activation / qualifier" },
+  { Metric: "rows_need_unassigned", Value: built.filter((r) => !r.Needs).length, Meaning: "rows not yet bound to a stakeholder need" },
   { Metric: "needs_with_zero_rows", Value: needsCoverage.filter((n) => !n.Rows).length, Meaning: "stakeholder needs no requirement currently serves" },
-  { Metric: "profile_codes_inherited", Value: new Set(inherited.flatMap((r) => String(r.Profile).split("/").map((s) => s.trim()).filter(Boolean))).size, Meaning: "controlled profile codes carried from the legacy register" },
-  { Metric: "profile_codes_unused_by_authored_rows", Value: [...new Set(inherited.flatMap((r) => String(r.Profile).split("/").map((s) => s.trim()).filter(Boolean)))].filter((p) => !authored.some((o) => String(o.Profile).split("/").map((s) => s.trim()).includes(p))).length, Meaning: "profiles no new row touches" },
+  { Metric: "clauses_without_parent", Value: clauseOrphans.length, Meaning: "sub-clauses whose parent row is absent" },
+  { Metric: "rows_anchor_measured", Value: built.filter((r) => r.Anchor_grade === "measured").length, Meaning: "rows citing a file with a line reference" },
+  { Metric: "rows_anchor_cited", Value: built.filter((r) => r.Anchor_grade === "cited").length, Meaning: "rows citing a file without a line reference" },
+  { Metric: "rows_anchor_documentary", Value: built.filter((r) => r.Anchor_grade === "documentary").length, Meaning: "rows citing prose or a section only" },
+  { Metric: "rows_anchor_register", Value: built.filter((r) => r.Anchor_grade === "register").length, Meaning: "rows whose anchor is the lineage register" },
+  { Metric: "rows_without_rationale", Value: built.filter((r) => !String(r.Rationale || "").trim()).length, Meaning: "rows whose source register states no rationale; carried verbatim rather than back-filled" },
+  { Metric: "profile_codes_used", Value: profileTokens().length, Meaning: "profile tokens appearing on at least one row" },
+  { Metric: "profile_codes_declared", Value: vocab.filter((v) => v.Set === "profile").length, Meaning: "profile tokens declared in the vocabulary" },
+  { Metric: "study_objects_uncited", Value: studyCoverage.filter((s) => !Number(s.Rows_citing)).length, Meaning: "study dossiers or study sections no requirement cites" },
+  { Metric: "vocabulary_gap_tokens_declared", Value: vocabularyGaps.length, Meaning: "tokens authors declared instead of using as if published" },
+  { Metric: "vocabulary_gap_rows", Value: vocabularyGaps.reduce((a, g) => a + Number(g.Rows), 0), Meaning: "rows awaiting a vocabulary amendment" },
 ];
 
 // ---------- write ----------
 const out = [];
+let compared = 0;
 const put = (file, header, recs) => {
   const target = path.join(REG, file);
+  const cols = header;
+  const render = (r) => cols.map((h) => {
+    const v = r[h] == null ? "" : String(r[h]);
+    return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  }).join(",");
+  const want = [cols.join(",")].concat(recs.map(render)).join("\n") + "\n";
   if (verify) {
-    const cols = header;
-    const lines = [cols.join(",")].concat(recs.map((rec) => cols.map((h) => {
-      const v = rec[h] == null ? "" : String(rec[h]);
-      return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
-    }).join(",")));
-    const want = lines.join("\n") + "\n";
     const have = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
-    if (have !== want) out.push(`DRIFT ${file} (${have === null ? "absent" : `${Math.abs(have.length - want.length)} bytes differ`})`);
+    compared++;
+    if (have !== want) out.push(`DRIFT ${file} (${have === null ? "absent on disk" : `${Math.abs(have.length - want.length)} bytes differ`})`);
     return;
   }
-  const r = CSV.write(target, header, recs);
-  out.push(`wrote registers/${file} rows=${r.rows} cols=${r.cols}`);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, want);
 };
+// CSV.write takes records keyed by column name, so a [value, count] tally must be projected first:
+// writing the raw arrays yields well-formed but EMPTY tables, which is why check.js grades every
+// generated table for vacuity and arithmetic agreement.
+const putTally = (file, key, pairs) => put(file, [key, "Rows"], pairs.map(([value, Rows]) => ({ [key]: value, Rows: String(Rows) })));
+const putAnnex = (file, header, recs) => put(path.join("..", "annexes", file), header, recs);
 
 put("master.csv", MASTER_COLS, built);
-put("needs.csv", ["ID", "Legacy_Need", "Need"], needs);
-put("needs-coverage.csv", ["ID", "Legacy_Need", "Need", "Rows", "Inherited", "Authored", "Gates", "Parts"], needsCoverage);
-put("clauses.csv", ["ID", "Master_Parent", "Legacy_Clause_ID", "Domain", "Part", "Scope", "Requirement", "Acceptance", "Status", "Origin"], clauseOut);
-put("verification.csv", ["ID", "Requirement_ID", "Domain", "Gate", "Method", "Evidence", "Status", "Origin", "Legacy_Verification_ID"], verification);
-put("id-blocks.csv", ["Domain", "Part", "Title", "Inherited_rows", "Inherited_max", "Authored_rows", "Authored_min", "Authored_max", "Next_free", "Headroom", "Separator_200_empty"], idBlocks());
-put("coverage-matrix.csv", ["Domain", "Part", "Title", "Rows", ...GATE_COLS], matrix);
-// CSV.write takes records keyed by column name; a tally is a [value,count] array, so it must be
-// projected. Writing the raw arrays produced six well-formed but EMPTY tables — a generator bug
-// that parses cleanly, which is exactly why tools/check.js now gates generated tables for emptiness.
-const putTally = (file, key, pairs) => put(file, [key, "Rows"], pairs.map(([value, Rows]) => ({ [key]: value, Rows: String(Rows) })));
+put("allocations.csv", ["ID", "Key"], ledgerRows);
+put("verification.csv", Object.keys(verification[0]), verification);
+put("coverage-matrix.csv", ["Domain", "Part", "Title", "Rows", ...GATE_COLS], coverageMatrix);
+put("id-blocks.csv", Object.keys(idBlocks()[0]), idBlocks());
+put("needs-coverage.csv", Object.keys(needsCoverage[0]), needsCoverage);
+put("defect-metrics.csv", ["Metric", "Value", "Meaning"], defectList);
 putTally("tally-gate.csv", "Gate", tally("Gate"));
 putTally("tally-owner.csv", "Owner", tally("Owner"));
 putTally("tally-scope.csv", "Scope", tally("Scope"));
 putTally("tally-method.csv", "Verification_Method", tally("Verification_Method"));
 putTally("tally-origin.csv", "Origin", tally("Origin"));
-putTally("tally-profile.csv", "Profile", profileUsage());
-put("defect-metrics.csv", ["Metric", "Value", "Meaning"], defectList.map((d) => ({ ...d, Value: String(d.Value) })));
-
-// ---- annexes: the measurement that justified re-baselining ----
-const scatter = new Map();
-for (const m of legacyMap) {
-  const ns = m.Legacy_Namespace;
-  if (!scatter.has(ns)) scatter.set(ns, { rows: 0, domains: new Set(), parts: new Set() });
-  const s = scatter.get(ns);
-  s.rows++; s.domains.add(m.Domain); s.parts.add(m.Part);
-}
-const ANNEX = path.join(ROOT, "annexes");
-const putAnnex = (file, header, recs) => {
-  const target = path.join(ANNEX, file);
-  if (verify) {
-    const lines = [header.join(",")].concat(recs.map((rec) => header.map((h) => {
-      const v = rec[h] == null ? "" : String(rec[h]);
-      return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
-    }).join(",")));
-    const want = lines.join("\n") + "\n";
-    const have = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
-    if (have !== want) out.push(`DRIFT annexes/${file}`);
-    return;
-  }
-  fs.mkdirSync(ANNEX, { recursive: true });
-  CSV.write(target, header, recs);
-};
-putAnnex("legacy-namespace-scatter.csv", ["Legacy_Namespace", "Rows", "Master_domains", "Parts", "Domain_list"],
-  [...scatter.entries()].map(([ns, s]) => ({
-    Legacy_Namespace: ns, Rows: String(s.rows), Master_domains: String(s.domains.size), Parts: [...s.parts].sort((a, b) => a - b).join(" "),
-    Domain_list: [...s.domains].sort().join(","),
-  })).sort((a, b) => Number(b.Master_domains) - Number(a.Master_domains) || Number(b.Rows) - Number(a.Rows)));
-putAnnex("domain-part-summary.csv", ["Domain", "Part", "Title", "Rows", "Inherited", "Authored", "Gates_used", "Owners_used"],
-  domains.map((d) => {
-    const rs = built.filter((r) => r.Domain === d.Domain);
-    return {
-      Domain: d.Domain, Part: d.Part, Title: d.Title, Rows: String(rs.length),
-      Inherited: String(rs.filter((r) => r.Origin === "inherited").length), Authored: String(rs.filter((r) => r.Origin !== "inherited").length),
-      Gates_used: [...new Set(rs.map((r) => r.Gate))].sort().join(" "), Owners_used: [...new Set(rs.map((r) => r.Owner))].sort().join(" "),
-    };
-  }));
+putTally("tally-basis.csv", "Basis", tally("Basis"));
+putTally("tally-anchor-grade.csv", "Anchor_grade", tally("Anchor_grade"));
+putTally("tally-profile.csv", "Profile", profileTokens());
+putTally("tally-part.csv", "Part", tally("Part"));
+putAnnex("domain-part-summary.csv", Object.keys(domainPartSummary[0]), domainPartSummary);
+putAnnex("lineage.csv", ["ID", "Prior_ID", "Domain"], lineage);
+putAnnex("study-coverage.csv", Object.keys(studyCoverage[0] || { Object: "", Kind: "", Rows_citing: "", Domains: "" }), studyCoverage);
+putAnnex("vocabulary-gaps.csv", ["Kind", "Token", "Rows", "Domains", "Row_ids"], vocabularyGaps);
 
 if (verify) {
-  if (out.length) { console.error("build drift detected:\n  " + out.join("\n  ")); process.exit(3); }
-  console.log("build --verify: no drift");
+  if (out.length) { console.error("DRIFT — committed artifacts are not the byte output of the inputs:\n  " + out.join("\n  ")); process.exit(3); }
+  console.log(`no drift: ${built.length} rows, ${compared} generated files byte-identical to their inputs`);
   process.exit(0);
 }
-
-say(`master rows=${built.length} (inherited=${inherited.length} authored=${authored.length})`);
-say(`needs=${needs.length} clauses=${clauseOut.length} (orphans=${clauseOrphans.length}) verification=${verification.length}`);
-say(`domains with rows=${new Set(built.map((r) => r.Domain)).size} of ${domains.length}`);
-say(out.join("\n"));
+say(`built ${built.length} rows (${built.filter((r) => r.Origin === "ADOPTED").length} adopted, ${built.filter((r) => r.Origin === "AUTHORED").length} authored) across ${domains.length} domains`);
+say(`basis: ${built.filter((r) => r.Basis === "estate-register").length} estate-register · ${built.filter((r) => r.Basis === "estate-census").length} estate-census · ${built.filter((r) => r.Basis === "sdv-study").length} sdv-study`);
+say(`anchors: ${built.filter((r) => r.Anchor_grade === "measured").length} measured · ${built.filter((r) => r.Anchor_grade === "cited").length} cited · ${built.filter((r) => r.Anchor_grade === "documentary").length} documentary · ${built.filter((r) => r.Anchor_grade === "register").length} register`);
+say(`needs: ${needs.length} declared, ${needsCoverage.filter((n) => n.Rows).length} served, ${needsCoverage.filter((n) => !n.Rows).length} with no row`);
+say(`study coverage: ${studyCoverage.filter((s) => s.Kind === "dossier" && Number(s.Rows_citing)).length} dossiers cited of ${studyCoverage.filter((s) => s.Kind === "dossier").length}`);
+say(`clauses: ${clauseOut.length} attached, ${clauseOrphans.length} orphans · verification spine: ${verification.length} records`);

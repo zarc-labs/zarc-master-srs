@@ -1,0 +1,84 @@
+Object,Kind,Rows_citing,Domains
+D01-qnx-os-for-safety,dossier,13,COM ECW SOS VTZ
+D02-green-hills-integrity,dossier,4,SOS VTZ
+D03-sysgo-pikeos,dossier,6,VTZ
+D04-wind-river-vxworks,dossier,1,SOS
+D05-eb-tresos,dossier,4,DEP SCP SOS
+D06-vector-microsar,dossier,3,MID SCP
+D07-etas-rta,dossier,1,OSL
+D08-hirain-intework,dossier,3,CFG COM SCP
+D09-autosar-capi-rights,dossier,11,CFG OSL TER
+D10-someip-vsomeip,dossier,7,MID OSL
+D11-neusoft-reach-neusar,dossier,1,ARC
+D12-apex-os-rust-safety,dossier,3,EVI SOS STD
+D13-eclipse-s-core,dossier,8,DXP EVI OSL TER TRC
+D14-eclipse-opensovd,dossier,5,DAT SEC TER TRC
+D15-eclipse-velocitas-chariott,dossier,3,VAP
+D16-eclipse-tsf,dossier,10,DXP EVI MET OSL TER TRC
+D17-zenoh-iceoryx,dossier,4,MID
+D18-eclipse-uprotocol,dossier,8,API CFG MID PLG
+D19-dds-family,dossier,9,IFC MID OSL PLG
+D20-mqtt-grpc-cloud-plane,dossier,10,DAT MID OSL
+D21-aaos-vhal-aidl-vsidl,dossier,12,HMI VAP VOS
+D22-vss-viss-ifex,dossier,13,API CFG EXO IFC MID PRF STD TYP
+D23-covesa-kuksa-aosp-sdk,dossier,10,VAP VOS
+D24-google-automotive-services,dossier,9,HMI VOS
+D25-nvidia-drive-halos,dossier,2,ADP
+D26-qualcomm-ride,dossier,2,ADP
+D27-tttech-motionwise-ttp,dossier,3,CLK UPD
+D28-debug-trace-boot-oligopoly,dossier,11,DBG HWP SCP SOS UPD VOS VTZ
+D29-huawei-qiankun-ads,dossier,3,ADP ARC ECW
+D30-c-v2x-stack,dossier,2,MID
+D31-autbus,dossier,4,API MID
+D32-gb-corpus-what-it-requires,dossier,12,RLG
+D33-ferrocene-rust,dossier,8,OSL SOS
+D34-mathworks-certified-codegen,dossier,2,TST
+D35-ansys-scade,dossier,2,TST
+D36-autosar-compiler-oligopoly,dossier,18,COM MET OSL SCP TRC
+D37-dspace,dossier,5,SIM
+D38-vector-canoe-canape,dossier,1,SIM
+D39-carla-open-sim,dossier,4,ADP
+D40-sim-standards-coupling,dossier,12,ADP EXO IFC MET PLG PRF STD
+D41-ibm-doors,dossier,12,CHG EXO REG SCP TRC
+D42-ptc-codebeamer,dossier,10,CHG COM EXO REG SCP TRC
+D43-perforce-helix-alm,dossier,11,COM EVI EXO REG SCP TRC
+D44-arxml-exchange-artefact,dossier,12,CHG EXO OSL SCP
+D45-un-r185-gtr26,dossier,7,API RLG STD
+D46-r155-r156-iso24089-uptane,dossier,10,RLG
+D47-eu-data-act-vs-miit,dossier,12,COM DAT RLG
+D48-euroncap-iso-pas-8800,dossier,3,HMI RLG
+D49-automotive-ethernet-t1s,dossier,7,BUS CLK MID PER
+D50-aphy-mass,dossier,3,BUS
+D51-boot-chain-update-agent,dossier,1,RLG
+D52-hsm-secure-boot-stacks,dossier,5,SCP UPD
+D53-gsma-sgp32,dossier,3,COM DAT
+D54-esim-provisioning-portfolios,dossier,4,DAT HMI
+D55-ccc-digital-key-3,dossier,8,COM HMI OSL
+D56-diagnostics-toolchain,dossier,5,COM ECW EVI STD
+D57-agl-ucb-sodev,dossier,5,HMI VOS
+D58-eb-corbos,dossier,4,EVI OSL SCP
+D59-zonal-controller-software,dossier,6,CLK HWP PER SOS VTZ
+D60-china-ad-silicon-software,dossier,2,ADP
+LANDSCAPE 1. The layer model,study-section,0,
+LANDSCAPE 2. Cross-cutting findings,study-section,35,
+LANDSCAPE 3. Where the industry's own narrative is wrong,study-section,16,
+LANDSCAPE 4. What this study did not reach,study-section,21,
+LANDSCAPE 5. Open questions worth a follow-up campaign,study-section,8,
+LANDSCAPE L01 — OEM in-house software programs & vehicle OS,study-section,3,
+LANDSCAPE L02 — China SDV stack,study-section,2,
+"LANDSCAPE L03 — Tier-1 integrators, zonal and domain compute",study-section,1,
+"LANDSCAPE L04 — Safety OS, RTOS, hypervisor, virtualisation",study-section,2,
+"LANDSCAPE L05 — Middleware, comms, vehicle APIs, AUTOSAR implementations",study-section,3,
+"LANDSCAPE L06 — Silicon, BSP and firmware",study-section,5,
+"LANDSCAPE L07 — OTA, diagnostics, telematics, vehicle data, cloud, digital twin",study-section,2,
+LANDSCAPE L08 — Automotive cybersecurity and functional-safety assurance,study-section,3,
+"LANDSCAPE L09 — ADAS/AD software, simulation, HIL/SIL, validation",study-section,3,
+"LANDSCAPE L10 — Cockpit, HMI, connectivity, audio, maps",study-section,2,
+LANDSCAPE L11 — Engineering toolchain and ALM,study-section,6,
+"LANDSCAPE L12 — Standards bodies, foundations, open-source projects",study-section,2,
+"LANDSCAPE L13 — Services, engineering partners, analysts",study-section,3,
+"LANDSCAPE L14 — People, academia, research institutions",study-section,3,
+"LANDSCAPE L15 — E/E architecture, in-vehicle networking, harness, Tier-2/3",study-section,1,
+"LANDSCAPE L16 — Non-passenger SDV: trucks, off-highway, two-wheelers",study-section,4,
+"LANDSCAPE L17 — Monetisation, licensing and business models",study-section,1,
+"LANDSCAPE L18 — Japan, Korea and India SDV stacks",study-section,3,

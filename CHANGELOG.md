@@ -1,50 +1,89 @@
 # Changelog
 
-All notable changes to this register. The format is a record of what the data does, not of who
-approved it; reviewer identity belongs to the estate's controlled approval record.
+Notable changes to this register. The format records **what the data does**, not who approved it: this
+repository keeps no reviewer, approver or verdict log, because a register that could record its own
+approval would be worthless as evidence. Change history is Git history; this file is a readable index of
+it.
 
 ## 0.1.0 — initial register (unreleased)
 
-Status: **not released**. No tag, no signature and no acceptance run is claimed by this repository.
+Status: **not released**. No tag, no signature and no acceptance run is claimed by this repository. Every
+row is `Status = DRAFT`, `Evidence = NOT RUN`.
 
 ### Created
 
-- `registers/master.csv` — 789 requirements over 44 domains in 10 parts, with the identifier law
-  `ZRS-<DOM>-<nnn>` and permanent blocks `001-199` inherited / `200` reserved / `201-999` authored.
-- `registers/needs.csv` — 54 stakeholder needs (`ZRN-<nnn>`). The legacy register's `Parent` column
-  targets this register, so the demand spine is now explicit instead of implicit.
-- `registers/clauses.csv` — 46 legacy sub-clauses re-keyed onto master identifiers.
-- `registers/verification.csv` — one `V-<master-id>` record per requirement, `Evidence=NOT RUN`.
+- `registers/master.csv` — 1,183 requirements over 57 domains in 12 parts, under the identifier law
+  `ZRS-<DOM>-<nnn>` with permanent blocks (`001–199` carried in · `200` reserved and always empty ·
+  `201–999` authored).
+- `registers/allocations.csv` — the permanent identifier ledger (`ID,Key`, key = `<lane>#<Title>`) that
+  makes an identifier outlive its position, so adding or deleting a row never renumbers another row.
+- `registers/domains.csv` (57) and `registers/parts.csv` (12) — the model documented in
+  [`TAXONOMY.md`](TAXONOMY.md).
+- `registers/vocabulary.csv` — 234 controlled values across nine kinds: 11 owner roles, 11 gates,
+  7 scopes, 36 profiles plus 20 profile atoms, 13 verification methods, 4 claim scopes, 20 qualifiers,
+  112 activation conditions. `tools/check.js` loads them at run time, so a vocabulary and its validator
+  cannot drift apart.
+- `registers/needs.csv` (62 stakeholder needs) and `registers/needs-bindings.csv` (420 rows) — the demand
+  spine; every row names at least one need and every need is named by at least one row.
+- `registers/adopted.csv` — 382 rows carried in from the estate's controlled register, text preserved,
+  re-identified, with the prior identifier recorded in `annexes/lineage.csv`.
+- `registers/clauses.csv` — 46 sub-clauses, each resolving to a parent row that exists.
+- `registers/verification.csv` — one `V-<master-id>` record per requirement, 1,183 records, each with
+  `Evidence = NOT RUN`.
+- `registers/drafts/` — 20 authored lanes: eight measured against the estate (`A1`–`A8`) and twelve
+  derived from the ecosystem study (`S1`–`S12`), using the field contract in
+  [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - Derived tables: `coverage-matrix.csv`, `id-blocks.csv`, `needs-coverage.csv`, `defect-metrics.csv`,
-  six `tally-*.csv`, `annexes/domain-part-summary.csv`, `annexes/legacy-namespace-scatter.csv`.
-- `tools/csv.js` — RFC4180 reader/writer, LF-only, refuses CRLF and ragged rows.
-- `tools/crosswalk.js` — re-baselines the legacy register; fails closed unless the classification set
-  equals the legacy row set exactly.
-- `tools/build.js` — assembles the master register and every derived table; `--verify` is the drift gate.
-- `tools/check.js` — fail-closed validator; reads its allowed sets from the registers at run time,
-  resolves every cited path, and grades generated tables for vacuity and arithmetic agreement.
-- `tools/render.js` — generates `SRS.md`; no count in the document is hand-written.
-- `TAXONOMY.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `docs/briefs/`, `lanes/` (7 census files,
-  3,547 lines of measured evidence), `provenance/` (legacy registers unmodified + classification
-  lanes + blind control + adjudications + corrections).
+  nine `tally-*.csv`, and `annexes/domain-part-summary.csv`, `annexes/study-coverage.csv`,
+  `annexes/vocabulary-gaps.csv`.
+- `tools/csv.js` — RFC4180 reader and writer; LF-only; refuses CRLF and ragged rows.
+- `tools/build.js` — assembles the master register, the identifier ledger and every derived table;
+  `--verify` exits 3 when a committed artifact is not the byte output of its inputs.
+- `tools/check.js` — fail-closed validator. Text bands, vocabulary legality, identifier law, citation
+  resolution against the estate repositories, actor and completed-act refusal, and a vacuity plus
+  arithmetic grade on every generated table. An estate repository that is not checked out beside this one
+  is reported as `citations unmeasured here` rather than scored either way; `--strict-estate` promotes that
+  gap to an error for environments expected to hold every checkout, and the four citation defects that
+  depend on the shape of a path rather than on the machine stay errors everywhere. Exits 0 clean, 1 on a
+  violation, 2 when it could not measure.
+- `tools/render.js` — generates `SRS.md` and the coverage annexes; no count in that document is
+  hand-written.
+- `tests/` — the register contract (`registers.test.js`), the generated-surface drift gate, and
+  `gates.test.js`, which mutates a defective input against each validator and requires the refusal. The
+  citation-form gates build a synthetic estate rather than reading whatever checkouts sit beside this one,
+  so the suite has the same result count on a machine that holds the estate and a machine that holds none —
+  which is what makes a runner's green leg mean something.
+- Documentation: [`README.md`](README.md), [`TAXONOMY.md`](TAXONOMY.md), [`GOVERNANCE.md`](GOVERNANCE.md),
+  [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`census/README.md`](census/README.md)
+  for the evidence corpus, `.editorconfig`, and under `.github/`: the verification workflow, a pull-request
+  checklist, and two issue forms with their configuration.
+- Evidence corpus: `census/` — seven files, 3,547 lines measuring the estate's own repositories — and
+  `studies/sdv/` — `LANDSCAPE.md` with eighteen survey layers plus sixty supplier dossiers. Anchors in
+  the register point into these files, so they are committed with it.
 
-### Inherited
+### Recorded as measured gaps, not corrected
 
-- 382 controlled rows from `zarc-requirements@4499ea7f`, text preserved verbatim, re-identified.
-- All controlled vocabularies: 11 owners, 11 gates, 7 scopes, 36 profiles, 13 verification methods,
-  132 applicability conditions.
+These are counts of what the register does not yet settle. Each is machine-derived
+(`registers/defect-metrics.csv`) and each is an owner input listed in `SRS.md`:
 
-### Recorded as measured defects, not corrected
+- 35 rows state `Applicability` outside the `<activation> / <qualifier>` grammar.
+- 45 rows carry more than one obligation; 24 of those are declared split candidates.
+- 801 authored rows state no `Claim_scope`.
+- 382 carried-in rows state no rationale; they are carried verbatim rather than back-filled with a
+  sentence the estate register does not hold.
+- 194 rows name an owner role other than their domain's owning role (deliberate cross-role assignment;
+  it is counted, not gated).
+- The estate's profile catalogue diverges: 70 profile tokens appear on rows against 56 declared.
+- One section of `LANDSCAPE.md` is cited by no row; all 60 dossiers and all 18 survey layers are cited.
+- `vocabulary-gaps.csv` declares the tokens authors refused to invent.
+- Private vulnerability reporting is measured `false` for this repository; see [`SECURITY.md`](SECURITY.md).
 
-- 35 inherited rows state `Applicability` outside the `<activation> / <qualifier>` grammar.
-- 46 rows (inherited and authored) carry more than one modal verb; 56 are declared split candidates.
-- 185 inherited rows carry a non-high domain confidence.
-- Three domains (`CLI`, `BND`, `STU`) have no inherited row; their coverage is entirely authored.
-- The estate's profile catalogue diverges: 26 validator codes against 21 published.
+## Adding an entry
 
-### Corrections after verification
-
-- Two authored citations carried a wrong directory prefix; both corrected against
-  `git ls-files` and logged with their basis in `provenance/lane-corrections.md`.
-- Two invented values were removed from the orchestrator's own control classification before any
-  tool consumed it (a nonexistent legacy ID and a domain code outside the catalog).
+One release per section, newest first, with the measured counts stated as counts and the command that
+re-derives them nearby. The counts in this file are not taken on trust: `tools/check.js` re-reads the
+Created list and the measured-gaps section against `registers/master.csv`, `registers/vocabulary.csv` and
+`registers/defect-metrics.csv` on every run and refuses a figure the register no longer holds, so a bullet
+that goes stale fails the same check as a row that goes wrong. What no gate can protect is a number that
+appears in no register — write those with the command that derives them, and drop the sentence rather than
+softening it when the measurement changes.

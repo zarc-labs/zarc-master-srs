@@ -43,3 +43,16 @@ PRF,9,Profiles performance and conformance,Platform Owner,Profile catalog resour
 ORG,9,Organisation ownership and licensing,Program Owner,Governance bodies contribution licensing and support policy
 ADO,9,Adoption suppliers pilots and value,Program Owner,Pilots competitor comparison cost evidence and exit paths
 EVI,10,Evidence assurance and publication,Quality Owner,What is claimed as proven and how the claim is packaged
+VOS,11,Vehicle operating system platform,Platform Owner,Selection boundaries and support obligations for the general-purpose OS that hosts non-safety vehicle applications
+VTZ,11,Virtualization and partitioning,Platform Owner,"Hypervisor admission, guest isolation, resource partition and timing preservation across consolidated compute"
+SOS,11,Safety operating system admission,Safety Owner,"Qualification and dependence obligations for certified kernels, safety RTOS and their tool-qualification evidence"
+MID,11,Middleware and transport conformance,Platform Owner,Conformance and substitution obligations across the middleware and transport families a vehicle stack can choose
+VAP,11,Vehicle application framework and lifecycle,Product Owner,"Install, permission, update and retirement contract for applications running on the vehicle"
+DAT,11,Vehicle data platform and digital twin,Platform Owner,"Vehicle-to-backend data products, twin fidelity, retention and data-rights obligations"
+HMI,11,Cockpit and interaction surfaces,Product Owner,"Display, cluster, audio, voice, map and assistive interaction obligations including driver-distraction limits"
+ADP,11,ADAS and AD ecosystem alignment,Safety Owner,"Dependence obligations on external autonomy stacks, sensor datasets, scenario libraries and validation services"
+RLG,12,Regional type approval and regulatory conformance,Program Owner,"Market-specific legal software boundary, management-system evidence and homologation obligations per region"
+SCP,12,Supplier qualification and continuity,Program Owner,"Qualification, delivery, escrow, end-of-life and substitution duties owed by and to external suppliers"
+OSL,12,Open-source and third-party licence obligations,Program Owner,"Copyright, contribution, copyleft, notice and derived-code duties for third-party material and upstream contributions"
+COM,12,Commercial model and entitlement surfaces,Product Owner,"Entitlement, pricing, subscription and after-market access obligations arising from how the product is sold"
+ECW,12,Ecosystem surveillance and study control,Quality Owner,"Currency, sourcing, confidence and non-claim rules governing external ecosystem information this register relies on"

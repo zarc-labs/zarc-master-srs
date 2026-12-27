@@ -1,0 +1,136 @@
+name: Consolidated verification
+
+# One workflow, one required context. The register is text and the toolchain is Node's standard library,
+# so verification needs no network and no dependency install: it regenerates every committed artifact from
+# its inputs, validates, and runs the fail-closed gate suite. Three legs across two operating systems and
+# two Node majors, because a generated artifact whose bytes depended on the host would otherwise pass here
+# and disagree on the next machine.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Generate, validate, test (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: "20"
+          - os: ubuntu-latest
+            node: "22"
+          - os: windows-latest
+            node: "22"
+    steps:
+      - name: Check out this commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      # The absence of an install step is a claim about this repository, so it is asserted rather than
+      # assumed: a dependency added without this workflow learning to install it would make a green run
+      # mean "the runner happened to have it", which is not a verification.
+      - name: Confirm the toolchain has no dependencies
+        shell: bash
+        run: |
+          node -e '
+          const fs = require("fs");
+          const p = require("./package.json");
+          const n = Object.keys(p.dependencies || {}).length + Object.keys(p.devDependencies || {}).length;
+          if (n) { console.error(n + " declared dependencies, but this workflow installs none"); process.exit(1); }
+          if (fs.existsSync("package-lock.json")) { console.error("a lockfile exists but nothing installs it"); process.exit(1); }
+          console.log("zero dependencies, no lockfile: the toolchain is Node standard library only");
+          '
+
+      - name: Regenerate every artifact from its inputs
+        shell: bash
+        run: npm run build && npm run render
+
+      - name: Validate the register
+        shell: bash
+        run: npm run check
+
+      - name: Drift gates
+        shell: bash
+        run: node tools/build.js --verify && node tools/render.js --verify
+
+      - name: Gate suite
+        shell: bash
+        run: npm test
+
+      # The regeneration above ran against the checked-out tree, so a clean working tree afterwards is the
+      # statement that the committed artifacts are the byte output of the committed inputs. A hand-edit of
+      # a generated file, or a data change shipped without its regeneration, surfaces here.
+      - name: Committed artifacts match their inputs
+        shell: bash
+        run: |
+          dirty=$(git status --porcelain)
+          if [ -n "$dirty" ]; then
+            printf '%s\n' "$dirty"
+            echo "::error::the checked-in artifacts are not the byte output of their inputs; run npm run build && npm run render and commit the result"
+            exit 1
+          fi
+          echo "clean: generated artifacts in this change match their inputs"
+
+      # A green run here is not a citation verdict for the estate. Those repositories are not checked out
+      # beside this one on a runner, so their anchors are counted as unmeasured rather than as resolved; the
+      # count is published into the run summary so the result cannot be over-read.
+      - name: Record what this leg could not measure
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## What this leg verified"
+            echo ""
+            echo "- $(node --version) on ${{ matrix.os }}"
+            echo "- build, render, check, both --verify drift gates, the gate suite, and a clean tree after regeneration"
+            echo ""
+            echo "## Estate citations"
+            echo ""
+            echo '```'
+            node tools/check.js --master 2>&1 | grep -E '^(estate:|measured:|check )' || echo "the checker printed no estate line"
+            echo '```'
+            echo ""
+            echo "An \`absent:\` list means those repositories were not available to resolve against, not that"
+            echo "the paths they name are wrong. \`--strict-estate\` turns that gap into an error; it is not used"
+            echo "here because a runner has no estate checkout to measure."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Derived, not independent: this job adds no measurement of its own. It exists so the repository can
+  # require one context rather than several, and it fails closed on any leg that is not "success" — including
+  # skipped, cancelled or timed out, which a bare needs: chain would leave looking green.
+  verdict:
+    name: Required consolidated verification verdict
+    needs: [verify]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RESULT: ${{ needs.verify.result }}
+    steps:
+      - name: Aggregate the legs
+        shell: bash
+        run: |
+          echo "verify legs: ${RESULT:-no result}"
+          if [ "${RESULT:-}" != "success" ]; then
+            echo "::error::consolidated verification did not succeed on every leg (got: ${RESULT:-no result})"
+            exit 1
+          fi
+          echo "every leg succeeded"

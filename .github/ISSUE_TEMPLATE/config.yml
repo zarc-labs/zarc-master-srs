@@ -1,0 +1,13 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/zarc-labs/zarc-master-srs/security
+    about: >-
+      A defect that exposes a person, a credential, or content that must not be public goes to the private
+      report channel, not to an issue. This repository has no private-vulnerability-reporting setting
+      enabled, which is measured and recorded in SECURITY.md.
+  - name: Baseline, signature or acceptance questions
+    url: https://github.com/zarc-labs/zarc-master-srs/blob/main/GOVERNANCE.md
+    about: >-
+      Those states belong to the estate's owner and are deliberately untouched here. GOVERNANCE.md §2
+      records which states are held where.
