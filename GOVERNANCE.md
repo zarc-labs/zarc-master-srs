@@ -160,6 +160,12 @@ node tools/build.js --verify && node tools/render.js --verify
 npm test
 ```
 
+`npm test` is `node tools/test.js`, not a bare `node --test tests/`: a directory argument is scanned for test
+files by the newest Node and resolved as a *module path* by Node 20 and Node 22, so the shorter form fails the
+suite open on the pinned majors while passing on the machine that wrote it. The launcher names each file,
+treats an empty discovery as a failure rather than a pass, and is the same command the workflow runs, so the
+author and the runner cannot execute different suites.
+
 `SRS.md`, `registers/master.csv` and the annexes are generated; editing them by hand is a defect. The
 drift gate catches it: `build --verify` and `render --verify` exit `3` when a committed artifact is not
 the byte output of its inputs. `check.js` exits `0` clean, `1` on a rule violation, and `2` when it
@@ -182,11 +188,11 @@ that is meant to hold every checkout should run it; `npm run verify` is the shor
 above without the estate switch.
 
 These documents are checked as data, not exempted as prose, because a governance record that drifts from the
-register it describes is worse than no record: `check.js` re-reads the honesty-marker census in §1, the
-vocabulary table in §3, the anchor grades in §5, the error bar in §8 and the line-coupling figures in §10 and
-in [`census/README.md`](census/README.md), and compares `TAXONOMY.md`'s per-part counts against the register.
-Every figure named there is recomputed, not remembered, so a number that goes stale fails the same run as a
-row that goes wrong.
+register it describes is worse than no record: `check.js` re-reads the row count in §1, the honesty-marker
+census in §1, the vocabulary table in §3, the anchor grades in §5, the error bar in §8, the line-coupling
+figures in §10 and in [`census/README.md`](census/README.md), and the script-file licence claim in §11, and
+compares `TAXONOMY.md`'s per-part counts against the register. Every figure named there is recomputed, not
+remembered, so a number that goes stale fails the same run as a row that goes wrong.
 
 Lane files are one JSON object per line using exactly the authoring field set (`Domain, Title,
 Requirement, Rationale, Acceptance, Verification_Method, Gate, Profile, Owner, Scope, Applicability,
@@ -249,7 +255,7 @@ enumerated with their measured counts at the end of `SRS.md`:
 | Multi-obligation splits | 45 rows, 24 flagged |
 | Baseline signature and acceptance run | NOT RECORDED / NOT RUN (§2) |
 | Private vulnerability reporting for this repository | measured `false`; see [`SECURITY.md`](SECURITY.md) |
-| SPDX coverage across the estate | measured 2026-12-27: 0 of 168 tracked `*.py` files in `OAIF` carry an SPDX header (`git -C OAIF grep -l SPDX-License-Identifier -- '*.py' \| wc -l`); this repository's 7 script files do |
+| SPDX coverage across the estate | measured 2026-12-27: 0 of 168 tracked `*.py` files in `OAIF` carry an SPDX header (`git -C OAIF grep -l SPDX-License-Identifier -- '*.py' \| wc -l`); this repository's 8 script files do (`ls tools/*.js tests/*.js \| wc -l`, and `tools/check.js` refuses the sentence if either half stops being true) |
 
 ## 12. Licensing
 

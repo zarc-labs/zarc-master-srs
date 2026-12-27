@@ -537,3 +537,55 @@ function CSVLINE(line, hdr) {
   if (v.length !== hdr.length) return null;
   return Object.fromEntries(hdr.map((h, i) => [h, v[i]]));
 }
+
+// ---------------------------------------------------------------- the runner contract
+// The first red on the published repository was not a register defect: `node --test tests/` is accepted by
+// Node 24 and resolved as a module path by Node 20 and Node 22, so every pinned leg died with
+// MODULE_NOT_FOUND before a single gate ran while the author's machine reported 44 passing tests. A suite
+// whose invocation is only correct on one Node major is a suite that is not running. These gates hold the
+// launcher and the workflow to the same entry point the author uses.
+
+test("the suite is run through a launcher that sees every test file, on the same command CI uses", () => {
+  const pkg = JSON.parse(fs.readFileSync(rel("package.json"), "utf8"));
+  assert.equal(pkg.scripts.test, "node tools/test.js",
+    `package.json runs the suite as "${pkg.scripts.test}"; a bare directory argument is resolved as a module path on Node 20 and 22`);
+  assert.ok(pkg.scripts.verify.includes("node tools/test.js"),
+    `package.json verify must run the same launcher, got "${pkg.scripts.verify}"`);
+
+  const listed = run(["tools/test.js", "--list"]);
+  assert.equal(listed.status, 0, `the launcher could not list its own suite:\n${both(listed)}`);
+  const found = listed.stdout.trim().split("\n").filter(Boolean);
+  const onDisk = fs.readdirSync(rel("tests")).filter((f) => f.endsWith(".test.js")).sort();
+  assert.deepEqual(found, onDisk, "the launcher and the tests directory disagree about which files are the suite");
+  assert.ok(found.length >= 3, `the launcher discovered ${found.length} test files; an empty or partial suite is not a pass`);
+
+  // CI must run the command above rather than its own copy of it, or the two can drift exactly as they did
+  // when the workflow and the author's shell each spelled `node --test` by hand.
+  const wf = fs.readFileSync(path.join(ROOT, ".github", "workflows", "verify.yml"), "utf8");
+  assert.match(wf, /run: npm test/, "verify.yml does not run npm test, so CI and the author execute different suites");
+  assert.doesNotMatch(wf, /node --test/, "verify.yml spells the test runner itself instead of going through the launcher");
+});
+
+test("a script that loses its SPDX header fails the licence claim in GOVERNANCE §11", () => {
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `the committed licence claim does not pass its own gate:\n${both(clean)}`);
+
+  const r = withMutation("tools/csv.js", (t) => t.replace("// SPDX-License-Identifier: Apache-2.0\n", ""),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(r.status, 1, `a script without an SPDX header passed the licence gate:\n${both(r)}`);
+  assert.match(both(r), /claims every script carries an SPDX header, these do not: tools/);
+  assert.match(both(r), /csv\.js/);
+});
+
+test("a script count in GOVERNANCE §11 that stops matching the tree fails the gate", () => {
+  // +1 on the published figure: the sentence must still be true of the repository it describes.
+  const r = withMutation("GOVERNANCE.md", (t) => t.replace(/this repository's (\d+) script files do/, (m, n) => `this repository's ${Number(n) + 1} script files do`),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(r.status, 1, `a stale script count in GOVERNANCE §11 passed the licence gate:\n${both(r)}`);
+  assert.match(both(r), /GOVERNANCE\.md §11: states (\d+) script files, tools\/ and tests\/ hold (\d+)/);
+  const nums = /GOVERNANCE\.md §11: states (\d+) script files, tools\/ and tests\/ hold (\d+)/.exec(both(r));
+  assert.notEqual(nums[1], nums[2], `the gate reported the perturbed figure as agreeing with the tree: ${nums[0]}`);
+  const truth = fs.readdirSync(rel("tools")).filter((f) => f.endsWith(".js")).length +
+    fs.readdirSync(rel("tests")).filter((f) => f.endsWith(".js")).length;
+  assert.equal(Number(nums[2]), truth, `the gate's own script count disagrees with the tree: said ${nums[2]}, tree holds ${truth}`);
+});

@@ -108,6 +108,12 @@ npm run verify         # build --verify, render --verify, check, and the test su
 `verify` exits `3` when a committed artifact is not the byte output of its inputs. Regenerate as the
 **last** commit of a change so no one ever sees data and artifact disagreeing.
 
+`npm test` runs `node tools/test.js`, which names every `tests/*.test.js` file instead of handing the
+directory to `node --test`. That is not decoration: the workflow pins Node 20 and Node 22, where a directory
+argument is resolved as a module path and the suite dies before its first gate, while a newer Node scans the
+directory and reports everything passing. If you add a test file, the launcher finds it; if the launcher
+would find none, it exits `2` rather than reporting a green run over an empty suite.
+
 The same chain is what [`.github/workflows/verify.yml`](.github/workflows/verify.yml) runs on every push to
 `main` and every pull request — three legs over two operating systems and two Node majors, then a derived
 verdict job — with one step added at the end: the tree must be clean after regeneration, which is the
@@ -122,9 +128,9 @@ ZARC_WORKSPACE=/tmp/nothing-here npm test    # must be the same pass count as np
 
 The documents are checked as data, not exempted as prose: `check.js` re-verifies the row totals, the
 per-part table in `TAXONOMY.md`, the vocabulary and anchor-grade tables in this file and in
-[GOVERNANCE.md](GOVERNANCE.md), the corpus figures in [census/README.md](census/README.md), and every
-relative link — resolved from the document that carries it, and case-compared against the directory
-listing so a link cannot work on one operating system and fail on another.
+[GOVERNANCE.md](GOVERNANCE.md), the corpus figures in [census/README.md](census/README.md), the script-file
+licence claim in GOVERNANCE.md §11, and every relative link — resolved from the document that carries it, and
+case-compared against the directory listing so a link cannot work on one operating system and fail on another.
 
 ## Reviews
 

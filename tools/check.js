@@ -1007,6 +1007,39 @@ function checkGapTallies() {
   note("changelog-figures", figures);
 }
 
+// GOVERNANCE.md §11 makes two claims about this repository's own files: that every script carries an SPDX
+// header, and how many scripts there are. The estate half of that row is a measurement against another
+// repository and is handed back to its owner; this half is checkable here, and a licence claim that quietly
+// stops being true is the kind of figure a reader repeats into a compliance document. The count is derived
+// from the directories a contribution can add a script to, not from a number written in this file.
+function checkLicenceClaims() {
+  const f = R("GOVERNANCE.md");
+  if (!fs.existsSync(f)) return;
+  let figures = 0;
+  const agree = (ok, msg) => { if (ok) figures++; else err(msg); };
+  const scripts = [];
+  for (const d of ["tools", "tests"]) {
+    const abs = R(d);
+    if (!fs.existsSync(abs)) { err(`GOVERNANCE.md §11: cannot measure licence coverage, ${d}/ is absent`); continue; }
+    for (const n of fs.readdirSync(abs).sort()) if (n.endsWith(".js")) scripts.push(path.join(d, n));
+  }
+  if (!scripts.length) { err("GOVERNANCE.md §11: no script files found under tools/ or tests/ — the licence claim cannot be measured"); return; }
+  const missing = [];
+  for (const s of scripts) {
+    const head = fs.readFileSync(R(...s.split(path.sep)), "utf8").split("\n").slice(0, 14).join("\n");
+    if (!/SPDX-License-Identifier:/.test(head)) missing.push(s);
+  }
+  agree(missing.length === 0, `GOVERNANCE.md §11: claims every script carries an SPDX header, these do not: ${missing.join(", ")}`);
+  const m = /this repository's ([\d,]+) script files do/.exec(fs.readFileSync(f, "utf8"));
+  if (!m) {
+    err("GOVERNANCE.md §11: states no script-file licence count, so the coverage claim above is unpublished");
+  } else {
+    const stated = Number(m[1].replace(/,/g, ""));
+    agree(stated === scripts.length, `GOVERNANCE.md §11: states ${stated} script files, tools/ and tests/ hold ${scripts.length}`);
+  }
+  note("licence-claims", figures);
+}
+
 // TAXONOMY.md §2 carries a hand-written row count per part. Everything else about the parts is generated
 // (`registers/parts.csv`, `annexes/domain-part-summary.csv`), so this table is the one place where the prose
 // can disagree with the register without the drift gate noticing. It is compared, part by part.
@@ -1036,7 +1069,7 @@ else if (ONLY === "--master") checkMaster();
 else if (ONLY === "--docs") checkDocs();
 else if (ONLY === "--inputs") { /* vocabulary self-checks above */ }
 else { checkDrafts(); checkMaster(); checkGenerated(); checkDocs(); }
-if (ONLY === "--docs" || !ONLY) { checkPartTable(); checkCensusDoc(); checkStudyCoupling(); checkGapTallies(); }
+if (ONLY === "--docs" || !ONLY) { checkPartTable(); checkCensusDoc(); checkStudyCoupling(); checkGapTallies(); checkLicenceClaims(); }
 
 const byClass = {};
 for (const w of warns) { const k = w.split(":")[0]; byClass[k] = (byClass[k] || 0) + 1; }
@@ -1061,6 +1094,6 @@ console.log(`estate: ${ESTATE_REPOS.length ? ESTATE_REPOS.join(", ") : "none"} r
 // The comment above the sample is a promise: a tally no one can act on is how an honest residue turns
 // into an unfindable one. Print the examples, not just the counts.
 for (const k of Object.keys(warnSample).sort()) for (const w of warnSample[k]) console.log("  ~ " + w);
-console.log(`measured: ${JSON.stringify({ mode: ONLY || "all", rows: stats.rows || 0, errors: errors.length, docs: stats.docs || 0, "census-figures": stats["census-figures"] || 0, "governance-figures": stats["governance-figures"] || 0, "changelog-figures": stats["changelog-figures"] || 0, "dossiers-cited": stats["dossiers-cited"] || 0, "layers-cited": stats["layers-cited"] || 0 })}`);
+console.log(`measured: ${JSON.stringify({ mode: ONLY || "all", rows: stats.rows || 0, errors: errors.length, docs: stats.docs || 0, "census-figures": stats["census-figures"] || 0, "governance-figures": stats["governance-figures"] || 0, "changelog-figures": stats["changelog-figures"] || 0, "licence-claims": stats["licence-claims"] || 0, "dossiers-cited": stats["dossiers-cited"] || 0, "layers-cited": stats["layers-cited"] || 0 })}`);
 if (errors.length) process.exit(1);
 console.log(ONLY === "--inputs" ? "inputs consistent" : "check clean");

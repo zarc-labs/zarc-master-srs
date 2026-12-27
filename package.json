@@ -9,7 +9,7 @@
     "build": "node tools/build.js",
     "check": "node tools/check.js",
     "render": "node tools/render.js",
-    "test": "node --test --test-concurrency=1 tests/",
-    "verify": "node tools/build.js --verify && node tools/render.js --verify && node tools/check.js && node --test --test-concurrency=1 tests/"
+    "test": "node tools/test.js",
+    "verify": "node tools/build.js --verify && node tools/render.js --verify && node tools/check.js && node tools/test.js"
   }
 }

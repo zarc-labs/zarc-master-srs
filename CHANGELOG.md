@@ -48,11 +48,18 @@ row is `Status = DRAFT`, `Evidence = NOT RUN`.
   violation, 2 when it could not measure.
 - `tools/render.js` — generates `SRS.md` and the coverage annexes; no count in that document is
   hand-written.
+- `tools/test.js` — runs the gate suite by naming each `tests/*.test.js` file. The shorter
+  `node --test tests/` is scanned as a directory by one Node major and resolved as a module path by the two
+  the workflow pins, so a directory argument can report a passing suite on the author's machine and no suite
+  at all on a runner. An empty discovery exits `2` rather than `0`, `--list` prints what was found, and
+  `npm test` is the same command CI runs.
 - `tests/` — the register contract (`registers.test.js`), the generated-surface drift gate, and
   `gates.test.js`, which mutates a defective input against each validator and requires the refusal. The
   citation-form gates build a synthetic estate rather than reading whatever checkouts sit beside this one,
   so the suite has the same result count on a machine that holds the estate and a machine that holds none —
-  which is what makes a runner's green leg mean something.
+  which is what makes a runner's green leg mean something. The suite also holds its own harness to account:
+  the launcher must discover every test file on disk, the workflow must invoke `npm test` rather than its own
+  copy of the runner, and the licence claim in `GOVERNANCE.md` §11 must still be true of the tree.
 - Documentation: [`README.md`](README.md), [`TAXONOMY.md`](TAXONOMY.md), [`GOVERNANCE.md`](GOVERNANCE.md),
   [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`census/README.md`](census/README.md)
   for the evidence corpus, `.editorconfig`, and under `.github/`: the verification workflow, a pull-request
