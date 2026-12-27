@@ -523,11 +523,22 @@ test("a document's relative links resolve from that document, and a dead one is 
   assert.match(both(dead), /census\/README\.md: link target does not exist: zz-not-a-census-file\.md/);
 
   // The case probe is the one that only bites on a case-insensitive filesystem, which is where the author's
-  // own machine is most likely to accept a link the Linux legs would then refuse.
+  // own machine is most likely to accept a link the Linux legs would then refuse. It is asserted with the
+  // same message on both: a gate that reports "does not exist" on Linux and "wrong case" on Windows would
+  // send a reader to the wrong file, and an assertion that accepts only the Windows wording is what made
+  // this suite red on the ubuntu legs while green everywhere else.
   const cased = withMutation("README.md", (t) => t.replace("[`SRS.md`](SRS.md)", "[`SRS.md`](srs.md)"),
     () => run(["tools/check.js", "--docs"]));
   assert.equal(cased.status, 1, `a link whose case does not match the file on disk passed the docs gate:\n${both(cased)}`);
   assert.match(both(cased), /README\.md: link case does not match the file on disk: srs\.md \(the file is SRS\.md\)/);
+  assert.doesNotMatch(both(cased), /README\.md: link target does not exist: srs\.md/,
+    "a case error was reported as a missing file, which is the Linux-only reading this gate exists to avoid");
+
+  // A miscased intermediate directory is the second shape, and the one a per-segment walk is needed for.
+  const nested = withMutation("README.md", (t) => t.replace("[`CONTRIBUTING.md`](CONTRIBUTING.md)", "[`annexes`](Annexes/lineage.csv)"),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(nested.status, 1, `a link through a miscased directory passed the docs gate:\n${both(nested)}`);
+  assert.match(both(nested), /README\.md: link case does not match the file on disk: Annexes\/lineage\.csv \(the file is annexes\)/);
 });
 
 

@@ -761,13 +761,24 @@ function checkDocs() {
     const paths = [...text.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)].map((m) => m[1]).filter((u) => !/^https?:|^mailto:/.test(u));
     for (const p of new Set(paths)) {
       const target = path.resolve(dir, p);
-      if (!fs.existsSync(target)) { err(`${rel}: link target does not exist: ${p}`); continue; }
-      // A wrongly-cased name resolves on Windows and not on Linux, so the last segment is compared against
-      // the directory listing rather than trusting existence. A link that only works on one operating
-      // system is a defect in the document, not in the reader's machine.
-      const last = p.split("/").filter(Boolean).pop();
-      const real = fs.readdirSync(path.dirname(target)).find((n) => n.toLowerCase() === last.toLowerCase());
-      if (real !== undefined && real !== last) err(`${rel}: link case does not match the file on disk: ${p} (the file is ${real})`);
+      // A wrongly-cased segment resolves on Windows and not on Linux, so the case is compared against the
+      // directory listing rather than trusting existence. Reported as its own defect on both filesystems:
+      // on Linux a case error otherwise surfaces as "does not exist", which is true but sends the author to
+      // the wrong file, and a link that works on one operating system and fails on the other is a defect in
+      // the document, not in the reader's machine.
+      const segs = p.split("/").filter(Boolean);
+      let cur = dir;
+      let bad = null;
+      for (let i = 0; i < segs.length; i++) {
+        let listing = [];
+        try { listing = fs.readdirSync(cur); } catch { break; }
+        const real = listing.find((n) => n.toLowerCase() === segs[i].toLowerCase());
+        if (real === undefined) break;
+        if (real !== segs[i]) { bad = real; break; }
+        cur = path.join(cur, real);
+      }
+      if (bad) err(`${rel}: link case does not match the file on disk: ${p} (the file is ${bad})`);
+      else if (!fs.existsSync(target)) err(`${rel}: link target does not exist: ${p}`);
     }
     note("docs");
   }
