@@ -41,8 +41,9 @@ fail-closed pipeline refuses a document that disagrees with its data.
 | Rows anchored to a file with a line reference | 741 |
 | Identifiers issued in the authored block (ledger lines) | 801 |
 
-Every figure above is reproducible: `npm run build` prints the same numbers, and
-`node tools/check.js` fails the run if a generated table stops agreeing with them.
+Every figure above is reproducible: `npm run build` prints the same numbers from the registers, and
+`node tools/check.js` compares this table itself against them — a figure here that the register no longer
+supports fails the run, the same way a defective row does.
 
 ## Reproducing it
 

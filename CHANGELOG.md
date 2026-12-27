@@ -53,6 +53,12 @@ row is `Status = DRAFT`, `Evidence = NOT RUN`.
   the workflow pins, so a directory argument can report a passing suite on the author's machine and no suite
   at all on a runner. An empty discovery exits `2` rather than `0`, `--list` prints what was found, and
   `npm test` is the same command CI runs.
+- Documentation is validated as data: `check.js` recomputes the scale table in `README.md`, the figures in
+  this file and in [`GOVERNANCE.md`](GOVERNANCE.md) §1, §3, §5, §8, §10 and §11, and the corpus figures in
+  [`census/README.md`](census/README.md) from the registers, and refuses a number the register no longer
+  holds. Relative links resolve from the document that carries them and are compared segment by segment
+  against the directory listing, so a miscased path is reported as a case error on a case-sensitive
+  filesystem too rather than as a missing file.
 - `tests/` — the register contract (`registers.test.js`), the generated-surface drift gate, and
   `gates.test.js`, which mutates a defective input against each validator and requires the refusal. The
   citation-form gates build a synthetic estate rather than reading whatever checkouts sit beside this one,

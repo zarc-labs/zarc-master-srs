@@ -188,11 +188,8 @@ that is meant to hold every checkout should run it; `npm run verify` is the shor
 above without the estate switch.
 
 These documents are checked as data, not exempted as prose, because a governance record that drifts from the
-register it describes is worse than no record: `check.js` re-reads the row count in §1, the honesty-marker
-census in §1, the vocabulary table in §3, the anchor grades in §5, the error bar in §8, the line-coupling
-figures in §10 and in [`census/README.md`](census/README.md), and the script-file licence claim in §11, and
-compares `TAXONOMY.md`'s per-part counts against the register. Every figure named there is recomputed, not
-remembered, so a number that goes stale fails the same run as a row that goes wrong.
+register it describes is worse than no record: `check.js` re-reads the scale table in `README.md`, the row
+count in §1, the honesty-marker census in §1, the vocabulary table in §3, the anchor grades in §5, the error bar in §8, the line-coupling figures in §10 and in [`census/README.md`](census/README.md), and the script-file licence claim in §11, and compares `TAXONOMY.md`'s per-part counts against the register. Every figure named there is recomputed, not remembered, so a number that goes stale fails the same run as a row that goes wrong.
 
 Lane files are one JSON object per line using exactly the authoring field set (`Domain, Title,
 Requirement, Rationale, Acceptance, Verification_Method, Gate, Profile, Owner, Scope, Applicability,

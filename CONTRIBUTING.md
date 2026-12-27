@@ -126,11 +126,12 @@ it by running the suite against an empty workspace:
 ZARC_WORKSPACE=/tmp/nothing-here npm test    # must be the same pass count as npm test
 ```
 
-The documents are checked as data, not exempted as prose: `check.js` re-verifies the row totals, the
-per-part table in `TAXONOMY.md`, the vocabulary and anchor-grade tables in this file and in
-[GOVERNANCE.md](GOVERNANCE.md), the corpus figures in [census/README.md](census/README.md), the script-file
-licence claim in GOVERNANCE.md §11, and every relative link — resolved from the document that carries it, and
-case-compared against the directory listing so a link cannot work on one operating system and fail on another.
+The documents are checked as data, not exempted as prose: `check.js` re-verifies the scale table in
+[README.md](README.md), the row totals, the per-part table in `TAXONOMY.md`, the vocabulary and anchor-grade
+tables in this file and in [GOVERNANCE.md](GOVERNANCE.md), the corpus figures in
+[census/README.md](census/README.md), the script-file licence claim in GOVERNANCE.md §11, and every relative
+link — resolved from the document that carries it, and case-compared segment by segment against the directory
+listing so a miscased path is named as a case error on Linux as well as on Windows.
 
 ## Reviews
 

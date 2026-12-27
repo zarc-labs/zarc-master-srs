@@ -1073,6 +1073,82 @@ function checkPartTable() {
   }
 }
 
+// README.md is the first page a stranger reads and its "Scale of the register" table is typed by hand.
+// No other part of this repository is allowed to publish a figure no gate recomputes, so this one is
+// measured too. Rows are looked up by their label rather than by position: a renamed or deleted label is
+// an error, because a gate that silently stops matching is indistinguishable from a gate that passed.
+function checkReadmeScale() {
+  const f = R("README.md");
+  const master = readCsv("registers/master.csv");
+  if (!fs.existsSync(f) || !master || !master.length) return;
+  const text = fs.readFileSync(f, "utf8");
+  let figures = 0;
+  const agree = (ok, msg) => { if (ok) figures++; else err(msg); };
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const cell = (label) => {
+    const m = text.match(new RegExp(`^\\| ${esc(label)} \\| ([^|]*)\\|$`, "m"));
+    if (!m) { err(`README.md: the scale table no longer states "${label}", so its figure cannot be checked`); return null; }
+    return m[1];
+  };
+  const nums = (s) => (s === null ? [] : (s.match(/\d[\d,]*/g) || []).map((x) => Number(x.replace(/,/g, ""))));
+  // Each entry is [label, [measured values in the order the sentence states them]].
+  const csv = (p) => readCsv(p) || [];
+  const needsRef = new Set();
+  for (const r of master) {
+    for (const t of String(r.Needs || "").split(/[;, ]+/)) if (/^ZRN-\d+$/.test(t)) needsRef.add(t);
+  }
+  for (const row of csv("registers/needs-bindings.csv")) {
+    for (const v of Object.values(row)) if (/^ZRN-\d+$/.test(String(v))) needsRef.add(String(v));
+  }
+  const dossierDir = R("studies", "sdv", "dossiers");
+  const anchors = master.map((r) => String(r.Source_Anchor || ""));
+  let dossiers = 0;
+  if (fs.existsSync(dossierDir)) {
+    dossiers = fs.readdirSync(dossierDir).filter((x) => /^D\d+.*\.md$/.test(x) && anchors.some((a) => a.includes(`dossiers/${x.replace(/\.md$/, "")}`))).length;
+  } else err("README.md: cannot measure dossier coverage, studies/sdv/dossiers is absent");
+  let layers = 0;
+  const ls = R("studies", "sdv", "LANDSCAPE.md");
+  if (fs.existsSync(ls)) {
+    const lines = fs.readFileSync(ls, "utf8").split("\n");
+    const heads = [];
+    lines.forEach((l, i) => { const m = /^#{2,3} (L\d\d)\b/.exec(l); if (m) heads.push({ code: m[1], start: i + 1 }); });
+    heads.forEach((L, i) => {
+      L.end = i + 1 < heads.length ? heads[i + 1].start - 1 : lines.length;
+      if (anchors.some((a) => [...a.matchAll(/LANDSCAPE\.md:(\d+)/g)].some((mm) => +mm[1] >= L.start && +mm[1] <= L.end))) layers++;
+    });
+  } else err("README.md: cannot measure survey coverage, studies/sdv/LANDSCAPE.md is absent");
+  const kinds = new Set(vocab.map((v) => v.Kind)).size;
+
+  for (const [label, want] of [
+    ["Normative rows", [master.length]],
+    ["Adopted from the estate's controlled register", [master.filter((r) => r.Origin === "ADOPTED").length]],
+    ["Authored against measurement or the ecosystem study", [
+      master.filter((r) => r.Origin === "AUTHORED").length,
+      master.filter((r) => r.Basis === "estate-census").length,
+      master.filter((r) => r.Basis === "sdv-study").length]],
+    ["Domains, and domains with at least one row", [csv("registers/domains.csv").length, new Set(master.map((r) => r.Domain)).size]],
+    ["Parts", [csv("registers/parts.csv").length]],
+    ["Controlled vocabulary values", [vocab.length]],
+    ["Stakeholder needs, and needs served by at least one row", [csv("registers/needs.csv").length, needsRef.size]],
+    ["Sub-clauses", [csv("registers/clauses.csv").length]],
+    ["Verification records", [csv("registers/verification.csv").length]],
+    ["Ecosystem-study objects cited by at least one row", [dossiers, layers]],
+    ["Rows anchored to a file with a line reference", [master.filter((r) => /:\d+/.test(String(r.Source_Anchor || ""))).length]],
+    ["Identifiers issued in the authored block (ledger lines)", [csv("registers/allocations.csv").length]],
+  ]) {
+    const got = nums(cell(label));
+    // "nine kinds" is a word, not a digit, so it is matched separately against the same measurement.
+    if (label === "Controlled vocabulary values") {
+      const word = (/(\w+) kinds/.exec(cell(label)) || [])[1];
+      const map = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+      agree(map[String(word).toLowerCase()] === kinds, `README.md: states "${word} kinds", registers/vocabulary.csv has ${kinds}`);
+    }
+    agree(got.length === want.length && got.every((g, i) => g === want[i]),
+      `README.md: the "${label}" row states [${got.join(", ")}], the registers hold [${want.join(", ")}]`);
+  }
+  note("readme-figures", figures);
+}
+
 // ---------- run ----------
 checkVocab();
 if (ONLY === "--drafts") checkDrafts();
@@ -1080,7 +1156,7 @@ else if (ONLY === "--master") checkMaster();
 else if (ONLY === "--docs") checkDocs();
 else if (ONLY === "--inputs") { /* vocabulary self-checks above */ }
 else { checkDrafts(); checkMaster(); checkGenerated(); checkDocs(); }
-if (ONLY === "--docs" || !ONLY) { checkPartTable(); checkCensusDoc(); checkStudyCoupling(); checkGapTallies(); checkLicenceClaims(); }
+if (ONLY === "--docs" || !ONLY) { checkPartTable(); checkCensusDoc(); checkStudyCoupling(); checkGapTallies(); checkLicenceClaims(); checkReadmeScale(); }
 
 const byClass = {};
 for (const w of warns) { const k = w.split(":")[0]; byClass[k] = (byClass[k] || 0) + 1; }
@@ -1105,6 +1181,6 @@ console.log(`estate: ${ESTATE_REPOS.length ? ESTATE_REPOS.join(", ") : "none"} r
 // The comment above the sample is a promise: a tally no one can act on is how an honest residue turns
 // into an unfindable one. Print the examples, not just the counts.
 for (const k of Object.keys(warnSample).sort()) for (const w of warnSample[k]) console.log("  ~ " + w);
-console.log(`measured: ${JSON.stringify({ mode: ONLY || "all", rows: stats.rows || 0, errors: errors.length, docs: stats.docs || 0, "census-figures": stats["census-figures"] || 0, "governance-figures": stats["governance-figures"] || 0, "changelog-figures": stats["changelog-figures"] || 0, "licence-claims": stats["licence-claims"] || 0, "dossiers-cited": stats["dossiers-cited"] || 0, "layers-cited": stats["layers-cited"] || 0 })}`);
+console.log(`measured: ${JSON.stringify({ mode: ONLY || "all", rows: stats.rows || 0, errors: errors.length, docs: stats.docs || 0, "census-figures": stats["census-figures"] || 0, "governance-figures": stats["governance-figures"] || 0, "changelog-figures": stats["changelog-figures"] || 0, "licence-claims": stats["licence-claims"] || 0, "readme-figures": stats["readme-figures"] || 0, "dossiers-cited": stats["dossiers-cited"] || 0, "layers-cited": stats["layers-cited"] || 0 })}`);
 if (errors.length) process.exit(1);
 console.log(ONLY === "--inputs" ? "inputs consistent" : "check clean");

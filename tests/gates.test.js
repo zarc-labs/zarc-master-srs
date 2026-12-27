@@ -600,3 +600,22 @@ test("a script count in GOVERNANCE §11 that stops matching the tree fails the g
     fs.readdirSync(rel("tests")).filter((f) => f.endsWith(".js")).length;
   assert.equal(Number(nums[2]), truth, `the gate's own script count disagrees with the tree: said ${nums[2]}, tree holds ${truth}`);
 });
+
+test("the README scale table is checked as data, and a figure the register no longer holds is refused", () => {
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `the committed README figures do not pass their own gate:\n${both(clean)}`);
+  assert.match(both(clean), /"readme-figures":\s*1[0-9]/, "the README gate reported no comparisons, so it checked nothing");
+
+  // Perturb the headline row count in the scale table only. A vacuous gate — one whose label lookup no
+  // longer matches — would pass this, so the assertion names both numbers.
+  const r = withMutation("README.md", (t) => t.replace("| Normative rows | **1,183** |", "| Normative rows | **1,184** |"),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(r.status, 1, `a stale row count in README.md passed the scale gate:\n${both(r)}`);
+  assert.match(both(r), /README\.md: the "Normative rows" row states \[1184\], the registers hold \[1183\]/);
+
+  // A removed label is a failure, not a skipped measurement: the gate must not be able to go quiet.
+  const gone = withMutation("README.md", (t) => t.replace("| Sub-clauses | 46 |", "| Sub-clauses somewhere else | 46 |"),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(gone.status, 1, `a renamed scale label passed the README gate:\n${both(gone)}`);
+  assert.match(both(gone), /README\.md: the scale table no longer states "Sub-clauses"/);
+});
