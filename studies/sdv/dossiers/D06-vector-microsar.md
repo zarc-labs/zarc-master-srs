@@ -23,15 +23,15 @@ The owner is Vector Informatik GmbH, Stuttgart, founded 1987, family-held, and t
 whose parent is neither listed nor a subsidiary: no reporting obligation, therefore no public revenue or
 divisional disclosure beyond what Vector volunteers. The most recent hard corporate figure this dossier could
 date from Vector's own material is in the 2020-05-11 recertification release: "more than 3,000 people" and
-"sales of EUR 770 million in 2019". No newer Vector revenue figure was captured in this pass — **do not assume
+"sales of EUR 770 million in 2019". No newer Vector revenue figure was captured at the study cut-off — **do not assume
 one exists publicly**; any 2024/2025 Vector revenue number circulating in analyst decks is an estimate.
 
-**On "STAR-RTE".** Wave 1 listed `STAR-RTE for OEM-specific RTE replacement` as an API and as a shipping
+**On "STAR-RTE".** Pass 1 listed `STAR-RTE for OEM-specific RTE replacement` as an API and as a shipping
 ecosystem item (SW-L05-031). No Vector product page, no Vector press release, no exida entry, no AUTOSAR
-publication and no third-party article surfaced for that string in this pass; searches for it returned only
+publication and no third-party article surfaced for that string at the study cut-off; searches for it returned only
 Vector's own MICROSAR pages and unrelated hits. Vector's material does describe OEM-specific extensions —
 "Project-Specific Extensions: Includes OEM-specific modules and additional functionality beyond standard scope"
-and "Available as generic or customer-specific configurations" — which is likely what wave 1 compressed into a
+and "Available as generic or customer-specific configurations" — which is likely what pass 1 compressed into a
 product name. **Treat "STAR-RTE" as unverified naming for Vector's customer-specific RTE/OEM-extension work, not
 as a catalogue product** (D06 §12 conflict C). The real, named RTE object is **MICROSAR.RTE**, described in
 Vector's own MICROSAR Product Information as "the scalable and highly optimized AUTOSAR run-time environment from
@@ -45,7 +45,7 @@ but unlike ETAS, Vector's rename is documented in a machine-readable release not
 
 ## 2. Version and release reality
 
-This is the section wave 1 got directionally right and structurally wrong. The precise picture from Vector's own
+This is the section pass 1 got directionally right and structurally wrong. The precise picture from Vector's own
 material, fetched 2026-12-26:
 
 **(a) The unit of release is a package, not a stack version.** Vector's MICROSAR Product Information: "Vector
@@ -58,14 +58,14 @@ customers "download the embedded software components you need from Vector's onli
 product increments". So: **package + sprint granularity, per-derivative, per-module-selection** — never a single
 "MICROSAR 10.0".
 
-**(b) Wave 1's specific mapping claim is not supported by public material.** SW-L05-031's version field asserts
+**(b) Pass 1's specific mapping claim is not supported by public material.** SW-L05-031's version field asserts
 SIPs are "tied to AUTOSAR CP releases (ASR 4.4 line plus R2x-11 module packages)". The ASR-4.4 framing is
 consistent with the 2016-era product-information document that survives publicly, and per-module ASR support is
 certainly *stated* somewhere — but only inside Vector's login-gated release notes and product catalogues. The
 2026 MICROSAR Classic page contains **zero** AUTOSAR release identifiers: no "R19-11", no "R20-11", no
 "R22-11", no "R25-11". Verdict: **the ASR mapping exists but is not public for MICROSAR Classic**, so it cannot
 be used for planning without a Vector contract or a portal login. That is materially the same situation as EB
-tresos in D05 §2, and it is *not* the "tied to ASR releases" claim wave 1 recorded as fact.
+tresos in D05 §2, and it is *not* the "tied to ASR releases" claim pass 1 recorded as fact.
 
 **(c) Vector does publish release notes — for everything except the BSW.** The public Release Information page
 (`mgnl:lastModified` 2026-09-21) links release-notes help portals for CANalyzer, CANape, CANoe (DEFamily), CANoe
@@ -75,7 +75,7 @@ vVIRTUALtarget — and the adjacent Download Center shows dated, versioned artef
 26.41.0 for Windows 10 and 11, December 10, 2026" and "RP1210 API 2.3 SP5, December 23, 2026". **MICROSAR and
 DaVinci Configurator are absent from that list.** This asymmetry is the single most useful new fact in this
 dossier: a Tier-1 can see Vector's tool and driver cadence from outside the contract, and cannot see the BSW
-cadence. Wave 1's "no public version numbers" should therefore be narrowed to "no public version numbers *for
+cadence. Pass 1's "no public version numbers" should therefore be narrowed to "no public version numbers *for
 the BSW line*".
 
 **(d) Consequence for baseline freezing.** Vector sells the answer rather than leaving the customer to derive it.
@@ -99,7 +99,7 @@ Everything below is either an AUTOSAR-defined interface or a Vector file format;
   `Dem_SetEventStatus`, `Dcm_Start`, OS Task/Alarm API. Portable in principle; this is the standard surface.
 - **ARXML system and ECUC extract** as input; the page confirms the tools "support AUTOSAR-XML, DBC, LDF, FIBEX,
   CDD, and ODX formats", i.e. the input side is industry-standard database formats, not a proprietary model.
-- **DaVinci Configurator project (.dcf)** — wave 1's "de-facto integration API" characterisation is correct in
+- **DaVinci Configurator project (.dcf)** — pass 1's "de-facto integration API" characterisation is correct in
   practice: the *configuration* lives in a Vector-format project whose generated artefacts are the BSW build.
   Vector's product-catalogue PDF (linked from the 2026 page, not parsed here) is the authoritative description.
 - **Generated code + configuration files** (C sources, `.ebc`/`.c` generator output, OS/OsApplication config)
@@ -109,7 +109,7 @@ Everything below is either an AUTOSAR-defined interface or a Vector file format;
 - **vVIRTUALtarget runtime MCAL** — the virtual-hardware interface for host/silicon-less integration; Vector
   notes it as a MICROSAR feature ("virtual runtime MCAL for Vector's vVIRTUALtarget"), i.e. MCAL replacement
   code that is Vector-proprietary, not AUTOSAR-standardised.
-- **MICROSAR.IpSbm / SOME/IP + ipseg modules** for automotive Ethernet (wave-1 record, consistent with the
+- **MICROSAR.IpSbm / SOME/IP + ipseg modules** for automotive Ethernet (pass 1 record, consistent with the
   current page's communication-stack claims).
 - **Adjacent toolchain surface** named on the page: CANoe, CANape, CANdela/CANdelaStudio (with "AUTOSAR DEXT"
   support), TA Tool Suite (timing), PREEvision (architecture), VX1000 (measurement), plus an engineering-video
@@ -121,7 +121,7 @@ Everything below is either an AUTOSAR-defined interface or a Vector file format;
 ## 4. Standards and conformance
 
 - **AUTOSAR Classic Platform** implementation across CP modules, plus AUTOSAR OS/OSEK. Vector describes itself
-  on the 2026 page as "an AUTOSAR **Premium Partner**" — wave 1 recorded "Core Partner" (D06 §12 conflict D;
+  on the 2026 page as "an AUTOSAR **Premium Partner**" — pass 1 recorded "Core Partner" (D06 §12 conflict D;
   Vector was a Premium/Core Partner under the pre-2025 tier naming, and the current tier label on Vector's own
   page is Premium).
 - **No public per-product AUTOSAR conformance certificate** — same finding as D05 §4 and D07: the CP platform
@@ -141,7 +141,7 @@ Everything below is either an AUTOSAR-defined interface or a Vector file format;
 
 ## 5. Certification and safety posture
 
-**This is where D06 breaks the campaign-wide wave-1 finding.** adjudications.md asserts that "no certificate/
+**This is where D06 breaks the study-wide pass 1 finding.** Pass 1 asserted that "no certificate/
 report numbers exist in public material for QNX OS for Safety 8.0, Hypervisor for Safety 8.0, INTEGRITY/
 Multivisor, RTA-OS, COQOS, **MICROSAR Safe**, VOSySmonitor or SkyOS-M". For MICROSAR Safe that is wrong. The
 reference trail is public via exida's Certified Products list:
@@ -154,7 +154,7 @@ reference trail is public via exida's Certified Products list:
 - **Certificate version: V1R3** — `Vector_Certificate_MICROSAR_Safe_BSW_and_OS_V1R3.pdf`, same exida 2024 path.
 - **Honest limit:** the certificate PDF itself is encrypted (PDF 1.4, `/Encrypt` `/R 6` `/AESV3`, 2 pages), so the
   printed certificate number, exact issue/expiry dates and the verbatim scope wording could **not** be machine-
-  extracted in this pass. The identifiers above come from exida's public list metadata and Vector's release.
+  extracted at the study cut-off. The identifiers above come from exida's public list metadata and Vector's release.
   **Needed: open the PDF interactively and transcribe the printed number.**
 - **Earlier generation, dated:** Vector's recertification release (Stuttgart, **2020-05-11**, internal ref
   `MICROSAR_Recertification EN`): "The AUTOSAR basic software MICROSAR Safe from Vector continues to meet the
@@ -197,9 +197,9 @@ can be cited in a safety-case audit trail.
   hardware platforms and compilers"; Vector asks customers to declare "required combination of derivatives,
   compilers and basic software modules at an early stage" so it can deliver "a tailored solution". There is a
   dedicated public "Overview of Supported Hardware and Compilers" page (linked from the product page; not parsed
-  in this pass) — **the correct first target for a real porting matrix**, and its existence already beats EB,
+  at the study cut-off) — **the correct first target for a real porting matrix**, and its existence already beats EB,
   which publishes no such list (D05 §6).
-- Wave-1 target list (Infineon AURIX/TriCore, Renesas RH850, NXP S32/MPC57, TI Hercules/Jacinto, ST
+- Pass 1 target list (Infineon AURIX/TriCore, Renesas RH850, NXP S32/MPC57, TI Hercules/Jacinto, ST
   SPC5/Stellar) is consistent with the public material and with ST's own Vector session at the China ST MCU
   Technical Day (2019-05-15).
 - **Chinese domestic MCUs:** the Geehy G32A14xx port ("Vector MICROSAR Classic OS" supporting Geehy's automotive
@@ -235,7 +235,7 @@ public and unusually specific, and that is a real market-intelligence difference
   (MICROSAR Classic evaluation bundle page exists under the software-platform area). Contrast D05 §7 where EB
   publishes a free evaluation package for five named targets: **Vector's public entry is a form, not a download.**
 - **Development-stage licensing is therefore project-unlimited within a subscription, not per-ECU-per-project.**
-  Wave 1's licence field — "per-ECU/per-project module licences plus tool seats" — is a plausible description of
+  Pass 1's licence field — "per-ECU/per-project module licences plus tool seats" — is a plausible description of
   the *production royalty* side, but the public evidence contradicts the "per-project" part at development time
   (D06 §12 conflict E). Per-unit/runtime royalties, if used, are contract-only; **nothing public confirms them**.
 - **Seat vs unit enforcement exists as tooling**: Vector ships a **Vector License Client** with public release
@@ -265,11 +265,11 @@ three to publish the *path to getting* the software (repository + package manage
 
 Note the **absence** of OEM name-plates in Vector's own embedded-software material — Vector advertises capability,
 not reference projects, so a buyer must obtain references under NDA. The one independent, dated, named programme
-signal found in this pass is Quintauris (2025-12-03).
+signal found at the study cut-off is Quintauris (2025-12-03).
 
 ## 9. Lock-in mechanics
 
-Wave 1 labelled this "very high". Concretely, item by item, the mechanism is real but *procedural* rather than
+Pass 1 labelled this "very high". Concretely, item by item, the mechanism is real but *procedural* rather than
 architectural:
 
 1. **The configuration is a Vector file.** The BSW build is generated from a DaVinci Configurator project; the
@@ -289,7 +289,7 @@ architectural:
 5. **Virtual targets are Vector-only.** vVIRTUALtarget's "virtual runtime MCAL" exists precisely to run MICROSAR;
    a SIL pipeline built on it does not transfer.
 6. **Bundled economics.** Tools (CANoe, PREEvision, CANdela, TA Tool Suite, VX1000) and BSW are procured together;
-   switching the BSW strains the tool contract, and vice versa. Wave 1's "procurement usually bundles tools and
+   switching the BSW strains the tool contract, and vice versa. Pass 1's "procurement usually bundles tools and
    BSW" is consistent with the public structure.
 7. **Customer-specific modules.** "OEM-specific modules and additional functionality beyond standard scope" are
    by definition not in any other vendor's catalogue.
@@ -303,7 +303,7 @@ certified module list gives an auditor something to count.
 
 ## 10. Integration risk and known failure modes
 
-- **Version-matrix complexity (wave 1's point, confirmed).** Module-by-module packaging makes the effective BSW
+- **Version-matrix complexity (pass 1's point, confirmed).** Module-by-module packaging makes the effective BSW
   version matrix hard to control; a project's actual baseline is the intersection of its chosen packages,
   derivative, compiler and ASR version, and no public artefact states it.
 - **No public BSW changelog.** Release notes exist for the tools but not for MICROSAR/DaVinci (D06 §2c), so
@@ -324,7 +324,7 @@ certified module list gives an auditor something to count.
 - **China exposure.** Dual-sourcing pressure on Western BSW (census claim; partly corroborated by Vector's own
   Geehy port move, which is Vector adapting to domestic MCUs rather than the reverse) — a Chinese-market Tier-1
   faces licence/export risk that HiRain (D08) does not.
-- **Site-quality note for future researchers:** vector.com pages are Nuxt/Markdown-rendered; the readable content
+- **Site-quality note for later verification:** vector.com pages are Nuxt/Markdown-rendered; the readable content
   does server-render, but each fetch returns 250 kB of state payload and no version/ASR identifiers appear in the
   marketing text. **The information is in the PDFs (product catalogue, supported-hardware list) and in the login
   portal, not in the page.**
@@ -376,13 +376,13 @@ which almost no Tier-1 can, and which is why the exida artefacts found above are
 
 ### Conflicts with census records (reported, not edited)
 
-- **Conflict A — adjudications.md, certificate-reference finding.** The consolidation asserts no
+- **Conflict A — the pass 1 certificate-reference finding.** Pass 1's gap list asserted no
   certificate/report numbers exist in public material for **MICROSAR Safe**. **Overturned:** exida's certified-
   products list publishes Vector MICROSAR Safe as "ISO 26262 ASIL D, Assessed By: exida" together with an
   assessment report reference **1410-091-C revision R004** (report V3R0, scope "SafeBSW and OS") in its 2024
   document set, and Vector's own 2020-05-11 release names the assessor and a certificate dated **2020-04-23**
-  with a 29-module baseline plus 19 additional modules. This is the campaign's first *numbered* BSW certificate
-  trail and should be propagated to the master gap list.
+  with a 29-module baseline plus 19 additional modules. This is the study's first *numbered* BSW certificate
+  trail and should be propagated to the master register's gap entries.
 - **Conflict B — SW-L05-031 `version` field.** "no public version numbers" is too broad. Vector publishes dated
   versioned release notes and downloads for its tool/driver portfolio (e.g. Vector Driver Package **26.41.0**,
   2026-12-10) and a package/sprint scheme for BSW; what is absent is a public **BSW version ↔ ASR matrix**.
@@ -450,23 +450,23 @@ which almost no Tier-1 can, and which is why the exida artefacts found above are
     https://www.tasking.com/learn/webinar/non-intrusive-autosar-os-and-rte-profiling-of-vector-microsar-applications
     — **2025-02-23**. Basis for §6.
 11. Geehy Semiconductor, "Vector MICROSAR Classic OS … Geehy G32A14xx …",
-    https://global.geehy.com/about/news_detail/497 — page carries no visible date; wave 1 dated it to 2026.
+    https://global.geehy.com/about/news_detail/497 — page carries no visible date; pass 1 dated it to 2026.
     Grade C, partner PR.
 12. STMicroelectronics, "China ST MCU Technical Day — Vector MICROSAR presentation",
     https://www.st.com/…/China_ST_MCU_Technical_Day_9_Vector_Presentation.pdf — **2019-05-15**. Basis for §6
     (historical MCU/China coverage); not used for current claims.
 13. Vector press release **2024-07-25** (MICROSAR Classic Safe launch; "world's first certified BSW"; independent
     certificate "planned for the end of the year") and **2025-06-05** (ISO/SAE 21434 / CSMS claim, cross-referenced
-    to SW-L06-009). Basis for §4, §5, §12. **Access note:** both were reached via press aggregators in wave 1 and
+    to SW-L06-009). Basis for §4, §5, §12. **Access note:** both were reached via press aggregators in pass 1 and
     the earlier **TÜV Nord / MICROSAR OS SafeContext** item likewise; treat all three as grade B pending the
     vector.com press page itself.
 14. A previous research finding, stated as an assertion — "MICROSAR Safe … no certificate/report numbers in public
-    material" (adjudications.md) and the "very high lock-in" / "no public version numbers" fields (SW-L05-031, `registers/corrections.json`) —
+    material" (pass 1 gap list) and the "very high lock-in" / "no public version numbers" fields (SW-L05-031, `registers/corrections.json`) —
     corrected in §12 against sources 1-5 above.
-15. **Access note for this dossier:** unlike the Elektrobit pages in D05, vector.com did server-render readable
+15. **Access and retrieval constraints:** unlike the Elektrobit pages in D05, vector.com did server-render readable
     marketing text and returned full section copy for sources 1-3; but the pages carry **no version, ASR or price
     identifiers**, and the substantive documents (product catalogue, supported-hardware list, the certificate PDF)
-    are PDFs that were not parsed in this pass. Do not read the absence of ASR text here as absence of ASR support.
+    are PDFs that were not parsed at the study cut-off. Do not read the absence of ASR text here as absence of ASR support.
 
 ## Machine-readable summary
 
@@ -481,7 +481,7 @@ cert_refs_found:
   - "exida — ISO 26262 ASIL D, Vector MICROSAR Safe BSW and OS; assessment report 1410-091-C rev R004 (report V3R0); certificate V1R3 (exida 2024 document set); printed certificate number not extractable (encrypted PDF)"
   - "exida — surveillance certificate dated 2020-04-23 per Vector release 2020-05-11; first certification ~2017 (29 modules), +19 modules at surveillance"
   - "Vector/TUV — certificate file reference FS 71 220 25 1956 published on vector.com MICROSAR Classic page (asset dated 2026-12-10); issuer and scope not stated on the page, PDF not parsed"
-  - "TUV Nord — earlier MICROSAR OS SafeContext (wave-1 sourced, press-aggregator grade B)"
+  - "TUV Nord — earlier MICROSAR OS SafeContext (pass 1 sourced, press-aggregator grade B)"
 licence_model: "Package-based: annual subscription + self-service download from Vector repository via DaVinci Package Manager, BSW projects unlimited, no quote needed; SIP/CSP turnkey route is quote-based with ~3-week default lead time; DaVinci/CANoe tools sold as seats; production royalties not public"
 adoption_grade: in-production
 lock_in: high

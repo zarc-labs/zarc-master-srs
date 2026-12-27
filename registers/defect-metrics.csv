@@ -5,8 +5,8 @@ rows_authored,801,rows authored against measurement or the ecosystem study
 rows_from_estate_census,407,authored rows closing gaps measured in the estate repositories
 rows_from_ecosystem_study,394,authored rows derived from the SDV ecosystem study
 domains_covered,57 of 57,domains with at least one row
-allocation_ledger_lines,801,"identifiers spent in the authored block, including retired ones that may never be reissued"
-allocations_tombstoned,0,"ledger lines whose row is gone or retitled; their identifiers are retired, not reused"
+allocation_ledger_lines,802,"identifiers spent in the authored block, including retired ones that may never be reissued"
+allocations_tombstoned,1,"ledger lines whose row is gone or retitled; their identifiers are retired, not reused"
 rows_owner_differs_from_domain_role,194,rows whose Owner is a deliberate cross-role assignment rather than the domain's owning role
 rows_claim_scope_absent,801,rows that state no publication claim scope
 rows_multi_obligation,45,rows carrying more than one modal verb

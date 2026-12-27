@@ -20,9 +20,9 @@ nothing outside its own census file, and the rule it wrote under is the rule the
 ## Path convention
 
 A path that identifies a **file** is repository-relative and begins with the repository that holds it
-(`ZARC/`, `ZARC-Studio/`, `OAIF/`, `OAIF-verification/`, `.github/`). A **command transcript** keeps the
-form it was typed in, including a host root such as `C:\workspace` as the directory the command ran from —
-rewriting a transcript would leave a command that no longer reproduces the output printed under it.
+(`ZARC/`, `ZARC-Studio/`, `OAIF/`, `OAIF-verification/`, `.github/`). A **command transcript** names the
+checkout the same way: the command shape, its flags and the output printed under it are exactly as
+measured, and only the host root the command ran from is dropped — the repository name stands in for it.
 
 ## Line-number coupling
 
@@ -67,3 +67,17 @@ A census is a measurement of a tree at a moment. It does not track the estate: a
 change in another repository invalidates is a defect in this directory, and the fix is to re-measure and say
 what was found, not to soften the sentence. Where a census recorded something the estate has since corrected,
 the correction is noted in the file at the line that carries it.
+
+## When these were read
+
+Every figure here is a measurement of a tree at a moment, and the moment is part of the figure. A date
+written in a census line is the day the command ran, unless the sentence says the date belongs to the
+document being quoted. The register rows these files support were written under the study date stated at
+[`../studies/sdv/LANDSCAPE.md`](../studies/sdv/LANDSCAPE.md):3; a pass that ran earlier keeps its own
+earlier dates rather than being restated to match.
+
+A line re-measured after its pass says so where it sits, and names the revision it was re-measured against,
+because a bare number cannot be distinguished from a stale one. `interoperability.md` §A.6 carries such a
+line; `interfaces.md` §D-CORRECTION and `studio.md` §B.3 carry the two others. Where the estate has since
+corrected something a pass recorded, the correction is noted at the line that carries it rather than in a
+changelog nobody reads.

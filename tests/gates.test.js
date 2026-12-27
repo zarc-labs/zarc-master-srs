@@ -12,9 +12,14 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
+const CSV = require("../tools/csv.js");
 
 const ROOT = path.resolve(__dirname, "..");
-const rel = (p) => path.join(ROOT, p);
+// Variadic on purpose. With a single parameter, a call like rel("tools", ".last-check.json") silently
+// returned the `tools` DIRECTORY, and the one place that made that call — the estate fixture's repair
+// round — threw EISDIR exactly when the fixture was noisy, which is the only time it runs. A reader
+// diagnosing that crash as an environment problem would "fix" it by weakening the fixture.
+const rel = (...p) => path.join(ROOT, ...p);
 
 function run(nodeArgs, opts) {
   return spawnSync(process.execPath, nodeArgs, { cwd: ROOT, encoding: "utf8", ...opts });
@@ -39,7 +44,7 @@ function withMutation(file, mutate, body) {
 
 // Replace the Nth line of a JSONL lane file through the parsed object, so the test does not depend
 // on where a token happens to sit in the line.
-function editDraft(text, lineIndex, field, value) {
+function editLane(text, lineIndex, field, value) {
   const lines = text.split("\n");
   const o = JSON.parse(lines[lineIndex]);
   o[field] = value;
@@ -47,9 +52,9 @@ function editDraft(text, lineIndex, field, value) {
   return lines.join("\n");
 }
 
-const DRAFT = "registers/drafts/S1.jsonl";
-const draftLine = () => {
-  const t = fs.readFileSync(rel(DRAFT), "utf8").split("\n").filter(Boolean);
+const LANE = "registers/lanes/S1.jsonl";
+const laneLine = () => {
+  const t = fs.readFileSync(rel(LANE), "utf8").split("\n").filter(Boolean);
   return t.findIndex((l) => JSON.parse(l).Requirement);
 };
 
@@ -81,7 +86,7 @@ let FIXTURE = null;
 function estateFixture() {
   if (FIXTURE) return FIXTURE;
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), "zrs-estate-"));
-  const dir = rel("registers/drafts");
+  const dir = rel("registers/lanes");
   const cited = new Set();
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".jsonl")).sort()) {
     for (const line of fs.readFileSync(path.join(dir, f), "utf8").split("\n").filter(Boolean)) {
@@ -96,13 +101,13 @@ function estateFixture() {
   // added and the run is repeated. The repair reads `tools/.last-check.json`, which carries every error,
   // because the console listing is capped and a capped list would converge on a partial fixture. Three
   // rounds, then the failure names what is left.
-  let quiet = run(["tools/check.js", "--drafts"], { env: { ...process.env, ZARC_WORKSPACE: ws } });
+  let quiet = run(["tools/check.js", "--lanes"], { env: { ...process.env, ZARC_WORKSPACE: ws } });
   for (let round = 0; quiet.status !== 0 && round < 3; round++) {
     const report = JSON.parse(fs.readFileSync(rel("tools", ".last-check.json"), "utf8"));
     const missed = (report.errorSample || []).map((e) => (/citation does not resolve: '([\w./-]+)'/.exec(e) || /wrong prefix: '([\w./-]+)'/.exec(e) || [])[1]).filter(Boolean);
     if (!missed.length) break;
     for (const p of missed) writeEstateFile(ws, p);
-    quiet = run(["tools/check.js", "--drafts"], { env: { ...process.env, ZARC_WORKSPACE: ws } });
+    quiet = run(["tools/check.js", "--lanes"], { env: { ...process.env, ZARC_WORKSPACE: ws } });
   }
   if (quiet.status !== 0) {
     fs.rmSync(ws, { recursive: true, force: true });
@@ -148,34 +153,34 @@ test("render --verify refuses an edited SRS.md and re-render restores it", () =>
 });
 
 test("the checker refuses a requirement that asserts a named approval", () => {
-  const i = draftLine();
-  const out = withMutation(DRAFT, (t) => editDraft(t, i, "Requirement", "The register shall record that the change was approved by J. Doe before release."),
-    () => run(["tools/check.js", "--drafts"]));
+  const i = laneLine();
+  const out = withMutation(LANE, (t) => editLane(t, i, "Requirement", "The register shall record that the change was approved by J. Doe before release."),
+    () => run(["tools/check.js", "--lanes"]));
   assert.equal(out.status, 1, `approval claim accepted: ${both(out)}`);
   assert.match(both(out), /asserts an approval or completed act/);
 });
 
 test("the checker refuses a profile value the vocabulary does not declare", () => {
-  const i = draftLine();
-  const out = withMutation(DRAFT, (t) => editDraft(t, i, "Profile", "P-DEFINITELY-NOT-DECLARED"),
-    () => run(["tools/check.js", "--drafts"]));
+  const i = laneLine();
+  const out = withMutation(LANE, (t) => editLane(t, i, "Profile", "P-DEFINITELY-NOT-DECLARED"),
+    () => run(["tools/check.js", "--lanes"]));
   assert.equal(out.status, 1, `invented profile accepted: ${both(out)}`);
   assert.match(both(out), /neither a declared combination/);
 });
 
 test("the checker refuses a requirement carrying two obligations", () => {
-  const i = draftLine();
-  const out = withMutation(DRAFT, (t) => editDraft(t, i, "Requirement",
+  const i = laneLine();
+  const out = withMutation(LANE, (t) => editLane(t, i, "Requirement",
     "The build shall reject an undeclared token and the register shall list every rejected token in its report."),
-    () => run(["tools/check.js", "--drafts"]));
+    () => run(["tools/check.js", "--lanes"]));
   assert.equal(out.status, 1, `double obligation accepted: ${both(out)}`);
   assert.match(both(out), /Requirement has 2 'shall'/);
 });
 
 test("the checker refuses an unknown stakeholder need reference", () => {
-  const i = draftLine();
-  const out = withMutation(DRAFT, (t) => editDraft(t, i, "Needs", "ZRN-999"),
-    () => run(["tools/check.js", "--drafts"]));
+  const i = laneLine();
+  const out = withMutation(LANE, (t) => editLane(t, i, "Needs", "ZRN-999"),
+    () => run(["tools/check.js", "--lanes"]));
   assert.equal(out.status, 1, `unknown need accepted: ${both(out)}`);
   assert.match(both(out), /unknown need/);
 });
@@ -190,9 +195,9 @@ test("the checker refuses an unknown stakeholder need reference", () => {
 test("the checker refuses a citation that repeats a repository name inside the path", () => {
   estateFixture();  // built while no lane file is mutated: the fixture is derived from the lanes, so a probe token must not leak into it
 
-  const i = draftLine();
-  const out = withMutation(DRAFT, (t) => editDraft(t, i, "Source_Anchor",
-    "docs/architecture/ZARC/docs/architecture/interfaces.csv:12"), () => run(["tools/check.js", "--drafts"], { env: estateEnv() }));
+  const i = laneLine();
+  const out = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor",
+    "docs/architecture/ZARC/docs/architecture/interfaces.csv:12"), () => run(["tools/check.js", "--lanes"], { env: estateEnv() }));
   assert.equal(out.status, 1, `doubled citation accepted: ${both(out)}`);
   assert.match(both(out), rx(`${rowAt(i)}: citation repeats the repository name 'ZARC' inside the path`));
 });
@@ -200,9 +205,9 @@ test("the checker refuses a citation that repeats a repository name inside the p
 test("the checker refuses a bare filename that two repositories publish", () => {
   estateFixture();  // built while no lane file is mutated: the fixture is derived from the lanes, so a probe token must not leak into it
 
-  const i = draftLine();
-  const out = withMutation(DRAFT, (t) => editDraft(t, i, "Source_Anchor", "zz-estate-probe-ambiguous.md:4"),
-    () => run(["tools/check.js", "--drafts"], { env: estateEnv() }));
+  const i = laneLine();
+  const out = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor", "zz-estate-probe-ambiguous.md:4"),
+    () => run(["tools/check.js", "--lanes"], { env: estateEnv() }));
   assert.equal(out.status, 1, `ambiguous citation accepted: ${both(out)}`);
   // The fixture publishes this basename under ZARC and under OAIF, so the count in the message is the gate's
   // evidence rather than a guess: two files were found and the row named neither repository.
@@ -212,9 +217,9 @@ test("the checker refuses a bare filename that two repositories publish", () => 
 test("a repository prefix that does not hold the file is a wrong prefix, not a resolution", () => {
   estateFixture();  // built while no lane file is mutated: the fixture is derived from the lanes, so a probe token must not leak into it
 
-  const i = draftLine();
-  const out = withMutation(DRAFT, (t) => editDraft(t, i, "Source_Anchor", "ZARC/probe/zz-estate-probe-held-elsewhere.mjs:120"),
-    () => run(["tools/check.js", "--drafts"], { env: estateEnv() }));
+  const i = laneLine();
+  const out = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor", "ZARC/probe/zz-estate-probe-held-elsewhere.mjs:120"),
+    () => run(["tools/check.js", "--lanes"], { env: estateEnv() }));
   assert.equal(out.status, 1, `mis-prefixed citation accepted: ${both(out)}`);
   assert.match(both(out), rx(`${rowAt(i)}: citation has the wrong prefix: 'ZARC/probe/zz-estate-probe-held-elsewhere\\.mjs' exists as OAIF/probe/zz-estate-probe-held-elsewhere\\.mjs`));
 });
@@ -222,9 +227,9 @@ test("a repository prefix that does not hold the file is a wrong prefix, not a r
 test("a citation naming one holder is a warning about form, never an error about truth", () => {
   estateFixture();  // built while no lane file is mutated: the fixture is derived from the lanes, so a probe token must not leak into it
 
-  const i = draftLine();
-  const out = withMutation(DRAFT, (t) => editDraft(t, i, "Source_Anchor", "zz-estate-probe-sole-holder.json:3"),
-    () => run(["tools/check.js", "--drafts"], { env: estateEnv() }));
+  const i = laneLine();
+  const out = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor", "zz-estate-probe-sole-holder.json:3"),
+    () => run(["tools/check.js", "--lanes"], { env: estateEnv() }));
   assert.equal(out.status, 0, `sole-holder citation rejected: ${both(out)}`);
   // The class alone would prove nothing — it is already non-zero from live rows — so assert this row's
   // own warning line, which names the single holder the bare path resolves to.
@@ -236,14 +241,14 @@ test("a citation naming one holder is a warning about form, never an error about
 // Asserted twice on purpose — with the estate visible and with a workspace holding nothing — because the
 // failure mode being guarded is a runner reporting a clean citation layer that it never measured.
 test("an in-repo citation that does not resolve is an error on any machine", () => {
-  const i = draftLine();
-  const mutate = (t) => editDraft(t, i, "Source_Anchor", "studies/sdv/dossiers/D99-no-such-dossier.md:10");
-  const here = withMutation(DRAFT, mutate, () => run(["tools/check.js", "--drafts"]));
+  const i = laneLine();
+  const mutate = (t) => editLane(t, i, "Source_Anchor", "studies/sdv/dossiers/D99-no-such-dossier.md:10");
+  const here = withMutation(LANE, mutate, () => run(["tools/check.js", "--lanes"]));
   assert.equal(here.status, 1, `broken in-repo citation accepted: ${both(here)}`);
   assert.match(both(here), rx(`${rowAt(i)}: citation does not resolve in this repository: 'studies/sdv/dossiers/D99-no-such-dossier\\.md'`));
   const bare = fs.mkdtempSync(path.join(os.tmpdir(), "zrs-bare-"));
   try {
-    const nowhere = withMutation(DRAFT, mutate, () => run(["tools/check.js", "--drafts"], { env: { ...process.env, ZARC_WORKSPACE: bare } }));
+    const nowhere = withMutation(LANE, mutate, () => run(["tools/check.js", "--lanes"], { env: { ...process.env, ZARC_WORKSPACE: bare } }));
     assert.equal(nowhere.status, 1, `an estate-less machine excused a broken in-repo citation: ${both(nowhere)}`);
     assert.match(both(nowhere), rx(`${rowAt(i)}: citation does not resolve in this repository`));
   } finally {
@@ -340,6 +345,95 @@ test("an authored row without a ledger line is positional, and the gate says so"
   const out = withMutation(f, (t) => t.split("\n")[0] + "\n", () => run(["tools/check.js", "--master"]));
   assert.equal(out.status, 1, "an emptied ledger passed as a clean register");
   assert.match(both(out), /has no allocation line/);
+});
+
+// ---------- citations into the repository's own mutable source ----------
+// A line number into studies/, census/ or annexes/ is a frozen citation; a line number into tools/,
+// tests/ or registers/ points at something this repository edits. Each probe below isolates one limb:
+// the mutated register must stay otherwise consistent, so a red run names the gate under test and not an
+// incidental complaint. The rebuild in each test also proves master.csv is derived, because it restores
+// the edited cell byte-for-byte from the lane file.
+
+const editMasterRow = (id, field, value) => (t) => {
+  const r = CSV.read(rel("registers/master.csv"));
+  const rec = r.records.find((x) => x.ID === id);
+  assert.ok(rec, `probe target ${id} is not in the register — the gate would be untested, not passing`);
+  assert.ok(field in rec, `${id} has no ${field} column`);
+  rec[field] = value;
+  // Rewritten through the repository's own CSV writer rather than by joining cells with commas: the
+  // register quotes any field holding a comma, and a hand-joined line would corrupt neighbouring cells
+  // and make an unrelated gate the reason the probe went red.
+  const tmp = path.join(os.tmpdir(), "zarc-probe-master.csv");
+  CSV.write(tmp, r.header, r.records);
+  const text = fs.readFileSync(tmp, "utf8");
+  fs.unlinkSync(tmp);
+  assert.equal(text.split("\n").length, t.split("\n").length, "the probe rewrote the register's row count");
+  return text;
+};
+
+const probeMaster = (mutate, file = "registers/master.csv") => withMutation(file, mutate, () => run(["tools/check.js", "--master"]));
+
+test("a citation into the repository's own tooling must not carry a line number", () => {
+  const out = probeMaster(editMasterRow("ZRS-REG-201", "Source_Anchor", "census/requirement-model.md:25-28 + tools/build.js:22-26"));
+  assert.equal(out.status, 1, `a line citation into tools/ was accepted: ${both(out)}`);
+  assert.match(both(out), /cites a line number in the repository's own mutable source/);
+  assert.equal(run(["tools/build.js"]).status, 0, "rebuild after the line-citation probe failed");
+});
+
+test("a block citation must name a block the tool actually declares", () => {
+  const out = probeMaster(editMasterRow("ZRS-TRC-202", "Source_Anchor", "census/requirement-model.md:66 + tools/build.js, block 'the block nobody wrote'"));
+  assert.equal(out.status, 1, `an invented block name was accepted: ${both(out)}`);
+  assert.match(both(out), /names no block in tools\/build\.js/);
+  assert.equal(run(["tools/build.js"]).status, 0, "rebuild after the block-name probe failed");
+});
+
+test("a symbol citation must be a name the tool declares", () => {
+  const out = probeMaster(editMasterRow("ZRS-REG-201", "Source_Anchor", "census/requirement-model.md:30 + tools/build.js, MASTER_ROW_COLS"));
+  assert.equal(out.status, 1, `an invented symbol was accepted: ${both(out)}`);
+  assert.match(both(out), /MASTER_ROW_COLS, which tools\/build\.js does not declare/);
+  assert.equal(run(["tools/build.js"]).status, 0, "rebuild after the symbol probe failed");
+});
+
+test("citing the need register without a need identifier is refused", () => {
+  const out = probeMaster(editMasterRow("ZRS-COM-202", "Source_Anchor", "studies/sdv/LANDSCAPE.md:1161 + registers/needs.csv"));
+  assert.equal(out.status, 1, `a needs.csv citation with no ZRN was accepted: ${both(out)}`);
+  assert.match(both(out), /without naming the ZRN identifier/);
+  // Positive control: the same leg carrying the real identifier is not what fails.
+  const ok = probeMaster(editMasterRow("ZRS-COM-202", "Source_Anchor", "studies/sdv/LANDSCAPE.md:1161 + registers/needs.csv (ZRN-206)"));
+  assert.equal(ok.status, 0, `the corrected citation was refused: ${both(ok)}`);
+  assert.equal(run(["tools/build.js"]).status, 0, "rebuild after the needs-citation probes failed");
+});
+
+// ---------- the block law's two refusal limbs ----------
+// ZRS-TRC-202 states the obligation; these two probes show the build refuses it. Both limbs are reached
+// by editing one number in the allocation ledger, which is the only way a published identifier moves.
+
+const renumberAllocation = (target) => (t) => {
+  const lines = t.split("\n");
+  const i = lines.findIndex((l, n) => n > 0 && /^ZRS-[A-Z]{2,4}-\d{3},/.test(l));
+  assert.ok(i > 0, "no allocation line found to probe — the overflow gate would be untested, not passing");
+  lines[i] = lines[i].replace(/^(ZRS-[A-Z]{2,4})-\d{3}/, `$1-${String(target).padStart(3, "0")}`);
+  return lines.join("\n");
+};
+
+test("the build refuses an identifier on the reserved separator", () => {
+  const out = withMutation("registers/allocations.csv", renumberAllocation(200), () => run(["tools/build.js"]));
+  assert.notEqual(out.status, 0, "a row landed on the reserved separator 200");
+  assert.match(both(out), /occupies the reserved separator 200/);
+});
+
+test("the build refuses an identifier wider than the authored block", () => {
+  const out = withMutation("registers/allocations.csv", renumberAllocation(1000), () => run(["tools/build.js"]));
+  assert.notEqual(out.status, 0, "a four-digit identifier passed the block law");
+  assert.match(both(out), /is not a master identifier/);
+});
+
+// ---------- the lane field law ----------
+
+test("a split flag written as a negative is refused rather than published as blank", () => {
+  const out = withMutation(LANE, (t) => editLane(t, laneLine(), "Split_candidate", "no"), () => run(["tools/check.js", "--lanes"]));
+  assert.equal(out.status, 1, `Split_candidate 'no' passed the lane field law: ${both(out)}`);
+  assert.match(both(out), /a negative is the absence/);
 });
 
 // ---------- what the checker must refuse about itself ----------
@@ -550,11 +644,10 @@ function CSVLINE(line, hdr) {
 }
 
 // ---------------------------------------------------------------- the runner contract
-// The first red on the published repository was not a register defect: `node --test tests/` is accepted by
-// Node 24 and resolved as a module path by Node 20 and Node 22, so every pinned leg died with
-// MODULE_NOT_FOUND before a single gate ran while the author's machine reported 44 passing tests. A suite
-// whose invocation is only correct on one Node major is a suite that is not running. These gates hold the
-// launcher and the workflow to the same entry point the author uses.
+// `node --test tests/` is accepted by some Node majors and resolved as a module path by others, which
+// kills the run with MODULE_NOT_FOUND before a single gate executes while still looking like an invocation
+// problem. A suite whose entry point is correct on only one major is a suite that is not running, so the
+// launcher names its files explicitly and these gates hold the package script and the workflow to it.
 
 test("the suite is run through a launcher that sees every test file, on the same command CI uses", () => {
   const pkg = JSON.parse(fs.readFileSync(rel("package.json"), "utf8"));
@@ -570,11 +663,34 @@ test("the suite is run through a launcher that sees every test file, on the same
   assert.deepEqual(found, onDisk, "the launcher and the tests directory disagree about which files are the suite");
   assert.ok(found.length >= 3, `the launcher discovered ${found.length} test files; an empty or partial suite is not a pass`);
 
+  // The assertion above can only compare what discovery is able to see, so it stays green when a test file
+  // stops being part of the suite without being deleted. Close both ways that happens: a name the launcher
+  // never collects, and a directory below tests/ that discovery does not descend into.
+  const entries = fs.readdirSync(rel("tests"), { withFileTypes: true });
+  const strays = entries.filter((e) => e.isFile() && !e.name.endsWith(".test.js")).map((e) => e.name).sort();
+  assert.deepEqual(strays, [], `tests/ carries files the launcher cannot collect: ${strays.join(", ")}`);
+  const dirs = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  assert.deepEqual(dirs, [], `tests/ carries subdirectories the launcher does not descend into: ${dirs.join(", ")}`);
+
   // CI must run the command above rather than its own copy of it, or the two can drift exactly as they did
   // when the workflow and the author's shell each spelled `node --test` by hand.
   const wf = fs.readFileSync(path.join(ROOT, ".github", "workflows", "verify.yml"), "utf8");
   assert.match(wf, /run: npm test/, "verify.yml does not run npm test, so CI and the author execute different suites");
   assert.doesNotMatch(wf, /node --test/, "verify.yml spells the test runner itself instead of going through the launcher");
+});
+
+test("the estate fixture's repair round can read the checker's report", () => {
+  // estateFixture adds whatever the checker still cannot resolve and re-runs, up to three rounds. That loop
+  // is entered only when the synthetic estate is noisy, so no other gate proves the path it reads is a file
+  // rather than a directory — and when it was not, the fixture died with EISDIR inside the recovery path
+  // instead of reporting the honest refusal its own comment promises.
+  const r = run(["tools/check.js", "--lanes"]);
+  assert.notEqual(r.status, 2, `check.js --lanes could not measure at all:\n${both(r)}`);
+  const f = rel("tools", ".last-check.json");
+  assert.ok(fs.existsSync(f) && fs.statSync(f).isFile(),
+    `${f} is not a file, so the repair round throws EISDIR the first time the fixture needs it`);
+  const rep = JSON.parse(fs.readFileSync(f, "utf8"));
+  assert.ok(Array.isArray(rep.errorSample), "the check report carries no errorSample array to repair against");
 });
 
 test("a script that loses its SPDX header fails the licence claim in GOVERNANCE §11", () => {
@@ -618,4 +734,178 @@ test("the README scale table is checked as data, and a figure the register no lo
     () => run(["tools/check.js", "--docs"]));
   assert.equal(gone.status, 1, `a renamed scale label passed the README gate:\n${both(gone)}`);
   assert.match(both(gone), /README\.md: the scale table no longer states "Sub-clauses"/);
+});
+
+test("a record identifier that resolves to no row is refused, and a retired one is excused only inside the study corpus", () => {
+  // Positive control: the gate must report the resolutions it made, and it must have made a lot of them.
+  // A scan that walked nothing would print no error, so the family count is asserted alongside the clean
+  // exit — this is the same vacuity standard the other document gates hold themselves to.
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `the committed corpus cites a record id that resolves to no row:\n${both(clean)}`);
+  assert.match(both(clean), /"record-ids":\s*\d{3,}[,}]/, "the record-identifier gate resolved almost nothing, so it checked almost no citation");
+  assert.match(both(clean), /"record-ids-retired":\s*[1-9]\d{2,}/, "no retired id resolved through a register row or the corrections ledger, so the study corpus's succession claims went unmeasured");
+
+  // A live id rewritten to a string no row carries must be caught in prose, where a reader would follow it.
+  const dead = withMutation("studies/sdv/dossiers/D31-autbus.md", (t) => t.replace("SW-L15-003", "SW-L99-999"),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(dead.status, 1, `a record id naming no row passed the citation gate:\n${both(dead)}`);
+  assert.match(both(dead), /D31-autbus\.md:\d+: record id SW-L99-999 resolves to no row/);
+
+  // The exemption is scoped to studies/, where a retired id is provenance. The same retired id written on
+  // the normative surface is a broken reference, so this asserts the limb and not only the exemption: it
+  // proves both that retired ids really do resolve in the corpus and that the corpus boundary is enforced.
+  const normative = withMutation("GOVERNANCE.md", (t) => t.replace("`ZRS-TST-208`", "`SW-L11-019`"),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(normative.status, 1, `a retired study id cited by GOVERNANCE.md passed the citation gate:\n${both(normative)}`);
+  assert.match(both(normative), /GOVERNANCE\.md:\d+: record id SW-L11-019 resolves to no row and sits on the normative surface/);
+});
+
+test("the rendered row block labels its citation as an anchor, never as evidence", () => {
+  // The committed artifact is the thing a customer reads, so the gate grades SRS.md and not the tool.
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `the committed SRS.md fails the rendered-label gate:\n${both(clean)}`);
+  assert.match(both(clean), /"srs-anchors":\s*1[12]\d\d[,}]/, "the rendered-anchor count was not measured against the register, so the label gate could pass on an empty document");
+
+  // GOVERNANCE §6 reserves the word: a line that titles a path "Evidence" makes a verification claim the
+  // row two lines above denies. The mutation is applied to the artifact, which is where the claim lives.
+  const mislabeled = withMutation("SRS.md", (t) => t.replace("- Anchor: annexes/lineage.csv", "- Evidence: annexes/lineage.csv"),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(mislabeled.status, 1, `an anchor rendered under the word "Evidence" passed the label gate:\n${both(mislabeled)}`);
+  assert.match(both(mislabeled), /label their Source_Anchor "Evidence"/);
+
+  // The other limb: a dropped label must not read as cleanliness. Deleting one anchor line leaves the
+  // rendered count short of the rows that carry an anchor.
+  const dropped = withMutation("SRS.md", (t) => t.replace(/^- Anchor: .*\n/m, ""),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(dropped.status, 1, `SRS.md with a missing anchor line passed the rendered-anchor count:\n${both(dropped)}`);
+  assert.match(both(dropped), /anchor lines against \d+ rows that carry a Source_Anchor/);
+});
+
+test("every shipped path is licensed and every licence glob is used", () => {
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `the committed tree fails its own licence-coverage gate:\n${both(clean)}`);
+  const out = both(clean);
+  const paths = Number((out.match(/"licence-paths":\s*(\d+)/) || [])[1]);
+  const covered = Number((out.match(/"licence-covered":\s*(\d+)/) || [])[1]);
+  assert.ok(paths > 100 && covered === paths, `the licence gate covered ${covered} of ${paths} paths, so it either measured almost nothing or left paths unlicensed`);
+
+  // Remove a glob: the files under it stop being licensed, and the gate must say which one.
+  const narrowed = withMutation("REUSE.toml", (t) => t.replace('  "annexes/**",\n', ""),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(narrowed.status, 1, `dropping the annexes glob from REUSE.toml left the tree licensed:\n${both(narrowed)}`);
+  assert.match(both(narrowed), /licence: annexes\/[^ ]+ is covered by no REUSE\.toml path/);
+
+  // Add a glob for a directory that does not exist: dead configuration reads like coverage, so it is a
+  // finding even though every real file stays licensed.
+  const dead = withMutation("REUSE.toml", (t) => t.replace('  "annexes/**",', '  "annexes/**",\n  "docs/**",'),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(dead.status, 1, `REUSE.toml naming a directory that holds no file passed as coverage:\n${both(dead)}`);
+  assert.match(both(dead), /licence: REUSE\.toml names 'docs\/\*\*', which matches no file in this tree/);
+});
+
+test("the corpus describes its method and not the harness that wrote it", () => {
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `the committed corpus carries harness vocabulary:\n${both(clean)}`);
+  assert.match(both(clean), /"harness-files":\s*[1-9]\d[,}]/, "the harness sweep graded no markdown file, so its clean exit measured nothing");
+
+  const mutated = withMutation("studies/sdv/dossiers/D02-green-hills-integrity.md",
+    (t) => t.replace("**Confidence**", "**Confidence** (WebFetch)"),
+    () => run(["tools/check.js", "--docs"]));
+  assert.equal(mutated.status, 1, `a dossier naming the fetching tool passed the harness sweep:\n${both(mutated)}`);
+  assert.match(both(mutated), /D02-green-hills-integrity\.md:\d+: harness vocabulary — names the fetching tool instead of the method/);
+});
+
+test("every numbered anchor lands on a written line inside this repository", () => {
+  const clean = run(["tools/check.js", "--master"]);
+  assert.equal(clean.status, 0, `a committed anchor points at a blank or absent line:\n${both(clean)}`);
+  // Positive control: the gate is only meaningful if it actually graded anchors. A regex that matched no
+  // citation would exit 0 for the same reason a missing directory does.
+  const m = /"anchor-lines":\s*(\d+)/.exec(both(clean));
+  assert.ok(m && Number(m[1]) > 500, `the anchor-line gate graded ${m && m[1]} anchors, which is not a sweep`);
+
+  // A blank target line: the citation is real, the anchor is not.
+  const blank = withMutation("registers/master.csv", (t) => t.replace("census/requirement-model.md:398", "census/requirement-model.md:403"),
+    () => run(["tools/check.js", "--master"]));
+  assert.equal(blank.status, 1, `an anchor moved onto a blank line passed the gate:\n${both(blank)}`);
+  assert.match(both(blank), /anchor 'census\/requirement-model\.md:403' lands on a blank line/);
+
+  // A target past the end of the file: the line was there once, or never was.
+  const oob = withMutation("registers/master.csv", (t) => t.replace("census/requirement-model.md:398", "census/requirement-model.md:99999"),
+    () => run(["tools/check.js", "--master"]));
+  assert.equal(oob.status, 1, `an anchor beyond the end of its file passed the gate:\n${both(oob)}`);
+  assert.match(both(oob), /anchor 'census\/requirement-model\.md:99999' is past the end of census\/requirement-model\.md \(\d+ lines\)/);
+});
+
+test("the corpus publishes organisation routes and withholds scraped mailboxes", () => {
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `a shipped address is refused by the committed register:\n${both(clean)}`);
+  const m = /"contact-mails":\s*(\d+)/.exec(both(clean));
+  assert.ok(m && Number(m[1]) >= 5, `the contact-data gate graded ${m && m[1]} addresses, which is not a sweep`);
+
+  // An address stated in a dossier and cleared by nothing.
+  const added = withMutation("studies/sdv/dossiers/D19-dds-family.md", (t) => {
+    assert.ok(t.includes("info@rti.com"), "the fixture address is gone from D19, so this mutation would prove nothing");
+    return t.replace("info@rti.com", "info@rti.com — or liu.wei@acme-robotics.example for a named quote");
+  }, () => run(["tools/check.js", "--docs"]));
+  assert.equal(added.status, 1, `a dossier stating an uncleared mailbox passed the contact gate:\n${both(added)}`);
+  assert.match(both(added), /'liu\.wei@acme-robotics\.example' is shipped as contact data for no stated reason/);
+
+  // The other limb: an allowlist entry whose address is gone clears nothing, and a list that only grows
+  // is how a published set silently becomes a licence to publish.
+  const stale = withMutation("tools/check.js", (t) => {
+    assert.ok(t.includes('"purchase@hirain.com":'), "the fixture key is gone from the checker, so this mutation would prove nothing");
+    return t.replace('"purchase@hirain.com":', '"nobody@vacant.example":');
+  }, () => run(["tools/check.js", "--docs"]));
+  assert.equal(stale.status, 1, `CONTACTS holding an address no file carries passed as a clean allowlist:\n${both(stale)}`);
+  assert.match(both(stale), /CONTACTS names 'nobody@vacant\.example', which no shipped file carries/);
+  // Both limbs fire together, which is also the proof that the substitution landed: had it not, neither
+  // address would be reported at all.
+  assert.match(both(stale), /'purchase@hirain\.com' is shipped as contact data for no stated reason/);
+});
+
+test("the register-trail census in the study is recomputed from the registers", () => {
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `the committed study disagrees with its registers:\n${both(clean)}`);
+  const m = /"trail-figures":\s*(\d+)/.exec(both(clean));
+  assert.ok(m && Number(m[1]) >= 10, `the trail gate graded ${m && m[1]} figures, which is not a census`);
+
+  // The prose side: one inventory number stated above the ledger it summarises.
+  const off = withMutation("studies/sdv/LANDSCAPE.md", (t) => {
+    assert.ok(t.includes("26 premise corrections, 8 dossier-pass follow-ups"), "the inventory row moved, so this mutation would prove nothing");
+    return t.replace("26 premise corrections, 8 dossier-pass follow-ups", "27 premise corrections, 9 dossier-pass follow-ups");
+  }, () => run(["tools/check.js", "--docs"]));
+  assert.equal(off.status, 1, `an inventory row stated one above corrections.json passed:\n${both(off)}`);
+  assert.match(both(off), /the inventory row states 27 for ledger item 12, corrections\.json holds 26/);
+
+  // The data side: a record enters the ledger and the audit-path sentence goes stale without a gate.
+  const grown = withMutation("studies/sdv/registers/corrections.json", (t) => {
+    assert.ok(t.includes('"field_corrections": ['), "the ledger array header moved, so this mutation would prove nothing");
+    return t.replace('"field_corrections": [', '"field_corrections": [\n    { "id": "L12-001", "group": "gate fixture", "ops": [], "source": "fixture", "basis": "fixture" },');
+  }, () => run(["tools/check.js", "--docs"]));
+  assert.equal(grown.status, 1, `a ledger record the study count does not carry passed:\n${both(grown)}`);
+  assert.match(both(grown), /states 101 field-correction records, corrections\.json holds 102/);
+});
+
+test("the release identity is one value that four published places must agree on", () => {
+  const clean = run(["tools/check.js", "--docs"]);
+  assert.equal(clean.status, 0, `the committed tree disagrees about its own release identity:\n${both(clean)}`);
+  const m = /"release-identity":\s*(\d+)/.exec(both(clean));
+  assert.ok(m && Number(m[1]) >= 5, `the identity gate graded ${m && m[1]} figures, which is not a binding`);
+  const v = JSON.parse(fs.readFileSync(rel("package.json"), "utf8")).version;
+
+  // The declared version moving away from the record that dates it.
+  const ahead = withMutation("package.json", (t) => {
+    assert.ok(t.includes(`"version": "${v}"`), "package.json no longer carries the version the gate reads");
+    return t.replace(`"version": "${v}"`, `"version": "9.9.9"`);
+  }, () => run(["tools/check.js", "--docs"]));
+  assert.equal(ahead.status, 1, `a package version the CHANGELOG does not record passed as a release identity:\n${both(ahead)}`);
+  assert.match(both(ahead), /package\.json declares 9\.9\.9, the newest CHANGELOG\.md section is /);
+
+  // The entry page dropping the identity, which is the limb most likely to decay in an edit.
+  const blind = withMutation("README.md", (t) => {
+    assert.ok(t.includes(`version ${v}`), "the README version statement moved, so this mutation would prove nothing");
+    return t.replace(`version ${v}`, "version 0.0.0");
+  }, () => run(["tools/check.js", "--docs"]));
+  assert.equal(blind.status, 1, `a README that states no release identity passed the identity gate:\n${both(blind)}`);
+  assert.match(both(blind), new RegExp(`README\.md's opening lines do not carry version ${v.replace(/\./g, "\.")}`));
 });

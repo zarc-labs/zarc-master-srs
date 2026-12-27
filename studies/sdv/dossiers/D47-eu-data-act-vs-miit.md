@@ -2,22 +2,22 @@
 
 **Layer** L12 · **Census records** SW-L12-018 (Regulation (EU) 2023/2854); China side: SW-L12-058 (GB 44496-2024), SW-L12-057 (GB 44495-2024), SW-L12-059 (GB 44497-2024), entity L12-062 (SAC/TC114 + MIIT machinery), SW-L07-040 (China OTA/data regime) · **As of** 2026-12-26 · **Confidence** high on the EU obligation set and its application dates (article text read verbatim from documentation mirrors, not from EUR-Lex — §7), high on the Chinese instrument (full official text of the joint notice read from a state portal), medium on what the Chinese annexes add technically (annex PDFs not parsed).
 
-Template adapted for a legal instrument per SHARED-2: §1 = what the instrument is and its legal basis,
+Template adapted for a legal instrument: §1 = what the instrument is and its legal basis,
 §3 = the concrete obligation set, §5 = the conformity-assessment mechanism, §9 = what binds a programme,
 §12 = what is not yet in force.
 
-**Access caveat that shapes this dossier.** `eur-lex.europa.eu` is not machine-reachable in this
-session: the `CELEX:32023R2854` and `CELEX:52025XC05026` PDF/TXT endpoints returned **HTTP 202 with an
+**Access caveat that shapes this dossier.** `eur-lex.europa.eu` is not machine-reachable at the study
+cut-off: the `CELEX:32023R2854` and `CELEX:52025XC05026` PDF/TXT endpoints returned **HTTP 202 with an
 empty body**, `op.europa.eu` returned **403 (Azure WAF)**, and `/eli/C/2025/5026/oj/eng` renders behind
 a JavaScript requirement. The Commission's vehicle-data guidance PDF
-(`ec.europa.eu/newsroom/dae/redirection/document/119325`) returned raw PDF bytes that the fetch tooling
+(`ec.europa.eu/newsroom/dae/redirection/document/119325`) returned raw PDF bytes that automated retrieval
 could not decode. So every quoted EU clause below comes from a **documentation mirror of the Official
 Journal text**, named per quote in §7, and the guidance's content is reconstructed from the
 Commission's own library page plus a law-firm analysis. The Chinese side is better: the **full official
 text of the joint MIIT/SAMR notice** was read from a state portal (§3.2). That asymmetry is the reason
 this dossier carries `evidence_grade: B` rather than A, despite quoting articles verbatim.
 
-**The thesis this dossier exists to test.** Wave 1's framing — *"the EU regulates access, China
+**The thesis this dossier exists to test.** The usual framing — *"the EU regulates access, China
 regulates the update event"* — is **directionally right about the centre of gravity and wrong as a
 dichotomy.** The EU also regulates the update event (UN R156 SUMS made mandatory for new types from
 July 2022 and all new vehicles from 2024-07-07 by Reg (EU) 2019/2144 — census SW-L12-013; and the
@@ -78,7 +78,7 @@ protection authority. That is the structural difference from the EU, and §9 sho
 
 ## 2. Version and release reality
 
-- **Data Act**: unamended single text as far as the mirrors in this session show; no consolidated
+- **Data Act**: unamended single text as far as the mirrors at the study cut-off show; no consolidated
   amended version exists to track. Its "version reality" is **the staggered application calendar** in
   Art 50 — a single article with five different dates (§3.1) — plus a set of **still-missing
   Commission instruments**: the non-binding model contractual terms for data sharing (Art 41) and the
@@ -95,7 +95,7 @@ protection authority. That is the structural difference from the EU, and §9 sho
   ("已取得准入产品须在2025年6月1日前补充报送" as read). Three annex PDFs accompany it (管理与技术指南 /
   新增技术参数 / 事件事故报告内容) — republication-relative paths
   `./P020250303549457347435.pdf`, `./P020250303549457480339.pdf`, `./P020250303549457707468.pdf` on the
-  same portal path. **Annex technical content was not parsed in this session** (§12).
+  same portal path. **Annex technical content was not parsed in the study cut-off** (§12).
 - **Mandatory GBs**: GB 44495-2024 (vehicle cybersecurity), GB 44496-2024 (software update general
   technical requirements), GB 44497-2024 (ADS data recording system) — all issued **2024-08-23**,
   standard implementation date **2026-01-01**. Amendment No. 1 of 2026 moved the *type-approval
@@ -247,7 +247,7 @@ laws, technical standards and technical specifications; SAMR promptly conducts *
 filing and supervisory inspection**, regularises how OTA is applied, and prevents enterprises from
 **using OTA to conceal vehicle defects or evade liability**.
 
-The gating rule — this is the sentence that justifies wave 1's framing [point (七), as read]:
+The gating rule — this is the sentence that justifies that framing [point (七), as read]:
 
 > "**不涉及产品主要技术参数变更**的OTA升级活动，企业在完成备案后，即可实施升级；**涉及产品主要技术参数
 > 变更**的，企业应当在**取得产品变更许可**并完成备案后，方可实施升级。**涉及汽车自动驾驶功能**的OTA升级
@@ -352,13 +352,13 @@ bit goes out.
 
 ## 7. Access to the text and cost
 
-| Text | Authenticity route used | Status in this session |
+| Text | Authenticity route used | Status in the study cut-off |
 |---|---|---|
 | Data Act (Reg 2023/2854) | EUR-Lex `/eli/reg/2023/2854` | **blocked** — CELEX endpoint 202/empty, op.europa.eu 403, ELI page needs JS. Free to read in a browser; the OJ PDF is free. |
 | Data Act article text | `data-act-law.eu/article/3/`, `/4/`, `/5/` (publisher: intersoft consulting services AG); `springlex.eu` for Art 50 and Art 44 | **readable mirrors of the OJ text**; springlex gates some paragraphs behind a free account (`isAccessibleForFree: false`) and truncated Art 3 at 3(1)–(3) — hence Art 3 quoted from data-act-law.eu. Both are documentation mirrors, **labelled as such wherever quoted**. |
 | Commission vehicle-data guidance | Commission library page `digital-strategy.ec.europa.eu/en/library/guidance-vehicle-data-accompanying-data-act`; PDF via `ec.europa.eu/newsroom/dae/redirection/document/119325` | library page read in full (dates, scope, Ch. II focus, ¶19); **PDF returns raw bytes and could not be parsed**; substance of the data-category split taken from Bird & Bird, 2025-11-12. |
 | MIIT/SAMR notice 45号 | `ncsti.gov.cn/zcfg/zcwj/202503/t20250303_197224.html` (state portal; 来源 工业和信息化部网站) | **full Chinese body text read**; annex PDFs not parsed. The `miit.gov.cn` original was not reached directly. |
-| GB 44495/44496/44497-2024 | `openstd.samr.gov.cn` full-text viewing portal | viewable but not downloadable; per census `license`: "closed (full text publicly viewable on openstd)". English titles in the census are the campaign's own translation. |
+| GB 44495/44496/44497-2024 | `openstd.samr.gov.cn` full-text viewing portal | viewable but not downloadable; per census `license`: "closed (full text publicly viewable on openstd)". English titles in the census are the study's own translation. |
 
 Both sides are **legally free and mechanically hostile** — which is the practical finding for anyone
 automating regulatory watch here.
@@ -368,10 +368,10 @@ automating regulatory watch here.
 - **EU**: nothing to adopt, nothing to certify. Adoption evidence = the existence of **sector guidance on
   the application day** (12 September 2025) plus enforcement politics. **No OEM has published a "Data Act
   conformity" claim, and none can** — there is no conformity notion in the instrument. Explicitly stated
-  per SHARED-2: **assessor = none, certificate = none, reference = none public, and none is expected to
+  for this instrument: **assessor = none, certificate = none, reference = none public, and none is expected to
   exist.**
 - **China**: **no public list of OTA filings and no public list of GB 44496 certificate holders was found
-  in this session** [census SW-L12-058 `adoption`: "no public list of certificate holders"; and no
+  in the study cut-off** [census SW-L12-058 `adoption`: "no public list of certificate holders"; and no
   per-filing registry surfaced]. The public enforcement artefacts are the **MIIT admission batch lists**
   (《道路机动车辆生产企业及产品》公告 batches) and **SAMR recall notices**, which is where an OTA used as a
   remedy becomes visible. So the Chinese side is *harder* to audit from outside than the EU side, even
@@ -487,9 +487,9 @@ CSMS alone is not accepted as-is").
   sits relative to "main technical parameters"**: keep OTA within non-parameter-affecting scope (UI,
   calibration that does not move declared values, bug fixes) and batch parameter-affecting change into
   scheduled, permit-backed releases with a known lead time. Programmes that skip that partition get their
-  cadence set by licensing throughput, which is precisely the observation wave 1 made about China's OTA
+  cadence set by licensing throughput, which is precisely the census observation about China's OTA
   stack being "a separate ecosystem" (census SW-L07-040 `portability`).
-- **Reframing for the study**: this pair is not "light-touch vs heavy-touch". It is **an access right with
+- **Reframing for the register**: this pair is not "light-touch vs heavy-touch". It is **an access right with
   no gate** versus **a gate with no access right**, and the interesting engineering consequence is
   asymmetric — the EU forces *capabilities into the product*, China forces *process into the organisation*.
 
@@ -504,7 +504,7 @@ CSMS alone is not accepted as-is").
 - **Chapter IV** reaches contracts concluded on/before 12 September 2025 only **from 12 September 2027**,
   and only those of indefinite duration or expiring ≥10 years after 11 January 2024.
 - **Commission model contractual terms (Art 41) and cloud SCCs were not final** as of 2025-11-12; no
-  evidence of completion found in this session — **re-check before treating as absent**.
+  evidence of completion found in the study cut-off — **re-check before treating as absent**.
 - **No delegated/implementing act fixes a vehicle data format**; the model layer (COVESA VSS / Eclipse
   S-CORE) remains de facto, not legal.
 - **China: CCC incorporation of the mandatory ICV GB standards is still "适时"** (when appropriate) per
@@ -515,14 +515,14 @@ CSMS alone is not accepted as-is").
   D45 — and note R185's in-service-monitoring duty is a *reporting* obligation to an authority, whereas
   the Data Act is an *access* obligation to a private requester; do not conflate them).
 
-**Conflicts and gaps against census records — reported here, lane files not edited**
+**Conflicts and gaps against the census records**
 1. **SW-L12-018 `version`** is substantively correct but incomplete in a way that matters: the
    12 September 2026 trigger is specifically **Article 3(1)**, per **Article 50(3)**; general application
    is 12 September 2025 (**Art 50(2)**), and Art 50(4)–(6) add the Chapter III/IV dates. The census does
    not name **Article 50** as the application article — and it is Art 50, **not Art 46**. Recommend adding
    the full five-date ladder.
 2. **SW-L12-018 `adoption`** says "the exact document title and date [of the Commission guidance] were not
-   captured this session". Captured here: **《Guidance on vehicle data, accompanying Regulation (EU)
+   captured the study cut-off". Captured here: **《Guidance on vehicle data, accompanying Regulation (EU)
    2023/2854 (Data Act)》**, **published 12 September 2025**, OJ reference **C/2025/5026** / CELEX
    **52025XC05026** (OJ date cited as 15 September 2025 by Wiley, 2026-12-07); **non-binding**, addressed
    to OEMs/suppliers/aftermarket/insurance, scoped to **Chapter II only**, "vehicle data" defined at
@@ -532,15 +532,15 @@ CSMS alone is not accepted as-is").
    remains a parallel, un-replaced access regime**, and **Chapter VI (cloud switching)** applies to the
    telemetry back-end. Both belong in the row.
 4. **SW-L07-040 `version` / `notes`** say the AD-OTA approval requirement was "announced **2025-02-28**"
-   and "Exact document numbers for the MIIT rules … **were not verified** this session". Verified here:
+   and "Exact document numbers for the MIIT rules … **were not verified** the study cut-off". Verified here:
    **工信部联通装〔2025〕45号**, signed **2025-02-25**, public copy **2025-03-03**, effective on issuance;
    **2025-02-28 is Reuters' reporting date, not the instrument date.** The census also under-scopes the
    rule: filing is required for **every OTA activity**, not only AD-related ones, with AD-function updates
    as one of three classes.
 5. **SW-L07-040 `version`** mentions a "mandatory national standard for intelligent connected vehicle
-   safety released **2025-07-01**" — **not reconciled in this session.** The update-relevant mandatory GB
+   safety released **2025-07-01**" — **not reconciled in the study cut-off.** The update-relevant mandatory GB
    set is GB 44495/44496/44497-2024 (all published **2024-08-23**, implementation **2026-01-01**, with the
-   2026-07-01 type-approval shift for 44495/44496 only). Flag for reconciliation; do not cite the
+   2026-07-01 type-approval shift for 44495/44496 only). Needs reconciliation; do not cite the
    2025-07-01 standard number.
 6. **Framing correction to the `notes`** ("China regulates the update event, the EU regulates access"):
    keep it as a **centre-of-gravity statement**, not a dichotomy — see the opening of §1. Suggest the row
@@ -550,7 +550,7 @@ CSMS alone is not accepted as-is").
    obtained) but the row's `homepage` EUR-Lex URL remains machine-unreachable — worth recording that the
    **authentic-text endpoint fails automation**, since every downstream automation will hit it.
 
-**Open questions worth a wave 3**
+**Open questions for a later re-check**
 - Does any Member State designate more than one competent authority for Chapter II, and has any Art 37
   complaint against an automotive data holder been made public (24+ months after application)?
 - What exactly does the 45号 annex 1 指南 require in the filing payload — it converts the notice's
@@ -568,7 +568,7 @@ CSMS alone is not accepted as-is").
 Primary / instrument text (verbatim quotes taken from these):
 1. `https://www.data-act-law.eu/article/3/`, `/article/4/`, `/article/5/` — documentation mirror of
    Regulation (EU) 2023/2854 OJ text (publisher: intersoft consulting services AG); page dateModified
-   2025-06-27 (Art 4) and 2025-07-29 (Art 5). **Read in full in this session.**
+   2025-06-27 (Art 4) and 2025-07-29 (Art 5). **Read in full in the study cut-off.**
 2. `https://springlex.eu/en/packages/data-act/data-act-regulation/article-50/` — mirrored OJ text of
    Art 50 (application dates) and Art 44 (sectoral preservation); OJ line "OJ L, 2023/2854, 22.12.2023".
    Note: partial paragraph gating for free accounts.
@@ -582,7 +582,7 @@ Primary / instrument text (verbatim quotes taken from these):
    "vehicle data as defined in paragraph 19 of this guidance". Download link
    `https://ec.europa.eu/newsroom/dae/redirection/document/119325` returned undecodable PDF bytes.
 5. `https://eur-lex.europa.eu/eli/reg/2023/2854` — canonical reference; **HTTP 202 with empty body /
-   403 / JS-gated in this session** (see §7).
+   403 / JS-gated in the study cut-off** (see §7).
 
 Secondary, dated:
 6. Bird & Bird (Lennart Schüßler), "Navigating the Data Act: EU Commission guidance for the automotive
@@ -603,13 +603,13 @@ Secondary, dated:
 11. UNECE document `WP.29-197-16e.pdf`, **2025-11-03** — "In September 2025, the European Commission
     published a dedicated Guidance on Vehicle Data to clarify how the Data Act applies to…".
 
-Census (read-only, campaign files):
-12. The L12 extract rows **SW-L12-018, SW-L12-057, SW-L12-058, SW-L12-059**
+Census rows read (read-only from the registers):
+12. The L12 register rows **SW-L12-018, SW-L12-057, SW-L12-058, SW-L12-059**
     and the L07 row **SW-L07-040**, all `as_of 2026-12-26` — GB numbers/dates, the
     **装备中心〔2026〕347号** notice of **2026-06-22** moving GB 44495/44496 type-approval compliance to
     **2026-07-01**, GB 44497 excluded from the deferral, R155/R156 non-portability statements, and the
     COVESA VSS / Eclipse S-CORE candidate data models.
-13. Wave-1 dossier **D45** (`dossiers/D45-un-r185-gtr26.md`) for the R185/GTR 26 evidence bundle this
+13. Companion dossier **D45** (`dossiers/D45-un-r185-gtr26.md`) for the R185/GTR 26 evidence bundle this
     comparison is set against.
 
 ## Machine-readable summary

@@ -1,12 +1,12 @@
 # The GB corpus, reconstructed — what China's ICV rules actually require of an update pipeline
 
-**Layer** L12 (census lane) · **Census records** SW-L12-057, SW-L12-058, SW-L12-059, SW-L12-060, SW-L12-061, SW-L12-063 + entity L12-062 · **As of** 2026-12-26 · **Confidence** high (A-grade) on the *administrative instruments* — three MIIT notices and one annexed technical guide were read in full in Chinese on 2026-12-26; low (C-grade) on the *normative text of the six standards themselves*, which was not retrievable
+**Layer** L12 (census layer) · **Census records** SW-L12-057, SW-L12-058, SW-L12-059, SW-L12-060, SW-L12-061, SW-L12-063 + entity L12-062 · **As of** 2026-12-26 · **Confidence** high (A-grade) on the *administrative instruments* — three MIIT notices and one annexed technical guide were read in full in Chinese on 2026-12-26; low (C-grade) on the *normative text of the six standards themselves*, which was not retrievable
 
 Language note: this dossier is built on **Chinese-language primary sources** (`装备中心〔2022〕229号`, `工信部联通装〔2025〕45号` + 附件1, `装备中心〔2026〕347号`, TC114 notices) plus English secondary descriptions of UN R156. Every quotation below is labelled with its source language.
 
 ## 1. The access problem, stated precisely (measured, not assumed)
 
-Wave 1's premise — "GB standard full texts are closed" — is **half right**, and the half that is wrong matters for how an assessor works.
+Pass 1's premise — "GB standard full texts are closed" — is **half right**, and the half that is wrong matters for how an assessor works.
 
 Measured on 2026-12-26 from this workstation:
 
@@ -16,7 +16,7 @@ Measured on 2026-12-26 from this workstation:
 | `openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=…` | HTTP 301 |
 | `std.samr.gov.cn/gb/search/gbDetailed?id=…` | HTTP 404 |
 | `hbba.sacinfo.org.cn/stdDetail/…` (SAC 备案公告) | HTTP 302 (login/redirect) |
-| `unece.org` regulation pages | blocked (SHARED-2 measured fact) |
+| `unece.org` regulation pages | blocked (measured on 2026-12-26) |
 | `eur-lex.europa.eu` CELEX:42021X0388 (UN R156 in OJ) | **HTTP 202, 0 bytes** to a non-browser client |
 | `miit-eidc.org.cn/art/2022/4/15/art_1657_733.html` | **full text retrieved** |
 | `miit-eidc.org.cn/art/2026/6/22/art_1657_12509.html` | **full text retrieved** |
@@ -53,7 +53,7 @@ Three observations a market-intelligence reader should take from this table:
 
 ## 4. THE DELIVERABLE — interfaces a developer/regulator touches: what an update pipeline must produce for MIIT (and SAMR)
 
-This is what the brief asked for, and it can be answered from documents read in full. China's OTA regime has **three sequential filings** plus **post-activity reports**, run through a web system, with a **permission gate** for autonomy.
+This question can be answered from documents read in full. China's OTA regime has **three sequential filings** plus **post-activity reports**, run through a web system, with a **permission gate** for autonomy.
 
 ### 4.1 装备中心〔2022〕229号《关于开展汽车软件在线升级备案的通知》 — 2022-04-15, 工业和信息化部装备工业发展中心, "受工业和信息化部委托"
 
@@ -111,9 +111,9 @@ The same annex imposes the non-OTA pipeline duties an SDV programme normally han
 | 12 | Recall-grade filing when the update fixes a defect + stop production/sale | SAMR 缺陷产品管理中心 / 智能网联汽车安全大数据云平台 | at decision | 45号 七; 附件1 (十四) |
 | 13 | Incident/event reports per 附件3; deep-test plan for sandbox | MIIT + SAMR | on event; early in SOP production | 45号 四(三)(四); 附件1 (十二) |
 
-## 5. Where this differs from UN R156 — and the verdict on wave 1's framing
+## 5. Where this differs from UN R156 — and the verdict on pass 1's framing
 
-Wave 1's test proposition: **"the EU regulates access, China regulates the update event."**
+Pass 1's test proposition: **"the EU regulates access, China regulates the update event."**
 
 **Verdict: the second half is right and the first half is wrong. Both regimes regulate access; the real axis is process-vs-event, and China is the one that has kept the event gate.**
 
@@ -148,7 +148,7 @@ There is **no public list** of who has filed, who passed, or which models were r
 
 - 装备中心〔2026〕347号 (2026-06-22) publishes **未整改车型清单 for five other standards** at 407批 — proof the筛查 machinery works model-by-model, and proof MIIT expects OEMs to miss standard deadlines (it deferred 44495/44496 by six months, per the census's own reading).
 - The 45号 backfill deadline (2025-06-01) forced every already-approved ICV model on the Chinese market to produce assist-system and OTA parameter data within ~3 months.
-- MIIT's 2025-02-25 notice was aimed at a live problem: 附件1's marketing clause (三) and the naming duty are the administrative origin of the 2025 L2 renaming to 组合驾驶辅助 that wave 1 recorded under Huawei/ADS.
+- MIIT's 2025-02-25 notice was aimed at a live problem: 附件1's marketing clause (三) and the naming duty are the administrative origin of the 2025 L2 renaming to 组合驾驶辅助 that pass 1 recorded under Huawei/ADS.
 - 沙盒监管深度测试 in 量产销售初期 means the first months of any L2 SOP in China are now a supervised test phase, not a launch — an operational fact for programme plans that no UN-regime equivalent implies.
 - GB 44721-2026 was published 2026-07-30; Huawei issued a same-week product statement (auto.huawei.com news page 2026-07-30) — supplier positioning ahead of a 2027-07-01 duty. Adoption of the L3 standard is by definition **zero today**; the Chinese L3 programmes running now are designing to it.
 - Recommended-standard uptake (GB/T 40429-2021) is universal since 2022-03-01: it is the only one of the six where "adoption" is unambiguous, and it is enforced through *language*, not testing.
@@ -173,7 +173,7 @@ The reusable part of a Western programme: ISO 24089 + ISO/SAE 21434 artefacts ma
 - **CCC migration is the unresolved variable.** If GB 44495/44496/44497 enter 强制性产品认证, the compliance artefact changes from a catalogue entry to a certificate with a number and a factory-inspection cycle — and the census's "certificates are not published" statement would then become testable.
 - No evidence was found that any OEM has been sanctioned under 229号 or 45号; absence of public enforcement is not absence of enforcement, since the 整改车型库 and 备案 refusals are not published.
 
-## 10. Cross-check against the other dossiers in this wave
+## 10. Cross-check against the other dossiers in this study
 
 - **D29 (Huawei ADS)**: ADS 版本 evolution shipped to customers sits under tier 2/tier 3 filings; 车位到车位/VPD feature unlocks are exactly the kind of "涉及自动驾驶功能" upgrade that 229号 sends to MIIT for approval if L3+ is claimed — but as long as the product is marketed as 组合驾驶辅助 (L2, per GB/T 40429), the change lands in tier 1/2. **The naming rule is therefore a compliance lever, not just marketing hygiene**: calling it assistance keeps the pipeline fast; calling it automation triggers per-event approval. That is a finding the marketing-naming story should have had attached to it.
 - **D30 (C-V2X)**: 45号's 测绘/保密 clause and D30's map-approval lock-in are the same constraint seen from the regulation side; also 45号 shows why the 车路云 pilots' platform data has to stay in-country.
@@ -183,7 +183,7 @@ The reusable part of a Western programme: ISO 24089 + ISO/SAE 21434 artefacts ma
 
 For a non-Chinese OEM the practical conclusion is **two evidence sets, one spine**. Build configuration/version traceability to R156 (RXSWIN) and add: pre-execution per-campaign filing, 5-day closure reporting, user-confirmation capture, backend IP/domain registration, ECU version-numbering rules published to the regulator, and a DSSAD data path that satisfies 44497 rather than 157. Do not assume the UN audit buys anything in Beijing beyond reducing the amount of process documentation you must invent.
 
-For market intelligence, the signal in this corpus is **pace and instrument choice**: 2024-08-23 three mandatory standards; 2025-02-25 a joint MIIT/SAMR notice with an annexed technical guide filling the L2 gap before the standard existed; 2026-06-22 deferral plus named-model remediation lists; 2026-06-27 and 2026-07-30 the L2 and L3/L4 standards; 2026-12-02 the interpretation guide for the L2 one. That is a regulator shipping on a two-week cadence with notices, annexes and guides — six to eight binding artefacts in thirty months. Compare the EU, where the same subject matter moves through WP.29 amendment series and OJ publications measured in years. Wave 1's "most complete national SDV regulatory stack of any single jurisdiction" (entity L12-062) is, on this evidence, **defensible and if anything understated**; what is missing from that record is *how* it is enforced — through the catalogue and the event filing, not through the standards.
+For market intelligence, the signal in this corpus is **pace and instrument choice**: 2024-08-23 three mandatory standards; 2025-02-25 a joint MIIT/SAMR notice with an annexed technical guide filling the L2 gap before the standard existed; 2026-06-22 deferral plus named-model remediation lists; 2026-06-27 and 2026-07-30 the L2 and L3/L4 standards; 2026-12-02 the interpretation guide for the L2 one. That is a regulator shipping on a two-week cadence with notices, annexes and guides — six to eight binding artefacts in thirty months. Compare the EU, where the same subject matter moves through WP.29 amendment series and OJ publications measured in years. Pass 1's "most complete national SDV regulatory stack of any single jurisdiction" (entity L12-062) is, on this evidence, **defensible and if anything understated**; what is missing from that record is *how* it is enforced — through the catalogue and the event filing, not through the standards.
 
 ## 12. Open questions
 
@@ -198,13 +198,13 @@ For market intelligence, the signal in this corpus is **pace and instrument choi
 
 **Conflicts with census records (reported, not edited):**
 1. **All six records carry `license: "closed (full text is publicly viewable on openstd.samr.gov.cn)"`** — internally contradictory, and inaccurate as measured: the `newGbInfo?hcno=…` URL returns **HTTP 200 with 0 bytes and no content-type** to a non-browser client (measured 2026-12-26). Recommend `closed (browser-viewable full text; not machine-retrievable; not read for this dossier)`.
-2. **SW-L12-057/058 `version` says "plus amendment No.1 of 2026 shifting the new-type-approval date".** The instrument I read is an *administrative notice* — 装备中心〔2026〕347号《关于做好〈公告〉标准实施及整改工作的通知》, 2026-06-22 — which lists GB 44495/44496 among nine standards applying to 新申请型式批准的车型 from 2026-07-01. It says nothing about an amendment to either standard. Either an amendment exists and was conflated, or the version field mis-describes a notice as a standards change; recommend restating as "GB 44495-2024; enforcement date for new type approvals set to 2026-07-01 by 装备中心〔2026〕347号".
+2. **SW-L12-057/058 `version` says "plus amendment No.1 of 2026 shifting the new-type-approval date".** The instrument the study read is an *administrative notice* — 装备中心〔2026〕347号《关于做好〈公告〉标准实施及整改工作的通知》, 2026-06-22 — which lists GB 44495/44496 among nine standards applying to 新申请型式批准的车型 from 2026-07-01. It says nothing about an amendment to either standard. Either an amendment exists and was conflated, or the version field mis-describes a notice as a standards change; recommend restating as "GB 44495-2024; enforcement date for new type approvals set to 2026-07-01 by 装备中心〔2026〕347号".
 3. **SW-L12-059's inference is too confident.** "Not listed in the 1 Jul 2026 deferral notice" does not establish "keeps its own timetable" — 347号 is a *new-product conformance* list for nine specific standards, so absence is expected. Also add that the same notice's remediation mechanism (未整改车型清单, 停止生产, 整改车型库) is now the best-documented Chinese enforcement route, and it is absent from all six records.
 4. **SW-L12-060 cites clause-level content ("section 11 sets the transitional rule")** that cannot be verified because the text is unreadable (§1). Mark such claims `[secondary]` or drop them. Also soften "first-in-world national mandatory ADS standard" to "so described in Chinese official and legal commentary".
 5. **SW-L12-061's "terminates the 2024-2025 L2 marketing-crash cycle" is interpretation** (the record flags it as medium) — the *substantive* L2 design/naming duties were already in force via 工信部联通装〔2025〕45号 (附件1 items 三 and 七–十一), 22 months earlier. The standard's role is to convert an administrative rule into a type-approval test. Recommend adding 45号 to the record's `standards`/sources.
 6. **SW-L12-063 misses its own binding hook.** GB/T 40429-2021 is cited *by name* in 附件1 of 45号 to define 组合驾驶辅助 as Level 2 — that is the mechanism making a recommended standard operative, and it is now citable with a document number and date.
 7. **Entity L12-062 is incomplete on enforcement.** It names TC114/CATARC as writer, interpreter and gate, but the actual gate is MIIT's **《公告》 catalogue operated by 工信部装备工业发展中心 (MIIT-EIDC)**, plus **SAMR** for recall/sandbox/OTA-defect-concealment, plus the future **CCC** hook. Recommend a separate entity record for MIIT-EIDC (owner of ota.miit-eidc.org.cn and issuer of 229号/347号) and one for SAMR's 缺陷产品召回 centre / 智能网联汽车安全大数据云平台; the OTA filing regime itself has no L12 software record at all, which is the corpus's largest single omission.
-8. **Wave 1's framing proposition ("the EU regulates access, China regulates the update event") should be retired in favour of §5's formulation** — both regulate access; China additionally registers events, and China's distinctive features are the outcome-based ADS benchmark (44721) and the nationally prescribed accident-record format (44497).
+8. **Pass 1's framing proposition ("the EU regulates access, China regulates the update event") should be retired in favour of §5's formulation** — both regulate access; China additionally registers events, and China's distinctive features are the outcome-based ADS benchmark (44721) and the nationally prescribed accident-record format (44497).
 
 ## Sources
 
@@ -224,7 +224,7 @@ English, for UN R156 / EU baseline (UNECE and EUR-Lex originals blocked to autom
 - EUR-Lex [CELEX:42021X0388](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:42021X0388) — **returned 0 bytes (HTTP 202)**, recorded as a measured access failure, not as a source.
 - Secondary pointers consulted for the same subject: [UNECE R156 document page](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update) (not fetched — blocked), [crisam UN R155/R156](https://crisam.net/en/standards/un-r155-r156/), [regulations.ai R156](https://regulations.ai/regulations/RAI-IO-UNECE-R156-2021).
 
-Internal cross-references: the L12 records SW-L12-057…063, SW-L12-066, entity L12-062/L12-065 (SW-L12-066 carried in `registers/corrections.json`); `dossiers\D29-huawei-qiankun-ads.md`; `dossiers\D30-c-v2x-stack.md`; `dossiers\D31-autbus.md`.
+Internal cross-references: the L12 records SW-L12-057…063, SW-L12-066, entity L12-062/L12-065 (SW-L12-066 carried in `registers/corrections.json`); `studies/sdv/dossiers/D29-huawei-qiankun-ads.md`; `studies/sdv/dossiers/D30-c-v2x-stack.md`; `studies/sdv/dossiers/D31-autbus.md`.
 
 ## Machine-readable summary
 ```yaml
@@ -252,7 +252,7 @@ adoption: in-production
 adoption_grade: in-production
 adoption_note: "obligations attach now to every new type approval in the catalogue; no public adopter list exists, and 44721/47955 are pre-effective by design"
 lock_in: high
-licence_model: "not a software licence — a mandatory-standards corpus. Access terms as measured on 2026-12-26: `openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=8BC0D8B44DD4E71F9557BADE5175565A` (GB 44496-2024) returns **HTTP 200, empty `content-type`, 0 bytes** to automated clients, and §13 records that the clause list and test methods 'requir[e] a licensed/print copy or a browser session on openstd … someone with account access to the 全文公开 viewer'. The 应用指南 interpretations were read from a MIIT-EIDC reproduction (2026-12-07), not the issuing body's page, and the filing channel `ota.miit-eidc.org.cn` needs enterprise registration. Consequence for a reader: **the normative text was not read by this lane**, so every clause-level statement here is reconstructed from notices, annexes, official interpretations and secondary commentary, each labelled."
+licence_model: "not a software licence — a mandatory-standards corpus. Access terms as measured on 2026-12-26: `openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=8BC0D8B44DD4E71F9557BADE5175565A` (GB 44496-2024) returns **HTTP 200, empty `content-type`, 0 bytes** to automated clients, and §13 records that the clause list and test methods 'requir[e] a licensed/print copy or a browser session on openstd … someone with account access to the 全文公开 viewer'. The 应用指南 interpretations were read from a MIIT-EIDC reproduction (2026-12-07), not the issuing body's page, and the filing channel `ota.miit-eidc.org.cn` needs enterprise registration. Consequence for a reader: **the normative text was not read for this dossier**, so every clause-level statement here is reconstructed from notices, annexes, official interpretations and secondary commentary, each labelled."
 lock_in_note: configuration-specific witnessed type tests, declared OTA server IPs/domains, nationally prescribed DSSAD record format, and an interpretation channel (应用指南) owned by Chinese test houses and domestic OEMs
 languages_read: [zh-CN, en]
 key_gap: the six GB texts themselves were not read; openstd returns an empty 200 to automated clients, so all clause-level content here is reconstructed from notices, annexes, official interpretations and secondary commentary, each labelled

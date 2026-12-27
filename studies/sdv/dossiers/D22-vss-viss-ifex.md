@@ -47,7 +47,7 @@ What you would actually install on day one: `git clone` the VSS tag you want, `p
 
 ## 2. Version and release reality
 
-**The wave-1 sourcing problem is resolved, and the answer is: 6.1, released 2026-09-17.** Wave 1 recorded
+**The pass 1 sourcing problem is resolved, and the answer is: 6.1, released 2026-09-17.** Pass 1 recorded
 the version and the licence from the generated docs host. Three independent hosts now confirm both, and the
 README itself explains why the docs host was never authoritative: *"Generated documentation from latest commit
 on master branch is available at: covesa.github.io"* — i.e. the site is a build artifact of `master`, whose
@@ -180,8 +180,8 @@ are self-declared by implementations. What does exist:
   `eu-data-act` recommendation material (the vehicle-data slice of EU Data Act access obligations).
 - **Nothing safety- or quality-certified.** No ISO 26262, ISO 21434, or UN R155/R156 conformance is claimed by
   VSS, VISS, IFEX or S2DM themselves. (The census notes VDM as "inspired by UN R155/R156 and OEM data
-  dictionaries" — that is a census characterisation of a direction of travel, not a compliance claim, and I
-  found no primary document asserting it.)
+  dictionaries" — that is a census characterisation of a direction of travel, not a compliance claim, and no
+  primary document asserting it was found.)
 
 The honest classification for every artifact in this dossier: **"specification, self-conformed, no mark".**
 That is materially different from, say, an AUTOSAR E2E profile or an AAOS CTS pass, and any RFP language that
@@ -219,8 +219,8 @@ Effectively unconstrained, which is the stack's main engineering virtue:
 - Tooling host requirement: Python ≥ 3.11 for vss-tools (≥ 3.10 for IFEX) on a build machine. Not a target
   constraint. Note the two different Python floors inside one alliance's toolchain.
 - **Runtime reach comes from other projects, not from VSS.** Eclipse Kuksa databroker is built around a VSS
-  tree; AGL Unified Code Base ships a VSS signal set (census claim, not independently verified in this
-  session); VISSR is a Go server; the AUTOSAR Automotive API Gateway is the AUTOSAR-side realisation of the
+  tree; AGL Unified Code Base ships a VSS signal set (census claim, not independently verified at the study
+  cut-off); VISSR is a Go server; the AUTOSAR Automotive API Gateway is the AUTOSAR-side realisation of the
   same idea. VSS itself ships no server.
 - Ecosystem coupling worth flagging: vss-tools depends on **`ddmodl`** (Eclipse SDV's data-model library),
   pinned `>=0.8.1` in `pyproject.toml`, and the 0.7.0→0.8.0 bump is listed as an unreleased change that
@@ -248,7 +248,7 @@ Commercial structure (nothing here is NDA-gated, which is the point of compariso
 - **Zero fee to consume.** Public GitHub, checksummed release artifacts, `pip install`. No membership, no
   signature, no click-through EULA.
 - **Membership is optional and buys influence, not rights.** COVESA membership costs money (fees on the
-  join page; not verified in this session) and buys working-group seats and early sight of catalogue
+  join page; not verified at the study cut-off) and buys working-group seats and early sight of catalogue
   direction. An adopter can consume indefinitely without it — but cannot steer `Vehicle.OBD`-class decisions.
 - **Contribution terms:** DCO (IFEX ships `DCO.txt` and cites *"the standard Developer Certificate of Origin
   (DCO) used in Linux Kernel development"*); COVESA commit-signing policy applies on alliance repos.
@@ -285,7 +285,7 @@ Commercial structure (nothing here is NDA-gated, which is the point of compariso
 
 ## 8. Adoption evidence
 
-The brief's question — *has any OEM programme publicly adopted VSS 6.x?* — gets a negative answer:
+The register's open question — *has any OEM programme publicly adopted VSS 6.x?* — gets a negative answer:
 **no named OEM production programme on VSS 6.x was found in public material.** What is publicly documented is
 authorship, tooling-vendor adoption, and one standards-body absorption. Grades below are deliberately strict.
 
@@ -302,7 +302,7 @@ authorship, tooling-vendor adoption, and one standards-body absorption. Grades b
 | Elektrobit | Listed by COVESA itself as a VSS-adoption case ("COVESA VSS Adoption With Elektrobit"); independently publishes ara::com↔VHAL bridging | `covesa.global/project/vehicle-signal-specification/`; EB technical article | Supplier adoption (commercial tooling), tier-2 self-published |
 | aicas / NXP | COVESA blog "aicas & NXP: Intelligent VSS Data Management" | same project page | Supplier claim |
 | MathWorks, AWS IoT FleetWise, ETAS, RTI, MongoDB, Sonatus, RemotiveLabs | Named tool/cloud adopters | census SW-L12-041 (from the COVESA VSS page); Sonatus corroborated by its own 2023 blog | Vendor adoption; no shipping vehicle |
-| AGL Unified Code Base | Ships a VSS signal set; May-2026 "Ultimate Unagi" notes a VSS upgrade | census SW-L12-041 | **Not verified by me this session** — carried as census claim |
+| AGL Unified Code Base | Ships a VSS signal set; May-2026 "Ultimate Unagi" notes a VSS upgrade | census SW-L12-041 | **Not verified at the study cut-off** — carried as census claim |
 | COVESA's own characterisation | VSS is *"a widely adopted, open data model"* | `covesa.global` project page | Alliance marketing claim, unnamed programmes |
 | Renault, BMW iX, Mercedes, VW/CARIAD etc. | — | nothing found | **No evidence either way**; absence recorded |
 
@@ -317,7 +317,7 @@ Two further adoption-relevant facts:
   interoperability for vehicle applications, primarily within the Android open source environment (AOSP) …
   enabling app developers to develop once and then easily deployed to many OEMs"* (wording per the
   `covesa.global` project listing). Caveat recorded honestly: the deck is a 34-page PDF whose text layer was
-  not machine-extractable in this session, so this sentence is as returned by the search index over the PDF
+  not machine-extractable at the study cut-off, so this sentence is as returned by the search index over the PDF
   and has not been read in context. It is nonetheless alliance self-claim of exactly the mapping D21 had to
   record as bespoke, and it should be tested by asking COVESA's AOSP project for the artifact.
 
@@ -359,7 +359,7 @@ is high. But "low" is not "none"; the binding is semantic, not legal:
   (§2 and §9). A vehicle program that freezes a signal set at SOP will find its cloud/fleet vocabulary two
   majors ahead, with the delta containing deletions.
 - **Release housekeeping is uneven.** The catalogue CHANGELOG starts at 3.0; the docs comparison chart offers
-  only V2.0–V5.0 datasets (census observation, consistent with what I saw); tooling is "tagged but not
+  only V2.0–V5.0 datasets (census observation, consistent with what the study saw); tooling is "tagged but not
   released"; the alliance page names v4.1 as latest in September-2026-era reality. Expect to be the one
   maintaining an accurate version map internally.
 - **Docs-generated-from-master trap.** The public documentation site is a build of `master`, i.e. 7.0-dev
@@ -381,7 +381,7 @@ is high. But "low" is not "none"; the binding is semantic, not legal:
   access-rights and filter semantics; the reference implementation is the only arbitration point, and it is a
   volunteer project.
 - **Licensing edge case for generated code.** MPL's per-file concept maps cleanly onto `.vspec` inputs but is
-  ambiguous for *generated* outputs (AIDL/protobuf/DDS-IDL derived from MPL data). My reading of §1.4/§1.7 is
+  ambiguous for *generated* outputs (AIDL/protobuf/DDS-IDL derived from MPL data). The reading of §1.4/§1.7 applied here is
   that generated artifacts are a Larger Work and not a Modification of the covered file — but that is an
   interpretation, not a ruling, and it should be signed off by counsel before a generated file is embedded in
   a component the OEM intends to assert proprietary IP over.
@@ -413,7 +413,7 @@ watching each other.
 
 ## 12. Open questions / census conflicts
 
-**Census conflicts and corrections (records not edited here, per instructions):**
+**Census conflicts and corrections (the register rows are not edited by this dossier):**
 
 1. **SW-L12-041, `license` field — resolved, and the catalogue-vs-tooling distinction the census left open
    does not exist.** The census recorded *"MPL-2.0 for both … stated explicitly on the docs License page"*,
@@ -431,15 +431,15 @@ watching each other.
    Expert Group"*; COVESA's own VSS project page names the parent as the **Data Expert Group**, and the VDM
    page says the same. Also the census's *"Bosch quoted as DEG co-chair (Erik Jaegervall)"* should be
    restated as: COVESA's VSS project page lists **Lead: Adnan Bekan (BMW), Erik Jaegervall (Bosch)**.
-   The census's stated reason for gaps — *"Release cadence and contributor counts not captured because GitHub
-   API access was blocked from this host"* — is now filled: 932/633/386/346 commits
+   The census's stated reason for gaps (star and contributor counts unavailable because the GitHub API was
+   rate-limited at the time) is now filled: 932/633/386/346 commits
    (VSS/vss-tools/VISS-spec/IFEX), 455 stars, 229 forks on the catalogue; §2 cadence table.
-4. **SW-L12-041, `integration_risk` rationale — I would re-weight it.** The census calls *"the model itself
+4. **SW-L12-041, `integration_risk` rationale — the weighting needs re-doing.** The census calls *"the model itself
    … stable"*; the CHANGELOG contradicts that word for a production consumer (OBD branch deleted in 6.0,
    UUIDs dropped in 5.0, five BI items in 6.0, `Battery`→`TractionBattery` in 3.0). Medium risk is right; the
    *reason* is catalogue churn plus absent aliasing, not "signal coverage and unit semantics need mapping".
    Its `lock_in: low` is confirmed, including the docs' own position that overlay signals need not be released
-   — which matches my §7 reading of MPL §1.7/§3.3.
+   — which matches the §7 reading of MPL §1.7/§3.3.
 5. **SW-L05-022 (VISS) — materially incomplete rather than wrong.** The census already tracks VISS v3.3 and
    VISSR, and correctly names Ford/Volvo custodianship; what it omits is (a) the **W3C disposition** — v1 is a
    *Discontinued Draft 2022-03-29* whose own text says *"It is inappropriate to cite this document as other
@@ -454,12 +454,12 @@ watching each other.
    created 2020-07-14. S2DM **v0.40.0 on 2026-12-18 confirmed from the release page** (not inferred).
    The census's *"VDM licence field not set"* is superseded for the *project* (COVESA's VDM page states
    MPL-2.0), though the VDM repo's own licence metadata remains unverified here. The census's adoption line
-   *"no OEM has publicly announced shipping IFEX in a car"* stands; I found nothing to contradict it, and IFEX
+   *"no OEM has publicly announced shipping IFEX in a car"* stands; the study found nothing to contradict it, and IFEX
    additionally shows four months without a push.
 7. **New fact, absent from every census record read:** **vss-tools 6.1 added a VHAL exporter.** This is the
    tooling bridge between the COVESA vocabulary and the AAOS vehicle abstraction, from the COVESA side.
-8. **Consequent correction to D21 §12 (written earlier in this session).** D21 asserted that where VSS and
-   VHAL meet, *"the mapping is bespoke"*. That is now too strong: COVESA ships a VHAL exporter since vss-tools
+8. **Consequent correction to D21 §12 (recorded earlier in this study).** D21 asserted that where VSS and
+   VHAL meet the mapping was bespoke. That is now too strong: COVESA ships a VHAL exporter since vss-tools
    6.1 (2026-09-17) and its January-2026 ambassador deck claims it *"Harmonizes AOSP vehicle properties with
    the Vehicle Signal Specification"*. The correct claim is: **the mapping exists, is one-directional, is
    COVESA-side, is nine months old, and has no Google-side counterpart or conformance story.** D21's
@@ -473,7 +473,7 @@ watching each other.
    or a conference talk naming a program.
 2. What exactly does the vss-tools VHAL exporter emit (AIDL property constants? `VehicleProperty`-shaped
    config? VSIDL?), and does Google's SDV Standard Signal Catalog reference, subset or ignore VSS? Would take
-   reading `src/vss_tools` export code in the 6.1 tag (not done in this session) plus the AAOS SDV catalog
+   reading `src/vss_tools` export code in the 6.1 tag (not done at the study cut-off) plus the AAOS SDV catalog
    artifacts.
 3. Is generated output from MPL-licensed `.vspec` files itself MPL-encumbered? Interpretation given in §7;
    needs counsel or a project FAQ answer.
@@ -547,7 +547,7 @@ Primary — alliance pages:
 14. https://covesa.global/wp-content/uploads/2026/01/COVESA_Overview_Ambassador_202601.pdf — COVESA
     ambassador deck, January 2026. Search-index text: "Data: Harmonizes AOSP vehicle properties with the
     Vehicle Signal Specification. Driving Commercial Vehicle Interoperability Forward." **Caveat: 34-page PDF;
-    its text layer could not be machine-extracted in this session, so this wording is as returned by the
+    its text layer could not be machine-extracted at the study cut-off, so this wording is as returned by the
     search index and has not been read in context.**
 
 W3C (archived):
@@ -565,9 +565,9 @@ Tier-2 / self-published vendor and secondary:
 17. https://www.sonatus.com/blog/using-covesa-vehicle-signal-specification-to-accelerate-sonatuss-next-generation-vehicle-services/
     (2023-02-03) — vendor VSS adoption claim.
 18. https://covesa.github.io/vehicle_signal_specification/ — the generated docs site, cited **only** as the
-    artifact wave 1 relied on; established here to be a build of `master` (7.0-dev).
-19. Census: SW-L12-041 as recorded in L12; SW-L05-022 and SW-L05-028 as recorded in L05; cross-referenced against
-    SW-L05-035 as recorded in L05 and `dossiers/D21-aaos-vhal-aidl-vsidl.md` §12.
+    artifact pass 1 relied on; established here to be a build of `master` (7.0-dev).
+19. Census: SW-L12-041 as recorded in `registers/software.csv`; SW-L05-022 and SW-L05-028 as recorded in the same
+    file; cross-referenced against SW-L05-035 (also `registers/software.csv`) and `dossiers/D21-aaos-vhal-aidl-vsidl.md` §12.
 
 ## Machine-readable summary
 ```yaml

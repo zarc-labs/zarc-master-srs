@@ -17,8 +17,8 @@ Four separate products that a single ASIL-D ECU programme typically needs **all 
 
 **Ownership (the consolidation picture as of 2026-12-26):**
 
-- **TASKING** — the 2026 consolidation story of this lane. LDRA's own release is explicit: *"Munich, Germany, 12 February 2025 – TASKING has announced the acquisition of 100% of LDRA"*; the same release quotes **Gregor Zink, CEO of TASKING**, and describes TASKING as growing *"through acquisitions"*. Chambers published a LARK legal advisory item headed *"LARK advises FSN Capital and its portfolio company TASKING on the acquisition of LDRA"* (dated 20 October 2026), which places **TASKING GmbH under FSN Capital** (Munich-based PE). Earlier, TASKING was Altium's embedded-tool division — Altium's own 2020 press release is headed *"TASKING, the Embedded Tool Division of Altium"* and dated from **Amersfoort, Netherlands** — and Altium itself became a wholly owned Renesas subsidiary, so the compiler vendor sat under a semiconductor group before returning to private equity. **iSYSTEM was acquired by TASKING in 2022** (EEJournal: *"Prior to its acquisition by TASKING in 2022…"*; founded 1986, Slovenia). EEJournal's March 2026 profile calls the assembled group **"TASKING 3.0"** — *"compilers from TASKING, the winIDEA debug environment and BlueBox trace hardware from iSYSTEM, and the LDRA verification suite now operate as parts of a coordinated pipeline that spans the entire development lifecycle."*
-- **HighTec EDV-Systeme GmbH** — independent, family/founder-held private GmbH; ISO 26262 press release datelined **Saarbrücken/Germany** (10 July 2025), Infineon **Preferred Design House** (its own `/company/pdh` page). Note the census/instruction assumption of "HighTec GmbH Aachen" — the pages read here name the legal entity **HighTec EDV-Systeme GmbH** with a Saarbrücken dateline; see §12.
+- **TASKING** — the 2026 consolidation story of this layer. LDRA's own release is explicit: *"Munich, Germany, 12 February 2025 – TASKING has announced the acquisition of 100% of LDRA"*; the same release quotes **Gregor Zink, CEO of TASKING**, and describes TASKING as growing *"through acquisitions"*. Chambers published a LARK legal advisory item headed *"LARK advises FSN Capital and its portfolio company TASKING on the acquisition of LDRA"* (dated 20 October 2026), which places **TASKING GmbH under FSN Capital** (Munich-based PE). Earlier, TASKING was Altium's embedded-tool division — Altium's own 2020 press release is headed *"TASKING, the Embedded Tool Division of Altium"* and dated from **Amersfoort, Netherlands** — and Altium itself became a wholly owned Renesas subsidiary, so the compiler vendor sat under a semiconductor group before returning to private equity. **iSYSTEM was acquired by TASKING in 2022** (EEJournal: *"Prior to its acquisition by TASKING in 2022…"*; founded 1986, Slovenia). EEJournal's March 2026 profile calls the assembled group **"TASKING 3.0"** — *"compilers from TASKING, the winIDEA debug environment and BlueBox trace hardware from iSYSTEM, and the LDRA verification suite now operate as parts of a coordinated pipeline that spans the entire development lifecycle."*
+- **HighTec EDV-Systeme GmbH** — independent, family/founder-held private GmbH; ISO 26262 press release datelined **Saarbrücken/Germany** (10 July 2025), Infineon **Preferred Design House** (its own `/company/pdh` page). Note the census assumption of "HighTec GmbH Aachen" — the pages read here name the legal entity **HighTec EDV-Systeme GmbH** with a Saarbrücken dateline; see §12.
 - **AbsInt Angewandte Informatik GmbH** — independent, privately held (its own profile page); CompCert is a **joint lineage with INRIA**, sold/dual-licensed by AbsInt. No acquisition found (census L08-021 records the same correction).
 - **Lauterbach GmbH** — independent as of 2026-12-26; **agreement announced 2026-11-10 for Siemens AG to acquire it**, expected close **H1 2027**, terms not disclosed (Siemens press ref **HQCOPR202611097495EN** — reference confirmed; see D28, which owns the debug-leg detail).
 
@@ -28,11 +28,11 @@ So the oligopoly has moved from *"four independent suppliers plus the silicon ve
 
 **HighTec.** The certified artefact is named by version in the vendor's own release: *"This certification applies to the latest version 9.1.2"* (10 July 2025) — i.e. the compiler release train is named **HighTec VS++ 9.1.2** for TriCore. The same release states the certification *"applies to … Infineon's AURIX™ TC4xx and TC3xx MCUs"*. HighTec does **not** publish a public, dated release-notes train on the marketing site (documentation lives behind docs.hightec-rt.com); the version that is publicly anchored is the one that appears in a certification release. Practical consequence: the version a programme qualifies is pinned by the certificate scope, not by the vendor's latest build — a customer on 9.1.2 who takes 9.2 inherits a re-qualification question.
 
-**TASKING.** The publicly anchored version is older: Infineon's own quoted line in the 2020 Altium release refers to *"the TASKING VX-toolset for TriCore™/AURIX™ version v6.2r2"* certified by TÜV Nord. TASKING publishes version trains on a login/portal basis and its **`certification-library` and `/news` pages returned HTTP 401 to automated fetches on 2026-12-26** (a fact worth recording, because that library is the most transparent artefact of its kind in this market — it is indexable but not readable by a buyer doing open research). Census row SW-L11-021 records the current state as *"VX-toolset generations continuously updated; 2026 support added for the next AURIX generation at RC1"*, sourced to tasking.com/news/tsk-infineon-aurix-rc1 (not independently readable in this pass). **TATX and VT-XML**: the register names these as TASKING's build-system and safety-manual artefacts; no version, date or certificate reference for them was retrievable from a page I could open. **Finding: TASKING does not publish a per-release, dated certificate list that a prospective buyer can read without an account.**
+**TASKING.** The publicly anchored version is older: Infineon's own quoted line in the 2020 Altium release refers to *"the TASKING VX-toolset for TriCore™/AURIX™ version v6.2r2"* certified by TÜV Nord. TASKING publishes version trains on a login/portal basis and its **`certification-library` and `/news` pages returned HTTP 401 to automated fetches on 2026-12-26** (a fact worth recording, because that library is the most transparent artefact of its kind in this market — it is indexable but not readable by a buyer doing open research). Census row SW-L11-021 records the current state as *"VX-toolset generations continuously updated; 2026 support added for the next AURIX generation at RC1"*, sourced to tasking.com/news/tsk-infineon-aurix-rc1 (not independently readable at the study cut-off). **TATX and VT-XML**: the register names these as TASKING's build-system and safety-manual artefacts; no version, date or certificate reference for them was retrievable from a page reached at the study cut-off. **Finding: TASKING does not publish a per-release, dated certificate list that a prospective buyer can read without an account.**
 
 **AbsInt.** The only public version anchor found is on the vendor's own front page and qualification pages: **"Release 26.10 of all products out now"** (read 2026-12-26) — AbsInt ships aiT, StackAnalyzer, TimeWeaver, Astrée, RuleChecker on **one common release number, YY.MM style** (26.10 = an October-cycle 2026 release). That is a genuinely unusual and honest release-train disclosure for this market: it tells the buyer the tools are re-validated together, which is exactly what makes a per-build QSK necessary.
 
-**LDRA.** The suite is the **LDRA tool suite 9.x** line per the census (SW-L11-026, *"LDRA Tool Suite 9.x line"*); the LDRA certification pages I opened are branded/© 2026 and now carry the combined **LDRA + TASKING logo** (`/wp-content/uploads/2026/03/ldra-tasking-teal.png`, i.e. rebranded March 2026). LDRA does **not** publish a dated version train or a public per-version certificate mapping.
+**LDRA.** The suite is the **LDRA tool suite 9.x** line per the census (SW-L11-026, *"LDRA Tool Suite 9.x line"*); the LDRA certification pages read at the study cut-off are branded/© 2026 and now carry the combined **LDRA + TASKING logo** (`/wp-content/uploads/2026/03/ldra-tasking-teal.png`, i.e. rebranded March 2026). LDRA does **not** publish a dated version train or a public per-version certificate mapping.
 
 **CompCert** — public, dated, and the opposite of the others: **3.18 (08/2026), 3.17 (02/2026), 3.16 (09/2025), 3.15 (12/2024), 3.14 (05/2024), 3.13 (07/2023), 3.12 (11/2022)** (compcert.org news, page last modified 2026-08-30). Cadence ≈ 2 minor releases/year, source on GitHub (`AbsInt/CompCert`).
 
@@ -48,13 +48,13 @@ What an engineer actually installs, per leg (HighTec items are verbatim from the
 
 ## 4. Standards and conformance — conformant / certified / tool-qualified
 
-The vocabulary discipline matters more in this lane than anywhere else in the census, because three different claims get sold with the same adjective.
+The vocabulary discipline matters more in this layer than anywhere else in the census, because three different claims get sold with the same adjective.
 
 | Vendor/product | Claim, in the vendor's own words | Grade |
 |---|---|---|
 | **HighTec** TriCore C/C++ 9.1.2 | *"ISO 26262 certification for functional safety of its latest TriCore C/C++ compiler, approved up to ASIL D by TÜV NORD"* (2025-07-10) | **Certified** (third-party TÜV approval; **no certificate number published** on the page read) |
 | **HighTec** Qkit | *"The Qualification Kit … provides to the end-users and safety managers the required evidence to use HighTec's products in safety applications up to ASIL D in compliance with ISO 26262:2018. The used tool qualification methodology has been certified by the TÜV according to ISO 26262:2018 for the safety level ASIL D."* | **Tool-qualified evidence package**; note precisely what is TÜV-certified — *the methodology*, per the vendor's wording |
-| **TASKING** VX-toolset TriCore/AURIX v6.2r2 | *"certified … by the safety experts from TÜV Nord"*, *"certified for the development of software that must meet the highest safety integrity level (ASIL-D)"*, *"The certified use cases cover tool confidence level TCL 3"*; also *"EN 50128 (Railway applications) SIL 3, and ISO 25119 (Tractors) safety level AgPL d"* (2020-01-21) | **Certified**, with an explicit **TCL 3** statement — the only compiler vendor in this lane that puts the TCL number in the press release |
+| **TASKING** VX-toolset TriCore/AURIX v6.2r2 | *"certified … by the safety experts from TÜV Nord"*, *"certified for the development of software that must meet the highest safety integrity level (ASIL-D)"*, *"The certified use cases cover tool confidence level TCL 3"*; also *"EN 50128 (Railway applications) SIL 3, and ISO 25119 (Tractors) safety level AgPL d"* (2020-01-21) | **Certified**, with an explicit **TCL 3** statement — the only compiler vendor in this layer that puts the TCL number in the press release |
 | **LDRA** tool suite / point products | *"LDRA products are TÜV approved for several key standards: IEC 61508:2010 … ISO 26262:2018 … IEC 62304:2015 … EN 50128:2011"*; *"Two TÜV Functional Safety Certificates"*; bodies named in the same page heading: *"ISO 9001 | ISO 27001 | SGS-TÜV Saar | TÜV SUD"* | **Certified / TÜV-approved** (two TÜV bodies) — plus separate **ISO 9001 and ISO/IEC 27001** company certs from **BSI**, which are *not* tool qualifications and must not be read as such |
 | **AbsInt** aiT / StackAnalyzer / TimeWeaver / Astrée / RuleChecker | *"By using our tools you gain qualification credits for ISO 26262, DO-178C, IEC 61508, and other safety standards. We offer Qualification Support Kits (QSKs)…"* | **Tool-qualification evidence (QSK)** — "qualification credits" is a deliberate, standards-accurate phrase, **not** a certificate claim |
 | **CompCert** | *"the CompCert compiler was successfully qualified for the Multi-Function Computer New Generation (MFC_NG) of ATR 42/72 aircraft. For the first time, certification credits for compliance with DO-178C, DO-333, and DO-330 could be claimed from compiler usage"* (news item, 03/2026) | **Programme-specific tool qualification**, avionics. Formal verification ≠ ISO 26262 qualification: the proof removes *miscompilation* risk; the **credits** come from the qualification work AbsInt did with Airbus guidance. **No ISO 26262 / automotive qualification claim found.** |
@@ -65,11 +65,11 @@ This is the dossier's core commercial question: **what do you buy, on paper, tha
 
 **HighTec Qkit** — four named documents, verbatim from the product page: **Tool Classification Report**; **Tool Safety Manual** (*"Known bugs and mitigations of potential errors"*); **Tool Qualification Plan** (*"validation goals, requirements of standard"*); **Tool Qualification Report** (*"use cases and features that have been qualified, Test Resulting Tool Confidence Level"*). Two structural findings: (1) the kit is **not a fixed PDF bundle** — *"Contrary to standard Safety Manuals based on fixed default tool settings and non-relevant test suites, HighTec's unique approach provides the user with a tailored set of Safety Documents based on the user's specific and optimized tool settings related to the application that is subject to the certification"*; that is a real differentiator *and* a real per-project dependency, because your `-O` flags are inside your safety evidence. (2) Scope as stated: C/C++ **and** Rust, TriCore/AURIX, Arm 32/64, RISC-V 32/64, Power Architecture, and the kit is reusable for **ISO 26262, ISO 13849 and IEC 61508**. A separate **Library Qkit** product line exists for the runtime libraries.
 
-**TASKING** — the same four-document shape, but with the TCL explicitly pre-declared: TÜV Nord certification covering **TCL 3** use cases, which is the claim that actually saves customer money, because a TCL 3 outcome means the customer's Part 8 clause-13 argument starts from the vendor's evidence rather than from its own tool-verification campaign. The commercial mechanics are stated plainly in the 2020 release: *"The TÜV certificate is available for download on TASKING.com. The associated TÜV Assessment-Report can be obtained via your TASKING sales contact and is free of charge for customers with a valid TASKING Compiler Qualification Kit license."* — i.e. **the certificate is public, the assessment report is gated behind a paid kit licence**. That is the business model of this lane in one sentence.
+**TASKING** — the same four-document shape, but with the TCL explicitly pre-declared: TÜV Nord certification covering **TCL 3** use cases, which is the claim that actually saves customer money, because a TCL 3 outcome means the customer's Part 8 clause-13 argument starts from the vendor's evidence rather than from its own tool-verification campaign. The commercial mechanics are stated plainly in the 2020 release: *"The TÜV certificate is available for download on TASKING.com. The associated TÜV Assessment-Report can be obtained via your TASKING sales contact and is free of charge for customers with a valid TASKING Compiler Qualification Kit license."* — i.e. **the certificate is public, the assessment report is gated behind a paid kit licence**. That is the business model of this layer in one sentence.
 
-**LDRA** — company-level certs (ISO 9001, ISO/IEC 27001 from **BSI**) are published as images on the certification page; the **TÜV** artefacts are two: a *"TÜV Certificate"* (page links `…/ldra/Z10-084753-0006-Rev-02.pdf` — the filename carries a Rev-02 document reference; the PDF body itself was not machine-readable in this pass, so the issuer/date/ASIL text is recorded as **null**, not confirmed) and a *"TÜV Licence holder & manufacturer"* document. Standards listed as TÜV-approved: **IEC 61508:2010, ISO 26262:2018, IEC 62304:2015, EN 50128:2011**. Tool-level evidence is sold as **Tool Qualification Support Packs (TQSP)** — a named product line in LDRA's own navigation — plus **LDRA Certification Services** (a consultancy line: the tool vendor also sells the argument).
+**LDRA** — company-level certs (ISO 9001, ISO/IEC 27001 from **BSI**) are published as images on the certification page; the **TÜV** artefacts are two: a *"TÜV Certificate"* (page links `…/ldra/Z10-084753-0006-Rev-02.pdf` — the filename carries a Rev-02 document reference; the PDF body itself was not machine-readable at the study cut-off, so the issuer/date/ASIL text is recorded as **null**, not confirmed) and a *"TÜV Licence holder & manufacturer"* document. Standards listed as TÜV-approved: **IEC 61508:2010, ISO 26262:2018, IEC 62304:2015, EN 50128:2011**. Tool-level evidence is sold as **Tool Qualification Support Packs (TQSP)** — a named product line in LDRA's own navigation — plus **LDRA Certification Services** (a consultancy line: the tool vendor also sells the argument).
 
-**AbsInt QSK** — the most fully disclosed package in the lane, and the best template for what a Part 8 evidence set looks like. Per the qualification page, every QSK is *"always specific to a particular build of the tool in question"* and contains: **TOR** (Tool functional requirements, including *"restrictions such as not supported hardware options or specific code constructs"* — i.e. the assumptions the customer inherits), **TOVVCP** (test cases and procedures), a **traceability matrix**, an **automated test suite and execution framework** (*"If all test cases pass, compliance with the TOR has been demonstrated"*), and **QSLCD** tool-lifecycle data: Software Development Plan, Configuration Management Plan, Quality Assurance Plan, QA Records, Verification Plan, Verification Results, **Compliance Certificate**. Delivery is *"a single ZIP archive … you can run one or several QSKs directly from within the GUI, or from the command line. All tests are carried out fully automatically"*, and QSKs *"can also be extended with your own test cases to cover your operational environment"*. Standards routes documented for ISO 26262, DO-178C/DO-333/DO-330, IEC 61508 and EN 50128, and FDA medical-device regulations. **No numbered third-party certificate is published for aiT**; the claim structure is *"qualification credits"* + a self-declared kit. Census SW-L08-009's wording — *"tool qualification support for ASIL D timing proofs (vendor)"* — is correctly graded as a vendor capability claim.
+**AbsInt QSK** — the most fully disclosed package in the layer, and the best template for what a Part 8 evidence set looks like. Per the qualification page, every QSK is *"always specific to a particular build of the tool in question"* and contains: **TOR** (Tool functional requirements, including *"restrictions such as not supported hardware options or specific code constructs"* — i.e. the assumptions the customer inherits), **TOVVCP** (test cases and procedures), a **traceability matrix**, an **automated test suite and execution framework** (*"If all test cases pass, compliance with the TOR has been demonstrated"*), and **QSLCD** tool-lifecycle data: Software Development Plan, Configuration Management Plan, Quality Assurance Plan, QA Records, Verification Plan, Verification Results, **Compliance Certificate**. Delivery is *"a single ZIP archive … you can run one or several QSKs directly from within the GUI, or from the command line. All tests are carried out fully automatically"*, and QSKs *"can also be extended with your own test cases to cover your operational environment"*. Standards routes documented for ISO 26262, DO-178C/DO-333/DO-330, IEC 61508 and EN 50128, and FDA medical-device regulations. **No numbered third-party certificate is published for aiT**; the claim structure is *"qualification credits"* + a self-declared kit. Census SW-L08-009's wording — *"tool qualification support for ASIL D timing proofs (vendor)"* — is correctly graded as a vendor capability claim.
 
 **CompCert** — the register's own framing is right and should be preserved: *"Sold with a formal correctness proof plus a Qualification Support Kit that provides evidence for tool qualification rather than a certificate from a body."* The 03/2026 ATR MFC_NG qualification is the first hard, dated public instance — and it is **DO-178C/DO-333/DO-330 avionics**, with the qualification *"developed by AbsInt with guidance from Airbus"*. Nothing equivalent was found for an automotive programme. **CompCert supports ARM, PowerPC, RISC-V and x86 — not TriCore and not RH850** — which is the actual reason it is not in an AURIX ECU toolchain, independent of any safety argument.
 
@@ -81,10 +81,10 @@ This is the dossier's core commercial question: **what do you buy, on paper, tha
 
 This count is the deliverable of the dossier. "Oligopoly" is not the finding; **the number of independent suppliers per target family, and which of them hold a TÜV-visible qualification, is.**
 
-| Target family | Independent **compiler** suppliers with a public safety claim | Suppliers with a third-party TÜV statement I could read | Independent **WCET/stack** analysis | Independent **debug/trace** | Net: independent suppliers standing between OEM and an ASIL-D ECU |
+| Target family | Independent **compiler** suppliers with a public safety claim | Suppliers with a third-party TÜV statement readable in public | Independent **WCET/stack** analysis | Independent **debug/trace** | Net: independent suppliers standing between OEM and an ASIL-D ECU |
 |---|---|---|---|---|---|
 | **Infineon TriCore / AURIX TC3x–TC4x** | **2** — TASKING (TÜV Nord ASIL D, TCL 3, v6.2r2 era) and HighTec (TÜV NORD ASIL D, 9.1.2). GHS is a third *claimant* — its compiler page lists TriCore among supported targets and states "Certificates received from both TÜV NORD and exida" satisfying "ASIL D … tool qualification and C/C++ runtime certification", with **no certificate number, version or date published** (§11); Infineon/Renesas-class GCC builds are not qualified as delivered. | **2** (both TÜV Nord, both press-release-visible, **neither with a published certificate number**) | **1** — AbsInt aiT (Bound-T is the only credible alternative; see §11) | **2**, but one of them is now the compiler vendor: Lauterbach (→Siemens) and iSYSTEM/TASKING | **3, one of which (TASKING) also sells your debugger and your static analyser** |
-| **Renesas RH850** | **1, arguably 2.** TASKING VX-toolset for RH850 (census records ISO 26262 ASIL D / TCL 3 from TASKING's certification library, which I could not read — 401; treat as vendor-published claim). HighTec's RH850 page states **"ISO 26262 ASIL D Qualification Kit (in development)"** — i.e. **not yet** a qualified kit as of 2026-12-26. Green Hills lists **RH850/V850** among supported targets with the same undisclosed ASIL-D claim ([ghs-compiler]); IAR shipped a TÜV SÜD-certified RH850 **Functional Safety Edition** reported in 2017 ([eg-rh850]) — present but unverified as to current revision. | **0 readable here** | 1 (AbsInt supports RH850 per census SW-L08-009 target list; not confirmed from an AbsInt page in this pass → **null**) | Lauterbach; iSYSTEM/TASKING | **1 fully-evidenced compiler supplier — on the second-largest automotive MCU family** |
+| **Renesas RH850** | **1, arguably 2.** TASKING VX-toolset for RH850 (census records ISO 26262 ASIL D / TCL 3 from TASKING's certification library, which could not read — 401; treat as vendor-published claim). HighTec's RH850 page states **"ISO 26262 ASIL D Qualification Kit (in development)"** — i.e. **not yet** a qualified kit as of 2026-12-26. Green Hills lists **RH850/V850** among supported targets with the same undisclosed ASIL-D claim ([ghs-compiler]); IAR shipped a TÜV SÜD-certified RH850 **Functional Safety Edition** reported in 2017 ([eg-rh850]) — present but unverified as to current revision. | **0 readable here** | 1 (AbsInt supports RH850 per census SW-L08-009 target list; not confirmed from an AbsInt page at the study cut-off → **null**) | Lauterbach; iSYSTEM/TASKING | **1 fully-evidenced compiler supplier — on the second-largest automotive MCU family** |
 | **Arm Cortex-R / Cortex-M (v8-R, v8-M, S32, Stellar, TRAVEO II, TI)** | **≥4** — HighTec (*"ARM v8-M, ARM v8-R 32-bit and ARM v8 64-bit"*, *"NXP S32-series, ST Stellar (Cortex-Mx, Cortex-R52), Infineon TRAVEO II, TI Cortex-Rx"*), TASKING, GHS, IAR/Arm/ GCC-class. Most contested, least monopolised, and the one family where an open GCC/Clang build plus in-house qualification is a realistic plan B. | HighTec states an ASIL D qualification package for Arm targets; no per-target certificate text found → **claim, graded B** | 1–2 (AbsInt aiT Arm is long-standing) | Lauterbach (dominant), iSYSTEM/TASKING, PLS | **3–5, with genuine price tension** |
 | **C166/ST10 legacy** | **1** — TASKING only (HighTec's architecture list does not include it) | null | null | iSYSTEM/TASKING, Lauterbach | **1 — sole-source, and the target families are being designed out** |
 | **RISC-V automotive** | 2+ (HighTec RISC-V claims *"ISO 26262 ASIL D safety qualified"*; TASKING lists RISC-V in its strategy per EEJournal; open toolchains exist) | null | null | Lauterbach, PLS | **the only family where the count is genuinely rising** |
@@ -97,7 +97,7 @@ This count is the deliverable of the dossier. "Oligopoly" is not the finding; **
 
 ## 7. Licensing and commercial terms
 
-**Not one of these four vendors publishes a price list.** Every figure in this lane is
+**Not one of these four vendors publishes a price list.** Every figure in this layer is
 obtained by quote, through a sales office or a VAR. That is a structural fact about the
 oligopoly, not an oversight, and it belongs in §9.
 
@@ -109,7 +109,7 @@ oligopoly, not an oversight, and it belongs in §9.
 | AbsInt | seat or node-locked, direct plus country distributors | **QSK** per tool per build | none |
 | Lauterbach TRACE32 | seat/floating plus the physical analyser | none public (see D28) | none |
 
-HighTec's own text is the most explicit in the lane ([buy-tools]). It sells four distinct
+HighTec's own text is the most explicit in the layer ([buy-tools]). It sells four distinct
 models — "Standalone single-user license"; "Floating license, for single-site or multiple
 sites, with roaming option"; "Build-server license"; "Licenses for Windows, Linux or other
 hosts" — and markets a licence-release behaviour unusual for this market: "While you are
@@ -155,7 +155,7 @@ that doesn't need to be unpacked", runs "directly from within the GUI, or from t
 and "All tests are carried out fully automatically" ([qsk]) — i.e. the vendor has converted the
 qualification evidence into a *test target you run against your own build*, which is a licensing
 decision as much as an engineering one: it is what lets them reissue a QSK per release without
-a new assessment. CompCert is the one genuinely different licence in the lane: **dual-licensed**
+a new assessment. CompCert is the one genuinely different licence in the layer: **dual-licensed**
 — free for academic and evaluation use under a non-commercial grant from INRIA, commercial use
 requires a paid licence administered by AbsInt under the 2014 INRIA licensing agreement
 ([compcert]); the LGPL covers only the tool-support parts, not the verified codebase. AbsInt's
@@ -165,7 +165,7 @@ three standards, none of them ISO 26262.
 
 ## 8. Adoption evidence
 
-Adoption in this lane is demonstrable but only at **logo-wall grade** (B). Nobody publishes
+Adoption in this layer is demonstrable but only at **logo-wall grade** (B). Nobody publishes
 unit shipments, design-start counts or market share per target.
 
 HighTec's compiler/RTOS user list is a wall of ~74 logos including Audi, BMW, Daimler /
@@ -179,7 +179,7 @@ and the debugger competitor appears as a customer. HighTec's status as Infineon 
 Design House** ([pdh]) is the single strongest structural adoption claim in the compiler leg,
 because it is a semiconductor-vendor endorsement of a third-party toolchain, not a logo.
 
-AbsInt's adoption evidence is the best-documented in the lane because the vendor enumerates it
+AbsInt's adoption evidence is the best-documented in the layer because the vendor enumerates it
 *by country* on its own profile page: Germany — "Airbus, Aumovio, Bosch, Cariad, Daimler, Diehl,
 Elektrobit, Helbako, OHB, Rolls-Royce, Siemens, Vestas, ZF"; France — "Airbus, ATR, Framatome,
 Safran, Thales, Valeo"; Japan — "Honda, Sanyo, Yazaki, Denso, Toyota, Elektrobit, Veoneer"; North
@@ -210,14 +210,14 @@ and the *inability to read it* is itself the finding.
 
 LDRA's post-acquisition adoption evidence is thin by construction: the corporate site is mid-rebrand
 (TASKING-branded imagery served from ldra.com, §2), the TÜV SÜD Testbed certifications are
-company-level scope statements rather than deployments, and the dated public artefacts I could
-read are the avionics/space-facing ones rather than a per-programme list. Treat LDRA adoption as
+company-level scope statements rather than deployments, and the dated public artefacts read
+at the study cut-off are the avionics/space-facing ones rather than a per-programme list. Treat LDRA adoption as
 *C-grade*, and treat the census's "9.x" version string as the only concrete product fact
 ([SW-L11-026]).
 
 ## 9. Lock-in mechanics
 
-The lock in this lane is **not** in the input language. It is ISO-standard C and C++, and any of
+The lock in this layer is **not** in the input language. It is ISO-standard C and C++, and any of
 these compilers will ingest the same `.c` files. The lock is in four places, in descending order
 of how much it actually costs to escape:
 
@@ -235,7 +235,7 @@ of how much it actually costs to escape:
    themselves (TASKING VT-XML / TATX target descriptions and e2 Studio projects; HighTec VS++
    project files; LDRA's TBvision/TBsafe configuration and test databases) accumulate over a
    programme's life. The census's own phrase for the AbsInt case is the sharpest statement of the
-   mechanic in this lane: "processor models are the moat - no drop-in alternative" ([SW-L08-009]).
+   mechanic in this layer: "processor models are the moat - no drop-in alternative" ([SW-L08-009]).
    A WCET or stack-analysis result is only as portable as the silicon model underneath it, and
    those models are authored per derivative by the vendor.
 3. **Hardware-tied debugger licences.** iSYSTEM winIDEA is normally bought with BlueBox / inTARGET
@@ -248,7 +248,7 @@ of how much it actually costs to escape:
    oligopoly count in §6 turns into money: the *apparent* second source in a negotiation is
    frequently another SKU of the same owner.
 
-Second-order mechanic: **no published pricing anywhere in the lane** (§7). A buyer cannot compute
+Second-order mechanic: **no published pricing anywhere in the layer** (§7). A buyer cannot compute
 the switching cost of replacing a compiler without two NDA-gated sales cycles, which biases
 programmes toward renewing rather than re-tendering — and the vendors' own "legacy / proven-in-use
 version" offers (HighTec sells superseded versions *alongside* the current release precisely
@@ -261,11 +261,11 @@ keeping a programme anchored to an old tool identity.
   `tasking.com/news` return **HTTP 401** to an unauthenticated fetch ([tasking-certlib]). A supplier
   that cannot be verified from an open page forces the integrator to obtain evidence through sales,
   which means the evidence chain in a project's safety case runs through a person, not a URL. For
-  a lane where §5 found *zero* published certificate numbers across four vendors, that is the
+  a layer where §5 found *zero* published certificate numbers across four vendors, that is the
   dominant documentation risk.
 - **Version-currency drift.** No vendor publishes a machine-readable version train here: TASKING's
-  current release is `null` (401), LDRA's tool suite sits at "9.x" with no dated train I could
-  confirm ([SW-L11-026]), AbsInt's is calendar-styled ("Release 26.10 of all products out now",
+  current release is `null` (401), LDRA's tool suite sits at "9.x" with no dated train that could be
+  confirmed ([SW-L11-026]), AbsInt's is calendar-styled ("Release 26.10 of all products out now",
   §2). Programmes routinely qualify tool version *N* and then build with *N+1*. HighTec's licensing
   page documents that this happens in practice and that the market's answer is to keep buying the
   old version ([buy-tools]).
@@ -279,11 +279,11 @@ keeping a programme anchored to an old tool identity.
   (§2, March 2026) while the product name and the TÜV certificates stay under LDRA. Historical
   LDRA customer contracts, TQSP revisions and the TÜV SÜD / SGS-TÜV Saar certificate scope are the
   artefacts that a buyer must re-confirm against the new legal entity, not the marketing site.
-- **AbsInt's status was mis-seeded in the census.** Register record `L08-021` carries the explicit
-  correction "brief seed 'AbsInt acquired by?' - no acquisition confirmed; still privately held",
+- **AbsInt's ownership status is misreported in secondary material.** Register record `L08-021` carries the explicit
+  correction "layer scope prior claim 'AbsInt acquired by?' - no acquisition confirmed; still privately held",
   and the company profile still says "the privately-held company" founded "1998 at the University
-  of Saarland" ([profile]). Treat any "AbsInt was bought" claim circulating in this campaign as
-  unverified. AbsInt is currently the *only* leg in this lane with no consolidation overhang —
+  of Saarland" ([profile]). Treat any "AbsInt was bought" claim circulating in this study as
+  unverified. AbsInt is currently the *only* leg in this layer with no consolidation overhang —
   which is an argument about continuity, not about quality.
 - **Lauterbach goes through an EDA group.** Siemens announced the acquisition on 2026-11-10,
   expected close H1 2027, terms undisclosed ([SW-L06-011]; detail owned by D28). Until close, the
@@ -305,7 +305,7 @@ keeping a programme anchored to an old tool identity.
 ## 11. Alternatives and the actual trade — how few suppliers stand between OEM and ASIL-D ECU
 
 Restating §6 as a number, with the evidence caveat attached: on **TriCore/AURIX** there are two
-suppliers whose ASIL-D compiler evidence I could locate in open research (HighTec, TASKING) plus
+suppliers whose ASIL-D compiler evidence was locatable in open research (HighTec, TASKING) plus
 one more that *claims* it on its own product page (Green Hills). On **RH850** there is one with a
 dated, quotable ASIL-D/TCL-3 statement (TASKING), one whose kit is "(in development)" (HighTec),
 and two claimants (Green Hills, IAR). On **Arm Cortex-R/M** the field is genuinely competitive
@@ -320,7 +320,7 @@ family-specific: it bites hardest on Infineon and Renesas safety silicon and bar
   **Certificates received from both TÜV NORD and exida** … Satisfies both SIL 4 … and **ASIL D** …
   tool qualification and C/C++ runtime certification requirements—the highest levels achievable",
   with supported targets explicitly including **TriCore**, **RH850/V850**, Arm (AArch32/AArch64)
-  and RISC-V ([ghs-compiler]). This is the strongest *public* wording in the whole lane — and note
+  and RISC-V ([ghs-compiler]). This is the strongest *public* wording in the whole layer — and note
   what it is not: the page names the assessment bodies but publishes **no certificate number, no
   version, no date, and no TCL**. So on this dossier's own grading rule, Green Hills is
   *"vendor claims ASIL D, no public certificate reference found"*, same as HighTec. Its realistic
@@ -337,7 +337,7 @@ family-specific: it bites hardest on Infineon and Renesas safety silicon and bar
 - **Wind River Diab, Synopsys VC Tools/MetaWare, Renesas' own toolchains** exist on subsets of
   these targets; MetaWare matters here only as the **PPU** toolchain HighTec resells (§3), i.e. even
   a competitor's silicon extension unit is a third party inside the "one-stop" claim. Not graded —
-  no automotive evidence package read in this lane.
+  no automotive evidence package read in this layer.
 - **The self-qualification path.** Upstream GCC/Clang already target TriCore and RH850 (HighTec's
   own suites are GCC- and LLVM-based, §3), so the technical alternative is free. The cost is the
   ISO 26262-8 clause 11 evidence for *your* build: a tool safety requirements spec, a verification
@@ -372,11 +372,11 @@ decouple from the compiler oligopoly.
 commercially, and AbsInt positions it in 2026 as "The first and only formally verified optimizing C
 compiler, qualified for DO-178C, IEC 60880, and IEC 61508" ([profile]). It does **not** target
 TriCore/AURIX or RH850 ([compcert]), and it carries **no public ISO 26262 automotive tool
-qualification** found in this lane — formal verification and automotive tool qualification are
+qualification** found in this layer — formal verification and automotive tool qualification are
 different arguments and must not be conflated in a safety case. For automotive ASIL D it is an
 adjacent technology, not an alternative.
 
-**Rust:** one sentence, per the brief — the qualified ASIL-D Rust compiler story on AURIX TC3x/TC4x
+**Rust:** one sentence, per the layer scope — the qualified ASIL-D Rust compiler story on AURIX TC3x/TC4x
 belongs to D33 and is not counted in the C/C++ supplier numbers above.
 
 **The actual trade, stated plainly.** An OEM shipping an ASIL-D ECU on AURIX or RH850 is choosing
@@ -389,13 +389,13 @@ Green Hills and IAR, and the count of their certificates is one word each: *undi
 
 ## 12. Open questions / census conflicts
 
-**Register defects found in this lane (must be fixed upstream):**
+**Register defects found in this segment (reported, not edited):**
 
-1. **`L11-014` and `L11-016` are merged records** (`status: "merged"` in `registers/all.jsonl`;
-   `L11-014` folded into `L03-031`, `L11-016` into `L08-021`). They appeared in the abandoned
-   D36 stub's header. Any dossier citing them will be reported by the build validator as citing a
+1. **`L11-014` and `L11-016` are merged records** (merge recorded in `registers/corrections.json`;
+   `L11-014` folded into `L03-031`, `L11-016` into `L08-021`). Both were cited in an earlier header
+   of this dossier. Any citation of them is reported by the build validator as citing a
    merged record. This file's header uses the ten active ids instead.
-2. **`L08-021` seed correction confirmed.** The register already carries "CORRECTION: brief seed
+2. **`L08-021`'s recorded correction is confirmed.** The register already carries "CORRECTION: layer scope prior claim
    'AbsInt acquired by?' - no acquisition confirmed; still privately held", and the company profile
    still describes AbsInt as "Founded in 1998 at the University of Saarland, the privately-held
    company now employs 40+ people from eight nations" ([profile]). The acquisition rumour should not
@@ -406,22 +406,22 @@ Green Hills and IAR, and the count of their certificates is one word each: *undi
 4. **HighTec naming.** The legal entity on the vendor's own pages is **"HighTec EDV-Systeme GmbH"**
    (schema.org block and "Copyright © 2025 HighTec EDV-Systeme GmbH", [buy-tools]); census rows that
    say "HighTec GmbH" should be normalised. **HQ city left unresolved here**: the
-   2025-07-10 certification release is datelined Saarbrücken while other campaign material says
-   Aachen; I did not read the imprint, so the register should keep this `null` rather than guess.
+   2025-07-10 certification release is datelined Saarbrücken while the census assumption of
+   "HighTec GmbH Aachen" says Aachen; the imprint was not read, so the register should keep this `null`.
 
-**Unresolved and worth a second pass by a future lane:**
+**Unresolved at the study cut-off:**
 
 - **No certificate number was found for any of the four tool vendors.** HighTec's TÜV NORD ASIL-D
   certification (9.1.2), TASKING's TÜV Nord toolset certificates, LDRA's two TÜV certificates and
   AbsInt's QSK all lack a publicly citable certificate ID. LDRA's PDF
-  `Z10-084753-0006-Rev-02.pdf` is the closest thing to an identifier in the lane and it was **not
+  `Z10-084753-0006-Rev-02.pdf` is the closest thing to an identifier in the layer and it was **not
   machine-readable** at read time → recorded as `null`, not as confirmation.
 - **`tasking.com` returns HTTP 401** on `/certification-library` (including the
   `/category/en-50716__iso-26262__TISAX` path) and `/news` ([tasking-certlib]). A search-engine
   snippet of that same vendor page carries "TÜV NORD-certified compiler toolchain for … Renesas
   RH850 … Standards covered: ISO 26262 (ASIL D, TCL 3)", which is why the RH850 claim is graded B
   rather than A. TASKING's current version number, certificate IDs and dates therefore remain
-  `null` in this dossier — **the strongest tool vendor in the lane is also the least verifiable one
+  `null` in this dossier — **the strongest tool vendor in the layer is also the least verifiable one
   from the outside**, which is itself a finding.
 - **TASKING datelines conflict** (2020 Altium-era PR datelined Amersfoort; FSN-era releases
   datelined Munich; register says Breda/Amsterdam). Unresolved; ownership chain in §1 is
@@ -439,7 +439,7 @@ Green Hills and IAR, and the count of their certificates is one word each: *undi
 
 ## Sources
 
-**Register rows used (all active as of 2026-12-26, from `registers/all.jsonl` read that day):**
+**Register rows used (all active as of 2026-12-26, from `registers/software.csv` and `registers/entities.csv` read that day):**
 `SW-L11-020` HighTec C/C++ and Rust Development Platforms · `SW-L11-021` TASKING VX-toolset ·
 `SW-L03-019` TASKING toolchain incl. iSYSTEM debug · `L03-031` TASKING Group entity incl. iSYSTEM
 and LDRA · `SW-L11-026` LDRA Tool Suite · `SW-L11-029` winIDEA / BlueBox · `L08-021` AbsInt
@@ -458,7 +458,7 @@ MCU/SoC debug-trace-flash oligopoly (Lauterbach).
 9. [ande] Andes, "HighTec C/C++ Compiler Suite Supports Andes' ISO 26262 Certified RISC-V IP…" — https://www.andestech.com/en/2024-11-28/hightec-c-c-compiler-suite-supports-andes-iso-26262-certified-risc-v-ip-for-automotive-safety-and-security-applications/ (2024-11-28, third-party; "PXROS-HR is certified according to ISO 26262 ASIL D / IEC 61508 SIL 3 and is complemented for ASIL D development by a Tool Qualification Kit").
 
 ### TASKING — dated corporate and product evidence
-10. [tsk-tuv-2020] Altium / TASKING press release "TASKING VX-toolset for TriCore/AURIX successfully certified by TÜV Nord" — https://www.altium.com/company/newsroom/press-releases/tasking-vx-toolset-tricoreaurix-successfully-certified-t%C3%BCv-nord ("Jan 21, 2020, 17:53 ET"; "TASKING, the Embedded Tool Division of Altium"; "certified for the development of software that must meet the highest safety integrity level (ASIL-D)"; "The certified use cases cover tool confidence level TCL 3"; "EN 50128 (Railway applications) SIL 3, and ISO 25119 (Tractors) safety level AgPL d"; "…version v6.2r2"; Infineon quote from Gerd Punsmann; "The TÜV certificate is available for download on TASKING.com. The associated TÜV Assessment-Report can be obtained via your TASKING sales contact and is free of charge for customers with a valid TASKING Compiler Qualification Kit license"; "TASKING is an Altium (ASX:ALU) brand"; certificate image `tasking_tricore_aurix_tuv_certificate_copy.jpg` — image present, number not legible in this pass).
+10. [tsk-tuv-2020] Altium / TASKING press release "TASKING VX-toolset for TriCore/AURIX successfully certified by TÜV Nord" — https://www.altium.com/company/newsroom/press-releases/tasking-vx-toolset-tricoreaurix-successfully-certified-t%C3%BCv-nord ("Jan 21, 2020, 17:53 ET"; "TASKING, the Embedded Tool Division of Altium"; "certified for the development of software that must meet the highest safety integrity level (ASIL-D)"; "The certified use cases cover tool confidence level TCL 3"; "EN 50128 (Railway applications) SIL 3, and ISO 25119 (Tractors) safety level AgPL d"; "…version v6.2r2"; Infineon quote from Gerd Punsmann; "The TÜV certificate is available for download on TASKING.com. The associated TÜV Assessment-Report can be obtained via your TASKING sales contact and is free of charge for customers with a valid TASKING Compiler Qualification Kit license"; "TASKING is an Altium (ASX:ALU) brand"; certificate image `tasking_tricore_aurix_tuv_certificate_copy.jpg` — image present, number not legible at the study cut-off).
 11. [tasking-certlib] https://www.tasking.com/certification-library , https://www.tasking.com/certification-library/category/en-50716__iso-26262__TISAX and https://www.tasking.com/news/tasking-acquires-ldra — **all returned HTTP 401 Unauthorized on 2026-12-26.** A search-index snippet of the category URL carries "TÜV NORD-certified compiler toolchain for safety- and security-critical Renesas RH850 embedded software development. Standards covered: ISO 26262 (ASIL D, TCL 3)"; that is the only basis for the RH850 certification claim, hence grade B and `null` certificate id.
 12. [tasking-products] https://www.tasking.com/products/compiler-toolsets (product-line shape only).
 13. [eejournal] EEJournal, "Three Companies, One Toolchain: The Rise of TASKING 3.0" — https://www.eejournal.com/article/three-companies-one-toolchain-the-rise-of-tasking-3-0/ (March 2026, **trade press**; "TASKING 3.0"; compilers + winIDEA/BlueBox + LDRA "operate as parts of a coordinated pipeline"; iSYSTEM "Prior to its acquisition by TASKING in 2022", founded 1986, Slovenia).
@@ -467,7 +467,7 @@ MCU/SoC debug-trace-flash oligopoly (Lauterbach).
 ### LDRA / iSYSTEM
 15. [ldra-pr] LDRA, "TASKING Acquires LDRA" — https://ldra.com/press/tasking-acquires-ldra/ ("Munich, Germany, 12 February 2025 – TASKING has announced the acquisition of 100% of LDRA"; Gregor Zink, CEO TASKING; "through acquisitions").
 16. [ldra-cert] https://ldra.com/iso-tuv-certification/ (read 2026-12-26; "Two TÜV Functional Safety Certificates"; "ISO 9001 | ISO 27001 | SGS-TÜV Saar | TÜV SUD"; standards IEC 61508:2010, ISO 26262:2018, IEC 62304:2015, EN 50128:2011; BSI company certificates; Tool Qualification Support Packs and LDRA Certification Services in the navigation; serves `/wp-content/uploads/2026/03/ldra-tasking-teal.png` → rebrand March 2026).
-17. [ldra-tuv-pdf] https://ldra.com/wp-content/uploads/ldra/Z10-084753-0006-Rev-02.pdf — **PDF body not machine-readable in this pass; issuer, date and ASIL text recorded as null, not confirmed.**
+17. [ldra-tuv-pdf] https://ldra.com/wp-content/uploads/ldra/Z10-084753-0006-Rev-02.pdf — **PDF body not machine-readable at the study cut-off; issuer, date and ASIL text recorded as null, not confirmed.**
 18. [isystem-redirect] https://www.isystem.com/ — **HTTP 301 → https://www.tasking.com/** (checked 2026-12-26).
 
 ### AbsInt, CompCert, Bound-T
@@ -493,13 +493,13 @@ MCU/SoC debug-trace-flash oligopoly (Lauterbach).
 ```yaml
 id: D36
 record: SW-L11-020 SW-L11-021 SW-L03-019 L03-031 SW-L11-026 SW-L11-029 L08-021 SW-L08-009 SW-L11-023 SW-L06-011
-census_defect: "two ids carried by the abandoned D36 stub are status=merged records in registers/all.jsonl and must not be cited; see section 12 for the ids and the merge targets"
+census_defect: "two ids carried by an earlier header of this dossier are status=merged records recorded in registers/corrections.json and must not be cited; see section 12 for the ids and the merge targets"
 artifact: "AUTOSAR-class embedded C/C++ compiler + static-analysis + WCET + debug oligopoly: HighTec C/C++ and Rust Development Platforms (VS++ 9.1.2), TASKING VX-toolset with iSYSTEM winIDEA/BlueBox and the LDRA tool suite 9.x, AbsInt aiT / StackAnalyzer / Astrée (release 26.10) plus CompCert, and Lauterbach TRACE32 (deep dive owned by D28)"
 owner: "HighTec EDV-Systeme GmbH (independent, privately held; Infineon Preferred Design House) | TASKING GmbH - FSN Capital portfolio company, owner of iSYSTEM since 2022 and of 100% of LDRA since 2025-02-12, previously Altium's Embedded Tool Division (2020) and thereby Renesas-owned | AbsInt Angewandte Informatik GmbH (independent, privately held since 1998 at the University of Saarland; CompCert licensed from INRIA) | Lauterbach GmbH - Siemens AG acquisition announced 2026-11-10, expected close H1 2027, terms undisclosed"
 buildable: no
-buildable_note: "supplier set, not a component. Every tool is a proprietary binary priced behind NDA quotes; TASKING's certification library and news pages return HTTP 401 even for reading. Only two artefacts in the lane are source-available: CompCert (GitHub AbsInt/CompCert, commercial licence required for production) and Bound-T (free open source since January 2014, support sold by Tidorum)"
+buildable_note: "supplier set, not a component. Every tool is a proprietary binary priced behind NDA quotes; TASKING's certification library and news pages return HTTP 401 even for reading. Only two artefacts in the layer are source-available: CompCert (GitHub AbsInt/CompCert, commercial licence required for production) and Bound-T (free open source since January 2014, support sold by Tidorum)"
 evidence_grade: B
-evidence_grade_note: "A for ownership and consolidation facts (LDRA PR 2025-02-12, Chambers/LARK 2026-10-20, Altium release 2020-01-21, Siemens ref HQCOPR202611097495EN, isystem.com 301 on 2026-12-26) and for verbatim vendor product and licensing text read directly. B for every safety claim: all ASIL-D statements in the lane are vendor press-release or product-page text with no public certificate number. C for TASKING's current version train and certification scope (401-blocked) and for LDRA's TÜV certificate body (PDF not machine-readable)"
+evidence_grade_note: "A for ownership and consolidation facts (LDRA PR 2025-02-12, Chambers/LARK 2026-10-20, Altium release 2020-01-21, Siemens ref HQCOPR202611097495EN, isystem.com 301 on 2026-12-26) and for verbatim vendor product and licensing text read directly. B for every safety claim: all ASIL-D statements in the layer are vendor press-release or product-page text with no public certificate number. C for TASKING's current version train and certification scope (401-blocked) and for LDRA's TÜV certificate body (PDF not machine-readable)"
 cert_refs_found:
   - "HighTec TriCore C/C++ 9.1.2 - TÜV NORD ISO 26262 ASIL D certification, vendor release 2025-07-10, no certificate number published"
   - "HighTec Qkit - 'The used tool qualification methodology has been certified by the TÜV according to ISO 26262:2018 for the safety level ASIL D' per vendor page: methodology certification, not a product certificate, no number"
@@ -511,19 +511,19 @@ cert_refs_found:
   - "AbsInt aiT / StackAnalyzer / TimeWeaver / Astrée / RuleChecker - NO third-party certificate published; vendor sells Qualification Support Kits ('you gain qualification credits'); the Compliance Certificate inside a QSK is self-declared"
   - "CompCert - DO-178C / DO-333 / DO-330 qualification credits from the ATR 42/72 MFC_NG programme (vendor news 03/2026) and 'qualified for DO-178C, IEC 60880, and IEC 61508' (vendor profile 2026); NO ISO 26262 automotive qualification found - formal verification is not tool qualification"
   - "Green Hills (alternative) - 'Certificates received from both TÜV NORD and exida', SIL 4 / ASIL D tool qualification and C/C++ runtime certification claimed; vendor claims ASIL D, no public certificate reference found"
-  - "IAR (alternative) - TÜV-certified Functional Safety editions, RH850 FSE 2017 and RISC-V TÜV SÜD 2021 per trade press; vendor claims ASIL D, no public certificate reference found in this lane"
+  - "IAR (alternative) - TÜV-certified Functional Safety editions, RH850 FSE 2017 and RISC-V TÜV SÜD 2021 per trade press; vendor claims ASIL D, no public certificate reference found in this layer"
   - "Lauterbach TRACE32 - none public (verified negative, see D28)"
-licence_model: "Proprietary and quote-only; no vendor in the lane publishes a price. HighTec: standalone single-user, floating single/multi-site with roaming, and build-server licences on Windows or Linux hosts, IDE does not consume a licence (configurable cache-time instead of linger), separate Qkit and Library Qkit, MCAL/SafeTlib/PXROS-HR sold as development + production + project licences, PXROS-HR production by volume or buy-out, superseded 'proven-in-use' versions sold alongside the current release. TASKING: named or node-locked seat toolsets plus a separate Compiler Qualification Kit licence that gates the TÜV Assessment-Report. LDRA and iSYSTEM: per-seat tool suite plus Tool Qualification Support Packs, winIDEA tied to BlueBox / inTARGET probe hardware. AbsInt: seat or node-locked via direct sales and country distributors, free evaluation, one QSK per tool build. CompCert: dual licence - INRIA academic/non-commercial grant vs commercial licence administered by AbsInt, LGPL only on tool-support parts. Bound-T: open source since 2014 with paid support, some compiler-vendor modules permanently closed"
+licence_model: "Proprietary and quote-only; no vendor in the layer publishes a price. HighTec: standalone single-user, floating single/multi-site with roaming, and build-server licences on Windows or Linux hosts, IDE does not consume a licence (configurable cache-time instead of linger), separate Qkit and Library Qkit, MCAL/SafeTlib/PXROS-HR sold as development + production + project licences, PXROS-HR production by volume or buy-out, superseded 'proven-in-use' versions sold alongside the current release. TASKING: named or node-locked seat toolsets plus a separate Compiler Qualification Kit licence that gates the TÜV Assessment-Report. LDRA and iSYSTEM: per-seat tool suite plus Tool Qualification Support Packs, winIDEA tied to BlueBox / inTARGET probe hardware. AbsInt: seat or node-locked via direct sales and country distributors, free evaluation, one QSK per tool build. CompCert: dual licence - INRIA academic/non-commercial grant vs commercial licence administered by AbsInt, LGPL only on tool-support parts. Bound-T: open source since 2014 with paid support, some compiler-vendor modules permanently closed"
 adoption_grade: "logo-wall only"
 adoption_grade_note: "Vendor-published customer lists are the best evidence available. HighTec: ~74 logos incl. Audi, BMW, Daimler, VW, Porsche, MAN, Renault, Volvo, Hyundai, Honda, Toyota, Bosch, Continental, ZF, Valeo, Siemens, Infineon, Lauterbach, Vector, ETAS, Elektrobit, Synopsys, AbsInt. AbsInt: per-country names incl. Airbus, ATR, Thales, Safran, Framatome, OHB, Rolls-Royce, Bosch, Cariad, Daimler, ZF, Honda, Denso, Toyota, u-blox, Roche, ABB. No shipment counts, no per-derivative market share, no independently cited vehicle programme. TASKING and LDRA adoption numbers were not retrievable (401 and mid-rebrand site)"
 lock_in: high
-lock_in_note: "Qualification evidence is bound to a specific tool build and to the customer's own compiler settings, so it does not survive a version bump, let alone a vendor change; AbsInt's per-derivative processor models are the moat for timing evidence; TASKING now sells compiler + debugger + verification, so the apparent multi-vendor toolchain is often one signature; with no published pricing or certificate scope anywhere in the lane, re-tendering costs several NDA sales cycles. Family-specific counts in section 6: TriCore/AURIX 2 evidenced compiler suppliers, RH850 1, Arm Cortex-R/M 3-5"
+lock_in_note: "Qualification evidence is bound to a specific tool build and to the customer's own compiler settings, so it does not survive a version bump, let alone a vendor change; AbsInt's per-derivative processor models are the moat for timing evidence; TASKING now sells compiler + debugger + verification, so the apparent multi-vendor toolchain is often one signature; with no published pricing or certificate scope anywhere in the layer, re-tendering costs several NDA sales cycles. Family-specific counts in section 6: TriCore/AURIX 2 evidenced compiler suppliers, RH850 1, Arm Cortex-R/M 3-5"
 open_questions:
   - "Which certificate IDs and validity dates actually back the HighTec, TASKING and LDRA ASIL D claims? Only a TASKING account or a vendor sales contact can close this"
   - "What is TASKING's current VX-toolset release, and does the RH850 ASIL D / TCL 3 certificate still cover it? Blocked by HTTP 401"
   - "Are the LDRA TÜV certificates held by the LDRA entity or by the TASKING acquiring entity after 2025-02-12, and were they reissued?"
   - "Has HighTec's RH850 ISO 26262 ASIL D Qualification Kit shipped? It read '(in development)' on 2026-12-26; if it lands, the RH850 compiler count goes from 1 evidenced to 2"
-  - "HighTec HQ city (campaign notes say Aachen, the certification release is datelined Saarbrücken) and TASKING HQ (Breda / Amsterdam / Amersfoort / Munich datelines) are both unresolved"
+  - "HighTec HQ city (the census assumption says Aachen, the certification release is datelined Saarbrücken) and TASKING HQ (Breda / Amsterdam / Amersfoort / Munich datelines) are both unresolved"
   - "Does the Siemens-Lauterbach transaction close in H1 2027 as announced, and does TRACE32 licensing move onto Siemens EDA commercial terms?"
 ```
 

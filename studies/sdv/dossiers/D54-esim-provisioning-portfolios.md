@@ -1,6 +1,6 @@
 # Automotive eSIM / remote-provisioning portfolios — Thales DIS and IDEMIA Secure Transactions
 
-**Layer** L07 · **Census record** SW-L07-047 (+ Thales/IDEMIA entity rows owned by other lanes) · **As of** 2026-12-26 · **Confidence** high on the GSMA accreditation registers and on IDEMIA's own dated releases (read directly), medium on Thales (thalesgroup.com is bot-gated to this toolchain; its releases are read via search-indexed snippets and mirrors), low on commercial economics (nothing is disclosed)
+**Layer** L07 · **Census record** SW-L07-047 (+ the Thales/IDEMIA entity rows in `registers/entities.csv`) · **As of** 2026-12-26 · **Confidence** high on the GSMA accreditation registers and on IDEMIA's own dated releases (read directly), medium on Thales (thalesgroup.com is bot-gated to this toolchain; its releases are read via search-indexed snippets and mirrors), low on commercial economics (nothing is disclosed)
 
 ## 1. What it actually is
 
@@ -102,8 +102,8 @@ assets sit in the retained **IST** unit — which is why every 2026 automotive r
 "**two market-leading divisions**" [3]. IST's leadership is reported as co-CEO **Philippe Oliva** from
 May 2025 alongside Executive President Jean-François Cirelli (idemia.com governance/news; **single-source**, not independently confirmed).
 
-**Thales corporate versioning — the brief's premise does not hold.** The post-2024 divestiture the
-lane brief expected for Thales's automotive identity unit **could not be substantiated**. What is
+**Thales corporate versioning — the divestiture premise does not hold.** The post-2024 divestiture
+expected for Thales's automotive identity unit **could not be substantiated**. What is
 verifiable:
 
 - Thales **bought** the identity business rather than selling it: the **€4.8bn Gemalto acquisition was
@@ -174,7 +174,7 @@ the commercial terms unusually opaque.
 ## 5. Certification and safety posture
 
 - **Assessor / certificate / date for every layer is public** — that is the good news and it is why this
-  sub-layer grades better than most of the lane. eSA (component) certificates name the **evaluator**
+  sub-layer grades better than most other records. eSA (component) certificates name the **evaluator**
   (SGS Brightsight, Serma Safety & Security, Applus+) and carry a GSMA-CB reference and issue date
   (§4 table; full register discussion in D53 §5). SAS-SM (service) accreditation names the **audited
   site** and a validity window [1]. GSMA SGP.24 V3.1 requires the SAS certificate reference inside
@@ -211,7 +211,7 @@ the commercial terms unusually opaque.
 
 - **No published price exists** for Thales or IDEMIA automotive provisioning. Not for per-profile
   transactions, not for eIM/SM-DP+ platform subscription, not for the per-unit eUICC. The only price
-  list found anywhere in this lane is the **assessor's** — TrustCB's eSA fee schedule (EUR 27,500–58,000
+  list found anywhere in the study is the **assessor's** — TrustCB's eSA fee schedule (EUR 27,500–58,000
   initial, EUR 19,000–23,000 re-certification, excluding GSMA administration and lab fees) documented in
   D53 §7 [D53]. That asymmetry is itself the market-intelligence result: **the certification layer prices
   in public; the provisioning layer does not.**
@@ -243,7 +243,7 @@ the commercial terms unusually opaque.
     H1 2025 Cyber & Digital "was down 3.7 percent to 1.86 billion euros" and contains "Thales' digital ID
     and biometrics business" [12].
 
-**Monetisation verdict for the theme.** The wave-1 falsification (feature marketplaces <1% of OEM
+**Monetisation verdict for the theme.** The census falsification (feature marketplaces <1% of OEM
 revenue; real value in provisioning security) survives contact with this evidence, and gets sharper:
 the two companies the market treats as the automotive-eSIM incumbents publish **no revenue for the
 activity at all**, and the disclosed proxy — Thales Cyber & Digital — is **flat to declining** on
@@ -309,7 +309,7 @@ The census scores `lock_in: medium`; the evidence supports **high** (see §12).
 
 ## 10. Integration risk and known failure modes
 
-- **Modem firmware vs IPAe/BIP coupling.** The census line remains the truest in the lane: the eUICC
+- **Modem firmware vs IPAe/BIP coupling.** The census line remains the truest in the record: the eUICC
   lifecycle must be coordinated with the update pipeline because "a modem firmware update can break
   provisioning", and this is "almost nobody documented" [4]. Confirmed again: no public document from
   either vendor read for this dossier addresses it. Treat as a named test-case requirement in the
@@ -329,7 +329,7 @@ The census scores `lock_in: medium`; the evidence supports **high** (see §12).
   ~flat and margin is down in every 2026 disclosure [8][9][11], and the identity business no longer has
   a named segment. Expect slower roadmap response and cross-selling pressure from the cyber side rather
   than exit — but demand a roadmap commitment in writing.
-- **Aspiration in the record set is a live hazard.** This lane contains LLM-syndicated finance content
+- **Aspiration in the record set is a live hazard.** This part of the register contains LLM-syndicated finance content
   with invented figures (a January 2026 "Thales Deepens eSIM Role" article carries
   `canonical-srl-source=llm` metadata and no verifiable numbers) and vendor-authored award items [3b].
   Any diligence pack assembled from search alone will import these; the countermeasure is the register
@@ -381,7 +381,7 @@ with a named second accredited eIM**, which is the one thing SGP.32 was designed
 6. **Whether Thales will dispose of the identity estate.** Unanswerable; no dated evidence found either
    way (§2). If a future record asserts such a deal, demand the release date and the counterparty.
 
-**Conflicts with SW-L07-047 (reported here, lane files not edited):**
+**Conflicts with SW-L07-047:**
 
 | # | Census field | Census text | Finding | Recommendation |
 |---|---|---|---|---|
@@ -390,11 +390,11 @@ with a named second accredited eIM**, which is the one thing SGP.32 was designed
 | 3 | `certification` / `standards` | "GSMA eSA/SAS accreditations at platform level"; "post-quantum readiness marketed for long-life vehicle fleets" | First half is now supported with named certificate references and site windows (§2, §4) — upgrade. Second half is **not** evidenced for the automotive eSIM product line and conflicts with D53's finding that PQC is outside the active GSMA specification set | Keep PQC as an explicit *marketing* claim with the Cybersecurity-portfolio caveat (§10), or move it to `notes` |
 | 4 | `adoption` | "Counterpoint: eSIM hardware shipments grew **32 percent** in 2025 versus 2024"; "Fortune Business Insights: OEM segment holds the largest automotive eSIM share in 2025" | Neither is in the 2026-02-26 provisioning insight, which instead reports **~1.4x transaction growth** driven by *travel* eSIM [2]. The 32% figure belongs to a different (hardware-shipments) Counterpoint study that was **not re-verified here**; the market-size vendor cited is a commercial report-mill source | Label the 32% figure "hardware shipments, separate study, not re-verified"; demote or drop the Fortune Business Insights row (the census `notes` already instruct "labelled estimated upstream") |
 | 5 | `lock_in` | "medium + the provisioning authority becomes the dependency once the SIM is soldered in" | The prose is right; the score is low. Register evidence shows **five SAS-SM sites** cover Thales+IDEMIA's global SM operation, eIM-scope is unreadable, and site windows lapse on a 5-year clock (§2, §9) | Raise to **high**; D53 also scores the surrounding architecture `high` |
-| 6 | `owner_org` | "Thales (DIS) and IDEMIA — both entities owned by another lane" | Accurate as a lane-boundary statement, but stale as an entity statement: the automotive unit is **IDEMIA Secure Transactions** (since 2024-02-02) and Thales's DIS business is now reported inside **Cyber & Digital** (§2) | Rename in the entity records owned by the vendor lane; flag cross-lane |
-| 7 | `integration_risk` | "medium + eUICC lifecycle must be coordinated with the update pipeline (a modem firmware update can break provisioning), which almost nobody documents" | **Confirmed and strengthened** — re-checked across every vendor page read here; still no public documentation (§10) | Keep; consider promoting the wording into the lane-level summary, it is the most actionable line in the record |
-| 8 | *gap* | record does not mention **Hyundai Motor Group / IDEMIA (2026-02-24)**, nor the **2025-07-01 IDEMIA Smart Identity sale to IN Groupe** | These are, respectively, the strongest automotive adoption datapoint found and the corporate event the brief asked about (§2, §8) | Add both, with dates |
+| 6 | `owner_org` | "Thales (DIS) and IDEMIA - both entities owned by another layer" | Accurate as a layer-boundary statement, but stale as an entity statement: the automotive unit is **IDEMIA Secure Transactions** (since 2024-02-02) and Thales's DIS business is now reported inside **Cyber & Digital** (§2) | Rename in the vendor entity records; flag cross-layer |
+| 7 | `integration_risk` | "medium + eUICC lifecycle must be coordinated with the update pipeline (a modem firmware update can break provisioning), which almost nobody documents" | **Confirmed and strengthened** — re-checked across every vendor page read here; still no public documentation (§10) | Keep; consider promoting the wording into the layer-level summary, it is the most actionable line in the record |
+| 8 | *gap* | record does not mention **Hyundai Motor Group / IDEMIA (2026-02-24)**, nor the **2025-07-01 IDEMIA Smart Identity sale to IN Groupe** | These are, respectively, the strongest automotive adoption datapoint found and the corporate event at issue (§2, §8) | Add both, with dates |
 
-Also recorded for the wave-2 reconciliation note in D53 §12: the register cross-check that neither
+Also recorded against the reconciliation note in D53 §12: the register cross-check that neither
 Truphone/Obscuri nor Hologram appears in the GSMA SAS-SM accredited-sites table still holds — the five
 rows listed in §2 are complete for Thales and IDEMIA, and the page's SAS-SM provider table is short
 enough that a newcomer's absence is meaningful [1].
@@ -422,7 +422,7 @@ enough that a newcomer's absence is meaningful [1].
 14. Thales Group via search index — *Telefónica and Thales simplify IoT connectivity in global …* ("launching an eSIM solution under the new GSMA SGP.32 standard") — **2026-07-09** (snippet only; page Incapsula-gated; **single-source**).
 15. IDEMIA — product/nav surfaces read 2026-12-26: `/car-connectivity-management`, `/esim-vehicle-telematics`, `/esim-car-infotainment-systems`, `/unlock-full-potential-esim-technology`, `/connected-car-solutions`, `/future-ready-connectivity-software-defined-vehicles`, and under Cybersecurity `/hardware-security-module-hsm`, `/quantum-ready-cryptographic-libraries`, `/post-quantum-security-consulting`.
 16. Fitch Ratings — *Fitch Revises IDEMIA's Outlook to Negative; Affirms 'B' IDR* (IDEMIA Group S.A.S.), https://www.fitchratings.com/research/corporate-finance/fitch-revises-idemia-outlook-to-negative-affirms-b-idr-10-11-2025 — **2025-11-10**. Page body is a JS shell; headline, entity and date from the index — **single-source**.
-17. **Cross-references (do not duplicate):** D53 — GSMA SGP.32 dossier (specification versions and status, SGP.21/02 vs SGP.31/32 architecture, eSA certificate register incl. the Thales/IDEMIA rows quoted in §4/§6, TrustCB price list, SAS auditor/lab market, TCA coexistence, PQC absence); SW-L07-047 and SW-L07-008 as recorded in L07, both carried in `registers/corrections.json`; adjudications.md (wave-1 monetisation falsification, IDEMIA lane correction).
+17. **Cross-references (do not duplicate):** D53 — GSMA SGP.32 dossier (specification versions and status, SGP.21/02 vs SGP.31/32 architecture, eSA certificate register incl. the Thales/IDEMIA rows quoted in §4/§6, TrustCB price list, SAS auditor/lab market, TCA coexistence, PQC absence); SW-L07-047 and SW-L07-008 as recorded in L07, both carried in `registers/corrections.json`; the monetisation falsification (<1% of OEM revenue) as carried in `../LANDSCAPE.md`.
 
 ## Machine-readable summary
 ```yaml
@@ -440,7 +440,7 @@ cert_refs_found:
   - "GSMA-CB-IA-25-RSP00088-02 / SGS Brightsight / issued 2026-01-09 / IDEMIA DAKOTA IoT v1.1 Phase 3 on SCE900U"
   - "GSMA SAS-SM accredited sites: Thales DIS France La Ciotat 2022-Jan2027; Thales DIS USA Dallas 2017-Mar2027; IDEMIA France St-Denis 2026-Aug2028; IDEMIA America Ashburn 2025-Mar2028; IDEMIA Technologies Romania Bucharest 2025-Apr2027"
   - "GSMA SAS-UP: 8 Thales DIS plants and 6 IDEMIA plants (2 of the IDEMIA sites UICC-only), read 2026-12-26"
-licence_model: "commercial, NDA-gated; no published price for per-unit eUICC, per-profile transaction or SM-DP+/eIM platform service; evaluation access contract-only; only published price in this lane is the eSA assessor's (TrustCB, EUR 27,500-58,000 initial / 19,000-23,000 re-cert)"
+licence_model: "commercial, NDA-gated; no published price for per-unit eUICC, per-profile transaction or SM-DP+/eIM platform service; evaluation access contract-only; only published price in the study is the eSA assessor's (TrustCB, EUR 27,500-58,000 initial / 19,000-23,000 re-cert)"
 adoption_grade: in-production
 lock_in: high
 open_questions:

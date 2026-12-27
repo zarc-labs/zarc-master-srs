@@ -34,7 +34,12 @@ try {
 // directory on disk can never disagree about which files are the suite. Without it, a deleted or renamed
 // test file would shrink the run silently, and a green run over fewer files would look like the same green
 // run.
-if (process.argv.includes("--list")) {
+const args = process.argv.slice(2);
+for (const a of args) if (a !== "--list") {
+  console.error(`test.js: unknown argument '${a}'. Usage: node tools/test.js [--list]`);
+  process.exit(2);
+}
+if (args.includes("--list")) {
   if (files.length === 0) {
     console.error(`no *.test.js files found in ${dir}`);
     process.exit(2);

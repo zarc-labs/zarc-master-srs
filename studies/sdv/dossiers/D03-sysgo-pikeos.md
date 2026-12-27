@@ -2,7 +2,7 @@
 
 **Layer** L04 · **Census records** SW-L04-006 (primary), SW-L04-007 (ELinOS), SW-L04-047 (Certification Kits); entity L04-002 · **As of** 2026-12-26
 
-**Confidence** **A on the security certification** (a live national-scheme certificate record was read directly from the BSI register, with certificate ID, assurance components, TOE build strings and validity dates — the best-certification evidence found in wave 2 so far). **B on the safety certifications** (vendor page names the assessor and the standard set, but no certificate or report number is published). **B on adoption** (strong named non-automotive evidence, anonymous automotive evidence).
+**Confidence** **A on the security certification** (a live national-scheme certificate record was read directly from the BSI register, with certificate ID, assurance components, TOE build strings and validity dates — the best-certification evidence found in pass 2 so far). **B on the safety certifications** (vendor page names the assessor and the standard set, but no certificate or report number is published). **B on adoption** (strong named non-automotive evidence, anonymous automotive evidence).
 
 ---
 
@@ -10,7 +10,7 @@
 
 PikeOS is a **separation-kernel-based Type-1 hypervisor that is also the RTOS** — the same single kernel simultaneously provides (a) hard partitioning of multiple guest OSes and (b) a certified real-time execution environment for native partitions. Vendor wording, verbatim: *"PikeOS is a separation kernel-based Type 1 Hypervisor. It runs directly on your hardware, creating hardware-based partitions that keep … applications from one another. This ensures that a failure in a non-critical partition (like a Linux-based HMI) can never compromise a Safety-critical control loop (like an ASIL D braking system)."*
 
-That single-kernel design is the whole commercial thesis and the main difference from the other three vendors in this lane:
+That single-kernel design is the whole commercial thesis and the main difference from the other three vendors in this layer:
 
 | Vendor | How mixed criticality is built |
 |---|---|
@@ -44,7 +44,7 @@ Technical character, from the vendor page: preemptive real-time scheduling, SMP 
 | Update mechanism | "Life Cycle Updates … SYSGO customer portal, where the latest updates of target binaries, new Board Support Packages, and add-ons are available" | vendor page |
 | ELinOS version | **not stated** on the ELinOS page read; census SW-L04-007 `version` "release number not stated" still holds | this pass |
 
-The pattern to record for the register: **with SYSGO, the version number you must care about is the one inside the certificate, not the one in the marketing headline** — and the certificate is time-limited (§5: valid to 2027-09-19), which makes PikeOS the only lane artefact with a *publicly dated expiry* on its security evidence.
+The pattern to record for the register: **with SYSGO, the version number you must care about is the one inside the certificate, not the one in the marketing headline** — and the certificate is time-limited (§5: valid to 2027-09-19), which makes PikeOS the only L04 artefact with a *publicly dated expiry* on its security evidence.
 
 ## 3. Interfaces a developer touches
 
@@ -74,7 +74,7 @@ The single line the vendor uses for the safety story is a *five-standard string*
 | **IEC 61508 SIL 3** | kernel | same | Vendor claim; no public certificate reference found |
 | **EN 50716 SIL 4** | kernel for railway | same | Vendor claim; no public certificate reference found. (EN **50716**:2023 is the OS-specific railway standard — the *same* standard exida certified Green Hills against at "SIL 3/4 capable"; so "SIL 4" flat is a vendor phrasing, not an assessor's. The census record's own caveat about EN 50716 vs EN 50129 is half right: 50716 *is* the current OS standard, but SYSGO's string mixes it with EN 50128 in other places) |
 | **DO-178C DAL A** | vendor is explicit elsewhere: *"The **ARINC 653 guest operating system can be certified** according to DO-178C DAL A"* | the APEX guest layer + kernel evidence, **used by a customer programme** | **No standalone DAL A certificate exists for a COTS kernel**; programme-level only. Vendor claim, no public certificate reference found |
-| **ECSS Cat. A (space)** | space-grade evidence | kernel + kit | Unique among the four lane vendors; vendor claim, no public reference found |
+| **ECSS Cat. A (space)** | space-grade evidence | kernel + kit | Unique among the four L04 vendors; vendor claim, no public reference found |
 | **IEC 62304** (medical) | listed on the safety-certification page's industry table | kernel | Vendor claim; no reference found |
 | **ISO/SAE 21434 / EU CRA** | positioned, not certified | process | **No certificate exists for either** — CRA conformity is a self-declaration regime; treat as "the vendor has a CRA programme" |
 | **AUTOSAR Adaptive** | positioned as host/RTE substrate via POSIX | guest/integration layer, **not** certified | Conformance claim only; SYSGO is not an AUTOSAR BSW supplier in the Classic sense |
@@ -82,7 +82,7 @@ The single line the vendor uses for the safety story is a *five-standard string*
 
 **Vocabulary note for the register:** SYSGO's language is *consistent* — "pre-certified" for TÜV SÜD/BSI artefacts, "certifiable"/"can be certified" for what the customer achieves. That is more honest than QNX's three-way "certified/pre-certified/assessed" spread (D01 §5) and more precise than Green Hills' "world's most highly certified RTOS" (D02 §5).
 
-## 5. Certification and safety posture — the certificate hunt (brief target #1: what each artefact covers)
+## 5. Certification and safety posture — the certificate hunt (what each artefact covers)
 
 **The security certificate is fully public and was read at source.** BSI register entry fetched 2026-12-26 (`https://www.bsi.bund.de/SharedDocs/Zertifikate_CC/CC/Betriebssysteme/1146.html`), certification report V1.0 (29 pages) fetched and text-extracted from atsec's mirror (`https://atsec.com/webfiles/Common_Criteria_Certificates/2022_Certificates/2022-09-20_PikeOS_Separation_Kernel_Version_5.1.3/1146a_pdf.pdf`):
 
@@ -101,14 +101,14 @@ The single line the vendor uses for the safety story is a *five-standard string*
 | TOE platforms | **x86 64-bit, ARMv8, or Power PC** |
 | Scheme caveat, verbatim | *"This certificate applies only to the specific version and release of the product **in its evaluated configuration** and in conjunction with the complete Certification Report and Notification."* |
 
-**Answering the brief's split question directly:**
+**Answering the split question directly:**
 
 1. **What the BSI certificate covers** = the **separation kernel *plus* its Certification Kit**, at one build (S6510), on three architectures, evaluated as a *security* TOE (separation policy, SFRs from the ST). It is **not** a functional-safety certificate, and it says nothing about network stacks, filesystems, guests, tools or other architectures.
 2. **The Certification Kit is not merely documentation — it is inside the evaluated product.** The TOE name explicitly includes it. That is the clearest available proof of the kit-as-product business model (§7) and it has a hard consequence: *a kit for a version other than 5.1.3/S6510 is not covered*, and a PikeOS configuration outside the evaluated configuration is outside the certificate.
 3. **The TÜV SÜD safety artefacts cover the kernel + kit for safety** (DO-178C DAL A / EN 50716 SIL 4 / ISO 26262-**6** ASIL D / IEC 61508 SIL 3 / ECSS Cat. A) — one kernel, five standards, five different target industries, and *none* of them published as a citable certificate number on the pages read. **Vendor claims TÜV SÜD pre-certification of PikeOS 5.1.3 to ISO 26262-6 ASIL D / IEC 61508 SIL 3 / EN 50716 SIL 4 / DO-178C DAL A / ECSS Cat. A — no public certificate or report reference found.**
 4. **Guest operating systems are outside the evidence** except by freedom-from-interference reasoning: *"PikeOS ensures that Linux has no impact on the certification of higher-criticality APIs"* (PikeOS page, about ELinOS guests). ELinOS itself carries **no ASIL/SIL claim** — census SW-L04-007 `certification` says exactly this and it checks out.
 5. **The ARINC 653 / DAL A path is a *customer* certification** using PikeOS evidence ("the ARINC 653 guest OS *can be* certified according to DO-178C DAL A"), i.e. an evidence-reuse claim, not a certificate held by SYSGO.
-6. **The EAL 3+ vs EAL 5+ contradiction in the census is resolved**: the earlier trade-press EAL 3+ report describes a **different, older evaluation — PikeOS Separation Kernel 4.2.2, build s5400, x86-64/ARMv7, dated 2019-01-30** (embedded.com headline and snippet; that page **timed out** on fetch and the embeddedcomputing.com variant returned **HTTP 403**, so treat as secondary/snippet-only). The **current** certificate is **EAL 5+ for 5.1.3, 2022, valid to 2027-09-19**. Census SW-L04-006 asked for exactly this read: *"current level must be read from the BSI certificate record"* — done; **EAL 5+ is correct for 5.1.3**. The older certificate's BSI number was **not** verified (likely BSI-DSZ-CC-09xx-2019; not confirmed on this pass).
+6. **The EAL 3+ vs EAL 5+ contradiction in the census is resolved**: the earlier trade-press EAL 3+ report describes a **different, older evaluation — PikeOS Separation Kernel 4.2.2, build s5400, x86-64/ARMv7, dated 2019-01-30** (embedded.com headline and snippet; that page **timed out** on fetch and the embeddedcomputing.com variant returned **HTTP 403**, so treat as secondary/snippet-only). The **current** certificate is **EAL 5+ for 5.1.3, 2022, valid to 2027-09-19**. Census SW-L04-006 asked for exactly this read: *"current level must be read from the BSI certificate record"* — done; **EAL 5+ is correct for 5.1.3**. The older certificate's BSI number was **not** verified (likely BSI-DSZ-CC-09xx-2019; not confirmed at the study cut-off).
 
 **FMEDA / hardware metrics:** none published; as with D01/D02, an RTOS certificate carries no failure-rate data — the customer's device FMEDA stays with the customer.
 
@@ -121,7 +121,7 @@ The single line the vendor uses for the safety story is a *five-standard string*
 - **ITAR-free positioning, verbatim:** *"As a European solution, PikeOS is entirely free from U.S. ITAR restrictions, ensuring a smooth and predictable [global deployment]"* and *"ITAR-free — As European company, our products have no export restrictions enabling unrestricted global deployment."* For a market-intelligence register this is a **real competitive axis against Green Hills and Wind River** (both US/ITAR-gravity, D02 §8) and matters specifically for Chinese and other non-US SDV programmes.
 - Other stated reach: *"Extreme flexibility provides independence from suppliers in the choice of hardware architectures"*, *"hardware-agnostic approach protects your investment against component obsolescence"*, **Kubernetes-based cloud-native edge orchestration** on top of PikeOS, and industry verticals including **Advanced Air Mobility / eVTOL** and **Robotics & Humanoids**.
 
-## 7. Licensing and the certification-kit commercial model (brief target #2)
+## 7. Licensing and the certification-kit commercial model
 
 **SYSGO is the clearest case in the study of evidence-as-SKU.** Observable structure:
 
@@ -129,11 +129,11 @@ The single line the vendor uses for the safety story is a *five-standard string*
 - **Kit licensing is per project/product line** and the certification evidence is bound to an exact version+BSP (census SW-L04-047: *"Certification kits licensed per project/product line"*; *"The certification kit binds the customer to that exact PikeOS version and BSP"*).
 - **Architecture-level upsell is explicit:** *"Higher certification levels on additional architectures are available on request"* / *"Higher Safety certification levels on additional architectures are available upon request."* Translation: **each new SoC family is a paid certification campaign**, and the vendor keeps the certificate asset.
 - **The kit is not optional decoration; it is inside the TOE** (§5 fact 2). A customer cannot buy "PikeOS without the kit" and still have the BSI evidence.
-- **Services sit on top:** "Request our Certification Services", "Project Consulting", "Safety Certification", "Security Certification", "Training Programs", plus a support tier model on the ELinOS page ("We provide two types of product support: The Standard…" — truncated on this pass). SYSGO's own site says *"SYSGO services carry much of the integration work"* is how the ecosystem behaves (census SW-L04-006 `ecosystem`).
+- **Services sit on top:** "Request our Certification Services", "Project Consulting", "Safety Certification", "Security Certification", "Training Programs", plus a support tier model on the ELinOS page ("We provide two types of product support: The Standard…" — truncated at the study cut-off). SYSGO's own site says *"SYSGO services carry much of the integration work"* is how the ecosystem behaves (census SW-L04-006 `ecosystem`).
 - **Source code:** *"proprietary; source availability for safety projects"* (census SW-L04-006 `license`) and *"binary + source on request"* — a genuine differentiator against Wind River/GHS practice in automotive, and a mitigant to lock-in.
 - **Free tier exists at the Linux edge:** **"Free ELinOS Test Version"** is a product-menu entry; ELinOS lock-in is *"Low — support contract rather than API"* (census SW-L04-007), and the ELinOS page runs an explicit **Yocto-migration funnel**, i.e. SYSGO monetises maintenance/CVE work over open source rather than the kernel.
 - **Company facts:** **SYSGO GmbH, Am Pfaffenstein 8, 55270 Klein-Winternheim, Germany**, tel +49 6136 99480 (site footer and BSI applicant, both 2026-12-26). Privately held German company; **no revenue figure is public** (census L04-002 `revenue` null/"unverified" is correct — do not fill it). Corporate quality certificates ISO 9001 + ISO/IEC 27001.
-- **A legal-form conflict:** the census record name is **"SYSGO AG"**; every source read on this pass says **SYSGO GmbH** (BSI certificate 2022 and the current site footer). Either a conversion happened or the record name is wrong — see §12.
+- **A legal-form conflict:** the census record name is **"SYSGO AG"**; every source read at the study cut-off says **SYSGO GmbH** (BSI certificate 2022 and the current site footer). Either a conversion happened or the record name is wrong — see §12.
 
 ## 8. Adoption evidence
 
@@ -142,11 +142,11 @@ The single line the vendor uses for the safety story is a *five-standard string*
 | **Avionics / defence / space** | Industry pages for Avionics, Defense, **Space Mission**, Advanced Air Mobility/eVTOL; **AFDX + ARINC 664 certified stacks**, ARINC 653 APEX, **ECSS Cat. A**, DO-178C DAL A kits; BSI security certificate for the kernel | **in-production** (strongest, and externally corroborated by the CC certificate + atsec) |
 | **Railway** | EN 50716 SIL 4 in the pre-certification string; dedicated "Railway & Transport" industry page; SPARC/LEON support (rad-hard/transport controllers) | **in-production** (evidence-grade: vendor standard string, no certificate number) |
 | **Industrial automation / medical** | IEC 61508 / IEC 62304 industry mappings; "Cortex R, M" support | **in-production** (vendor) |
-| **Automotive** | Dedicated automotive page framing PikeOS+ELinOS for **SDV, ADAS, DMS, OTA, V2X**; *"certifiable up to ISO 26262 ASIL D"*; *"embedded Automotive software also benefits from the very strict Safety pre-certification of our technology according to the DO-178 Avionics standard"*; an **anonymous** customer quote ("PikeOS, certifiable according to … ISO 26262, is the ideal solution for us. Using the Hypervisor allows us to be very flexible…"); AUTOSAR Adaptive positioning | **announced** at platform level; **no OEM-named series-production deployment found on this pass** → *SYSGO claims automotive use, no public OEM-named production reference found* |
+| **Automotive** | Dedicated automotive page framing PikeOS+ELinOS for **SDV, ADAS, DMS, OTA, V2X**; *"certifiable up to ISO 26262 ASIL D"*; *"embedded Automotive software also benefits from the very strict Safety pre-certification of our technology according to the DO-178 Avionics standard"*; an **anonymous** customer quote ("PikeOS, certifiable according to … ISO 26262, is the ideal solution for us. Using the Hypervisor allows us to be very flexible…"); AUTOSAR Adaptive positioning | **announced** at platform level; **no OEM-named series-production deployment found at the study cut-off** → *SYSGO claims automotive use, no public OEM-named production reference found* |
 | Named partners/modules | Kontron VX3060 support (2026-09-07), NXP technology partner, PolarFire SoC/RISC-V bring-up, Intel-linked platforms | **design-win** (module-vendor level, not vehicle programme level) |
 | Tooling ecosystem | "support all major hardware debuggers", QEMU-based emulator, CODEO, Embedded Rust, MATLAB/Simulink | supports integration, not adoption per se |
 
-**Who ships PikeOS in a vehicle vs avionics/industrial — the brief's question, answered:** the public evidence supports **avionics, space, rail, defence and industrial as production domains, and automotive as a marketed-but-unproven-in-public domain**. SYSGO's automotive play is architectural (consolidate Linux/Android HMI + AUTOSAR Adaptive + safety partitions on one SoC, reuse the DO-178-grade evidence "for free") rather than programme-proven. Its realistic automotive wedge against QNX is: **European OEMs/Tier-1s wanting an ITAR-free, source-available, single-kernel mixed-criticality substrate, plus the eVTOL/robotics adjacency where DO-178-grade evidence is actually required.** The weakness against QNX is middleware depth — SYSGO sells "OS + kit", QNX sells "OS + safety manual + hypervisor + Cabin + Alloy Kore with Vector" (D01 §8).
+**Who ships PikeOS in a vehicle vs avionics/industrial — the question, answered:** the public evidence supports **avionics, space, rail, defence and industrial as production domains, and automotive as a marketed-but-unproven-in-public domain**. SYSGO's automotive play is architectural (consolidate Linux/Android HMI + AUTOSAR Adaptive + safety partitions on one SoC, reuse the DO-178-grade evidence "for free") rather than programme-proven. Its realistic automotive wedge against QNX is: **European OEMs/Tier-1s wanting an ITAR-free, source-available, single-kernel mixed-criticality substrate, plus the eVTOL/robotics adjacency where DO-178-grade evidence is actually required.** The weakness against QNX is middleware depth — SYSGO sells "OS + kit", QNX sells "OS + safety manual + hypervisor + Cabin + Alloy Kore with Vector" (D01 §8).
 
 ## 9. Lock-in mechanics
 
@@ -162,7 +162,7 @@ The single line the vendor uses for the safety story is a *five-standard string*
 
 ## 10. Integration risk and known failure modes
 
-- **Certificate expiry is a scheduled event, not a hypothetical.** BSI-DSZ-CC-1146-2022 is **valid until 2027-09-19**. A programme with a 2028+ SOP must ask what replaces it (re-evaluation of a newer kernel version, or a different scheme). No lane competitor has a *publicly dated* expiry to check — this is a concrete, monitorable diligence trigger.
+- **Certificate expiry is a scheduled event, not a hypothetical.** BSI-DSZ-CC-1146-2022 is **valid until 2027-09-19**. A programme with a 2028+ SOP must ask what replaces it (re-evaluation of a newer kernel version, or a different scheme). No other L04 vendor has a *publicly dated* expiry to check — this is a concrete, monitorable diligence trigger.
 - **TOE platform gap.** The certificate covers x86-64/ARMv8/PowerPC; marketing covers ARMv7, SPARC/LEON, RISC-V. **Do not assume RISC-V or LEON inherits the CC evidence.**
 - **Version gap.** Public evidence is for **5.1.3**; if the sales channel pushes a newer generation, the evidence chain must be re-established (ask for the certificate for the actual release).
 - **"Pre-certified" ≠ certified, and ≠ your item is certified.** TÜV SÜD pre-certification of the kernel plus its kit covers systematic design/process; the customer still owns assumptions of use from the safety manual, the FMEDA on their silicon, timing/interference measurement, and the item-level safety case. SYSGO's own wording — *"your team can bypass months of low-level testing and documentation"* — is the value and also the trap.
@@ -182,31 +182,31 @@ The single line the vendor uses for the safety story is a *five-standard string*
 | **OpenSynergy COQOS** | Hypervisor + virtualisation IP breadth (COQOOS/AUTOSAR) for cockpit consolidation | Kernel-level certification evidence |
 | **seL4 / Zephyr + kits** (D12/D33) | No royalties, machine-checked proofs (seL4), community scale | Delivered assessor-facing evidence at SIL4/DAL A/ASIL D today |
 
-**The trade in one line:** PikeOS buys the **widest public multi-standard evidence base from a single kernel and the only citable national-scheme security certificate in this lane**, in exchange for kit-per-version/per-architecture licensing, a services-heavy integration model, and an automotive middleware gap.
+**The trade in one line:** PikeOS buys the **widest public multi-standard evidence base from a single kernel and the only citable national-scheme security certificate in this layer**, in exchange for kit-per-version/per-architecture licensing, a services-heavy integration model, and an automotive middleware gap.
 
 ## 12. Open questions / census conflicts
 
-**Conflicts against wave-1 records (reported here; no lane file was edited):**
+**Conflicts against pass 1 records (reported here; no register edit made):**
 
-1. **L04-002 name/ownership detail: "SYSGO AG … Independent family-held German company, Obertshausen" → legal form and city both conflict with sources read on this pass.** BSI-DSZ-CC-1146-2022 applicant: **"SYSGO GmbH, Am Pfaffenstein 8, 55270 Klein-Winternheim"**; current site footer: **"SYSGO GMBH, Am Pfaffenstein 8, 55270 Klein-Winternheim, Germany"**. Recommend correcting the entity name to SYSGO GmbH and the HQ to Klein-Winternheim (near Mainz) — *unless* a second legal entity exists in Obertshausen, which I did not find. (Independent/family-held status was not contradicted; no funding or M&A record was found either way.)
-2. **SW-L04-006 `version`: "6.x is the current marketing generation" → unsupported by the product page read 2026-12-26**, whose only version strings are 5.1.3 (safety, security, kit). Either cite the specific 6.x page or drop the claim; as written the record implies a version that no public page I read names.
+1. **L04-002 name/ownership detail: "SYSGO AG … Independent family-held German company, Obertshausen" → legal form and city both conflict with sources read at the study cut-off.** BSI-DSZ-CC-1146-2022 applicant: **"SYSGO GmbH, Am Pfaffenstein 8, 55270 Klein-Winternheim"**; current site footer: **"SYSGO GMBH, Am Pfaffenstein 8, 55270 Klein-Winternheim, Germany"**. Recommend correcting the entity name to SYSGO GmbH and the HQ to Klein-Winternheim (near Mainz) — *unless* a second legal entity exists in Obertshausen, which was not found at the study cut-off. (Independent/family-held status was not contradicted; no funding or M&A record was found either way.)
+2. **SW-L04-006 `version`: "6.x is the current marketing generation" → unsupported by the product page read 2026-12-26**, whose only version strings are 5.1.3 (safety, security, kit). Either cite the specific 6.x page or drop the claim; as written the record implies a version that no public page the study read names.
 3. **SW-L04-006 `certification` open question ("EAL 5+ vs an earlier EAL 3+ report … current level must be read from the BSI certificate record") → now answered: EAL 5+ (augmented: ADV_IMP.2, ALC_CMC.5, ALC_DVS.2, ALC_FLR.3, AVA_VAN.5), certificate BSI-DSZ-CC-1146-2022, dated 2022-09-20, valid to 2027-09-19, TOE = base product + Certification Kit build S6510 on x86-64/ARMv8/PowerPC.** The EAL 3+ report is a different, older evaluation (4.2.2 / build s5400 / 2019) — **labelled secondary, page fetch failed (timeout/403)**.
 4. **SW-L04-006 `standards` "DO-178C DAL A via ARINC 653 guest" → sharpen.** The vendor states the ARINC 653 guest OS *"can be certified"* to DAL A using PikeOS artefacts; there is no DAL A certificate held by SYSGO. Same treatment as D02 §4 (DO-178) and D04 §5: evidence package, not certificate.
 5. **SW-L04-006 `standards` "EN 50128 SIL 4" vs SW-L04-047 "EN 50716 SIL 4" → the page today reads "EN 50716 SIL 4"** (and the industry table maps Railway & Transportation → **EN 50716**). SW-L04-047's caveat that "EN 50716 SIL 4" might be a typo is **wrong**: EN 50716:2023 is exactly the railway *operating-system* standard (it is the standard exida certified Green Hills against on 2026-10-07). Recommend keeping 50716 and dropping the typo note.
-6. **SW-L04-006 `adoption`/`integration_risk` → supported**; add the negative finding: **no OEM-named production vehicle found** on this pass, so automotive should be graded **announced** even though the lane record's overall grade reads "shipping".
+6. **SW-L04-006 `adoption`/`integration_risk` → supported**; add the negative finding: **no OEM-named production vehicle found** at the study cut-off, so automotive should be graded **announced** even though the census record's overall grade reads "shipping".
 7. **SW-L04-047 `certs[0].claim` transcription: "TUVT SUED"** → the page says **TÜV SÜD**; and the page's own qualifier is *"higher certification levels on several architectures are available on request"*, which is a commercial clause worth keeping in the register because it is the lock-in mechanism (§9.2).
 8. **SW-L04-047 `lock_in`** — confirmed and extended: the CC certificate's TOE *includes* the Certification Kit build, so kit/version binding is not a policy choice by the buyer, it is the structure of the certificate.
 9. **SW-L04-007 `certification`** ("No ASIL claim for ELinOS itself; vendor states Linux partitions do not affect certification of higher-criticality APIs") → **verbatim-confirmed** against the PikeOS product page. Also add: ELinOS is sold with a **free test version** and a **Yocto-migration funnel**, which is a distinct go-to-market signal the census misses.
-10. **Missing from the lane:** the **ITAR-free / European-sovereignty positioning** and the **certified add-on families (AFDX/ARINC 664, CIP, CFS, CML, CycurHSM, wolfSSL, Rust)** are not in SW-L04-006's fields but are core to why a programme picks PikeOS. Recommend adding them; also the **Kubernetes edge orchestration** claim if the register tracks SOAFEE-style cloud-edge patterns.
+10. **Missing from the record:** the **ITAR-free / European-sovereignty positioning** and the **certified add-on families (AFDX/ARINC 664, CIP, CFS, CML, CycurHSM, wolfSSL, Rust)** are not in SW-L04-006's fields but are core to why a programme picks PikeOS. Recommend adding them; also the **Kubernetes edge orchestration** claim if the register tracks SOAFEE-style cloud-edge patterns.
 11. **The BSI certificate is a *security* certificate** — a future agent must not read BSI-DSZ-CC-1146-2022 as evidence for the ASIL D/SIL 4 claims. The safety side remains "no public certificate reference found".
 
 **Open questions:**
 
 - **TÜV SÜD artefacts**: certificate/report numbers, dates and covered versions for ISO 26262-6 ASIL D, IEC 61508 SIL 3, EN 50716 SIL 4, DO-178C DAL A, ECSS Cat. A. Not published on the pages read; ask under NDA.
 - **Which PikeOS version holds current TÜV SÜD evidence**, given the public string is 5.1.3 and marketing may push a newer generation.
-- **ELinOS release version, LTS windows and CVE/maintenance terms** (the page describes two support tiers; the text was truncated on this pass).
+- **ELinOS release version, LTS windows and CVE/maintenance terms** (the page describes two support tiers; the text was truncated at the study cut-off).
 - **Public SYSGO vulnerability advisories / CVD history** for PikeOS — identified as a page area ("Security Issues", "CVD Policy") but not enumerated here.
-- **BSP catalogue**: the "PikeOS BSP List" page exists but was not opened; it is the cheapest way to answer "does *my* SoC already have certified evidence".
+- **BSP catalogue**: the "PikeOS BSP List" page exists but was not opened; it is the cheapest way to answer "does the programme's SoC already have certified evidence".
 
 ## Sources
 
@@ -238,7 +238,7 @@ buildable: conditional
 evidence_grade: A
 cert_refs_found:
   - "BSI (DE CC scheme) - BSI-DSZ-CC-1146-2022, PikeOS Separation Kernel v5.1.3, EAL 5 augmented by ADV_IMP.2/ALC_CMC.5/ALC_DVS.2/ALC_FLR.3/AVA_VAN.5, evaluated by atsec, certification date 2022-09-20, valid until 2027-09-19, TOE = base product build S6510 + PikeOS 5.1.3 Certification Kit build S6510 on x86-64/ARMv8/PowerPC (register page and 29-page report both read 2026-12-26)"
-  - "TÜV SÜD safety pre-certification for PikeOS 5.1.3 (DO-178C DAL A, ECSS Cat. A, EN 50716 SIL 4, ISO 26262-6 ASIL D, IEC 61508 SIL 3) - vendor claims it, no public certificate or report number found on this pass"
+  - "TÜV SÜD safety pre-certification for PikeOS 5.1.3 (DO-178C DAL A, ECSS Cat. A, EN 50716 SIL 4, ISO 26262-6 ASIL D, IEC 61508 SIL 3) - vendor claims it, no public certificate or report number found at the study cut-off"
   - "DO-178C DAL A via ARINC 653 guest - vendor states the guest OS 'can be certified' using PikeOS artefacts; no standalone certificate exists, none found"
   - "Older CC evaluation reported at EAL 3+ for PikeOS Separation Kernel 4.2.2 build s5400 (2019) - secondary trade press only, certificate ID not verified"
   - "ELinOS - no ASIL/SIL claim by the vendor; Linux guest explicitly outside the certification scope ('no impact on the certification of higher-criticality APIs')"
@@ -249,7 +249,7 @@ lock_in: high
 open_questions:
   - "TÜV SÜD certificate/report numbers, dates and version scope for the ISO 26262-6 ASIL D, IEC 61508 SIL 3 and EN 50716 SIL 4 claims"
   - "What replaces BSI-DSZ-CC-1146-2022 when it expires 2027-09-19, and does a newer PikeOS version already hold a certificate"
-  - "PikeOS BSP List contents: which automotive SoCs already carry certified evidence vs requiring a new campaign (list page not opened on this pass)"
+  - "PikeOS BSP List contents: which automotive SoCs already carry certified evidence vs requiring a new campaign (list page not opened at the study cut-off)"
   - "Whether SYSGO converted from AG to GmbH and whether an Obertshausen entity exists (census HQ city conflicts with BSI and footer)"
   - "Public PikeOS security advisories / CVD history for the 5.1.x line"
 ```

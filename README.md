@@ -1,7 +1,7 @@
 # zarc-master-srs
 
-The complete software requirements specification for the **`zarc-labs`** organization: one register,
-every capability the organization owns or intends to own, and no implementation code.
+The complete software requirements specification for the **`zarc-labs`** organization, version 5.0.0: one
+register, every capability the organization owns or intends to own, and no implementation code.
 
 The register answers three questions for each capability: what is required, why it is required, and
 what observable outcome would settle the question. It is written to be consumed by machines as well
@@ -16,7 +16,7 @@ fail-closed pipeline refuses a document that disagrees with its data.
 | [`TAXONOMY.md`](TAXONOMY.md) | The 57 domain boundaries, the part structure they group into, and the rules that assign a row to one |
 | [`GOVERNANCE.md`](GOVERNANCE.md) | What authority a row here carries, what it deliberately does not, and the ceiling on agent-authored change |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | The row contract, the vocabulary rules, and the four reasons contributions get rejected |
-| `registers/` | The machine form: `master.csv` plus the hand-maintained inputs (`domains.csv`, `parts.csv`, `vocabulary.csv`, `needs.csv`, `needs-bindings.csv`, `adopted.csv`, `clauses.csv`, `drafts/*.jsonl`) and every derived table |
+| `registers/` | The machine form: `master.csv` plus the hand-maintained inputs (`domains.csv`, `parts.csv`, `vocabulary.csv`, `needs.csv`, `needs-bindings.csv`, `adopted.csv`, `clauses.csv`, `lanes/*.jsonl`) and every derived table |
 | `annexes/` | Generated annex tables: lineage, domain-part summary, study coverage, vocabulary gaps |
 | `census/` | Measured evidence about the estate repositories that authored rows cite; [`census/README.md`](census/README.md) states the method and the editing law |
 | `studies/sdv/` | The software-defined-vehicle ecosystem study: landscape survey, per-technology dossiers, adjudication ledger and the register data behind them |
@@ -39,7 +39,7 @@ fail-closed pipeline refuses a document that disagrees with its data.
 | Verification records | 1,183 — one per row |
 | Ecosystem-study objects cited by at least one row | 60 dossiers and 18 survey layers |
 | Rows anchored to a file with a line reference | 741 |
-| Identifiers issued in the authored block (ledger lines) | 801 |
+| Identifiers issued in the authored block (ledger lines) | 802 |
 
 Every figure above is reproducible: `npm run build` prints the same numbers from the registers, and
 `node tools/check.js` compares this table itself against them — a figure here that the register no longer
@@ -71,6 +71,14 @@ pass or fail the question. Its report always names which repositories it could r
 `node tools/check.js --strict-estate` turns the gap into an error for the environments that are supposed to
 hold every checkout.
 
+A passing run is not a silent one. `tools/check.js` prints a warning census before its verdict, and a
+warning is the register's honest residue rather than a failure: a row carried verbatim from the estate
+register whose text sits outside the bands this register authors to, an anchor fragment that names a line
+without naming a file, a rationale that argues instead of pointing. Every class is counted and up to three
+examples of each are printed, because a tally a reader cannot act on is how an honest residue turns into an
+unfindable one. The census is derived on every run and deliberately not copied into these documents: a
+number quoted out of a report is a number that can go stale.
+
 ## Reading conventions
 
 - `ZRS-<DOM>-<nnn>` requirement · `ZRN-<nnn>` stakeholder need · `<master-id>.<k>` sub-clause · `V-<master-id>` verification record.
@@ -85,6 +93,13 @@ hold every checkout.
   measured and states where; a row citing the ecosystem study cites a dossier or survey file with a
   line range. A path outside this repository begins with the repository that holds it, and whether the
   checker could resolve it here is stated in its report rather than assumed from the path being present.
+- Record identifiers are resolved, not remembered. Every id-shaped token in the tree — `ZRS-…`, `ZRN-…`,
+  and the study registers' `L…`/`SW-L…`/`P-L…` forms — must name a row that exists. On the normative
+  surface that is the only answer: a requirement citing a retired record is a broken reference. Inside
+  `studies/`, a retired id is additionally accepted where the corpus itself declares it, in a live
+  register row's merge or conflict field or in a succession record of
+  [`studies/sdv/registers/corrections.json`](studies/sdv/registers/corrections.json), so a stale id stays
+  traceable to the row that replaced it instead of becoming a pointer with no target.
 
 ## Relationship to the other repositories
 

@@ -29,7 +29,7 @@ that the generator instantiates per ECU variant. Elektrobit describes the delive
 "starting from OSEK-/VDX-compliant basic software up to multi-core and functional safety systems based on Classic
 AUTOSAR … For each project, we offer the right solution to fit your needs."
 
-**Corporate owner (resolves the wave-1 gap).** Elektrobit is today a subsidiary of **AUMOVIO SE**. Chain of dated
+**Corporate owner (resolves the pass 1 gap).** Elektrobit is today a subsidiary of **AUMOVIO SE**. Chain of dated
 events: Continental Executive Board decided in **December 2024** to spin off Automotive (review opened August 2024);
 Supervisory Board approved **2025-03-12**; HQ fixed at Frankfurt **2025-03-19**; name "AUMOVIO" announced
 **2025-04-23** at Auto Shanghai; Continental AGM approved **2025-04-25**; Executive Board appointed **2025-06-05**
@@ -44,14 +44,14 @@ the February 2023 tresos 9 release — so the phrase in that release is stale an
 
 ## 2. Version and release reality
 
-**Wave 1's finding is half right and needs correcting.** SW-L05-029 said "no public numbered release; delivered
+**Pass 1's finding is half right and needs correcting.** SW-L05-029 said "no public numbered release; delivered
 per project"; SW-L11-019 said "tresos 3.x generation". Both are wrong in detail:
 
 - **Numbered major generations do exist and are public.** "Elektrobit Announces Highly-Anticipated **EB tresos 9**"
   (PR Newswire, **2023-02-09**, Erlangen) states "immediate availability of EB tresos 9" and that it "fully
   supports **AUTOSAR R20-11**". A companion webinar "Step forward — transitioning from **EB tresos 8 to 9**"
   (2023-02-23) confirms the 8→9 major break and that migration is a named project activity. No public material
-  found for an "EB tresos 3.x" line; that string in SW-L11-019 is a wave-1 artefact (**§12 conflict**).
+  found for an "EB tresos 3.x" line; that string in SW-L11-019 is a pass 1 artefact (**§12 conflict**).
 - **What does not exist publicly is a release *train*.** There is no dated version list, no published
   ASR→tresos-module mapping, no release-note archive, and no deprecation/EOL policy. As of the 2026-09-30 page
   revision the vendor still writes "implements the **latest** AUTOSAR standard" without naming a release — the
@@ -59,7 +59,7 @@ per project"; SW-L11-019 said "tresos 3.x generation". Both are wrong in detail:
   AUTOSAR release), published February 2023: a **~2-year lag** between the AUTOSAR release and the vendor's
   public generation claim, which is itself a usable planning number.
 
-**Consequence for baseline freezing (the thing the assignment asks).** A Classic AUTOSAR project needs a frozen
+**Consequence for baseline freezing (the question this section answers).** A Classic AUTOSAR project needs a frozen
 triple: *ASR release + BSW module scope + tool version*. With tresos the buyer cannot derive that triple from
 public information; it is defined in the contract, project by project. Practically:
 
@@ -109,7 +109,7 @@ public information; it is defined in the contract, project by project. Practical
 | SAE J1979-2 on-board emissions diagnostics | **Vendor claim**; release notes it becomes mandatory in the US from 2027 | EB press release 2023-02-09 |
 | AUTOSAR FOTA requirements | **Vendor claim** (ACO FOTA Handler) | EB product page + 2023 release |
 | IEC 61508 | **Vendor claim of conformance** ("our solutions conform to the IEC 61508 standard for non-automotive use"); EB separately writes "ASIL D/**SIL 3**" for Safety OS | EB functional-safety / OS pages |
-| AUTOSAR platform conformance test certificate | **None public** — and none can be produced: wave 1 established that AUTOSAR publishes no public Platform Test register, so no later pass can upgrade this | adjudications.md, L05 section |
+| AUTOSAR platform conformance test certificate | **None public** — and none can be produced: pass 1 established that AUTOSAR publishes no public Platform Test register, so no later pass can upgrade this | pass 1 finding (no such AUTOSAR register exists) |
 
 **Terminology discipline:** everything in the table above is *conformance claimed by the vendor against a
 specification*. Only §5 contains a *third-party* statement. No public EB material distinguishes these two, and
@@ -118,7 +118,7 @@ design intent and certified fact.
 
 ## 5. Certification and safety posture
 
-**The certificate reference wave 1 could not capture exists, and it is from exida.**
+**The certificate reference pass 1 could not capture exists, and it is from exida.**
 
 > "Elektrobit (EB) has been granted the highest Automotive Safety Integrity Level (ASIL) certification, **ASIL-D,
 > for EB tresos Safety RTE**… **EB tresos Safety RTE is the first AUTOSAR runtime environment to receive an
@@ -139,15 +139,15 @@ Diligence consequences of that wording, all load-bearing:
    re-assessment against the 2018 edition for the tresos 9 generation. That is the single most important gap in
    this dossier.
 3. **No certificate number is published** on the exida page (only a news release), and the exida "List of Certified
-   Products" (SAEL) was not reachable in this pass — so a buyer must request the certificate/report PDF from EB.
-   Per SHARED-2 this is recorded as: *assessor found (exida, 2017-03-09); certificate reference not public.*
+   Products" (SAEL) was not reachable at the study cut-off — so a buyer must request the certificate/report PDF from EB.
+   This is recorded as: *assessor found (exida, 2017-03-09); certificate reference not public.*
 4. **What today's vendor page claims without an assessor:** "EB tresos Safety meets the ISO 26262 requirements up
    to the highest automotive safety integrity level (ASIL D)"; Safety OS "designed and developed for safety-related
    projects up to ASIL D/SIL 3"; "EB tresos Safety Fail-operational is **engineered with ASIL D safety-qualified
    components**". These are *claims*; no assessor, edition, certificate or date is attached on the page. Treat the
    current ASIL-D statement as B-grade (vendor-claim) even though a 2017 exida statement backs the same family.
 5. **Inherited assumptions.** The safety argument is per-module and carried in **safety manuals** delivered per
-   project (wave-1 finding, consistent with how the exida release frames it: "documentation" is part of the
+   project (pass 1 finding, consistent with how the exida release frames it: "documentation" is part of the
    assessed set). The customer inherits: correct use of the timing/E2E protection mechanisms, the OS partitioning
    assumptions, and — because the RTE assessment is SEooC-style ("a completely certified functional safety
    solution for AUTOSAR ECUs" refers to the component set, not to any ECU) — the ECU-level safety case entirely.
@@ -182,14 +182,14 @@ publicly ships a **virtual-ECU evaluation package**, which matters for SIL-first
 ## 7. Licensing and commercial terms
 
 - **Model:** proprietary commercial licences for BSW modules plus the Studio toolchain, "frequently sold bundled
-  with EB safety and security packages" (wave-1 characterisation, consistent with the product-line structure; no
+  with EB safety and security packages" (pass 1 characterisation, consistent with the product-line structure; no
   public price list exists).
 - **Evaluation access is the strongest public term:** a **free EB tresos evaluation package** is downloadable for
   five named targets (§6), with no ASR or OEM gating disclosed. This is materially better than Vector's or ETAS's
   public position and is the cheapest way for a Tier-1 to de-risk an evaluation. Note it is an evaluation package
   for pre-integrated targets, not a general licence.
-- **Pricing: not published — expected, not a failure.** Per SHARED-2 §7, BSW pricing is NDA-gated across the
-  campaign; no tresos seat/per-unit figure is public. The honest statement is: *the currency of a tresos quote is
+- **Pricing: not published — expected, not a failure.** BSW pricing is NDA-gated across the
+  study; no tresos seat/per-unit figure is public. The honest statement is: *the currency of a tresos quote is
   per-project module scope × (variants) × Studio seats, and none of the three axes is published.*
 - **Source availability:** EB delivers BSW source into the customer's build (that is how generator-instantiated
   Classic BSW works), but the *right to read, modify and re-distribute* is contract-defined; no public licence text
@@ -205,8 +205,8 @@ publicly ships a **virtual-ECU evaluation package**, which matters for SIL-first
 | "car makers such as **BMW, Daimler, Fiat Chrysler Automobiles, General Motors, Groupe PSA, Jaguar Land Rover, Renault-Nissan-Mitsubishi, Volkswagen Group, Volvo**" — trusted AUTOSAR partner section | **Vendor marketing list, undated, not per-programme.** Staleness marker: "Fiat Chrysler Automobiles" and "Groupe PSA" no longer exist as such post-2021, so the list is a legacy roster, not a current design-win table. It evidences historical breadth in German/French/US/UK/Swedish programmes, nothing about 2026 content. |
 | "software powers **over five billion devices in more than 600 million vehicles**" | Company boilerplate (present verbatim in the 2023-02-09 release "About Elektrobit"), whole-company across all product lines (including non-AUTOSAR, infotainment, AD), **not** a tresos figure. |
 | Silicon-partner evidence: Synopsys ARC package **2020-09-01**; Microchip pre-integrated AUTOSAR **2026-10-15**; Renesas RH850/F1Kx solution page | **Strong** — joint announcements with a counterparty, dated, and specific. |
-| Third of the "three genuine Classic configurators" alongside DaVinci and ISOLAR-B | Analyst/campaign judgement (wave 1 L11), not a vendor fact; directionally supported by the parallel product pages. |
-| Japanese-market strength (wave-1 SW-L11-019: "common on Japanese and some European programs") | **Unverified in this pass** — no primary source found for regional share; recorded as a campaign hypothesis. |
+| Third of the "three genuine Classic configurators" alongside DaVinci and ISOLAR-B | Analyst judgement (pass 1 L11), not a vendor fact; directionally supported by the parallel product pages. |
+| Japanese-market strength (pass 1 SW-L11-019: "common on Japanese and some European programs") | **Unverified at the study cut-off** — no primary source found for regional share; recorded as a study hypothesis. |
 
 No dated, named vehicle-line or ECU-line production confirmation for tresos exists in public material. Elektrobit
 does not disclose per-programme content, and neither do the OEMs.
@@ -233,15 +233,15 @@ does not disclose per-programme content, and neither do the OEMs.
    For a licence buyer this shows up as pricing discipline and portfolio rationalisation pressure on the Classic
    line, not as technical lock-in — but it belongs in a make/buy decision.
 
-Wave-1's "high" lock-in rating (SW-L05-029) is **confirmed**; the mechanism is safety documentation + configuration
+Pass 1's "high" lock-in rating (SW-L05-029) is **confirmed**; the mechanism is safety documentation + configuration
 project, exactly as SW-L11-019 anticipated.
 
 ## 10. Integration risk and known failure modes
 
 - **Variant-management load is the cost centre.** Classic BSW is where multi-variant pain concentrates; the
-  generator/configuration complexity is "the main project cost" (wave-1 finding, and the reason "off-the-shelf
+  generator/configuration complexity is "the main project cost" (pass 1 finding, and the reason "off-the-shelf
   functionality and **reusability**" is the headline promise of the tresos 9 release).
-- **Heavy Eclipse tooling** — wave 1 recorded the Studio workbench as RAM-heavy and slow on large multi-variant
+- **Heavy Eclipse tooling** — pass 1 recorded the Studio workbench as RAM-heavy and slow on large multi-variant
   projects. Plausible and widely reported by practitioners; **not independently verifiable from public documents**
   and should be measured during evaluation (the free package makes this cheap).
 - **No public defect/changelog surface.** With no release train and no public issue tracker, a buyer has no
@@ -255,7 +255,7 @@ project, exactly as SW-L11-019 anticipated.
   unchanged — a concrete example of why "product line" ≠ "stable interface".
 - **Rust support is a capability to verify, not to assume.** EB announced Rust support in EB tresos AutoCore
   (**2024-10-31**). Whether it is production-quality in the customer's ASR/module scope, and whether the *safety
-  manual* covers the Rust path, is per-project; wave 1 flagged the same.
+  manual* covers the Rust path, is per-project; pass 1 flagged the same.
 - **Organisational churn risk:** the Continental→AUMOVIO demerger moved EB's parent, its reporting lines and its
   finance function (AUMOVIO CFO change announced 2026-10-07). Expect contractual/legal-entity paperwork changes for
   new orders — the correct entity name to contract with in 2026 is under AUMOVIO, not Continental.
@@ -291,8 +291,8 @@ increasingly — for licence terms that survive export-control risk.
    standard". Needed: vendor datasheet per quotation.
 3. **Has the exida ASIL-D position been re-assessed against ISO 26262:2018, and for which modules?** Needed: the
    certificate/report PDF or an entry in exida's SAEL list (not reachable this pass).
-4. **Certificate/report number for anything in the tresos line** — none public; the wave-2 gap repeats here in a
-   milder form than wave 1 (assessor and date found, reference not).
+4. **Certificate/report number for anything in the tresos line** — none public; the pass 2 gap repeats here in a
+   milder form than pass 1 (assessor and date found, reference not).
 5. **Why did the CAN IDPS component change from Argus to PlaxidityX**, and what happens to existing integrations?
    Needed: EB or partner statement.
 6. **Does EB ship MCAL for AURIX/RH850/S32, or only pre-integrated vendor MCAL?** Needed: per-target deliverable
@@ -302,7 +302,7 @@ increasingly — for licence terms that survive export-control risk.
 8. **Whether the AUMOVIO listing changes tresos commercial terms** (minimum commitments, bundling with EB corbos /
    zoneo). Needed: a 2026 tresos quote.
 
-**Conflicts with census records (reported, not edited):**
+**Conflicts with census records (reported here; no register edit made):**
 - **SW-L11-019** states the version is "tresos 3.x generation with tresos Studio workbench". **Wrong** — public
   evidence shows EB tresos **8 → EB tresos 9** (release 2023-02-09); the "3.x" string appears nowhere in EB's own
   material reviewed here.

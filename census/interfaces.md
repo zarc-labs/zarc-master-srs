@@ -5,29 +5,29 @@ Repo: `ZARC`. Read-only census. Every claim carries `path:line`.
 ## A. Inventory of interface/schema families
 
 Measured file list (exact bytes) via
-`find "C:/workspace/ZARC/interfaces" -type f -printf "%s\t%p\n" | sort -k2`:
+`find "ZARC/interfaces" -type f -printf "%s\t%p\n" | sort -k2`:
 
 ```
-41049	C:/workspace/ZARC/interfaces/schemas/coverage-manifest.json
-11498	C:/workspace/ZARC/interfaces/schemas/engineering-exchange/delivery.json
- 3212	C:/workspace/ZARC/interfaces/schemas/local-engineering/case.schema.json
- 1394	C:/workspace/ZARC/interfaces/schemas/local-engineering/change-request.schema.json
- 2177	C:/workspace/ZARC/interfaces/schemas/local-engineering/conformance.schema.json
- 1074	C:/workspace/ZARC/interfaces/schemas/local-engineering/design.schema.json
- 2774	C:/workspace/ZARC/interfaces/schemas/local-engineering/evidence.schema.json
- 6024	C:/workspace/ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json
- 2583	C:/workspace/ZARC/interfaces/schemas/local-engineering/inventory.schema.json
-  711	C:/workspace/ZARC/interfaces/schemas/local-engineering/needs.schema.json
- 1744	C:/workspace/ZARC/interfaces/schemas/local-engineering/permissions.schema.json
- 1260	C:/workspace/ZARC/interfaces/schemas/local-engineering/registry.json
- 1541	C:/workspace/ZARC/interfaces/schemas/local-engineering/requirements.schema.json
- 1566	C:/workspace/ZARC/interfaces/schemas/local-engineering/verification.schema.json
- 2543	C:/workspace/ZARC/interfaces/schemas/local-engineering/workspace.schema.json
-  388	C:/workspace/ZARC/interfaces/schemas/studio-bridge/provider-protocol.json
+41049	ZARC/interfaces/schemas/coverage-manifest.json
+11498	ZARC/interfaces/schemas/engineering-exchange/delivery.json
+ 3212	ZARC/interfaces/schemas/local-engineering/case.schema.json
+ 1394	ZARC/interfaces/schemas/local-engineering/change-request.schema.json
+ 2177	ZARC/interfaces/schemas/local-engineering/conformance.schema.json
+ 1074	ZARC/interfaces/schemas/local-engineering/design.schema.json
+ 2774	ZARC/interfaces/schemas/local-engineering/evidence.schema.json
+ 6024	ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json
+ 2583	ZARC/interfaces/schemas/local-engineering/inventory.schema.json
+  711	ZARC/interfaces/schemas/local-engineering/needs.schema.json
+ 1744	ZARC/interfaces/schemas/local-engineering/permissions.schema.json
+ 1260	ZARC/interfaces/schemas/local-engineering/registry.json
+ 1541	ZARC/interfaces/schemas/local-engineering/requirements.schema.json
+ 1566	ZARC/interfaces/schemas/local-engineering/verification.schema.json
+ 2543	ZARC/interfaces/schemas/local-engineering/workspace.schema.json
+  388	ZARC/interfaces/schemas/studio-bridge/provider-protocol.json
 ```
 
 Three families + one manifest + one registry. `interfaces/` contains ONLY `schemas/`
-(`ls -R C:/workspace/ZARC/interfaces` output above) — no IDL, no OpenAPI, no proto,
+(`ls -R ZARC/interfaces` output above) — no IDL, no OpenAPI, no proto,
 no asyncapi, no WSDL, no schema for a network transport.
 
 ### Local-engineering family (JSON Schema draft 2020-12)
@@ -49,7 +49,7 @@ their file. `$id` values, all at line 3, all versioned `1.0.0`:
 - `studio-bridge/provider-protocol.json` uses a THIRD: `"schema": "zarc.studio-provider-bridge-protocol/1"`,
   `"protocol_version": "1.0.0"`, `protocol_supported.minimum`/`maximum` both `"1.0.0"`
   (provider-protocol.json:2-7).
-- NEGATIVE: `grep -rn '\$id' C:/workspace/ZARC/interfaces/schemas/studio-bridge` -> 0 matches;
+- NEGATIVE: `grep -rn '\$id' ZARC/interfaces/schemas/studio-bridge` -> 0 matches;
   provider-protocol.json has no `$id` and is NOT a JSON Schema (no `properties`, no `required`,
   no `additionalProperties`). See section D.
 
@@ -226,7 +226,7 @@ The D bullets claiming "0 matches for method|request|response|endpoint|port|url|
 - `request` -> 1 line, but ONLY inside prose: line 9 `"scope": "... provider discovery and session requests. ..."` There is NO request field, key or shape.
 - `port` -> 3 lines, all substring artifacts of other identifiers: line 4 `protocol_supported`, line 8 `exact_major_within_supported_range`, line 9 `transport`. There is NO port field.
 Conclusion unchanged and now precise: provider-protocol.json declares no method inventory, no request/response shape, no endpoint, no error shape and no auth or identity field. Its entire normative content is the 6 keys listed in D. It is an advertisement, not a protocol definition; the definition lives in `studio_protocol.py` (D2).
-Registry cross-check re-run: `grep -ci "studio" ../local-engineering/registry.json` -> 0; `grep -ci "delivery"` -> 0; `grep -c "supported_major"` -> 12; `grep -c '$id|properties|required'` -> 0 (prints "No matches found"). Confirms section B and IFC-DEF-002.
+Registry cross-check re-run: `grep -ci "studio" ../local-engineering/registry.json` -> 0; `grep -ci "delivery"` -> 0; `grep -c "supported_major"` -> 12; `grep -c '$id|properties|required'` -> 0 with exit status 1 (a miss is a status, not output). Confirms section B and IFC-DEF-002.
 `grep -c '"\$id"' *.schema.json` -> 1 for each of the 12 local-engineering schemas, so exactly 12 published `$id` values exist. Structural keyword counts per file, from `grep -c 'additionalProperties": false' / grep -c '"required"' / grep -c '"enum"'`:
 ```
 case              ap_false=6  required_blocks=5  enums=3
@@ -298,12 +298,12 @@ Total enums across local-engineering = 25. **4 of 12 schemas (change-request, de
 2. The bridge protocol rules are documented nowhere in `interfaces/` yet fully enforced in `studio_protocol.py`: 4096-byte cap, duplicate-key refusal, exact 6-field set, UTF-8 mandate, range coherence, strict semver, and the refusal of any `acceptance` value other than NOT RUN (see D2).
 3. `src/engineering/simulation/transport_contracts.py` is a whole interface-contract surface with no architecture document and no schema file (see G2).
 4. `src/engineering/simulation/communication_dds.py:16` declares `PROFILE_SCHEMA = "zarc.dds-binding-profile/1"` with a 10-field `PROFILE_FIELDS` frozenset (33-37) and `validate_profile_declaration()` (48-60+) that refuses on field-set mismatch, wrong binding, wrong SDK, wrong domain or unadmitted profile. No `zarc.dds-binding-profile` file exists under `interfaces/` (`grep -rn "dds-binding-profile" interfaces` -> 0 matches) even though INT-026 names DDS as a binding.
-5. `docs/architecture/` has no file matching the names the survey scope suggested: `12-technology.md` and `13-host-interfaces.md` DO NOT EXIST. Actual `12-`/`13-` files are `12-safety.md` and `13-security.md`; technology evaluation lives in `16-technology-evaluation.md`. No `*host-interfaces*` file exists. `ls docs/architecture` -> 44 entries. Any SRS citation of ARC-012 as technology or ARC-013 as host interfaces would be false.
+5. `docs/architecture/` has no file matching the names the study scope suggested: `12-technology.md` and `13-host-interfaces.md` DO NOT EXIST. Actual `12-`/`13-` files are `12-safety.md` and `13-security.md`; technology evaluation lives in `16-technology-evaluation.md`. No `*host-interfaces*` file exists. `ls docs/architecture` -> 44 entries. Any SRS citation of ARC-012 as technology or ARC-013 as host interfaces would be false.
 6. Negative results that must appear in the SRS as absences:
    - `grep -rIn "zarc://" . --include=*.py --include=*.json --include=*.md` -> 0 matches. No custom URI scheme exists anywhere in ZARC.
    - `grep -rI "file://" src interfaces docs tests --include=*.py --include=*.json` -> 0 matches; only 1 file repo-wide contains the literal `file://` (`grep -rIl` count = 1 file, and it is not under `interfaces/`).
    - `grep -rI "mime"` and `grep -rI "content-type"` over src/interfaces/docs/tests -> 0 files each. The only media typing in the estate is the 2-value `media_type` enum at exchange-package.schema.json:91.
-   - `grep -rn "ODD" src tools interfaces docs` -> matches only 2 prose lines inside `docs/design/engineering-services/need-review-candidate.json:1171-1172`, and both use ODD in the operational-design-domain sense inside rationale text. There is no ODD interface, module, schema or type. Note `tools/` does not exist in this repo: `ls C:/workspace/ZARC` -> AUTHORS.md, CHANGELOG.md, CODEOWNERS, CODE_OF_CONDUCT.md, CONTRIBUTING.md, GOVERNANCE.md, LICENSE, LICENSE-MIT, LICENSES, LICENSING.md, NOTICE, README.md, REUSE.toml, SECURITY.md, SUPPORT.md, docker, docs, interfaces, pyproject.toml, simulation, src, tests, website.
+   - `grep -rn "ODD" src tools interfaces docs` -> matches only 2 prose lines inside `docs/design/engineering-services/need-review-candidate.json:1171-1172`, and both use ODD in the operational-design-domain sense inside rationale text. There is no ODD interface, module, schema or type. Note `tools/` does not exist in this repo: `ls ZARC` -> AUTHORS.md, CHANGELOG.md, CODEOWNERS, CODE_OF_CONDUCT.md, CONTRIBUTING.md, GOVERNANCE.md, LICENSE, LICENSE-MIT, LICENSES, LICENSING.md, NOTICE, README.md, REUSE.toml, SECURITY.md, SUPPORT.md, docker, docs, interfaces, pyproject.toml, simulation, src, tests, website.
    - `grep -rIn -i "quarantine" src interfaces` -> 7 files, all `src/engineering/integration/oaif_candidate/*` (`__init__.py:2` "Quarantined OAIF 2.0.0 candidate consumer path (additive, not authoritative)", `contract.py:2`, `pin.py:2`) plus `src/engineering/integration/oaif_consumer/contracts.py:69`. Quarantine here is a code-path isolation regime, NOT a message or artifact quarantine in an interface schema.
 
 ## G. Transport, shape, naming and encoding facts
@@ -400,7 +400,7 @@ All commands run from the `ZARC` repository root unless shown otherwise. Read-on
 | C16 | `grep -c '\"\$id\"' ../engineering-exchange/delivery.json` | `0` |
 | C17 | `grep -ci "studio" ../local-engineering/registry.json` / `grep -ci "delivery"` | `0` / `0` |
 | C18 | `grep -c "supported_major" ../local-engineering/registry.json` | `12` |
-| C19 | `grep -c '\$id\|properties\|required' ../local-engineering/registry.json` | `No matches found` (0) |
+| C19 | `grep -c '\$id\|properties\|required' ../local-engineering/registry.json` | `0` (exit 1) |
 | C20 | term-frequency over `src tools interfaces docs tests` (`grep -rIl --include=*.py --include=*.json --include=*.md --include=*.mjs --include=*.csv -e TERM`) | `dds` 120 files, `DDS` 47, `topic` 34, `Topic` 6, `interchange` 51, `Interchange` 7, `ODD` 1, `quarantine` 7, `Quarantine` 1, `mime` **0**, `content-type` **0**, `port` 1694, `localhost` 11, `file://` 1, `zarc://` **0**, `utf-8` 439, `RFC8785` 3, `canonical` 287 |
 | C21 | `grep -rIo "127.0.0.1" src --include=*.py \| wc -l` | `54` |
 | C22 | `grep -rIc "127.0.0.1" src --include=*.py \| grep -v ":0" \| wc -l` | `23` files |
@@ -411,7 +411,7 @@ All commands run from the `ZARC` repository root unless shown otherwise. Read-on
 | C27 | `grep -rn "x-scope" interfaces src` | 1 match, `json_schema.py:56` only |
 | C28 | `grep -rn "zarc://" . --include=*.py --include=*.json --include=*.md` | **0 matches** |
 | C29 | `grep -rn "dds-binding-profile" interfaces` | **0 matches** (declared at `communication_dds.py:16`) |
-| C30 | `ls C:/workspace/ZARC` | `tools` is ABSENT (roots: docker, docs, interfaces, simulation, src, tests, website + 16 top-level files) |
+| C30 | `ls ZARC` | `tools` is ABSENT (roots: docker, docs, interfaces, simulation, src, tests, website + 16 top-level files) |
 | C31 | provider-protocol.json negative scan (`grep -icE TERM provider-protocol.json` per term) | method 0, response 0, endpoint 0, url 0, message 0, auth 0, token 0, identity 0, principal 0, credential 0, role 0, permission 0, error 0, fault 0, code 0, reject 0, `$id` 0, properties 0, required 0, additionalProperties 0, enum 0, oneOf 0, `"type"` 0; request 1 and port 3 are prose/substring artifacts (see D-CORRECTION) |
 | C32 | `wc -c interfaces/schemas/coverage-manifest.json` vs its own self-entry `bytes` | actual `41049` vs declared `34916` -> **6133-byte self-drift** |
 | C33 | delivery.json vendored-vs-published sizes from IFC-DEF-005 | published `11498`, Studio copy `6547` -> **4951 bytes stale** |

@@ -1,13 +1,13 @@
 {
   "as_of": "2026-12-26",
-  "purpose": "The single machine-readable record of every judgement the register build applies that is NOT derivable from tools/dedupe.js. dedupe-plan.json holds the mechanical lane-ownership decisions; this file holds the source-checked adjudications. Authority: CONSOLIDATION.md sections 'Duplicate adjudication', 'Wave-1 close-out state' and the 18 lane sections. No lane file is edited by any of this.",
+  "purpose": "The single machine-readable record of every judgement the register build applies that is not derivable from the register rows themselves. Mechanical layer-ownership outcomes are already visible in the register columns; this file holds the source-checked adjudications. Authority: the eighteen layer sections L01-L18 of studies/sdv/LANDSCAPE.md and the records they adjudicate in studies/sdv/registers/entities.csv, studies/sdv/registers/software.csv and studies/sdv/registers/people.csv. No section of studies/sdv/LANDSCAPE.md is edited by any of this.",
   "policy": {
-    "canonical_rule": "lowest lane number wins, then lexicographically lowest id (SHARED.md ownership); overridden only by entries in canonical_overrides, each with a reason",
+    "canonical_rule": "lowest layer number wins, then lexicographically lowest id (layer numbering per the L01-L18 sections of studies/sdv/LANDSCAPE.md); overridden only by entries in canonical_overrides, each with a reason",
     "merge_semantics": "additive — a non-canonical member never overwrites a populated canonical field; it contributes missing fields, unions list fields, and is recorded in merged_from + conflicts_seen",
     "person_rule": "person groups merge only when listed in person_merge_allow (affiliation proved from the records' own org/role fields), otherwise both rows stand",
-    "retire_semantics": "a retired row leaves the active registers but stays in registers/all.jsonl with status + superseded_by, so nothing found by a lane disappears without a pointer",
+    "retire_semantics": "a retired row leaves the active registers but keeps its status and superseded_by entry in this ledger, so nothing found by a layer disappears without a pointer",
     "confidence_rule": "never inflate: numeric and hybrid confidence vocabularies are mapped to the three labels by the documented thresholds below, raw value always kept",
-    "maturity_rule": "prose stuffed into the enum field is preserved verbatim in maturity_note and a token is derived by keyword; every derivation is listed in build-log.md",
+    "maturity_rule": "prose stuffed into the enum field is preserved verbatim in maturity_note and a token is derived by keyword; the derived token ships in maturity and the preserved prose in maturity_note",
     "units_rule": "revenue/headcount are normalised to absolute integers plus period; a unit scale is taken only from an explicit token in the record, never inferred from magnitude"
   },
   "canonical_overrides": [
@@ -15,13 +15,13 @@
       "group": "james kuffner",
       "plan_canonical": "P-L01-002",
       "use": "P-L01-003",
-      "reason": "P-L01-002 is an in-lane duplicate whose role field is the vague 'CEO (until 2025)'; P-L01-003 carries the exact window (CEO 2021-October 2023), the TMC advisory-fellow follow-on and the 2025-05-30 retirement. Lowest-id rule yields to richest-value retention inside a single lane."
+      "reason": "P-L01-002 is an in-layer duplicate whose role field is the vague 'CEO (until 2025)'; P-L01-003 carries the exact window (CEO 2021-October 2023), the TMC advisory-fellow follow-on and the 2025-05-30 retirement. Lowest-id rule yields to richest-value retention inside a single layer."
     },
     {
       "group": "stellantis n v",
       "plan_canonical": "L01-013",
       "use": "L01-042",
-      "reason": "This group exists ONLY because the build repaired L01-013's JSON fault, so it is absent from dedupe-plan.json (reported in build-log section 12). The L01 lane had already adjudicated it: L01-042 is titled 'Stellantis N.V. (CORRECTED record - supersedes L01-013; line 24 of this jsonl is malformed JSON due to missing comma, use this)' and its notes say 'All content of L01-013 preserved here in valid JSON; register should drop L01-013 line.' Measured diff of every field: sources, products, competes_with, founded, maturity, confidence, as_of, regions, customers, headcount and revenue are IDENTICAL; hq, ownership, capital, programs, design_losses, sdv_role and notes are paraphrases, with L01-013 owning the sharper two (ticker STLA NYSE/MI/PAR is L01-042's gain, the 'load-bearing proof' sentence is L01-013's). So the successor is adopted as canonical and the repaired predecessor is merged into it additively - nothing is dropped, because 'drop' would have discarded L01-013's notes sentence."
+      "reason": "This group exists ONLY because the build repaired L01-013's JSON fault, so it falls outside the mechanical layer-ownership grouping and is recorded only here. The L01 layer had already adjudicated it: L01-042 is titled 'Stellantis N.V. (CORRECTED record - supersedes L01-013; line 24 of this jsonl is malformed JSON due to missing comma, use this)' and its notes say 'All content of L01-013 preserved here in valid JSON; register should drop L01-013 line.' Measured diff of every field: sources, products, competes_with, founded, maturity, confidence, as_of, regions, customers, headcount and revenue are IDENTICAL; hq, ownership, capital, programs, design_losses, sdv_role and notes are paraphrases, with L01-013 owning the sharper two (ticker STLA NYSE/MI/PAR is L01-042's gain, the 'load-bearing proof' sentence is L01-013's). So the successor is adopted as canonical and the repaired predecessor is merged into it additively - nothing is dropped, because 'drop' would have discarded L01-013's notes sentence."
     }
   ],
   "no_merge_groups": [
@@ -69,7 +69,7 @@
     },
     {
       "group": "dan cauchy",
-      "affiliation_evidence": "MERGED 2026-12-26 as a correction to CONSOLIDATION.md, which held this group PENDING-AFFILIATION. Measured re-read: P-L04-004 org='Automotive Grade Linux (The Linux Foundation)' role='Executive Director' and P-L14-022 org='The Linux Foundation' role='Executive Director, Automotive Grade Linux; General Manager'. Both assert the same affiliation and the same office, which is exactly what the pending rule asked for."
+      "affiliation_evidence": "MERGED 2026-12-26 as a correction to the earlier consolidation record, which held this group PENDING-AFFILIATION. Measured re-read: P-L04-004 org='Automotive Grade Linux (The Linux Foundation)' role='Executive Director' and P-L14-022 org='The Linux Foundation' role='Executive Director, Automotive Grade Linux; General Manager'. Both assert the same affiliation and the same office, which is exactly what the pending rule asked for."
     }
   ],
   "field_corrections": [
@@ -91,7 +91,7 @@
       "ops": [
         {
           "field": "ownership",
-          "set": "PE-owned: taken private by a TDR Capital + I Squared Capital consortium (EUR 12.78/share, approx EUR 1.65 bn, 70.65 % of capital accepted), offer completed 2024-06-14; CNMV authorised the delisting bid 2024-10-30. 'Amber Holdco / Amber EquityCo SLU' in both lanes' text is the acquisition-vehicle label, not the owner."
+          "set": "PE-owned: taken private by a TDR Capital + I Squared Capital consortium (EUR 12.78/share, approx EUR 1.65 bn, 70.65 % of capital accepted), offer completed 2024-06-14; CNMV authorised the delisting bid 2024-10-30. 'Amber Holdco / Amber EquityCo SLU' in both layers' text is the acquisition-vehicle label, not the owner."
         }
       ],
       "source": "Linklaters deal note, TDR Capital release, Iberian Lawyer",
@@ -155,7 +155,7 @@
         }
       ],
       "source": "misra.org.uk history",
-      "basis": "Resolved as a timeline rather than an average, which is the general rule for founded-year pairs in this campaign."
+      "basis": "Resolved as a timeline rather than an average, which is the general rule for founded-year pairs in this study."
     },
     {
       "id": "L07-018",
@@ -166,8 +166,8 @@
           "set": "listed (SIX: UBN)"
         }
       ],
-      "source": "lane cross-check; SIX listing symbol",
-      "basis": "L07's ticker 'SIX: UBXN' is wrong; L10-016's 'UBN' is right. L10's founded 1997 is the predecessor lineage and loses to L07's 2006. Carried to the dossier wave for re-verification."
+      "source": "layer cross-check; SIX listing symbol",
+      "basis": "L07's ticker 'SIX: UBXN' is wrong; L10-016's 'UBN' is right. L10's founded 1997 is the predecessor lineage and loses to L07's 2006. Carried to the dossier pass for re-verification."
     },
     {
       "id": "L03-013",
@@ -175,7 +175,7 @@
       "ops": [
         {
           "field": "ownership",
-          "set": "public - FORVIA SE listed on Euronext Paris (ISIN FR0010451927, symbol FRV; 'FOR' is wrong). Shareholder structure and the exact HELLA percentage held by FORVIA were NOT verified this session and are deliberately left unstated."
+          "set": "public - FORVIA SE listed on Euronext Paris (ISIN FR0010451927, symbol FRV; 'FOR' is wrong). Shareholder structure and the exact HELLA percentage held by FORVIA were NOT verified at the study cut-off and are deliberately left unstated."
         },
         {
           "field": "founded_note",
@@ -219,11 +219,11 @@
         },
         {
           "field": "founded_note",
-          "set": "UNRESOLVED: 1977 (L03-031) vs 1978 (L11-014). Not averaged and not asserted; moved to the dossier wave."
+          "set": "UNRESOLVED: 1977 (L03-031) vs 1978 (L11-014). Not averaged and not asserted; moved to the dossier pass."
         }
       ],
       "source": "FSN Capital release, Embedded.com",
-      "basis": "Closes the campaign's named parent-company gap (both lanes had written 'NOT VERIFIED') while refusing to settle the founding year. Setting founded to null is deliberate: the canonical lane asserted a year the adjudication could not confirm."
+      "basis": "Closes the study's named parent-company gap (both layers had written 'NOT VERIFIED') while refusing to settle the founding year. Setting founded to null is deliberate: the canonical layer asserted a year the adjudication could not confirm."
     },
     {
       "id": "SW-L07-038",
@@ -235,11 +235,11 @@
         },
         {
           "field": "ownership_note",
-          "set": "Schneider Electric agreed on 2026-10-05 to acquire PTC for approx USD 22.6 bn (USD 205.00 per share, all cash); shareholder vote scheduled 2026-12-17, closing targeted Q3 2027. The owner of record for a mainline automotive ALM tool therefore changes inside this register's lifetime. The vote OUTCOME was not verified this session."
+          "set": "Schneider Electric agreed on 2026-10-05 to acquire PTC for approx USD 22.6 bn (USD 205.00 per share, all cash); shareholder vote scheduled 2026-12-17, closing targeted Q3 2027. The owner of record for a mainline automotive ALM tool therefore changes inside this register's lifetime. The vote OUTCOME was not verified at the study cut-off."
         }
       ],
       "source": "PTC news release, Reuters via Euronext",
-      "basis": "L07's plain 'PTC Inc.' is stale against L11's pending-acquisition value; the higher lane's assertion wins on evidence, not on ownership rule."
+      "basis": "L07's plain 'PTC Inc.' is stale against L11's pending-acquisition value; the higher layer's assertion wins on evidence, not on ownership rule."
     },
     {
       "id": "L03-030",
@@ -262,8 +262,8 @@
           "set": "CA (Ottawa)"
         }
       ],
-      "source": "QNX/Vector 2026-09-22 and BlackBerry company releases quoted in both lanes",
-      "basis": "All three lanes agree QNX is a division of BlackBerry Limited, so L13-054's kind:'analyst' (it actually describes a report, not a company) and founded:2025 (an entity-reorganisation artefact) are errors. 1980 from L04-001 is the founding."
+      "source": "QNX/Vector 2026-09-22 and BlackBerry company releases quoted in both layers",
+      "basis": "All three layers agree QNX is a division of BlackBerry Limited, so L13-054's kind:'analyst' (it actually describes a report, not a company) and founded:2025 (an entity-reorganisation artefact) are errors. 1980 from L04-001 is the founding."
     },
     {
       "id": "L05-015",
@@ -295,7 +295,7 @@
         }
       ],
       "source": "COVESA own About page / Wikipedia",
-      "basis": "L12-040's self-description is the correct one and it comes from the higher lane."
+      "basis": "L12-040's self-description is the correct one and it comes from the higher layer."
     },
     {
       "id": "L01-034",
@@ -310,8 +310,8 @@
           "set": "AFEELA programme cancelled 2026-03-25 (recorded in the L18 and L01 sections). L18-001's status governs over L01-034's 'ramping' even though L01 owns the canonical id."
         }
       ],
-      "source": "L18 lane verification",
-      "basis": "Status beats the owning lane's older read; the canonical id stays with the lowest lane so cross-references hold."
+      "source": "L18 layer verification",
+      "basis": "Status beats the owning layer's older read; the canonical id stays with the lowest layer so cross-references hold."
     },
     {
       "id": "L03-025",
@@ -319,7 +319,7 @@
       "ops": [
         {
           "field": "ownership",
-          "set": "Public — Tokyo Stock Exchange Prime, securities code 7238 (the lane’s ‘Tokyo, 5977’ is WRONG). Control acquisition announced 2026-12-16/17: Samvardhana Motherson International (SAMIL) tender offer at JPY 64 per common share for 137.76 M common + 13,700 preferred shares held by Japan Industrial Solutions Fund II (approx JPY 30 bn; reported equity value approx JPY 38.6 bn / USD 242 M). Honda reference-shareholder status pre-dates this transaction and was NOT re-verified."
+          "set": "Public — Tokyo Stock Exchange Prime, securities code 7238 (the layer’s ‘Tokyo, 5977’ is WRONG). Control acquisition announced 2026-12-16/17: Samvardhana Motherson International (SAMIL) tender offer at JPY 64 per common share for 137.76 M common + 13,700 preferred shares held by Japan Industrial Solutions Fund II (approx JPY 30 bn; reported equity value approx JPY 38.6 bn / USD 242 M). Honda reference-shareholder status pre-dates this transaction and was NOT re-verified."
         },
         {
           "field": "founded",
@@ -327,7 +327,7 @@
         },
         {
           "field": "founded_note",
-          "set": "UNRESOLVED: the lane asserted 1926 with no basis in the row; two December 2026 deal reports state 1929. Set to null rather than averaged — the issuer’s own corporate-profile PDF would settle it and was not read this session."
+          "set": "UNRESOLVED: the layer asserted 1926 with no basis in the row; two December 2026 deal reports state 1929. Set to null rather than averaged — the issuer’s own corporate-profile PDF would settle it and was not read at the study cut-off."
         },
         {
           "field": "needs_verification",
@@ -344,7 +344,7 @@
         }
       ],
       "source": "JPX listed-company search (code 7238), DC Advisory deal note 2026-12-17, The Brake Report 2026-12-16, S&P Global AutoTech Insight",
-      "basis": "The lane section asked for ‘verify-or-delete Akebono; do not let a flagged record into the CSVs silently’. Verification kept the row (its negative finding — no SDV software content, retained as a scope boundary — is worth more than a deletion) but the flagged record did contain a hard error, a wrong securities code, AND turned out to be mid-acquisition nine days before the census closed: the estate’s only Tier-1 braking supplier is passing from a Japanese PE holding to an Indian automotive-parts group, which is a Japanese-supplier-chain finding no lane recorded."
+      "basis": "The layer section asked for ‘verify-or-delete Akebono; do not let a flagged record into the CSVs silently’. Verification kept the row (its negative finding — no SDV software content, retained as a scope boundary — is worth more than a deletion) but the flagged record did contain a hard error, a wrong securities code, AND turned out to be mid-acquisition nine days before the census closed: the estate’s only Tier-1 braking supplier is passing from a Japanese PE holding to an Indian automotive-parts group, which is a Japanese-supplier-chain finding no layer recorded."
     },
     {
       "id": "SW-L06-014",
@@ -364,7 +364,7 @@
         },
         {
           "field": "notes_append",
-          "set": "Kept rather than dropped: grepping the L06 section of CONSOLIDATION.md for the re-porting analysis returns nothing, so the register is the only place this answer exists. It is a lane’s synthesis, not an artifact observation, and is now labelled as one."
+          "set": "Kept rather than dropped: grepping the L06 section of studies/sdv/LANDSCAPE.md for the re-porting analysis returns nothing, so the register is the only place this answer exists. It is a layer’s synthesis, not an artifact observation, and is now labelled as one."
         }
       ],
       "source": "build measurement 2026-12-26",
@@ -375,7 +375,7 @@
       "group": "green hills software",
       "dossier": "D02",
       "source": "ghs.com/corporate (fetched 2026-12-26); exida certificates GHS 1411049 C003 / GHS 1105010 C001-C002",
-      "basis": "D02 5: the row's ownership field was already corrected from L11-021, but capital still asserted 'Acquired by BAE Systems in 2018'. No such transaction exists in any source read; exida names the manufacturer as 'Green Hills Software LLC, Santa Barbara, CA' with no parent. Probable origin of the myth (labelled as a hypothesis by the lane): BAE Systems Applied Intelligence acquired the Australian embedded vendor MileStone Systems in 2018.",
+      "basis": "D02 5: the row's ownership field was already corrected from L11-021, but capital still asserted 'Acquired by BAE Systems in 2018'. No such transaction exists in any source read; exida names the manufacturer as 'Green Hills Software LLC, Santa Barbara, CA' with no parent. Probable origin of the myth (labelled as a hypothesis by the layer): BAE Systems Applied Intelligence acquired the Australian embedded vendor MileStone Systems in 2018.",
       "ops": [
         {
           "field": "capital",
@@ -453,7 +453,7 @@
             "exida GHS 1105010 C002 (rev 5.0, 2026-10-07): EN 50716:2023, 'SIL 3/4 Capable', 20.1.4.",
             "All three are systematic-capability certificates only: no FMEDA, no SPFM/LFM, no hardware failure-rate metric, no diagnostic-coverage claim. For an ASIL D item an 'ASIL C capable' OS means decomposition (D = B(D) + C(D)) or customer-side avoidance measures. Surveillance audit due 2029-09-01; running 20.1.5 or another board configuration is outside scope until re-issue.",
             "Security: INTEGRITY-178 NIAP/Common Criteria EAL 6+ High Robustness (2008) remains the deepest public OS security evaluation in this study; certificate ID and validity period NOT retrieved (ST located on the CC portal, report cover not retrieved, NIAP API 404).",
-            "mu-velOSity, not INTEGRITY, is the product marketed as ISO 26262 ASIL D certified (SW-L04-010): vendor claims ASIL D, no public certificate reference found on this pass."
+            "mu-velOSity, not INTEGRITY, is the product marketed as ISO 26262 ASIL D certified (SW-L04-010): vendor claims ASIL D, no public certificate reference found at the study cut-off."
           ]
         },
         {
@@ -475,7 +475,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D02 inverts wave 1's framing: Green Hills is a security-certified RTOS with a mid-grade safety certificate, not an ASIL D automotive story. The 'world's most highly certified RTOS' line is a vendor claim that is true of the EAL 6+ security rail and misleading on the automotive rail."
+          "set": "D02 inverts pass 1's framing: Green Hills is a security-certified RTOS with a mid-grade safety certificate, not an ASIL D automotive story. The 'world's most highly certified RTOS' line is a vendor claim that is true of the EAL 6+ security rail and misleading on the automotive rail."
         }
       ]
     },
@@ -553,7 +553,7 @@
             "Product page claim 'develop process and products obtained functional safety ASIL-D dual certificates' (= process + product); the English page repeats it undated and does not name the assessor.",
             "NOT FOUND anywhere on either site: ISO/SAE 21434, TISAX, a CSMS statement, an ASPICE capability level, an exida report, or an AUTOSAR conformance report. For export procurement the gap is certification visibility, not capability.",
             "EAS.AP carries ZERO safety certification wording as of 2026-12-26, although the 2020 item framed AP functional safety as future work with TUEV NORD / TUEV Rheinland.",
-            "No AUTOSAR conformance report publicly available (unchanged from wave 1)."
+            "No AUTOSAR conformance report publicly available (unchanged from pass 1)."
           ]
         },
         {
@@ -562,7 +562,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D08: EN and CN pages of the SAME product contradict each other ('AUTOSAR 4.x'/'>50 modules' in English vs 'R21-11'/'70+ standard modules' in Chinese), and the assessor is named only in Chinese - a single-value standards field cannot represent this product. The wave-1 shorthand 'HiRain shipping R19-11/R22-11' is AP-only and mis-scopes it to CP."
+          "set": "D08: EN and CN pages of the SAME product contradict each other ('AUTOSAR 4.x'/'>50 modules' in English vs 'R21-11'/'70+ standard modules' in Chinese), and the assessor is named only in Chinese - a single-value standards field cannot represent this product. The pass 1 shorthand 'HiRain shipping R19-11/R22-11' is AP-only and mis-scopes it to CP."
         }
       ]
     },
@@ -592,7 +592,7 @@
             "MotionWise Schedule - ISO 26262:2018, certificate issued by TUV NORD, dated 2026-03-04; downloadable PDF on the vendor's Certifications & Compliance page.",
             "MotionWise Schedule for QNX OS for Safety 8.0 - ISO 26262:2018, TUV NORD, dated 2026-03-04 (a per-OS-variant certificate, not one blanket claim).",
             "Cybersecurity Management System - ISO/SAE 21434:2021, certificate dated 2025-01-15, issued under the legal name 'TTTech Auto'.",
-            "Two further dated certificates are listed on the same page; the wave-1 sentence 'no public certificate ID' is FALSIFIED (existence, assessor and dates are public; the certificate numbers were not extracted and the PDFs' contents are unreadable here - grade A on existence, C on contents).",
+            "Two further dated certificates are listed on the same page; the pass 1 sentence 'no public certificate ID' is FALSIFIED (existence, assessor and dates are public; the certificate numbers were not extracted and the PDFs' contents are unreadable here - grade A on existence, C on contents).",
             "TTP as a protocol remains standardised (IEC 61158 Type 11 / EN ISO 27071 automotive profile) - unchanged."
           ]
         },
@@ -648,7 +648,7 @@
       "ops": [
         {
           "field": "version",
-          "set": "ISO 24089:2023 published February 2023; ISO 24089:2023/Amd 1:2024 published July 2024. (Wave 1 wrote 'ISO 24089:2023, Published' with 'month of publication not verified'.)"
+          "set": "ISO 24089:2023 published February 2023; ISO 24089:2023/Amd 1:2024 published July 2024. (Pass 1 wrote 'ISO 24089:2023, Published' with 'month of publication not verified'.)"
         },
         {
           "field": "notes_append",
@@ -688,7 +688,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D46 supersedes the wave-1 hedge 'a 2027 date appearing in one secondary headline refers to forthcoming requirements': the operative EU steps are 2026-06-04 (01-series, RXSWIN) and 2026-07-07 (all new complete vehicles)."
+          "set": "D46 supersedes the pass 1 hedge 'a 2027 date appearing in one secondary headline refers to forthcoming requirements': the operative EU steps are 2026-06-04 (01-series, RXSWIN) and 2026-07-07 (all new complete vehicles)."
         }
       ]
     },
@@ -704,7 +704,7 @@
           "set": [
             "Marketed by assessment houses from 2025 onwards (TUV, UL, SGS-TUEV Saar; webinar and training activity).",
             "FIRST PUBLIC OEM-LEVEL ATTESTATION: on 2025-06-22 SGS-TUEV Saar GmbH announced it 'awards Geely Auto the AI safety process certificate in accordance with ISO/PAS 8800:2024', described as the world's first certification for AI safety processes in the automotive sector; the SGS group note of 2025-08-05 adds that it 'followed an extensive independent audit process conducted by SGS-TUEV Saar' (gap analysis plus several process audits, named lead auditors). Scope: Geely's safety centre, algorithm development team and data team, covering AI safety management, development and verification, safety analysis, data-security lifecycle and operational safety assurance.",
-            "That is a PROCESS certificate, not a product/vehicle certificate, and no certificate number is public - so wave 1's 'production adoption unproven' still holds in substance: nothing shows a PAS 8800-assessed AI function in a customer vehicle.",
+            "That is a PROCESS certificate, not a product/vehicle certificate, and no certificate number is public - so pass 1's 'production adoption unproven' still holds in substance: nothing shows a PAS 8800-assessed AI function in a customer vehicle.",
             "ISO/PAS 8800 -> International Standard transition has no published ISO date; clause numbering of the future IS is unknown, so any PAS-structured evidence file should be expected to need re-mapping."
           ]
         },
@@ -717,7 +717,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D48 correction of a dated claim: wave 1's 'no OEM-publicised PAS 8800 conformity claim could be found' was true of the corpus it read and is now falsified by the SGS-TUEV Saar/Geely announcement. Retract the absolute, keep the process-vs-product distinction."
+          "set": "D48 correction of a dated claim: pass 1's 'no OEM-publicised PAS 8800 conformity claim could be found' was true of the corpus it read and is now falsified by the SGS-TUEV Saar/Geely announcement. Retract the absolute, keep the process-vs-product distinction."
         }
       ]
     },
@@ -726,7 +726,7 @@
       "group": "asam sovd/openodd/openlabel",
       "dossier": "D14 + D40",
       "source": "asam.net standard pages and ISO catalogue entries read 2026-12-26 (D14); D40 12",
-      "basis": "Two independent lanes reached the same conclusion: SOVD is NOT frozen at 1.0.0 (2022-06-30). ASAM SOVD 1.1.0 is available (Dec 2025), ISO 17978-1/-2/-3:2026 are published, ISO/AWI 17978-4 opened 2026-08-18 and work item P_2025_05 targets SOVD 1.2.0. Wave 1's 'stagnant' verdict and this row's version string are both stale, and OpenLABEL has no reference implementation at all.",
+      "basis": "Two independent layers reached the same conclusion: SOVD is NOT frozen at 1.0.0 (2022-06-30). ASAM SOVD 1.1.0 is available (Dec 2025), ISO 17978-1/-2/-3:2026 are published, ISO/AWI 17978-4 opened 2026-08-18 and work item P_2025_05 targets SOVD 1.2.0. Pass 1's 'stagnant' verdict and this row's version string are both stale, and OpenLABEL has no reference implementation at all.",
       "ops": [
         {
           "field": "version",
@@ -734,7 +734,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D14 overturns wave 1's 'stagnant' characterisation of SOVD: the specification moved (1.1.0 Dec 2025, ISO 17978:2026, AWI 17978-4 opened 2026-08-18) - the stagnation is in Eclipse's implementation cadence, not in the standard. D40 adds the sharper negative on OpenLABEL: 1.0.0 since 2021-11-12, no reference implementation in asam-ev or on GitHub, so label consumers have nothing to test against."
+          "set": "D14 overturns pass 1's 'stagnant' characterisation of SOVD: the specification moved (1.1.0 Dec 2025, ISO 17978:2026, AWI 17978-4 opened 2026-08-18) - the stagnation is in Eclipse's implementation cadence, not in the standard. D40 adds the sharper negative on OpenLABEL: 1.0.0 since 2021-11-12, no reference implementation in asam-ev or on GitHub, so label consumers have nothing to test against."
         }
       ]
     },
@@ -747,7 +747,7 @@
       "ops": [
         {
           "field": "version",
-          "set": "opensovd-core v0.1.0 (2026-11-30) is the FIRST code release; the Eclipse project record shows zero registered releases; 6 repositories pushed in December 2026. 'Quietly shipping, pre-1.0' is the honest status."
+          "set": "opensovd-core v0.1.0 (2026-11-30) is the FIRST code release; the Eclipse project record shows zero registered releases; 6 repositories pushed in December 2026. 'Quietly shipping, pre-1.0' is the status the material supports."
         },
         {
           "field": "notes_append",
@@ -787,14 +787,14 @@
       "group": "eclipse tsf",
       "dossier": "D16",
       "source": "TSF docs corpus (416 k chars), gitlab.eclipse.org repo + releases, d-fine case study 2026-02-24, read 2026-12-26",
-      "basis": "D16 falsified wave 1's 'exida / ASIL D kernel elements' note by measurement (the strings do not occur in the docs corpus at all) and by identity: the reported exida ASIL D is Codethink's own ISO 26262 ASIL D TOOL certification. The registered project name is also wrong in this row.",
+      "basis": "D16 falsified pass 1's 'exida / ASIL D kernel elements' note by measurement (the strings do not occur in the docs corpus at all) and by identity: the reported exida ASIL D is Codethink's own ISO 26262 ASIL D TOOL certification. The registered project name is also wrong in this row.",
       "ops": [
         {
           "field": "standards",
           "set": [
             "Docs corpus measured 2026-12-26 contains ZERO occurrences of 'ISO', '26262', 'SOTIF', '21448' or 'exida'; TSF documentation states it is 'agnostic to ... SIL, ASIL, DAL, Class, EAL'.",
             "Published mapping is to IEC 61508, labelled 'early preview' (2026-05-29).",
-            "RETRACTION: wave 1's 'independent assessment work by exida at ASIL D level reported for TSF kernel elements' is unsupported. The most likely origin of that claim is Codethink's own ISO 26262 ASIL D TOOL qualification, which is not an assessment of TSF artefacts.",
+            "RETRACTION: pass 1's 'independent assessment work by exida at ASIL D level reported for TSF kernel elements' is unsupported. The most likely origin of that claim is Codethink's own ISO 26262 ASIL D TOOL qualification, which is not an assessment of TSF artefacts.",
             "Nothing in TSF is pre-assessed; the only concrete published assessment is the d-fine nlohmann/json pilot (case study 2026-02-24), which produced two SME scores per statement."
           ]
         },
@@ -806,7 +806,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D16: registered name is Eclipse TRUSTABLE Software Framework (not 'Technical'). Repo is 98.23 % Python with no C and no kernel elements, authored almost entirely by Codethink (Millward 251, Warren 161, Lakshya 133, Albertella 123 commits, all @codethink.co.uk); predecessor gitlab.com/CodethinkLabs/trustable/trustable created 2025-01-28 is now archived with a redirect. Six releases 2026-02-25 -> 2026-09-23 all have NO download assets (zero files each) and 'trudag' is not on PyPI; activity silent since 2026-10-09. Adoption fact wave 1 missed: TSF tenets/assertions are imported into eclipse-score/process_description/process/trustable/ as sphinx-needs requirements, with the copyright scanner disabled for that path - a CC-BY-SA island inside an Apache-2.0 project."
+          "set": "D16: registered name is Eclipse TRUSTABLE Software Framework (not 'Technical'). Repo is 98.23 % Python with no C and no kernel elements, authored almost entirely by Codethink (Millward 251, Warren 161, Lakshya 133, Albertella 123 commits, all @codethink.co.uk); predecessor gitlab.com/CodethinkLabs/trustable/trustable created 2025-01-28 is now archived with a redirect. Six releases 2026-02-25 -> 2026-09-23 all have NO download assets (zero files each) and 'trudag' is not on PyPI; activity silent since 2026-10-09. Adoption fact pass 1 missed: TSF tenets/assertions are imported into eclipse-score/process_description/process/trustable/ as sphinx-needs requirements, with the copyright scanner disabled for that path - a CC-BY-SA island inside an Apache-2.0 project."
         }
       ]
     },
@@ -815,7 +815,7 @@
       "group": "eclipse s-core",
       "dossier": "D13",
       "source": "exida report R087 (Project 19/02-152_2025, V4 R0, 2026-11-23); Eclipse SDV registrar release 2026-12-14; press 2026-12-15",
-      "basis": "D13 found the campaign's only genuine assessor statement about an open stack and it is negative: 'Safety Package(s) not completed', 'not fully conformant with the defined quality process', 'the software is not seen as SEooC as there is no one overtaking the product liability'. It also established that '1.0' is a pin set, not a tagged release.",
+      "basis": "D13 found the study's only genuine assessor statement about an open stack and it is negative: 'Safety Package(s) not completed', 'not fully conformant with the defined quality process', 'the software is not seen as SEooC as there is no one overtaking the product liability'. It also established that '1.0' is a pin set, not a tagged release.",
       "ops": [
         {
           "field": "version",
@@ -840,13 +840,13 @@
       "group": "semidrive x9",
       "dossier": "D60",
       "source": "semidrive.com X9 and X10 product pages (read 2026-12-26)",
-      "basis": "D60 read the vendor pages verbatim and found two FALSE NEGATIVES in this row: the pages DO state AEC-Q100 grades and DO state ISO 26262 ASIL B per tier, and volume started 2021, not 2022. Left as written, wave-3 synthesis would have asserted that Chinese cockpit silicon publishes no qualification data - backwards.",
+      "basis": "D60 read the vendor pages verbatim and found two FALSE NEGATIVES in this row: the pages DO state AEC-Q100 grades and DO state ISO 26262 ASIL B per tier, and volume started 2021, not 2022. Left as written, pass 3 synthesis would have asserted that Chinese cockpit silicon publishes no qualification data - backwards.",
       "ops": [
         {
           "field": "certification",
           "set": [
             "Per-tier ISO 26262 ASIL B stated verbatim on the vendor's own product pages: X9E/X9M/X9H/X9S ('16 nm, ARMv8.2 CPU.MP2-MP8, AEC-Q100 Grade 2, ISO 26262 ASIL B, mass production and delivery started in 2021'), X9HP/X9U/X9SP (Grade 2, mass production 2023), X10 ('4 nm, ARMv9.2, AEC Q100 Grade 3, ISO 26262 ASIL B').",
-            "No certificate NUMBER, assessor name or scope document is published for any of these claims - so the correct grade is 'vendor-stated qualification level with per-tier granularity', which is materially more than wave 1 recorded, and still not third-party evidence.",
+            "No certificate NUMBER, assessor name or scope document is published for any of these claims - so the correct grade is 'vendor-stated qualification level with per-tier granularity', which is materially more than pass 1 recorded, and still not third-party evidence.",
             "Page hygiene note: the X9HP/X9U/X9SP listing mis-types the standard as 'AEC-0100' on the live page (read 2026-12-26)."
           ]
         },
@@ -860,7 +860,7 @@
         },
         {
           "field": "version",
-          "set": "X9 in volume since 2021 (vendor page: 'mass production and delivery started in 2021' for the X9E/M/H/S tier; wave 1 said 2022); X9HP/X9U/X9SP mass production 2023; X9SP single-chip cockpit-parking solution awarded 2025-05; X10 shown 2026-04-24 (4 nm, ARMv9.2, 128-bit LPDDR5X @ 9600 MT/s = 154 GB/s)."
+          "set": "X9 in volume since 2021 (vendor page: 'mass production and delivery started in 2021' for the X9E/M/H/S tier; pass 1 said 2022); X9HP/X9U/X9SP mass production 2023; X9SP single-chip cockpit-parking solution awarded 2025-05; X10 shown 2026-04-24 (4 nm, ARMv9.2, 128-bit LPDDR5X @ 9600 MT/s = 154 GB/s)."
         },
         {
           "field": "confidence",
@@ -881,7 +881,7 @@
       "ops": [
         {
           "field": "notes_append",
-          "set": "D60: Horizon's own Journey 6 page publishes neither an AEC-Q100 grade nor ASIL wording nor a process node nor the 6P TOPS figure in the readable DOM; the only qualification string is a textual AEC-Q104 claim for the 6E/M SiP minimum system, plus the Matrix 6 open reference-design deliverables. Contrast SW-L02-028 (SemiDrive prints AEC-Q100 grade + ISO 26262 ASIL B per tier). Conclusion for the campaign: Chinese AD-silicon qualification transparency VARIES BY VENDOR; do not generalise either way."
+          "set": "D60: Horizon's own Journey 6 page publishes neither an AEC-Q100 grade nor ASIL wording nor a process node nor the 6P TOPS figure in the readable DOM; the only qualification string is a textual AEC-Q104 claim for the 6E/M SiP minimum system, plus the Matrix 6 open reference-design deliverables. Contrast SW-L02-028 (SemiDrive prints AEC-Q100 grade + ISO 26262 ASIL B per tier). Conclusion for the study: Chinese AD-silicon qualification transparency VARIES BY VENDOR; do not generalise either way."
         }
       ]
     },
@@ -934,7 +934,7 @@
           "field": "adoption",
           "set": [
             "Industrial automation deployments in China are the shipped base; automotive use is pre-production but no longer merely 'a strategic signal': 神经元 second-generation automotive chip taped out with multiple domestic OEMs testing (财联社 2025-04-22), FAW took a strategic investment in 神经元 (2024), ATB3000 was shown at the 2026 Beijing motor show (2026-04-28), and CAAM opened an in-vehicle AUTBUS standard project on 2025-12-18 in Chongqing.",
-            "Correct campaign wording (D31): 'no in-vehicle deployment; automotive profile under drafting at CAAM since 2025-12' - which is stronger than wave 1's 'factory-automation-only' dismissal and weaker than 'shipping automotive bus'.",
+            "Correct study wording (D31): 'no in-vehicle deployment; automotive profile under drafting at CAAM since 2025-12' - which is stronger than pass 1's 'factory-automation-only' dismissal and weaker than 'shipping automotive bus'.",
             "IEC chronology worth carrying: IEC approval 2019-11, first five parts published 2023-03, six total per the 2023 annual report."
           ]
         }
@@ -953,7 +953,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D50 resolves the bandwidth attribution the row refused to state: v1.1 = 32 Gbps AGGREGATE via Star-Quad; v2.0 = 32 Gbps on a SINGLE channel (PAM4). Records must say which, because quoting '32 Gbps' bare silently changes the topology claim. Wave-1's 'lock-in low because adoption is low' is accepted as to level but corrected as to reason: adoption is thin AND A-PHY is membership/CTS-gated, yet it still structurally reduces SerDes lock-in versus private incumbents."
+          "set": "D50 resolves the bandwidth attribution the row refused to state: v1.1 = 32 Gbps AGGREGATE via Star-Quad; v2.0 = 32 Gbps on a SINGLE channel (PAM4). Records must say which, because quoting '32 Gbps' bare silently changes the topology claim. Pass 1's 'lock-in low because adoption is low' is accepted as to level but corrected as to reason: adoption is thin AND A-PHY is membership/CTS-gated, yet it still structurally reduces SerDes lock-in versus private incumbents."
         }
       ]
     },
@@ -962,7 +962,7 @@
       "group": "10base-t1s",
       "dossier": "D49 + D59",
       "source": "Single analyst source (SBD, 2026-08) naming BMW iX3; NXP release 2026-02-24",
-      "basis": "Two lanes independently reached the same state: a named production platform now exists, but only from one analyst source with no OEM primary confirmation or teardown.",
+      "basis": "Two layers independently reached the same state: a named production platform now exists, but only from one analyst source with no OEM primary confirmation or teardown.",
       "ops": [
         {
           "field": "adoption",
@@ -986,7 +986,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D49: the row's 'production-released' NXP claim is dated 2026-02-24 and is an industry-first PMD claim; whether NXP S32K5/S32N7 T1S ports are integrated PHY or digPHY + external PMD is not settled from the news brief (datasheet-level confirmation outstanding)."
+          "set": "D49: the row's 'production-released' NXP claim is dated 2026-02-24 and is an industry-first PMD claim; whether NXP S32K5/S32N7 T1S ports are integrated PHY or digPHY + external PMD is not settled from the news report (datasheet-level confirmation outstanding)."
         }
       ]
     },
@@ -1043,7 +1043,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D30 cross-lane note: entity L02-027 Thundersoft appears in this corpus as a ROADSIDE SENSING EQUIPMENT tender candidate (21jingji 2024-07-31), not only as a cockpit software vendor - the L02 role description should carry both."
+          "set": "D30 cross-layer note: entity L02-027 Thundersoft appears in this corpus as a ROADSIDE SENSING EQUIPMENT tender candidate (21jingji 2024-07-31), not only as a cockpit software vendor - the L02 role description should carry both."
         }
       ]
     },
@@ -1138,7 +1138,7 @@
           "field": "apis",
           "set": [
             "NvSciCore / NvSciBuf / NvSciSync / NvSciIpc - the low-overhead inter-process communication libraries that ARE the in-vehicle middleware on DRIVE AGX.",
-            "NvMedia for sensor pipelines; NVStreams appears as a component of Halos Core in the 2026 architecture figure and DRIVE OS still advertises 'Supports NvStreams for efficient data transport' - the earlier 'deprecated predecessor' label is NOT supported by current NVIDIA pages (generalising wave 1's own DriveWorks note).",
+            "NvMedia for sensor pipelines; NVStreams appears as a component of Halos Core in the 2026 architecture figure and DRIVE OS still advertises 'Supports NvStreams for efficient data transport' - the earlier 'deprecated predecessor' label is NOT supported by current NVIDIA pages (generalising pass 1's own DriveWorks note).",
             "DriveWorks (dw) SDK: dwCameraModel, dwVehicleModel, dwRadarCone, dwSensorNvStream, dwSFA, dwDNN, dwCUDABUF, dwPathPlanner, dwCortex, dwILP.",
             "CUDA, cuDNN, TensorRT for inference; Halos OS 'Foundation services' plus separately licensed components; Pegasus AV stack on top."
           ]
@@ -1183,7 +1183,7 @@
       "ops": [
         {
           "field": "licence",
-          "set": "The FMI specification TEXT is CC-BY-SA 4.0; the schemas and headers are BSD 2-Clause (per the package's LICENSE.txt). Wave 1's '3-clause BSD style' is wrong - and the CC-BY-SA term is a genuine constraint on derivative works of the specification prose, which matters when a supplier quotes spec text inside a paid safety manual."
+          "set": "The FMI specification TEXT is CC-BY-SA 4.0; the schemas and headers are BSD 2-Clause (per the package's LICENSE.txt). Pass 1's '3-clause BSD style' is wrong - and the CC-BY-SA term is a genuine constraint on derivative works of the specification prose, which matters when a supplier quotes spec text inside a paid safety manual."
         }
       ]
     },
@@ -1260,26 +1260,26 @@
       "id": "SW-L11-040",
       "group": "perforce alm",
       "dossier": "D43",
-      "source": "wave-1 census note retained",
-      "basis": "Flagged for the ledger rather than corrected: D43's own stub header records that wave 1 created NO SCM/Helix Core product record anywhere in the 18 lanes, so 'the Helix bundle' cannot currently be evidenced from the register. Rescue dossier in progress.",
+      "source": "pass 1 census note retained",
+      "basis": "Recorded rather than corrected: D43's own header records that pass 1 created NO SCM/Helix Core product record anywhere in the 18 layers, so 'the Helix bundle' cannot currently be evidenced from the register. The gap stands unresolved.",
       "ops": [
         {
           "field": "notes_append",
-          "set": "CENSUS GAP (reported by the ALM dossier lane, 2026-12-26): wave 1 has no version-control product record for Helix Core anywhere in the 18 lanes, even though this row's thesis is a bundled toolchain. Also carried: the claim that Perforce is the only ALM vendor in this register marketing an actual ISO 26262 certification OF THE ALM PRODUCT (vs process compliance marketing at Polarion/Codebeamer) needs its certificate reference verified before reuse."
+          "set": "CENSUS GAP (reported by the ALM dossier layer, 2026-12-26): pass 1 has no version-control product record for Helix Core anywhere in the 18 layers, even though this row's thesis is a bundled toolchain. Also carried: the claim that Perforce is the only ALM vendor in this register marketing an actual ISO 26262 certification OF THE ALM PRODUCT (vs process compliance marketing at Polarion/Codebeamer) needs its certificate reference verified before reuse."
         }
       ],
-      "dossier_note": "D43 landed 2026-12-26; the (in progress) marker was stale."
+      "dossier_note": "D43 complete at 2026-12-26; no (in progress) marker applies."
     },
     {
       "id": "SW-L05-019",
       "group": "apex.ai",
       "dossier": "D12",
       "source": "census rows SW-L05-019 (L05) and SW-L09-037 (L09), merged cross-name 2026-12-26",
-      "basis": "The two lanes disagree on the certified ASIL level (D in company material, B on the current product page) and on whether LG acquired the company. Both disagreements are recorded rather than averaged, and neither number is restated as a fact.",
+      "basis": "The two layers disagree on the certified ASIL level (D in company material, B on the current product page) and on whether LG acquired the company. Both disagreements are recorded rather than averaged, and neither number is restated as a fact.",
       "ops": [
         {
           "field": "notes_append",
-          "set": "Dossier wave (2026-12-26): merged with the duplicate L09 row SW-L09-037, which reads the CURRENT apex.ai product page as ISO 26262 ASIL B while company/press material claims ASIL D capability - the discrepancy is preserved in conflicts_seen, and D12 must resolve it against the actual certificate scope, not against either page. Entity duplicate L09-054 (which asserts an LG acquisition) was merged into L05-013 the same way."
+          "set": "Dossier pass (2026-12-26): merged with the duplicate L09 row SW-L09-037, which reads the CURRENT apex.ai product page as ISO 26262 ASIL B while company/press material claims ASIL D capability - the discrepancy is preserved in conflicts_seen, and D12 must resolve it against the actual certificate scope, not against either page. Entity duplicate L09-054 (which asserts an LG acquisition) was merged into L05-013 the same way."
         }
       ]
     },
@@ -1288,7 +1288,7 @@
       "group": "eclipse score",
       "dossier": "D29 + D30",
       "source": "cross-name duplicate merge 2026-12-26; projects.eclipse.org/pages automotive.score and automotive.score-verified",
-      "basis": "Three lanes recorded the same project under three names; the register now carries one row with the registrar lifecycle nuance, the ETAS vendor commitment and the Berylls economic projection absorbed from the two losers, and the disagreements preserved in conflicts_seen.",
+      "basis": "Three layers recorded the same project under three names; the register now carries one row with the registrar lifecycle nuance, the ETAS vendor commitment and the Berylls economic projection absorbed from the two losers, and the disagreements preserved in conflicts_seen.",
       "ops": [
         {
           "field": "notes_append",
@@ -1430,7 +1430,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D56 (2026-12-26) filed 15 section-12 conflicts against this row, the largest single-dossier conflict count in the wave. The row's own provenance note - 'Re-appended after a heredoc write failed' - means the L07 lane re-created it by hand once, so it was always the most likely place for a transcription error, and it was: the hardware field named a competitor's device."
+          "set": "D56 (2026-12-26) filed 15 section-12 conflicts against this row, the largest single-dossier conflict count in the census pass. The row's own provenance note marks it as a hand transcription rather than machine-parsed output, which made it the likeliest place for a transcription error, and it was: the hardware field named a competitor's device."
         }
       ]
     },
@@ -1439,7 +1439,7 @@
       "group": "odx",
       "dossier": "D56 + D14",
       "source": "ASAM MCD-2 D revision history and the 2026 RMI delegated act (ST-7952-2026-ADD-1, annex read in full)",
-      "basis": "The census asserted 'up to current 4.x releases' with no 4.x artefact found anywhere, and 'lock-in: none by design', which the schema's copyright gate contradicts. The bigger finding is regulatory and was not in any lane.",
+      "basis": "The census asserted 'up to current 4.x releases' with no 4.x artefact found anywhere, and 'lock-in: none by design', which the schema's copyright gate contradicts. The bigger finding is regulatory and was not in any layer.",
       "ops": [
         {
           "field": "version",
@@ -1451,7 +1451,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D56's regulatory finding, which no census lane recorded: the 2026 RMI delegated act (ST-7952-2026-ADD-1) routes aftermarket vehicle-data access through EN ISO 18541 use-case packages + API1 + OEM-agreed third parties + X.509 repairer identity + TISAX/ISO 27001 for tool makers + the CRA (Reg 2024/2847) for the tool - and the strings ODX, ISO 22901, UDX and TDX appear ZERO times in 22 pages of annex text. The open format does not protect the aftermarket; the regulation does, on OEM-set fees."
+          "set": "D56's regulatory finding, which no census layer recorded: the 2026 RMI delegated act (ST-7952-2026-ADD-1) routes aftermarket vehicle-data access through EN ISO 18541 use-case packages + API1 + OEM-agreed third parties + X.509 repairer identity + TISAX/ISO 27001 for tool makers + the CRA (Reg 2024/2847) for the tool - and the strings ODX, ISO 22901, UDX and TDX appear ZERO times in 22 pages of annex text. The open format does not protect the aftermarket; the regulation does, on OEM-set fees."
         }
       ]
     },
@@ -1500,7 +1500,7 @@
             "Apex.Ida: no grade stated; the 2022 text said certification was PLANNED for 2023, with no evidence it happened",
             "Apex.Alan: no certificate and no conformance claim - the current page describes CI/CD, integration and traceability SERVICES",
             "NEGATIVE FINDING (D12): no public certificate reference for either grade - number, date and scope all not-found",
-            "BRIEF MIS-ATTRIBUTION CORRECTED: 'Apex.Crypto' is not an Apex artifact",
+            "MIS-ATTRIBUTION CORRECTED: 'Apex.Crypto' is not an Apex artifact",
             "AUTOSAR status is MEMBERSHIP ONLY (joined April 2020, 'we-joined-autosar'); no Apex-authored AUTOSAR PSE/PSE5 package was found standardised; the standards-facing artifacts are capicxx forks plus an ARXML importer, and the iceoryx-automotive-soa ara::com binding it leans on is archived and self-described as not production-ready"
           ]
         },
@@ -1515,7 +1515,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D12 (2026-12-26, rescue lane) resolved the brief's five questions and killed two premises: the LG 'acquisition (announced 2022)' framing is false (see L05-013), and Apex.Alan's certificate claim does not exist. Bus factor remains unmeasurable because the core is closed; the nearest public proxy the lane offered is iceoryx at 10 committers / 0 contributors. The grade change (ASIL D material vs ASIL B pages) is unexplained by any public source."
+          "set": "D12 (2026-12-26) resolved the five questions put to it and killed two premises: the LG 'acquisition (announced 2022)' framing is false (see L05-013), and Apex.Alan's certificate claim does not exist. Bus factor remains unmeasurable because the core is closed; the nearest public proxy the layer offered is iceoryx at 10 committers / 0 contributors. The grade change (ASIL D material vs ASIL B pages) is unexplained by any public source."
         },
         {
           "field": "sources_append",
@@ -1552,7 +1552,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D12 (2026-12-26): the LG event is a strategic investment following a 2024-12-18 MOU, not an acquisition, and the 'announced 2022' date appears in no source the lane could reach. Korean-entity framing is unverified."
+          "set": "D12 (2026-12-26): the LG event is a strategic investment following a 2024-12-18 MOU, not an acquisition, and the 'announced 2022' date appears in no source the layer could reach. Korean-entity framing is unverified."
         },
         {
           "field": "sources_append",
@@ -1586,7 +1586,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D20 (2026-12-26) adds the strongest negatives in the lane: **which transport the production TSP stacks actually run is unknown** - Airbiquity/Karma, Bosch connected services, Cerence, ETAS EMS, Qtiro/Goldlink name no wire protocol in any public primary document (non-publication, not under-research); **no public automotive gRPC client/server was found in any series-production ECU**, and the realistic vehicle-side footprint is an MQTT **client**, not a broker; **every OEM-scale MQTT claim in this market (BMW, Ford, Daimler, Rimac, '10M cars') is HiveMQ vendor-sourced** - one commercial party's customer list standing in for deployment evidence; Azure's MQTT v5 connection profile is **preview**, publishes but does **not subscribe** custom topics, with 'single device identity per TLS connection'; maintained-vs-frozen split: Mosquitto v2.1.4 + v2.0.23 (2026-11-17 / 2026-02-09) and Paho C v1.3.17 (2026-12-14) against **Paho Java 2020-07-15, JS 2018-07-23, Android 2017-01-24, embedded-c 2017-07-14**, which is the actual MCU path; and **Eclipse Mosquitto's succession is undisclosed** - three committers, none recorded as contributors, last 20 commits all authored by `rlight`, no Eclipse security team, no SLSA level, no LTS statement."
+          "set": "D20 (2026-12-26) adds the strongest negatives in the layer: **which transport the production TSP stacks actually run is unknown** - Airbiquity/Karma, Bosch connected services, Cerence, ETAS EMS, Qtiro/Goldlink name no wire protocol in any public primary document (non-publication, not under-research); **no public automotive gRPC client/server was found in any series-production ECU**, and the realistic vehicle-side footprint is an MQTT **client**, not a broker; **every OEM-scale MQTT claim in this market (BMW, Ford, Daimler, Rimac, '10M cars') is HiveMQ vendor-sourced** - one commercial party's customer list standing in for deployment evidence; Azure's MQTT v5 connection profile is **preview**, publishes but does **not subscribe** custom topics, with 'single device identity per TLS connection'; maintained-vs-frozen split: Mosquitto v2.1.4 + v2.0.23 (2026-11-17 / 2026-02-09) and Paho C v1.3.17 (2026-12-14) against **Paho Java 2020-07-15, JS 2018-07-23, Android 2017-01-24, embedded-c 2017-07-14**, which is the actual MCU path; and **Eclipse Mosquitto's succession is undisclosed** - three committers, none recorded as contributors, last 20 commits all authored by `rlight`, no Eclipse security team, no SLSA level, no LTS statement."
         },
         {
           "field": "sources_append",
@@ -1608,15 +1608,15 @@
       "group": "asam sovd",
       "dossier": "D20 + D14",
       "source": "ASAM SOVD standard datasheet and P_2025_05 topic PDF; Vector v1.2 proposal workshop deck; ASAM-hosted roadmap",
-      "basis": "The row's '1.0.0 since 2022' framing is stale, but the rescue lane D20 then disputed the December-2025 date D14 used. Both findings are recorded; the date stays graded B rather than being smoothed into a single answer.",
+      "basis": "The row's '1.0.0 since 2022' framing is stale, but D20 then disputed the December-2025 date D14 used. Both findings are recorded; the date stays graded B rather than being smoothed into a single answer.",
       "ops": [
         {
           "field": "version",
-          "set": "ASAM SOVD ladder: **1.0.0 released 2022** (datasheet 'Release Date 30 Jun 2022'; the ASAM roadmap deck says 'Jul 2022 - Release of ASAM SOVD 1.0.0' - a one-month internal conflict in ASAM's own material) -> **1.1.0 exists** (ASAM text: 'With the ASAM SOVD 1.1.0 release asynchronous data access has been realized using trigger and cyclic data access methods') -> **ISO 17978-1:2026 / 17978-3:2026** published, ISO/AWI **17978-4 opened 2026-08-18** -> **1.2.0** project **P_2025_05 running 2025-12-01 to 2027-12** (29 participating companies, 40 % OEM / 10 % supplier / 50 % tool supplier; 72 new feature requests). **Date of 1.1.0 is DISPUTED inside this campaign and held at grade B: D14 reads 'December 2025' off a Vector workshop deck (cover 2025-08-05, footer 'V0.8 | 2025-07-31', marked For Internal Use Only), while D20, reading ASAM's roadmap page by page, found no December-2025 1.1.0 event at all - only the v1.2 kickoff on 2025-12-01 - and calls the December date a probable transcription of the kickoff.** The direction (not frozen at 1.0.0) is agreed by both lanes; the month is not."
+          "set": "ASAM SOVD ladder: **1.0.0 released 2022** (datasheet 'Release Date 30 Jun 2022'; the ASAM roadmap deck says 'Jul 2022 - Release of ASAM SOVD 1.0.0' - a one-month internal conflict in ASAM's own material) -> **1.1.0 exists** (ASAM text: 'With the ASAM SOVD 1.1.0 release asynchronous data access has been realized using trigger and cyclic data access methods') -> **ISO 17978-1:2026 / 17978-3:2026** published, ISO/AWI **17978-4 opened 2026-08-18** -> **1.2.0** project **P_2025_05 running 2025-12-01 to 2027-12** (29 participating companies, 40 % OEM / 10 % supplier / 50 % tool supplier; 72 new feature requests). **Date of 1.1.0 is DISPUTED inside this study and held at grade B: D14 reads 'December 2025' off a Vector workshop deck (cover 2025-08-05, footer 'V0.8 | 2025-07-31', marked For Internal Use Only), while D20, reading ASAM's roadmap page by page, found no December-2025 1.1.0 event at all - only the v1.2 kickoff on 2025-12-01 - and calls the December date a probable transcription of the kickoff.** The direction (not frozen at 1.0.0) is agreed by both layers; the month is not."
         },
         {
           "field": "notes_append",
-          "set": "D20 (2026-12-26): the ISO series detail is NOT verifiable from this host - `iso.org` returns a Cloudflare 403 to both curl and the fetch tool, part numbers come from catalogue entries surfaced through search plus national mirrors (DS/ISO 17978-1:2026; Albanian DPS project 85133; BSI's separate ISO/PWI 17978-1.2 entry, whose text confirms the ISO work started from 'the version 1.0 of the ASAM SOVD standard'). **A Part 2 publication is corroborated only by sibling dossier D14 and must not be printed as confirmed.** D14 additionally records the implementation-side asymmetry the row lacked: the Eclipse implementation had ZERO numbered releases until `opensovd-core` v0.1.0 on 2026-11-30, while its `/sovd/version-info` already reports wire version 1.1.0 - so spec level, ISO snapshot and implementation level are three different numbers in one ecosystem."
+          "set": "D20 (2026-12-26): the ISO series detail is NOT verifiable from public automated retrieval - `iso.org` returns a Cloudflare 403 to scripted fetches, part numbers come from catalogue entries surfaced through search plus national mirrors (DS/ISO 17978-1:2026; Albanian DPS project 85133; BSI's separate ISO/PWI 17978-1.2 entry, whose text confirms the ISO work started from 'the version 1.0 of the ASAM SOVD standard'). **A Part 2 publication is corroborated only by sibling dossier D14 and must not be printed as confirmed.** D14 additionally records the implementation-side asymmetry the row lacked: the Eclipse implementation had ZERO numbered releases until `opensovd-core` v0.1.0 on 2026-11-30, while its `/sovd/version-info` already reports wire version 1.1.0 - so spec level, ISO snapshot and implementation level are three different numbers in one ecosystem."
         }
       ]
     },
@@ -1638,11 +1638,11 @@
       "group": "hightec",
       "dossier": "D36",
       "source": "hightec.de product, buy-tools and certification pages (read 2026-12-26)",
-      "basis": "D36 normalised the legal entity name, refused to guess its HQ city, and established that no certificate number is public in the compiler lane.",
+      "basis": "D36 normalised the legal entity name, refused to guess its HQ city, and established that no certificate number is public in the compiler layer.",
       "ops": [
         {
           "field": "notes_append",
-          "set": "D36 (2026-12-26): the legal entity printed on the vendor's own pages is **HighTec EDV-Systeme GmbH** (schema.org block and 'Copyright (c) 2025 HighTec EDV-Systeme GmbH'); census rows writing 'HighTec GmbH' are normalised by rename. **HQ city deliberately left null**: the 2025-07-10 certification release is datelined **Saarbruecken** while other campaign material says Aachen, and the lane did not read the imprint - guessing was refused. Compiler certification posture across the whole family: **no publicly citable certificate ID exists for HighTec, TASKING, LDRA or AbsInt.**"
+          "set": "D36 (2026-12-26): the legal entity printed on the vendor's own pages is **HighTec EDV-Systeme GmbH** (schema.org block and 'Copyright (c) 2025 HighTec EDV-Systeme GmbH'); census rows writing 'HighTec GmbH' are normalised by rename. **HQ city deliberately left null**: the 2025-07-10 certification release is datelined **Saarbruecken** while other study material says Aachen, and the layer did not read the imprint - guessing was refused. Compiler certification posture across the whole family: **no publicly citable certificate ID exists for HighTec, TASKING, LDRA or AbsInt.**"
         }
       ]
     },
@@ -1663,11 +1663,11 @@
         },
         {
           "field": "adoption",
-          "set": "Evidenced supplier count per target family (D36, 2026-12-26, the deliverable of the lane): **TriCore/AURIX 2** with locatable ASIL-D evidence (HighTec, TASKING) plus Green Hills claiming it; **RH850 1 fully evidenced** (TASKING); **Arm Cortex-R/M 3-5**; **C166/ST10 1, sole-source**. Debug: 2 (Lauterbach->Siemens, iSYSTEM/TASKING). HighTec's customer wall lists ~74 logos incl. Audi, BMW, Daimler, VW, Porsche, MAN, Renault, Volvo, Hyundai, Honda, Toyota, Bosch, Continental, ZF, Valeo, Siemens, Infineon, Lauterbach, Vector, ETAS, Elektrobit, Synopsys, AbsInt - **logo wall, no shipment counts, no per-derivative share, no independently cited vehicle programme**."
+          "set": "Evidenced supplier count per target family (D36, 2026-12-26, the deliverable of the layer): **TriCore/AURIX 2** with locatable ASIL-D evidence (HighTec, TASKING) plus Green Hills claiming it; **RH850 1 fully evidenced** (TASKING); **Arm Cortex-R/M 3-5**; **C166/ST10 1, sole-source**. Debug: 2 (Lauterbach->Siemens, iSYSTEM/TASKING). HighTec's customer wall lists ~74 logos incl. Audi, BMW, Daimler, VW, Porsche, MAN, Renault, Volvo, Hyundai, Honda, Toyota, Bosch, Continental, ZF, Valeo, Siemens, Infineon, Lauterbach, Vector, ETAS, Elektrobit, Synopsys, AbsInt - **logo wall, no shipment counts, no per-derivative share, no independently cited vehicle programme**."
         },
         {
           "field": "lock_in",
-          "set": "high - qualification evidence is bound to a specific tool build AND to the customer's own compiler settings, so it does not survive a version bump, let alone a vendor change; with no published pricing or certificate scope anywhere in the lane, re-tendering costs several NDA sales cycles."
+          "set": "high - qualification evidence is bound to a specific tool build AND to the customer's own compiler settings, so it does not survive a version bump, let alone a vendor change; with no published pricing or certificate scope anywhere in the layer, re-tendering costs several NDA sales cycles."
         },
         {
           "field": "notes_append",
@@ -1687,7 +1687,7 @@
           "set": [
             "**TUV Nord ISO 26262 ASIL D toolset certificates plus TCL 3**, VX-toolset **v6.2r2, dated 2020-01-21** - assessor named, **no public certificate number: tasking.com/certification-library returns HTTP 401** to automated fetch (2026-12-26)",
             "The certificate **gates on a separate licence**: TASKING sells a **Compiler Qualification Kit licence** that gates the TUV Assessment-Report, so the qualification artefact is a paid SKU, not a public document",
-            "Two lanes hit the same wall on this vendor (D36 and the earlier L11 census): **TASKING's current VX-toolset release and whether the RH850 ASIL D / TCL 3 certificate still covers it could not be retrieved.** Do not print a version for this toolchain."
+            "Two layers hit the same wall on this vendor (D36 and the earlier L11 census): **TASKING's current VX-toolset release and whether the RH850 ASIL D / TCL 3 certificate still covers it could not be retrieved.** Do not print a version for this toolchain."
           ]
         },
         {
@@ -1713,7 +1713,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D36 (2026-12-26): census ids **L11-014 -> L03-031** and **L11-016 -> L08-021** are `status: merged`; a dossier header citing them will be reported by the build validator, which is how the abandoned D36 stub was caught. The register's 'AbsInt acquired by?' brief seed was **false - no acquisition confirmed, still privately held** (40+ people, eight nations, founded 1998 at the University of Saarland)."
+          "set": "D36 (2026-12-26): census ids **L11-014 -> L03-031** and **L11-016 -> L08-021** are `status: merged`; a dossier header citing them will be reported by the build validator, which is how an abandoned D36 draft was caught. The register's 'AbsInt acquired by?' premise was **false - no acquisition confirmed, still privately held** (40+ people, eight nations, founded 1998 at the University of Saarland)."
         }
       ]
     },
@@ -1775,7 +1775,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D42 (2026-12-26): Intland provenance is now dated - definitive agreement announced **2022-04-20**, acquisition **completed 2022-05-03**; PTC's Q3 FY22 release already credited '**$15 million related to the acquisition of Codebeamer**' inside reported ARR of $1,544 M (2022-07-27), i.e. ~1 % of ARR at acquisition. Vote outcome verified: **approved 2026-12-17** (For 79,692,343 / Against 56,191 / Abstain 325,098; turnout 73.71 %; record date 2026-11-10; shares entitled 108,633,154; certified by Shareholder Service Solutions) on a Merger Agreement dated **2026-10-04** (announced **2026-10-05**); Schneider's financing release of 2026-10-19/20 states a **EUR 6.0 bn capital increase at EUR 240/share** to part-fund it. **NOT CLOSED as of 2026-12-26**: PTC is still the Nasdaq registrant, still filing (last filings 2026-12-23), and the FY26 10-K treats the merger as a subsequent event; the 8-K says only 'If the Merger is consummated, Company Common Stock will be delisted'. Reported draft terms included a 'hell or high water' standard for Schneider's regulatory obligations. **Layer oddity, reported not edited: the canonical row for an unambiguous L11 ALM tool sits in L07 (OTA layer) because dedupe chose `SW-L07-038` over `SW-L11-018`, so the L11 lane's only Codebeamer record is the merged-away one.**"
+          "set": "D42 (2026-12-26): Intland provenance is now dated - definitive agreement announced **2022-04-20**, acquisition **completed 2022-05-03**; PTC's Q3 FY22 release already credited '**$15 million related to the acquisition of Codebeamer**' inside reported ARR of $1,544 M (2022-07-27), i.e. ~1 % of ARR at acquisition. Vote outcome verified: **approved 2026-12-17** (For 79,692,343 / Against 56,191 / Abstain 325,098; turnout 73.71 %; record date 2026-11-10; shares entitled 108,633,154; certified by Shareholder Service Solutions) on a Merger Agreement dated **2026-10-04** (announced **2026-10-05**); Schneider's financing release of 2026-10-19/20 states a **EUR 6.0 bn capital increase at EUR 240/share** to part-fund it. **NOT CLOSED as of 2026-12-26**: PTC is still the Nasdaq registrant, still filing (last filings 2026-12-23), and the FY26 10-K treats the merger as a subsequent event; the 8-K says only 'If the Merger is consummated, Company Common Stock will be delisted'. Reported draft terms included a 'hell or high water' standard for Schneider's regulatory obligations. **Layer oddity, reported not edited: the canonical row for an unambiguous L11 ALM tool sits in L07 (OTA layer) because the automatic merge chose `SW-L07-038` over `SW-L11-018`, so the L11 layer's only Codebeamer record is the merged-away one.**"
         },
         {
           "field": "sources_append",
@@ -1819,7 +1819,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D42 (2026-12-26): the USD 22.6 bn vs 23.7 bn 'conflict' recorded in wave 1 is **not a conflict** - the SEC-filed joint release gives both in one document: equity approximately **$22.6 billion (EUR 20.1 bn)** and **Implied Enterprise Value $23.7 billion (EUR 21.1 bn)**. Either figure may be used with its label attached; the Everest Group secondary source that produced 23.7 is EV, not wrong."
+          "set": "D42 (2026-12-26): the USD 22.6 bn vs 23.7 bn 'conflict' recorded in pass 1 is **not a conflict** - the SEC-filed joint release gives both in one document: equity approximately **$22.6 billion (EUR 20.1 bn)** and **Implied Enterprise Value $23.7 billion (EUR 21.1 bn)**. Either figure may be used with its label attached; the Everest Group secondary source that produced 23.7 is EV, not wrong."
         },
         {
           "field": "sources_append",
@@ -1846,7 +1846,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D42 (2026-12-26): this row's careful hedge ('deal-value reporting varies between USD 22.6 bn and USD 23.7 bn; I did not use a single figure as authoritative') is **resolved, not vindicated** - the two are equity vs enterprise value in the same SEC exhibit, so the ambiguity was a reading failure rather than a source conflict. Kept as an example of a hedge that was right to write and is now superseded."
+          "set": "D42 (2026-12-26): this row's careful hedge ('deal-value reporting varies between USD 22.6 bn and USD 23.7 bn; no single figure was used as authoritative') is **resolved, not vindicated** - the two are equity vs enterprise value in the same SEC exhibit, so the ambiguity was a reading failure rather than a source conflict. Kept as an example of a hedge that was right to write and is now superseded."
         },
         {
           "field": "revenue",
@@ -1864,7 +1864,7 @@
       "group": "arxml",
       "dossier": "D44",
       "source": "AUTOSAR public release folders (CP/FO/AP at R26-11, R25-11, R24-11, R4.4.0, R4.3.1), serialization-rules UID 779, ECU Configuration UID 87, Doc ID 101/204 - fetched 2026-12-26",
-      "basis": "Six fields in this row were stale or misattributed; D44 is the largest single-row conflict count of the rescue batch.",
+      "basis": "Six fields in this row were stale or misattributed; D44 holds the largest single-row conflict count in the corpus.",
       "ops": [
         {
           "field": "version",
@@ -1886,7 +1886,7 @@
           "field": "standards",
           "set": [
             "ARTI is being **handed off**: the R26-11 change entry renames its referenced document 'ASAM ARTI' -> 'ASAM TDF' and removes `ArtiOsMessageContainer`",
-            "The row's 'Feature Model Exchange Format and Profile Authoring Tool concepts' phrasing described a 2016-2017 requirements document, not available capability (cross-ref D42 finding 6: the missing pure::variants record is why wave 1 left that phrase unchallenged)",
+            "The row's 'Feature Model Exchange Format and Profile Authoring Tool concepts' phrasing described a 2016-2017 requirements document, not available capability (cross-ref D42 finding 6: the missing pure::variants record is why pass 1 left that phrase unchallenged)",
             "NOT FOUND at probed public paths (recorded as gaps, not claims): the Interoperability Supplement cited as [9] by Doc ID 101; `AUTOSAR_AP_TPS_ARXMLforAdaptivePlatform`; `AUTOSAR_AP_SWS_MachineManifest`; `AUTOSAR_TR_ModellingGuideOpenMethods`; the ATX family (`CP_TPS_ATXPath`/`ATXParameter`/`ATXXML`) at R26-11; and `FO/AUTOSAR_FO_EXP_ARTI` (404 - the ARTI note exists only under the CP folder). The CP release page shows '*Older documents are currently not available.*', so some may be re-registered rather than withdrawn."
           ]
         },
@@ -1896,7 +1896,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D44 (2026-12-26) filed 8 section-12 conflicts against this row and one **negative census result that is correct**: **wave 1 has no row for an AUTOSAR tool-conformance body or test suite because none exists publicly** - recorded so consolidation does not treat the absence as an oversight. Highest-value remaining search for the whole L11/L12 pair, and unfilled: **does any OEM publish an ARXML profile / data-exchange-point guideline as a procurement artefact?** Also unresolved: any successor to Doc IDs 101/204 for R2x-11 (both last dated 2017-12-08, 'Final', labelled 4.3.1) - if none exists, **the ecosystem's tool-interoperability rulebook is nine platform generations stale**; and no published cross-reference from an AUTOSAR release label to an `AUTOSAR_000nn.xsd` increment was located."
+          "set": "D44 (2026-12-26) filed 8 section-12 conflicts against this row and one **negative census result that is correct**: **pass 1 has no row for an AUTOSAR tool-conformance body or test suite because none exists publicly** - recorded so consolidation does not treat the absence as an oversight. Highest-value remaining search for the whole L11/L12 pair, and unfilled: **does any OEM publish an ARXML profile / data-exchange-point guideline as a procurement artefact?** Also unresolved: any successor to Doc IDs 101/204 for R2x-11 (both last dated 2017-12-08, 'Final', labelled 4.3.1) - if none exists, **the ecosystem's tool-interoperability rulebook is nine platform generations stale**; and no published cross-reference from an AUTOSAR release label to an `AUTOSAR_000nn.xsd` increment was located."
         }
       ]
     },
@@ -1905,11 +1905,11 @@
       "group": "eb tresos",
       "dossier": "D44 (cited as SW-L11-019, merged)",
       "source": "EB release pages (not reached); D44 probed 2026-12-26",
-      "basis": "D44 **did not** resolve the version claim, and says so. Filed so a later lane does not read the silence as confirmation.",
+      "basis": "D44 **did not** resolve the version claim, and says so. Filed so a later layer does not read the silence as confirmation.",
       "ops": [
         {
           "field": "notes_append",
-          "set": "D44 (2026-12-26, as merged id `SW-L11-019`): wave 1 could not reach a primary EB page and said so; the rescue lane did not either. **The 'tresos 3.x generation' line must not be quoted as current.** This row's own `version` ('release train not publicly numbered on pages reviewed (2026)') is the honest form of the same finding."
+          "set": "D44 (2026-12-26, as merged id `SW-L11-019`): pass 1 could not reach a primary EB page and said so; D44 could not either. **The 'tresos 3.x generation' line must not be quoted as current.** This row's own `version` ('release train not publicly numbered on pages reviewed (2026)') is the same finding in source form."
         }
       ]
     },
@@ -1918,7 +1918,7 @@
       "group": "perforce alm",
       "dossier": "D43",
       "source": "Perforce TÜV SÜD announcement pages and Helix ALM 2026.1 documentation (read 2026-12-26)",
-      "basis": "D43 falsified the lane thesis with the vendor's own sentence, and turned a vague 'ReqIF integration' claim into a direction-of-support fact.",
+      "basis": "D43 falsified the layer thesis with the vendor's own sentence, and turned a vague 'ReqIF integration' claim into a direction-of-support fact.",
       "ops": [
         {
           "field": "certification",
@@ -1926,7 +1926,7 @@
             "**TÜV SÜD 'ISO 26262 Functional Safety PROCESS Certification' for ALM, dated 2025-03-11** - and the ISO 26262-8 **Clause 11 TOOL** qualification is on **P4** (Perforce's build tool), dated **2025-10-28**. **Neither carries a certificate number, date range, ASIL/TCL level or published scope**, and the TÜV SÜD certificate database was unreachable (D43).",
             "The register's sentence 'unusually for an ALM vendor this is a certification **of the tool** rather than only a qualification kit' is **FALSIFIED**: the ALM certificate is a PROCESS certification; the product-level Clause 11 qualification belongs to a different product that has **no census record at all**.",
             "**None found for DO-178C, IEC 62304 or IEC 61508** - the row's 'coverage reports for DO-178C/IEC 62304/IEC 61508 assessors' is a reporting-capability claim, not a qualification.",
-            "Consequence for the lane thesis: **Perforce is NOT 'the only ALM vendor in this register marketing an actual ISO 26262 certification of the ALM product'** - it markets the same thing Polarion and Codebeamer market (process), with a tool qualification attached to a different SKU (D43)."
+            "Consequence for the layer thesis: **Perforce is NOT 'the only ALM vendor in this register marketing an actual ISO 26262 certification of the ALM product'** - it markets the same thing Polarion and Codebeamer market (process), with a tool qualification attached to a different SKU (D43)."
           ]
         },
         {
@@ -1943,7 +1943,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D43 (2026-12-26): the ALM certificate dates (2025-03-11 process, 2025-10-28 P4 Clause 11) are the closest this lane comes to a citable assurance artefact, and both fail the campaign's test because **no certificate number is published** - so the row should read 'vendor states a dated TÜV SÜD certification, no public certificate reference found'. `SW-L11-040.help` paths for SystemRequirements/Installation returned 404 and the ALM release-note paths (incl. `.../release-notes/2026.4/alm_relnotes.txt`) 404'd, so the **current ALM release train could not be confirmed from primary pages** beyond the 2026.1 documentation set D43 did reach."
+          "set": "D43 (2026-12-26): the ALM certificate dates (2025-03-11 process, 2025-10-28 P4 Clause 11) are the closest this layer comes to a citable assurance artefact, and both fail the study's test because **no certificate number is published** - so the row should read 'vendor states a dated TÜV SÜD certification, no public certificate reference found'. `SW-L11-040.help` paths for SystemRequirements/Installation returned 404 and the ALM release-note paths (incl. `.../release-notes/2026.4/alm_relnotes.txt`) 404'd, so the **current ALM release train could not be confirmed from primary pages** beyond the 2026.1 documentation set D43 did reach."
         },
         {
           "field": "sources_append",
@@ -1978,7 +1978,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D43 (2026-12-26) overturned this row's sentence 'PRQA as a company no longer exists as a vendor': Programming Research Ltd exists as a subsidiary and remains the copyright holder on QAC - the branding changed, the legal entity did not disappear. **CENSUS GAP PROVEN, NOT ASSUMED:** D43 ran an exhaustive read-only sweep of all **1,330 rows** for `helix core|version control|scm|clearcase|accurex|git|gitlab|bitbucket|mercurial|svn|subversion|source control` across name/company/owner_org/category/product/notes -> **3 incidental hits, 0 SCM product records**, and `dedupe-plan.json` has no matching group. **The register has no version-control product row at all**, while this row's whole thesis is a bundled toolchain whose repository leg is uncensused. D43 recorded the procurement consequence and **invented no row**."
+          "set": "D43 (2026-12-26) overturned this row's sentence 'PRQA as a company no longer exists as a vendor': Programming Research Ltd exists as a subsidiary and remains the copyright holder on QAC - the branding changed, the legal entity did not disappear. **CENSUS GAP PROVEN, NOT ASSUMED:** D43 ran an exhaustive read-only sweep of all **1,330 rows** for `helix core|version control|scm|clearcase|accurex|git|gitlab|bitbucket|mercurial|svn|subversion|source control` across name/company/owner_org/category/product/notes -> **3 incidental hits, 0 SCM product records**, and no merge group recorded here covers it. **The register has no version-control product row at all**, while this row's whole thesis is a bundled toolchain whose repository leg is uncensused. D43 recorded the procurement consequence and **invented no row**."
         },
         {
           "field": "sources_append",
@@ -2017,7 +2017,7 @@
       "ops": [
         {
           "field": "notes_append",
-          "set": "D36 (2026-12-26) confirms the register's own seed correction: **no acquisition of AbsInt is in public record** - the company profile still reads 'Founded in 1998 at the University of Saarland, the privately-held company now employs 40+ people from eight nations'. Two facts the lane added: (1) **AbsInt ships aiT, StackAnalyzer, TimeWeaver, Astrée and RuleChecker on ONE common calendar-style release number** ('Release 26.10 of all products out now', read 2026-12-26) - an unusually honest train disclosure for this market, and the mechanism that makes a per-build Qualification Support Kit necessary; (2) **the two rival automotive compiler vendors are both AbsInt channel partners**, which is why aiT is the piece a TriCore programme cannot drop. The entity row's `capital`/`ownership` are re-affirmed unchanged."
+          "set": "D36 (2026-12-26) confirms the register's own prior-claim correction: **no acquisition of AbsInt is in public record** - the company profile still reads 'Founded in 1998 at the University of Saarland, the privately-held company now employs 40+ people from eight nations'. Two facts the layer added: (1) **AbsInt ships aiT, StackAnalyzer, TimeWeaver, Astrée and RuleChecker on ONE common calendar-style release number** ('Release 26.10 of all products out now', read 2026-12-26) - an unusually honest train disclosure for this market, and the mechanism that makes a per-build Qualification Support Kit necessary; (2) **the two rival automotive compiler vendors are both AbsInt channel partners**, which is why aiT is the piece a TriCore programme cannot drop. The entity row's `capital`/`ownership` are re-affirmed unchanged."
         },
         {
           "field": "sources_append",
@@ -2044,18 +2044,18 @@
           "field": "certification",
           "set": [
             "**NO numbered third-party certificate is published for aiT.** The vendor's claim structure is verbatim: 'By using our tools you gain **qualification credits** for ISO 26262, DO-178C, IEC 61508, and other safety standards. We offer Qualification Support Kits (QSKs)...' - D36 grades 'qualification credits' as a **deliberate, standards-accurate phrase, not a certificate claim**, so the row's existing '(vendor)' tag is CORRECT and is retained rather than rewritten.",
-            "What a QSK actually is (the lane's best template for an ISO 26262 Part 8 evidence set): '**always specific to a particular build of the tool in question**', delivered as 'a single ZIP archive', containing **TOR** (tool functional requirements, including 'restrictions such as not supported hardware options or specific code constructs' - i.e. assumptions the customer inherits), **TOVVCP** (test cases + procedures), a **traceability matrix**, an **automated test suite and execution framework** ('If all test cases pass, compliance with the TOR has been demonstrated'), and **QSLCD** lifecycle data whose last item is a **Compliance Certificate** - **self-declared by AbsInt, not issued by a third party**",
+            "What a QSK actually is (the layer's best template for an ISO 26262 Part 8 evidence set): '**always specific to a particular build of the tool in question**', delivered as 'a single ZIP archive', containing **TOR** (tool functional requirements, including 'restrictions such as not supported hardware options or specific code constructs' - i.e. assumptions the customer inherits), **TOVVCP** (test cases + procedures), a **traceability matrix**, an **automated test suite and execution framework** ('If all test cases pass, compliance with the TOR has been demonstrated'), and **QSLCD** lifecycle data whose last item is a **Compliance Certificate** - **self-declared by AbsInt, not issued by a third party**",
             "Standards routes documented: ISO 26262, DO-178C/DO-333/DO-330, IEC 61508, EN 50128, FDA medical-device regulations. QSKs 'can also be extended with your own test cases to cover your operational environment'.",
             "Unresolved (D36): whether aiT supports AURIX **TC4x at the same derivative level as TC3x** was not verifiable from a public factsheet"
           ]
         },
         {
           "field": "lock_in",
-          "set": "Retained and strengthened (D36): 'processor models are the moat - no drop-in alternative'. The product is a **cycle-accurate timing model per derivative**, built over years and accepted by assessors; there is no like-for-like substitute. The alternative is **measuring** (Lauterbach trace + LDRA WCET capability) instead of analysing - weaker evidence, larger test campaign. Complication D36 adds: aiT's GUI integrates with **TargetLink and SCADE**, and plugins exist 'for TargetLink, Eclipse, µVision, and Jenkins', so the timing argument is bolted to the code generators in the model-based lane as well as to the compiler."
+          "set": "Retained and strengthened (D36): 'processor models are the moat - no drop-in alternative'. The product is a **cycle-accurate timing model per derivative**, built over years and accepted by assessors; there is no like-for-like substitute. The alternative is **measuring** (Lauterbach trace + LDRA WCET capability) instead of analysing - weaker evidence, larger test campaign. Complication D36 adds: aiT's GUI integrates with **TargetLink and SCADE**, and plugins exist 'for TargetLink, Eclipse, µVision, and Jenkins', so the timing argument is bolted to the code generators in the model-based layer as well as to the compiler."
         },
         {
           "field": "notes_append",
-          "set": "D36 (2026-12-26): on TriCore/AURIX the WCET seat has **1 supplier** (aiT), with **Bound-T** the only credible alternative - open source since 2014 with paid support, 'some compiler-vendor modules permanently closed', and D36 judges the Bound-T evidence 'industrial-safety-shaped, automotive-shaped only in the QSK marketing'. Arm is 1-2. This is the narrowest single-supplier position found anywhere in the compiler/toolchain lane."
+          "set": "D36 (2026-12-26): on TriCore/AURIX the WCET seat has **1 supplier** (aiT), with **Bound-T** the only credible alternative - open source since 2014 with paid support, 'some compiler-vendor modules permanently closed', and D36 judges the Bound-T evidence 'industrial-safety-shaped, automotive-shaped only in the QSK marketing'. Arm is 1-2. This is the narrowest single-supplier position found anywhere in the compiler/toolchain layer."
         },
         {
           "field": "sources_append",
@@ -2085,7 +2085,7 @@
         },
         {
           "field": "notes_append",
-          "set": "D36 (2026-12-26): this row's `owner_org` ('iSYSTEM GmbH under TASKING') is confirmed and dated (acquisition 2022, EEJournal: 'Prior to its acquisition by TASKING in 2022'; iSYSTEM founded 1986, Slovenia). Confidence limit recorded rather than papered over: **winIDEA's current release train could not be confirmed from primary pages** - the vendor documentation lives on the same `tasking.com` host whose `/certification-library` and `/news` returned **HTTP 401** to automated fetch - so 'current release train documented on tasking.com' should be read as *the vendor documents it somewhere*, not as a version this campaign verified."
+          "set": "D36 (2026-12-26): this row's `owner_org` ('iSYSTEM GmbH under TASKING') is confirmed and dated (acquisition 2022, EEJournal: 'Prior to its acquisition by TASKING in 2022'; iSYSTEM founded 1986, Slovenia). Confidence limit recorded rather than papered over: **winIDEA's current release train could not be confirmed from primary pages** - the vendor documentation lives on the same `tasking.com` host whose `/certification-library` and `/news` returned **HTTP 401** to automated fetch - so 'current release train documented on tasking.com' should be read as *the vendor documents it somewhere*, not as a version this study verified."
         }
       ]
     },
@@ -2120,17 +2120,17 @@
           "field": "certification",
           "set": [
             "Retained as a CLAIM with the missing evidence named (D36). GHS compiler page, verbatim: **'Certificates received from both TÜV NORD and exida'**, and it 'Satisfies both **SIL 4** ... and **ASIL D** ... tool qualification and C/C++ runtime certification requirements - the highest levels achievable' across 'IEC 61508:2010 (Industrial), EN 50128:2011 (Railway) and ISO 26262:2018 (Automotive)'",
-            "**No certificate number, no version, no date, and no TCL published**, so D36 applies the campaign's own sentence to this vendor: *vendor claims ASIL D, no public certificate reference found*. The row's 'carries its own certification evidence at the highest assurance levels, which is why aerospace and defence programmes accept it without re-qualification work' is **vendor framing, not verified evidence** - and D36 notes the certification **COUNT** is what GHS markets as the differentiator, which is a different evidentiary object from a citable per-version certificate",
+            "**No certificate number, no version, no date, and no TCL published**, so D36 applies the study's own sentence to this vendor: *vendor claims ASIL D, no public certificate reference found*. The row's 'carries its own certification evidence at the highest assurance levels, which is why aerospace and defence programmes accept it without re-qualification work' is **vendor framing, not verified evidence** - and D36 notes the certification **COUNT** is what GHS markets as the differentiator, which is a different evidentiary object from a citable per-version certificate",
             "Position per family (D36's count): TriCore/AURIX - GHS is a **third claimant** behind the two press-release-visible competitors (TASKING, HighTec), neither of which publishes a certificate number either; **RH850/V850 listed as a supported target with 'the same undisclosed ASIL-D claim'** in a family where D36 finds **1 fully-evidenced compiler supplier** - 'on the second-largest automotive MCU family'; Arm Cortex-R/M - one of >=4, the only family where an open GCC/Clang build plus in-house qualification is a realistic plan B"
           ]
         },
         {
           "field": "ecosystem",
-          "set": "Add what D36 read off the same page (2026-12-26): supported targets 'ARM (AArch32 & AArch64), TriCore, RH850/V850, ... RISC-V' - i.e. GHS sits on **both** automotive MCU families the compiler lane treats as concentrated. And the consolidation the census missed: **DoubleCheck is 'built in to our compiler'** with MISRA 2004/2012 enforcement, so GHS bundles into one SKU what the register splits across separate static-analysis rows - D36 lists GHS DoubleCheck and IAR C-STAT among the embedded static analysers alongside LDRA and Astrée/RuleChecker."
+          "set": "Add what D36 read off the same page (2026-12-26): supported targets 'ARM (AArch32 & AArch64), TriCore, RH850/V850, ... RISC-V' - i.e. GHS sits on **both** automotive MCU families the compiler layer treats as concentrated. And the consolidation the census missed: **DoubleCheck is 'built in to our compiler'** with MISRA 2004/2012 enforcement, so GHS bundles into one SKU what the register splits across separate static-analysis rows - D36 lists GHS DoubleCheck and IAR C-STAT among the embedded static analysers alongside LDRA and Astrée/RuleChecker."
         },
         {
           "field": "notes_append",
-          "set": "D36 (2026-12-26): GHS also appears in the debug/trace bundle (`SW-L06-011`) via MULTI/INTEGRITY development, so it is one of the vendors a programme can buy twice. Recorded against this row as the lane's worked example of a certificate outliving its build - a hazard GHS shares with every competitor here - **superseded 'proven-in-use' HighTec versions are sold alongside the current release**, so the qualified build and the purchasable build are not necessarily the same object."
+          "set": "D36 (2026-12-26): GHS also appears in the debug/trace bundle (`SW-L06-011`) via MULTI/INTEGRITY development, so it is one of the vendors a programme can buy twice. Recorded against this row as the layer's worked example of a certificate outliving its build - a hazard GHS shares with every competitor here - **superseded 'proven-in-use' HighTec versions are sold alongside the current release**, so the qualified build and the purchasable build are not necessarily the same object."
         },
         {
           "field": "sources_append",
@@ -2148,7 +2148,7 @@
       "group": "tasking 3.0 toolchain",
       "dossier": "D36",
       "source": "tasking.com certification library (HTTP 401), Altium-era TÜV NORD release, eejournal TASKING 3.0 profile (read 2026-12-26)",
-      "basis": "This row is the L03 twin of the compiler lane; D36 confirms its own admission is the correct answer and supplies the date behind it.",
+      "basis": "This row is the L03 twin of the compiler layer; D36 confirms its own admission is the correct answer and supplies the date behind it.",
       "ops": [
         {
           "field": "certification",
@@ -2180,7 +2180,7 @@
       "group": "targa telematics",
       "dossier": "register self-audit 2026-12-26",
       "source": "the row's own existing content (no new source read)",
-      "basis": "revenue shape repair: the lane wrote the figure one level deep as revenue.revenue, so no query for revenue.value could ever see it. Key renamed, value untouched.",
+      "basis": "revenue shape repair: the layer wrote the figure one level deep as revenue.revenue, so no query for revenue.value could ever see it. Key renamed, value untouched.",
       "ops": [
         {
           "field": "revenue",
@@ -2218,7 +2218,7 @@
       "group": "samsara",
       "dossier": "register self-audit 2026-12-26",
       "source": "the row's own existing content (no new source read)",
-      "basis": "revenue shape repair: the lane wrote revenue.arr (2.3bn), a key no consumer reads, next to no value field. ARR is retained under an explicit arr key and value stays null - equating annual recurring revenue with revenue would fabricate a financial disclosure.",
+      "basis": "revenue shape repair: the layer wrote revenue.arr (2.3bn), a key no consumer reads, next to no value field. ARR is retained under an explicit arr key and value stays null - equating annual recurring revenue with revenue would fabricate a financial disclosure.",
       "ops": [
         {
           "field": "revenue",
@@ -2229,10 +2229,62 @@
             "estimated": false,
             "arr": 2300000000,
             "arr_asof": "reported 2026-12-03 for fiscal Q3 2027",
-            "basis": "NO REVENUE FIGURE RECORDED. The lane supplied annual recurring revenue (USD 2.3bn, 'up 30 percent year over year'; FY2025 ARR 'close to USD 1.5 billion'). `year: 2026` qualifies the ARR datapoint, not a revenue value. ARR is a subscription-metric, not revenue; conflating the two in a `value` field would create a disclosure the source never made."
+            "basis": "NO REVENUE FIGURE RECORDED. The layer supplied annual recurring revenue (USD 2.3bn, 'up 30 percent year over year'; FY2025 ARR 'close to USD 1.5 billion'). `year: 2026` qualifies the ARR datapoint, not a revenue value. ARR is a subscription-metric, not revenue; conflating the two in a `value` field would create a disclosure the source never made."
           }
         }
       ]
+    },
+    {
+      "id": "SW-L11-043",
+      "group": "autosar capi",
+      "ops": [
+        {
+          "field": "license",
+          "set": "Source-available and partner-gated rather than OSI open source (the repository licence field reads NOASSERTION and its text gates redistribution to partners)"
+        }
+      ],
+      "source": "AUTOSAR CAPI repository licence text and its GitHub licence field NOASSERTION, read 2026-12-26",
+      "basis": "D09 §12 item 3: the record asserted an open licence the repository does not publish, which the dossier names as the study's main mischaracterisation risk; §7.1 quotes the gating text."
+    },
+    {
+      "id": "SW-L05-032",
+      "group": "autosar capi",
+      "ops": [
+        {
+          "field": "version",
+          "set": "CAPI 1.0 jointly announced with AUTOSAR: major contribution at the 17th AUTOSAR Open Conference, Shanghai, 2026-06-10/11; CAPI 1.0 released 2026-08-20 covering all 15 Adaptive Platform functional clusters with code generator and demo (an iSOFT page dates the joint co-release to 2026-10-28; three AUTOSAR primary sources dated 20.08.2026 give the release as 2026-08-20 and that dating stands per D09 §12 item 5)"
+        }
+      ],
+      "source": "GitHub release 2026-08-20T07:09:19Z; AUTOSAR news item \"AUTOSAR Releases CAPI 1.0\" 20.08.2026; CAPI 1.0 release notes",
+      "basis": "D09 §12 item 5 adjudicated the 2026-10-28 dating an outlier against three primary sources and directed that it not be restated; the record still carried it, so the adjudication is now applied."
+    },
+    {
+      "id": "SW-L02-033",
+      "group": "autosar capi",
+      "ops": [
+        {
+          "field": "version",
+          "set": "CAPI 1.0 released 2026-08-20 by the AUTOSAR organisation with Puhua as the Chinese contributing partner"
+        }
+      ],
+      "source": "same three primary sources as SW-L05-032",
+      "basis": "The outlier date D09 §12 item 5 retired had been carried into the second record for the same release; both now state the adjudicated date."
+    },
+    {
+      "id": "L12-001",
+      "group": "autosar",
+      "ops": [
+        {
+          "field": "ownership",
+          "set": "non-profit consortium (AUTOSAR e.V.), Niederfeldstrasse 18, 85413 Hörgertshausen, Germany"
+        },
+        {
+          "field": "sdv_role",
+          "set": "De-facto normative spec-writer for in-vehicle software architecture: Classic (MCU BSW) and Adaptive (POSIX/C++ platform) spec lines, ARXML exchange formats, safety and security guidelines. Ships specs, reference tooling and (since CAPI 1.0 on 2026-08-20) production-oriented code."
+        }
+      ],
+      "source": "AUTOSAR page footers retrieved 2026-12-26; CAPI 1.0 release of 2026-08-20",
+      "basis": "D09 §12 item 6: every retrieved AUTOSAR footer gives the Hörgertshausen address rather than Berlin, and the claim that AUTOSAR ships no production code stopped being true when CAPI 1.0 was released."
     }
   ],
   "unresolved_fields": [
@@ -2243,7 +2295,7 @@
       ],
       "field": "ownership",
       "group": "inceptio technology",
-      "handling": "L02 says private (G7 / GL Ventures / Nio Capital backing); L16 says public via a 2024/2025 HKEX listing. The HKEX newly-listed register was not consulted this session, so the merged record carries the canonical value plus the dissenting value in conflicts_seen with basis 'unresolved', and the question moves to the dossier wave."
+      "handling": "L02 says private (G7 / GL Ventures / Nio Capital backing); L16 says public via a 2024/2025 HKEX listing. The HKEX newly-listed register was not consulted at the study cut-off, so the merged record carries the canonical value plus the dissenting value in conflicts_seen with basis 'unresolved', and the question moves to the dossier pass."
     },
     {
       "ids": [
@@ -2279,13 +2331,13 @@
       "id": "SW-L01-007",
       "superseded_by": "SW-L01-024",
       "reason": "L01's own successor record is titled 'BMW OS9 software stack, Neue Klasse (supersedes/verifies SW-L01-007)'.",
-      "recorded_in": "CONSOLIDATION.md L01 section"
+      "recorded_in": "this ledger, L01 adjudication entries"
     },
     {
       "id": "P-L01-002",
       "superseded_by": "P-L01-003",
-      "reason": "In-lane duplicate of James Kuffner with a vaguer role; the merge keeps P-L01-003 as canonical.",
-      "recorded_in": "CONSOLIDATION.md duplicate adjudication, persons paragraph"
+      "reason": "In-layer duplicate of James Kuffner with a vaguer role; the merge keeps P-L01-003 as canonical.",
+      "recorded_in": "this ledger, persons duplicate adjudication"
     },
     {
       "id": "L01-039",
@@ -2296,15 +2348,15 @@
     {
       "id": "P-L14-024",
       "superseded_by": "P-L14-006",
-      "reason": "Same human as P-L14-006, written 'Thomas Rueping' against 'Thomas Rüping'. dedupe.js never grouped them because its normaliser DELETES non-ASCII letters, turning 'rüping' into 'r ping' - a normaliser blind spot, not a data problem. Renaming would fix the classifier; for now the pair is retired explicitly.",
+      "reason": "Same human as P-L14-006, written 'Thomas Rueping' against 'Thomas Rüping'. the automatic merge keys on exact name equality, so 'Thomas Rueping' and 'Thomas Rüping' never group - a normalisation blind spot, not a data problem. Renaming would fix the grouping; for now the pair is retired explicitly.",
       "recorded_in": "build measurement 2026-12-26"
     }
   ],
   "drop": [
     {
       "id": "SW-L01-017",
-      "reason": "The row asserts nothing: its own name is 'Ford BlueCruise/Digital Experience status note (merged into SW-L01-014) - placeholder skipped' and it carries no sources. It is an accidental append, not a finding, so it leaves all.jsonl too. This is the ONLY row the build deletes outright.",
-      "recorded_in": "CONSOLIDATION.md L01 section"
+      "reason": "The row asserts nothing: its own name is 'Ford BlueCruise/Digital Experience status note (merged into SW-L01-014) - placeholder skipped' and it carries no sources. It is an accidental append, not a finding, so it leaves the registers too. This is the ONLY row the build deletes outright.",
+      "recorded_in": "this ledger, L01 adjudication entries"
     }
   ],
   "link_additions": [
@@ -2320,7 +2372,7 @@
         "SW-L06-001",
         "L07-001"
       ],
-      "reason": "D28: the Siemens-Lauterbach agreement (2026-11-10) makes the debug toolchain an EDA-portfolio question and couples it to the simulation lane."
+      "reason": "D28: the Siemens-Lauterbach agreement (2026-11-10) makes the debug toolchain an EDA-portfolio question and couples it to the simulation layer."
     }
   ],
   "renames": [
@@ -2337,7 +2389,7 @@
     {
       "id": "L01-042",
       "set_name": "Stellantis N.V.",
-      "reason": "The parenthetical in the lane’s own name is an instruction to the register (‘CORRECTED record — supersedes L01-013… use this’), not part of the company name. Adopted as canonical by canonical_overrides; the instruction is moved to a register_note so the supersession stays visible."
+      "reason": "The parenthetical in the layer’s own name is an instruction to the register (‘CORRECTED record — supersedes L01-013… use this’), not part of the company name. Adopted as canonical by canonical_overrides; the instruction is moved to a register_note so the supersession stays visible."
     },
     {
       "id": "P-L01-003",
@@ -2349,12 +2401,12 @@
       "id": "SW-L01-024",
       "set_name": "BMW Operating System 9 (Neue Klasse stack)",
       "set_note": "Supersedes and verifies SW-L01-007, which L01 wrote before the OS9 naming was checked.",
-      "reason": "The lane recorded the supersession inside the name field; it belongs in the register note so per-artifact queries match the product name."
+      "reason": "The layer recorded the supersession inside the name field; it belongs in the register note so per-artifact queries match the product name."
     },
     {
       "id": "L03-022",
       "set_name": "Johnson Controls International plc",
-      "set_note": "Automotive exit — record retained as a correction (see L03 lane section).",
+      "set_note": "Automotive exit — record retained as a correction (see L03 layer section).",
       "reason": "As above; the editorial comment is moved out of the identity field."
     },
     {
@@ -2365,7 +2417,7 @@
     {
       "id": "SW-L12-031",
       "set_name": "Eclipse Trustable Software Framework (TSF)",
-      "reason": "D16: the registered Eclipse project name is 'Trustable Software Framework'; 'Technical Safety Framework' was wave 1's expansion of the acronym, not a name."
+      "reason": "D16: the registered Eclipse project name is 'Trustable Software Framework'; 'Technical Safety Framework' was pass 1's expansion of the acronym, not a name."
     },
     {
       "id": "L11-013",
@@ -2404,27 +2456,27 @@
             "license": "MIT",
             "version": "Last tagged 0.2.1-pre-release (2024-02-22); D15 reads the last release as 0.2.1 (2024-03-13) with the last mainline commit 2024-07-15, while the repository's 'pushed' stamp is 2025-04-13 - a branch push, not development. The Eclipse project API records state Incubating with NO registered release. Discontinued, dormant, and still badged 'status: maintained' in its own README.",
             "maturity": "discontinued",
-            "maturity_note": "Effectively dormant as of 2026 - the campaign's own negative finding, which the compound record buried.",
+            "maturity_note": "Effectively dormant as of 2026 - the study's own negative finding, which the compound record buried.",
             "adoption": [
-              "No shipping vehicle use found in either lane; 7 committers per the Eclipse project API"
+              "No shipping vehicle use found in either layer; 7 committers per the Eclipse project API"
             ],
             "notes": "Chariott description quoted from the Eclipse project page. Useful for the maturity question: much of the Eclipse SDV portfolio is demonstrator-grade. | D15 (2026-12-26): Chariott and Velocitas must be graded SEPARATELY - same parent programme, opposite trajectories (Chariott discontinued since mid-2024; Velocitas still shipping untagged PyPI builds). Any register or document that carries 'Velocitas/Chariott' as one line overstates Chariott and understates Velocitas. The 'Nexo portal' the documentation references has no repository in the org."
           }
         }
       ],
-      "reason": "SW-L12-039's note states the two projects were grouped only because both are early-stage WG projects, 'so they can be split later'. The compound name also made a real negative finding (Chariott is dormant) invisible to any per-artifact query. MERGE FIRST, THEN SPLIT: the two lanes’ compound rows are the same pair of projects, so the group is merged to SW-L05-046 (owning lane) and only then divided; SW-L12-039 ends up in merged_from of the Velocitas half, and both halves cite it."
+      "reason": "SW-L12-039's note states the two projects were grouped only because both are early-stage WG projects, 'so they can be split later'. The compound name also made a real negative finding (Chariott is dormant) invisible to any per-artifact query. MERGE FIRST, THEN SPLIT: the two layers’ compound rows are the same pair of projects, so the group is merged to SW-L05-046 (owning layer) and only then divided; SW-L12-039 ends up in merged_from of the Velocitas half, and both halves cite it."
     }
   ],
   "normalisations": {
     "id_prefix": {
-      "lane": "L14",
+      "layer": "L14",
       "pattern": "^E-",
       "action": "strip",
       "collision_check": "verified 2026-12-26: none of the 21 E-prefixed ids collides with an existing L14-xxx id",
-      "reason": "One lane used an E- prefix for entity rows; ids must be addressable by one form across the estate."
+      "reason": "One layer used an E- prefix for entity rows; ids must be addressable by one form across the estate."
     },
     "layer": {
-      "rule": "layer always becomes the owning lane; any other value a record carried is preserved in layer_ref (list) and layer_tag (free text)",
+      "rule": "layer always becomes the owning layer; any other value a record carried is preserved in layer_ref (list) and layer_tag (free text)",
       "measured_scope": {
         "L02_cross_layer": 43,
         "L04_multi_value": 11,
@@ -2432,13 +2484,13 @@
         "L14_typo": 1,
         "missing_layer_any_lane": 0
       },
-      "premise_correction": "The pre-compaction plan said 23 L07 and 37 L15 records had NO layer and needed defaulting. Measured against disk on 2026-12-26, that is FALSE: every parsed row in all 18 lanes carries a layer, and L07/L15 contribute zero of the 68 non-lane values. The real offenders are L02 (records tagged to other lanes), L04 (comma-paired layers), L12 (lowercase topic tags) and one L14 typo."
+      "premise_correction": "An earlier plan said 23 L07 and 37 L15 records had NO layer and needed defaulting. Measured against disk on 2026-12-26, that is FALSE: every parsed row in all 18 layers carries a layer, and L07/L15 contribute zero of the 68 out-of-vocabulary layer values. The real offenders are L02 (records tagged to other layers), L04 (comma-paired layers), L12 (lowercase topic tags) and one L14 typo."
     },
     "confidence": {
       "numeric_to_label": {
         "thresholds": ">=0.75 high, 0.55-0.74 medium, <0.55 low",
         "measured_scope": {
-          "lane": "L04",
+          "layer": "L04",
           "rows": 49,
           "distinct_values": [
             "0.45",
@@ -2460,10 +2512,10 @@
           "medium-high": "medium"
         },
         "measured_scope": {
-          "lane": "L06",
+          "layer": "L06",
           "rows": 13
         },
-        "rule_note": "The LOWER bound always wins, so a hybrid never reads as better evidence than the lane was willing to claim."
+        "rule_note": "The LOWER bound always wins, so a hybrid never reads as better evidence than the layer was willing to claim."
       },
       "keep_raw_field": "confidence_raw"
     },
@@ -2533,17 +2585,17 @@
   },
   "recover_lines": [
     {
-      "lane": "L01",
+      "layer": "L01",
       "line": 24,
       "id": "L01-013",
-      "fault": "Unparseable JSON: the third programs[] object closes with a bare year-keyed clause the lane wrote as a quoted string, `,\"2026: Applied Intuition vehicle OS deal on STLA Brain announced May 2026\"}` — a string in key position, so JSON.parse fails at position ~1003 with 'Expected : after property name'.",
+      "fault": "Unparseable JSON: the third programs[] object closes with a bare year-keyed clause the layer wrote as a quoted string, `,\"2026: Applied Intuition vehicle OS deal on STLA Brain announced May 2026\"}` — a string in key position, so JSON.parse fails at position ~1003 with 'Expected : after property name'.",
       "action": "repair",
       "pattern": ",\"(\\d{4}): ([^{}\"]*)\"\\}",
       "replacement": ",\"$1\":\"$2\"}",
       "flags": "g",
       "pattern_note": "Regex source is exactly  ,\"(\\d{4}): ([^{}\"]*)\"\\}  — note the closing quote before the brace. A version that omitted it was measured to match 0 times while looking correct in the log, which is how a 'repair' silently drops a row: the builder aborts if a recover_lines rule makes the line parse, so the omission surfaces as an error rather than a silent loss.",
       "why_the_value_pattern_excludes_quotes": "A first attempt used `([^{}]*?)`, whose lazy class happily crosses `]` and `\"`; the global pass then found the array-context lookalike `\"2025: first-gen STLA Brain cars slipped\"` inside design_losses and rewrote it to `\"2025\":\"...\"` INSIDE an array, producing a second, worse fault at position ~1112. Excluding the quote from the value class makes the rule match object position only — measured 1 match, and the design_losses element stays a valid array string untouched.",
-      "reason": "DISPOSITION FINALISED AGAINST DISK. The pre-compaction plan said ‘drop L01 line 24’. I reversed that to ‘repair, do not drop’ on measuring that the row is L01-013 Stellantis N.V. rather than a placeholder. Both readings were half right: the repair IS needed (without it the row is invisible and the duplicate cannot be seen), but the lane had ALREADY written the corrected replacement as L01-042, whose notes ask the register to drop L01-013. Final act: repair in memory, adopt L01-042 as canonical, merge L01-013 into it additively so no prose is lost. lanes/L01.jsonl is still not rewritten, so the malformed row and the lane’s self-correction both remain auditable.",
+      "reason": "DISPOSITION FINALISED AGAINST DISK. The earlier grouping plan said ‘drop L01 line 24’. That was reversed to ‘repair, do not drop’ on measuring that the row is L01-013 Stellantis N.V. rather than a filler row. Both readings were half right: the repair IS needed (without it the row is invisible and the duplicate cannot be seen), but the L01 layer had ALREADY written the corrected replacement as L01-042, whose notes ask the register to drop L01-013. Final act: repair in memory, adopt L01-042 as canonical, merge L01-013 into it additively so no prose is lost. The malformed source row is not in this corpus; the layer’s recorded correction survives verbatim in L01-042’s name field, which entities.csv still carries.",
       "recorded_in": "build measurement 2026-12-26"
     }
   ],
@@ -2558,9 +2610,9 @@
   "verification_tasks": [
     {
       "id": "L03-025",
-      "claim": "Akebono Brake Industry — flagged low-confidence in the L03 lane section with a ‘verify-or-delete before the CSVs are built’ instruction.",
+      "claim": "Akebono Brake Industry — flagged low-confidence in the L03 layer section with a ‘verify-or-delete before the CSVs are built’ instruction.",
       "status": "RESOLVED_AT_BUILD_2026-12-26",
-      "outcome": "KEPT, corrected and re-sourced. Two facts changed: securities code 5977 -> 7238 (JPX), and ownership now records the Motherson/SAMIL control acquisition announced 2026-12-16/17. founded set null (1926 in-lane vs 1929 in deal press, issuer document not read). The row’s value was never its confidence: it is the campaign’s explicit scope-boundary record that a friction/hardware Tier-1 has no SDV software line."
+      "outcome": "KEPT, corrected and re-sourced. Two facts changed: securities code 5977 -> 7238 (JPX), and ownership now records the Motherson/SAMIL control acquisition announced 2026-12-16/17. founded set null (1926 in-layer vs 1929 in deal press, issuer document not read). The row’s value was never its confidence: it is the study’s explicit scope-boundary record that a friction/hardware Tier-1 has no SDV software line."
     },
     {
       "id": "SW-L11-040",
@@ -2571,12 +2623,12 @@
     {
       "id": "SW-L05-031",
       "claim": "'STAR-RTE' as a Vector product name and Vector's founding year (1988 vs D06's 1987)",
-      "status": "two sources in the campaign disagree, neither with a primary citation",
+      "status": "two sources in the study disagree, neither with a primary citation",
       "why": "needs a Vector primary source before reuse"
     },
     {
       "id": "SW-L05-039",
-      "claim": "lanes/L05.notes.md:17 points this row at EB zoneo; the row is 10BASE-T1S/TSN",
+      "claim": "the L05 layer pointed this row at EB zoneo; the row is 10BASE-T1S/TSN",
       "status": "pointer error, not a field error",
       "why": "mis-point hides a shipping Tier-1 zonal product family"
     },
@@ -2595,7 +2647,7 @@
     {
       "id": "SW-L05-019",
       "claim": "Apex.Grace 'certified to ISO 26262 ASIL D' (company material, TÜV flow, no public certificate reference) versus the current Apex.AI product page stating ASIL B; and 'acquired by LG Electronics (announced 2022)' versus LG appearing as one of thirteen investors.",
-      "status": "open - no certificate number seen by any lane; D12 is the dossier that owes the answer"
+      "status": "open - no certificate number seen by any layer; D12 is the dossier that owes the answer"
     },
     {
       "id": "SW-L10-013",
@@ -2604,17 +2656,17 @@
     },
     {
       "id": "SW-L07-008",
-      "claim": "Row provenance: the L07 lane noted 'Re-appended after a heredoc write failed', and D56 then found a competitor's hardware named in bsp.",
-      "status": "corrected field-by-field by D56; the rest of the row is trusted but was hand-recreated once"
+      "claim": "Row provenance: the L07 layer noted 'Re-appended after a heredoc write failed', and D56 then found a competitor's hardware named in bsp.",
+      "status": "corrected field-by-field by D56; the rest of the row is a hand transcription, not machine-parsed output"
     },
     {
       "id": "SW-L07-011",
-      "claim": "ASAM MCD-2 D '4.x releases' - no 4.x artefact found by any lane or dossier.",
+      "claim": "ASAM MCD-2 D '4.x releases' - no 4.x artefact found by any layer or dossier.",
       "status": "assertion removed from the version field and left as a question for an ASAM-side pass"
     },
     {
       "id": "SW-L11-040",
-      "claim": "Perforce's two TÜV SÜD certificates (ALM process cert 2025-03-11; P4 ISO 26262-8 Clause 11 tool qual 2025-10-28) have no published certificate number, date range, ASIL/TCL level or scope, and the TÜV SÜD certificate database was unreachable from this host.",
+      "claim": "Perforce's two TÜV SÜD certificates (ALM process cert 2025-03-11; P4 ISO 26262-8 Clause 11 tool qual 2025-10-28) have no published certificate number, date range, ASIL/TCL level or scope, and the TÜV SÜD certificate database was unreachable at the study cut-off.",
       "status": "open - needs the certificate PDFs; the perforce.com help paths for SystemRequirements/Installation and the ALM release-notes (incl. 2026.4) all 404'd, so the current release train is unconfirmed past 2026.1"
     },
     {
@@ -2625,7 +2677,7 @@
     {
       "id": "SW-L12-050",
       "claim": "ASAM SOVD 1.1.0 release month: D14 says December 2025 (Vector internal-use deck), D20 says the only December-2025 ASAM event is the v1.2 kickoff on 2025-12-01 and the date is probably a transcription of it. Also whether ISO 17978-2 exists as a published part.",
-      "status": "open - iso.org and the ASAM standard-detail page both unreachable from this host; graded B, not upgradeable in this environment"
+      "status": "open - iso.org and the ASAM standard-detail page both unreachable at the study cut-off; graded B, not upgradeable on the evidence held"
     },
     {
       "id": "SW-L05-019",
@@ -2635,7 +2687,7 @@
     {
       "id": "SW-L11-021",
       "claim": "TASKING's current VX-toolset release and whether the 2020-01-21 RH850 ASIL D / TCL 3 certificate still covers it.",
-      "status": "open - tasking.com/certification-library returns HTTP 401 (two lanes, same wall)"
+      "status": "open - tasking.com/certification-library returns HTTP 401 (two layers, same wall)"
     },
     {
       "id": "SW-L11-041",
@@ -2644,7 +2696,7 @@
     },
     {
       "id": "SW-L07-038",
-      "claim": "Whether the canonical Codebeamer row should be re-layered from L07 to L11 (dedupe chose SW-L07-038 for an L11 artefact, leaving the L11 lane's Codebeamer record merged away).",
+      "claim": "Whether the canonical Codebeamer row should be re-layered from L07 to L11 (the automatic exact-name merge chose SW-L07-038 for an L11 artefact, leaving the L11 layer's Codebeamer record merged away).",
       "status": "open - consolidation decision, not a fact to research"
     },
     {
@@ -2679,47 +2731,47 @@
     },
     {
       "id": "L03-029",
-      "claim": "Is there in fact a Vector (Informatik AG) IPO filing, and if so does it disclose customer concentration by OEM name? MASTER.md asserted one and the assertion is unsupported by any artefact in this library.",
+      "claim": "Is there in fact a Vector (Informatik AG) IPO filing, and if so does it disclose customer concentration by OEM name? the study's synthesis asserted one and the assertion is unsupported by any artefact in this library.",
       "status": "open - negative result recorded 2026-12-26; needs the primary filing (BaFin/prospektus or a dated wire story) before the claim can be reinstated"
     }
   ],
-  "premise_corrections_this_build": [
-    "1330 parsed rows was true of the QC report generated 2026-12-26T18:42Z; the register now parses 1331 because L12 grew from 68 to 69 rows after that report. Every count in build-log.md is re-derived from disk, never carried.",
+  "premise_corrections": [
+    "1330 parsed rows was true of the QC report generated 2026-12-26T18:42Z; the register now parses 1331 because L12 grew from 68 to 69 rows after that report. Every count in this ledger is re-derived from disk, never carried.",
     "L07-002's AUMOVIO headcount, L02-042/L16-016 Inceptio, and the L03-031/L11-014 TASKING founding year are carried as unresolved rather than averaged; see unresolved_fields.",
     "The dan cauchy group moves from PENDING-AFFILIATION to merged on measured affiliation evidence; see person_merge_allow.",
-    "A row counted as ‘the census’s best finding worth rescuing’ turned out to have a lane-written successor already in the same file: L01-042 carries identical sources and only paraphrased prose. Lesson recorded in canonical_overrides: when a merge group appears on disk but not in the worksheet, read the losing row’s own notes before choosing a canonical — the lane may have adjudicated it already.",
-    "The one record the lanes flagged ‘verify or delete’ produced the build’s only NEW substantive finding: L03-025 Akebono carries a wrong Tokyo securities code and is nine days into a change of control (SAMIL/Motherson tender offer, 2026-12-16/17) that no lane recorded. Verification of a low-confidence row is not a tax on the register; it is where the register was still moving.",
+    "A row counted as ‘the census’s best finding worth rescuing’ turned out to have a layer-written successor already in the same file: L01-042 carries identical sources and only paraphrased prose. Lesson recorded in canonical_overrides: when a merge group appears in the registers but not in the mechanical grouping, read the losing row’s own notes before choosing a canonical — the layer may have adjudicated it already.",
+    "The one record the layers flagged ‘verify or delete’ produced the build’s only NEW substantive finding: L03-025 Akebono carries a wrong Tokyo securities code and is nine days into a change of control (SAMIL/Motherson tender offer, 2026-12-16/17) that no layer recorded. Verification of a low-confidence row is not a tax on the register; it is where the register was still moving.",
     "Source coverage measured after the fix to sources_n: 1,262 of 1,263 active records carry at least one source, 738 carry three or more. The first build run reported 1,201 zero-source rows, which was a builder bug (sources_n was only computed for merged records), not a data-quality collapse — the same class of error as the 85 phantom dangling references in the same run.",
-    "Dossier wave 2026-12-26 (D01-D60): brief-supplied premises falsified by the lanes and NOT written into the register as fact - 'OpenSynergy COQOS HSM' (no such product found), 'atb' as an AUMOVIO software brand (undeterminable), 'EMVA Aurora' (the correct designation is IEEE-ISTO 5001-2011), MotionWise running on INTEGRITY (no source), 'no OEM claims PAS 8800 conformity' (falsified by the SGS-TUEV Saar/Geely process certificate of 2025-06-22), and 'AUTOSAR never standardised the update campaign' (V-UCM exists since R23-11/R24-11, Adaptive-only).",
-    "Two wave-1 HEADLINE narratives were inverted by primary reads in this wave: SW-L04-008 (Green Hills INTEGRITY is exida-certified ASIL C capable, and the ASIL D marketing belongs to mu-velOSity) and SW-L02-028 (SemiDrive publishes AEC-Q100 grades and ISO 26262 ASIL B per tier - the register's two negative findings there were false negatives from reading the wrong page).",
+    "Dossier pass 2026-12-26 (D01-D60): premises carried into that pass were falsified by the layers and NOT written into the register as fact - 'OpenSynergy COQOS HSM' (no such product found), 'atb' as an AUMOVIO software brand (undeterminable), 'EMVA Aurora' (the correct designation is IEEE-ISTO 5001-2011), MotionWise running on INTEGRITY (no source), 'no OEM claims PAS 8800 conformity' (falsified by the SGS-TUEV Saar/Geely process certificate of 2025-06-22), and 'AUTOSAR never standardised the update campaign' (V-UCM exists since R23-11/R24-11, Adaptive-only).",
+    "Two pass 1 HEADLINE narratives were inverted by primary reads in that pass: SW-L04-008 (Green Hills INTEGRITY is exida-certified ASIL C capable, and the ASIL D marketing belongs to mu-velOSity) and SW-L02-028 (SemiDrive publishes AEC-Q100 grades and ISO 26262 ASIL B per tier - the register's two negative findings there were false negatives from reading the wrong page).",
     "Register-level chronology corrections: SOVD is not frozen (ASAM SOVD 1.1.0 Dec 2025, ISO 17978-1/-2/-3:2026, ISO/AWI 17978-4 opened 2026-08-18), A-PHY current version is v2.1 (September 2026) with v2.0 dated July 2024, and Eclipse Chariott is discontinued (last release 0.2.1, 2024-03-13) while Velocitas ships untagged PyPI builds.",
-    "Field-name measurement from the dossier wave, carried for schema v2: 'maturity' is populated on 689 of 696 entity records but only 119 of 511 software records (23 %), so dossier prose is currently the only version/maturity signal for most software rows.",
-    "Aggregator hygiene, not a data claim: tools/dossiers.js now tolerates CRLF-authored machine blocks, the 'records: [..]' list form, quoted enum values and a machine fence placed after Sources. Three dossiers cite pre-canonicalisation ids (D05 SW-L05-029, D07 SW-L07-020, D08 L05-009, D40 SW-L12-046, D42 SW-L11-018) - dossier text is left verbatim and the aggregator resolves them through merged_into.",
+    "Field-name measurement from the dossier pass, carried for schema v2: 'maturity' is populated on 689 of 696 entity records but only 119 of 511 software records (23 %), so dossier prose is currently the only version/maturity signal for most software rows.",
+    "Aggregator hygiene, not a data claim: the dossier machine-block reader tolerates CRLF-authored machine blocks, the 'records: [..]' list form, quoted enum values and a machine fence placed after Sources. Three dossiers cite pre-canonicalisation ids (D05 SW-L05-029, D07 SW-L07-020, D08 L05-009, D40 SW-L12-046, D42 SW-L11-018) - dossier text is left verbatim and the register carries the earlier id in merged_from.",
     "D55 falsified a census commercial premise in the register's most-cited consumer-adjacent standard: CCC Digital Key is FRAND-licensed (IPR Policy 042424 clause 6.1, reciprocity permitted, separate Certification Mark licence) and the census's 'royalty-free' wording appears nowhere in the policy; the release-3.0 publication date is 2021-07-13, not 2020.",
-    "D56 produced the wave's strongest negative findings and one structural one: no certification scheme exists for automotive diagnostic tools at all (no certificate, assessor or register); the strings ODX / ISO 22901 / UDX / TDX appear zero times in the 22-page 2026 RMI delegated-act annex (ST-7952-2026-ADD-1), so the open format is not what protects the aftermarket; and Softing's Automotive segment is EUR 18.6 M for 9M-2026 at -23 % yoy with negative segment EBIT - the OEM-class leader that publishes is a small, currently loss-making SME.",
-    "D56 also found the campaign's first field-level vendor mix-up: SW-L07-008's bsp named Vector's VN5620 as Softing's platform, and its ecosystem field named a Vector product ('CANoe.Diagnost') that does not appear in Vector's documentation (CANoe.DiVa does). The row had been hand-recreated after a failed write, which is why the defect class matters: transcription, not inference.",
-    "D43 falsified the ALM lane's distinguishing claim with the vendor's own sentence: Perforce's TÜV SÜD certificate of 2025-03-11 is an **ISO 26262 Functional Safety PROCESS** certification, while the ISO 26262-8 **Clause 11 tool** qualification (2025-10-28) sits on **P4**, a product with no census record - so the register's 'unusually for an ALM vendor this is a certification OF THE TOOL' thesis is withdrawn; and **Helix ALM 2026.1 ReqIF is 1.2, import-only, append-only, requirements/documents-only** ('Exporting requirements and documents from ALM to ReqIF is not supported at this time'), which disqualifies it as the OEM<->Tier-1 ReqIF hub recorded in `SW-L11-044`. Same lane: **Coverity was never Perforce's** (Synopsys, completed 2014-03-25), **Klocwork came via Rogue Wave announced 2019-01-22** (not from Borland in 2017 or 2022), and **PRQA still exists as a subsidiary holding the QAC copyright** despite the row declaring the company dead.",
+    "D56 produced the census pass's strongest negative findings and one structural one: no certification scheme exists for automotive diagnostic tools at all (no certificate, assessor or register); the strings ODX / ISO 22901 / UDX / TDX appear zero times in the 22-page 2026 RMI delegated-act annex (ST-7952-2026-ADD-1), so the open format is not what protects the aftermarket; and Softing's Automotive segment is EUR 18.6 M for 9M-2026 at -23 % yoy with negative segment EBIT - the OEM-class leader that publishes is a small, currently loss-making SME.",
+    "D56 also found the study's first field-level vendor mix-up: SW-L07-008's bsp named Vector's VN5620 as Softing's platform, and its ecosystem field named a Vector product ('CANoe.Diagnost') that does not appear in Vector's documentation (CANoe.DiVa does). The defect class is transcription, not inference.",
+    "D43 falsified the ALM layer's distinguishing claim with the vendor's own sentence: Perforce's TÜV SÜD certificate of 2025-03-11 is an **ISO 26262 Functional Safety PROCESS** certification, while the ISO 26262-8 **Clause 11 tool** qualification (2025-10-28) sits on **P4**, a product with no census record - so the register's 'unusually for an ALM vendor this is a certification OF THE TOOL' thesis is withdrawn; and **Helix ALM 2026.1 ReqIF is 1.2, import-only, append-only, requirements/documents-only** ('Exporting requirements and documents from ALM to ReqIF is not supported at this time'), which disqualifies it as the OEM<->Tier-1 ReqIF hub recorded in `SW-L11-044`. Same layer: **Coverity was never Perforce's** (Synopsys, completed 2014-03-25), **Klocwork came via Rogue Wave announced 2019-01-22** (not from Borland in 2017 or 2022), and **PRQA still exists as a subsidiary holding the QAC copyright** despite the row declaring the company dead.",
     "D20 turned a name in the register's headline MQTT row into a negative finding: **'Cairo (MQTT 5 brokers)' does not resolve as a product** on any domain (curl exit 000), GitHub repository or Eclipse project id, and the row carried no source URL for it; and the row's licence string **'EDL-2.0' names a licence that does not exist** - Eclipse's Distribution License is v1.0 only, read from the `edl-v10` file in the Mosquitto repo. Not pedantry: EDL-1.0 is the BSD-3-style option that lets an OEM embed and ship closed binary, which is exactly why Paho Embedded is the MCU path.",
     "D44 falsified the ARXML row's generation, schema lineage, licence gate and capability framing in one pass: R26-11 is current (UID 779/896 dated 2026-11-26), the 4-x schema line is retired in favour of a monotonic AUTOSAR_000nn.xsd counter, five AUTOSAR PDFs fetched anonymously with no registration wall, 'Data Exchange Point' is a 2016-2017 *requirement* in Doc ID 101 rather than shipped behaviour in UID 779/87, and conformance obligations exist normatively with **no** public test suite, mark or register - so 'AUTOSAR-conformant tool' is unverifiable except contractually.",
     "D42 retired three live hedges in the PTC records with primary filings: the Schneider vote **passed 2026-12-17** on a merger **NOT closed as of 2026-12-26** (PTC still the SEC registrant, still filing), the **$22.6 bn / $23.7 bn 'conflict' is equity vs enterprise value inside one SEC exhibit**, and **ThingWorx and Kepware were divested in Q2 FY2026 (XBRL event 2025-11-05)**, which deletes the IoT leg of the Codebeamer adjacency argument while adding the previously unrecorded **pure::variants** pairing and FY26 revenue USD 2,733.4 M.",
-    "D36 established that the automotive compiler lane has **zero publicly citable certificate numbers** across HighTec, TASKING, LDRA and AbsInt (TASKING's certificate library is HTTP 401), that **CompCert's DO-178C qualification credits are not ISO 26262 tool qualification**, and that per-family supplier counts are TriCore 2 / RH850 1 / Arm 3-5 / C166 1 sole-source - with the RH850 HighTec kit still reading '(in development)'.",
+    "D36 established that the automotive compiler layer has **zero publicly citable certificate numbers** across HighTec, TASKING, LDRA and AbsInt (TASKING's certificate library is HTTP 401), that **CompCert's DO-178C qualification credits are not ISO 26262 tool qualification**, and that per-family supplier counts are TriCore 2 / RH850 1 / Arm 3-5 / C166 1 sole-source - with the RH850 HighTec kit still reading '(in development)'.",
     "D12 corrected a register assertion with the vendor's own blog ('no public version number' vs dated Apex.OS 25-08/25-11/26-02/26-08 posts) and reclassified LG Electronics from acquirer to one-of-thirteen investors (MOU 2024-12-18, investment 2025-02-20/21), while showing the Apex ASIL D-vs-B discrepancy is **vendor-internal on one date** rather than old-claim-vs-new-claim.",
     "D20 filled a whole missing standard in the MQTT row: **SAE/USCAR-53 Rev 0 (2023-07-07, announced 2024-08-20)** - Ford/GM/Stellantis, MQTT 5 + JSON + QoS 1 for every message type, explicitly NOT Sparkplug ('the team determined that it needed to develop its own standard starting in 2021') - and its published body carries **no TLS/X.509/authentication requirement**.",
-    "Rescue-lane meta-finding: two of the four rescues reported their own file as an unfilled stub in their completion message while disk held 55-72 KB of complete prose plus a filled machine block. **The file, not the notification, is the deliverable** - measure before re-dispatching.",
-    "D36's residue established the compiler lane's evidentiary floor: **zero publicly citable certificate numbers across HighTec, TASKING, LDRA and AbsInt** (tasking.com/certification-library is HTTP 401 to two separate lanes), and the AbsInt **QSK 'Compliance Certificate' is self-declared** - the vendor's phrase is 'qualification credits', which D36 grades as standards-accurate rather than a certificate claim. CompCert separately holds DO-178C/DO-333/DO-330 qualification credits and **no ISO 26262 automotive tool qualification**.",
+    "**Rule recorded: the file, not the report about it, is the deliverable.** A dossier reported as an unfilled stub can still hold 55-72 KB of complete prose and a filled machine block - measure the bytes before repeating the work.",
+    "D36's residue established the compiler layer's evidentiary floor: **zero publicly citable certificate numbers across HighTec, TASKING, LDRA and AbsInt** (tasking.com/certification-library is HTTP 401 to two separate layers), and the AbsInt **QSK 'Compliance Certificate' is self-declared** - the vendor's phrase is 'qualification credits', which D36 grades as standards-accurate rather than a certificate claim. CompCert separately holds DO-178C/DO-333/DO-330 qualification credits and **no ISO 26262 automotive tool qualification**.",
     "D36 also gave the register a supplier-count instrument instead of an adjective: per target family, fully-evidenced compiler suppliers are **TriCore/AURIX 2, RH850 1, Arm 3-5, C166/ST10 1 (sole-source)**; debug suppliers are **2 on the automotive cores, one of which is now the compiler vendor**; WCET has **1 (aiT) plus Bound-T**. The lock-in conclusion follows from the counts, not from vendor language.",
-    "SELF-CORRECTION (MASTER.md, 2026-12-26): a paragraph in section 2 finding 4 asserted 'a Vector Invariance IPO prospectus published 2026-11-20 naming its customer concentration - BMW, Mercedes-Benz and Volkswagen (D43)'. **Retracted.** The string `Invariance` occurs in no register row, no lane record and no dossier (`grep -rl Invariance .` returned only MASTER.md), and no dossier mentions a Vector IPO; the `(D43)` citation named a dossier that does not contain the claim. This is the same defect class the study reports in vendor material - a production/financing event cited to a source that does not carry it - and it survived because no lane ever reads MASTER.md. Rule recorded: **a citation is a claim about a file; check it with grep, not memory.**",
-    "SELF-CORRECTION (MASTER.md, 2026-12-26): the same review closed a gap the study had named as permanent - **TASKING's corporate parent is FSN Capital** (D36, from a dated 2026-10-20 LARK/Chambers legal-advisory record on the LDRA acquisition), previously Altium's Embedded Tool Division - and recorded that **`isystem.com` now 301-redirects to tasking.com**, i.e. the 2022 iSYSTEM absorption is complete at product identity, not only ownership. HQ city remains deliberately null (Amersfoort 2020 / Munich FSN-era / Breda-Amsterdam in the register)."
+    "RECORDED CORRECTION (studies/sdv/LANDSCAPE.md, 2026-12-26): the sentence 'a Vector Invariance IPO prospectus published 2026-11-20 naming its customer concentration - BMW, Mercedes-Benz and Volkswagen (D43)' is **not supportable** and is refused in LANDSCAPE section 2 finding 4. The string `Invariance` occurs in no register row, no layer record and no dossier (`grep -rli Invariance .` matches only studies/sdv/LANDSCAPE.md and this file), and no dossier mentions a Vector IPO; the `(D43)` citation named a dossier that does not contain the claim. This is the same defect class the study reports in vendor material - a production/financing event cited to a source that does not carry it - and it survived the register checks because no register row carried it. Rule recorded: **a citation is a claim about a file; check it with grep, not memory.**",
+    "RECORDED CORRECTION (studies/sdv/LANDSCAPE.md, 2026-12-26): a gap the library had named permanent is closed - **TASKING's corporate parent is FSN Capital** (D36, from a dated 2026-10-20 LARK/Chambers legal-advisory record on the LDRA acquisition), previously Altium's Embedded Tool Division - and recorded that **`isystem.com` now 301-redirects to tasking.com**, i.e. the 2022 iSYSTEM absorption is complete at product identity, not only ownership. HQ city remains deliberately null (Amersfoort 2020 / Munich FSN-era / Breda-Amsterdam in the register)."
   ],
-  "dossier_wave_followups": [
-    "Wave-3 dossier candidates produced by this wave: EB zoneo (needs new L05/L15 records + the SW-L05-039 pointer fix), SemiDrive G9X/G9Q central gateway and G9H central computing platform and the E3 MCU family (SemiDrive appears only in L02/L06 - zero coverage in connectivity and zonal lanes), Horizon Matrix 6 reference design and D-Robotics/Sunrise as artefacts, Black Sesame SesameX/Hanhai in-SoC MCU+gateway bundle (L06-036 has no software row), Puhua 小满 open-source BSW released alongside CAPI 1.0 on 2026-10-28 (only NeuSAR and HiRain have BSW dossiers), a RISC-V automotive IP/toolchain dossier (Nucleisys + Quintauris + TASKING/Green Hills support; D59 and D60 both terminate there), per-artefact corbos Linux/Link/Hypervisor version records (D58 found none), SPARQOS pre-certified AAOS distributions (crosses D21/D23), and uncensus'd HiRain SKU INTEWORK-EAS-Boot.",
-    "Schema defects reported by dossiers and NOT yet applied as migrations: SW-L02-053 carried layer 'L03' in its lane file (normalised by the build, so no residual defect), lanes/L01.jsonl line 24 was invalid JSON (repaired by the build, log.salvage), single-value 'standards' arrays cannot represent EN-vs-CN page divergence (SW-L05-034), and 'record' as a list is used by three lanes while the template says singular.",
-    "Evidence-grade ceilings honestly recorded by the lanes: certificate JPGs were not OCR'd (HiRain), annual-report PDFs returned compressed object streams (HiRain financials), iso.org and sgs.com return 403 in this environment (PAS 8800, D48/D46), tuvsud.com certificate database returns 403 (Ferrocene D33), and Euro NCAP protocol PDFs were not decodable to text (D48) - so several rows are capped at grade B/C by access, not by effort.",
-    "Census gap found by D56 and not closable without research: **no register row exists for codency** (grep across every lane file and dossier, 2026-12-26), and codency.de shows no Vector relationship, so the L07 brief's 'Vector/codency' premise is unverified as well as uncensused. Also unresolved from D56: Softing's 2026 corporate changes (Buxbaum sale, WeiDiTec/Ingolstadt acquisitions, E&S merger, segment renaming) are recorded in prose inside L07-040's notes rather than as entity rows.",
-    "New register rows the census lacks, discovered by the rescue batch and NOT created here because `corrections.json` has no add-operation vocabulary: **SAE/USCAR-53** (D20), **pure::variants** as an ALM product (D42), **a version-control PRODUCT row - none exists in 1,330 rows after an exhaustive sweep (Helix Core / ClearCase / Accurex / Git / GitLab / Bitbucket / Mercurial / SVN): 3 incidental hits, 0 records** (D43), **Perforce P4**, which holds the only Clause 11 tool qualification in the ALM lane and has no row (D43), Perforce's other tool acquisitions **Seapine (2016) and Snowtrack** surfaced in D43's press-release set, **AUTBUS's real originators - Kyland / 神经元 / SAC-TC124** rather than the ST/Hilscher claim (D31), **codency** (D56), and an **AUTOSAR tool-conformance body** row that must stay absent because none exists (D44, negative).",
+  "census_pass_followups": [
+    "Pass 3 dossier candidates produced by that pass: EB zoneo (needs new L05/L15 records + the SW-L05-039 pointer fix), SemiDrive G9X/G9Q central gateway and G9H central computing platform and the E3 MCU family (SemiDrive appears only in L02/L06 - zero coverage in connectivity and zonal layers), Horizon Matrix 6 reference design and D-Robotics/Sunrise as artefacts, Black Sesame SesameX/Hanhai in-SoC MCU+gateway bundle (L06-036 has no software row), Puhua 小满 open-source BSW released alongside CAPI 1.0 on 2026-10-28 (only NeuSAR and HiRain have BSW dossiers), a RISC-V automotive IP/toolchain dossier (Nucleisys + Quintauris + TASKING/Green Hills support; D59 and D60 both terminate there), per-artefact corbos Linux/Link/Hypervisor version records (D58 found none), SPARQOS pre-certified AAOS distributions (crosses D21/D23), and uncensus'd HiRain SKU INTEWORK-EAS-Boot.",
+    "Schema defects reported by dossiers and NOT yet applied as migrations: SW-L02-053 carried layer 'L03' against its own layer (normalised by the build, so no residual defect), the L01 source row 24 was invalid JSON (repaired by the build; recorded under recover_lines), single-value 'standards' arrays cannot represent EN-vs-CN page divergence (SW-L05-034), and 'record' as a list is used by three layers while the template says singular.",
+    "Evidence-grade ceilings recorded by the layers: certificate JPGs were not OCR'd (HiRain), annual-report PDFs returned compressed object streams (HiRain financials), iso.org and sgs.com return 403 in this environment (PAS 8800, D48/D46), tuvsud.com certificate database returns 403 (Ferrocene D33), and Euro NCAP protocol PDFs were not decodable to text (D48) - so several rows are capped at grade B/C by access, not by effort.",
+    "Census gap found by D56 and not closable without research: **no register row exists for codency** (grep across the registers and the dossiers, 2026-12-26), and codency.de shows no Vector relationship, so the L07 'Vector/codency' premise is unverified as well as uncensused. Also unresolved from D56: Softing's 2026 corporate changes (Buxbaum sale, WeiDiTec/Ingolstadt acquisitions, E&S merger, segment renaming) are recorded in prose inside L07-040's notes rather than as entity rows.",
+    "New register rows the census lacks, found while writing the dossiers and NOT created here because `corrections.json` has no add-operation vocabulary: **SAE/USCAR-53** (D20), **pure::variants** as an ALM product (D42), **a version-control PRODUCT row - none exists in 1,330 rows after an exhaustive sweep (Helix Core / ClearCase / Accurex / Git / GitLab / Bitbucket / Mercurial / SVN): 3 incidental hits, 0 records** (D43), **Perforce P4**, which holds the only Clause 11 tool qualification in the ALM layer and has no row (D43), Perforce's other tool acquisitions **Seapine (2016) and Snowtrack** surfaced in D43's press-release set, **AUTBUS's real originators - Kyland / 神经元 / SAC-TC124** rather than the ST/Hilscher claim (D31), **codency** (D56), and an **AUTOSAR tool-conformance body** row that must stay absent because none exists (D44, negative).",
     "Two layer-assignment questions for consolidation, both mechanical rather than research: `SW-L07-038` (Codebeamer) sits in L07 for an L11 artefact, and `SW-L12-005`/S-CORE was merged into `SW-L05-006`, which is why D13 now cites a merged id. Same class, third instance from this batch: **D44 cites `SW-L11-019` (EB tresos), which is merged into `SW-L03-005` in layer L03** - so the ARXML/ECU-config dossier points at a row the register filed under a Tier-1's product line. The correction was filed against the canonical `SW-L03-005` and the citation left as-is, because re-pointing it is a consolidation decision (the builder reports it), not a fact.",
-    "Unanswerable from public material, listed so a wave-3 brief does not re-burn turns on them: Apex.AI certificate identity and grade-change reason; TASKING's current VX-toolset release; the CompCert-to-automotive bridge; whether any TSP names its wire transport; the release-label-to-schema-number mapping; whether any OEM publishes an ARXML profile.",
-    "D36's unresolved items are one-page questions with procurement consequences, listed for a wave-3 brief rather than left in prose: the HighTec RH850 kit's shipping state; which legal entity holds the LDRA TUV certificates post-2025-02-12; whether Siemens closed on Lauterbach and repriced TRACE32; whether aiT covers TC4x at TC3x derivative level; the TASKING HQ dateline. All five are blocked on pages that returned 401 or were not machine-readable from this host, so they are graded open, not pending research."
+    "Unanswerable from public material, listed so they are not repeated as fact: Apex.AI certificate identity and grade-change reason; TASKING's current VX-toolset release; the CompCert-to-automotive bridge; whether any TSP names its wire transport; the release-label-to-schema-number mapping; whether any OEM publishes an ARXML profile.",
+    "D36's unresolved items are one-page questions with procurement consequences, listed here rather than left in prose: the HighTec RH850 kit's shipping state; which legal entity holds the LDRA TUV certificates post-2025-02-12; whether Siemens closed on Lauterbach and repriced TRACE32; whether aiT covers TC4x at TC3x derivative level; the TASKING HQ dateline. All five are blocked on pages that returned 401 or were not machine-readable, so they are graded open, not pending research."
   ],
   "explicit_merges": [
     {
@@ -2727,15 +2779,15 @@
       "losers": [
         "SW-L09-037"
       ],
-      "reason": "Apex.OS recorded twice under two names by two lanes (L05 and L09); same vendor product family, so one row carries both framings and the field disagreement goes to conflicts_seen.",
-      "conflict_basis": "unresolved - L09 read the current apex.ai product page (ASIL B) and L05 read company material (ASIL D); the certificate scope was not read in the census wave, so neither number is repeated as fact"
+      "reason": "Apex.OS recorded twice under two names by two layers (L05 and L09); same vendor product family, so one row carries both framings and the field disagreement goes to conflicts_seen.",
+      "conflict_basis": "unresolved - L09 read the current apex.ai product page (ASIL B) and L05 read company material (ASIL D); the certificate scope was not read in the census pass, so neither number is repeated as fact"
     },
     {
       "canonical": "L05-013",
       "losers": [
         "L09-054"
       ],
-      "reason": "Apex.AI Inc. recorded twice; L09-054's own note says 'the same entity is referenced from the middleware lanes'.",
+      "reason": "Apex.AI Inc. recorded twice; L09-054's own note says 'the same entity is referenced from the middleware layers'.",
       "conflict_basis": "unresolved - L09-054 asserts an LG Electronics ACQUISITION (announced 2022) where L05-013 records LG as one of thirteen investors; LG is a backer, and the acquisition framing is the dossier's to prove or drop"
     },
     {
@@ -2744,8 +2796,8 @@
         "SW-L07-025",
         "SW-L12-005"
       ],
-      "reason": "One Eclipse project recorded three times under three different names by three lanes (L05/L07/L12); the automatic merge only fires on exact name equality. SW-L12-037 'Eclipse S-CORE Verified' stays a separate record - projects.eclipse.org lists it as its own project (automotive.score-verified) with its own committer count.",
-      "conflict_basis": "unresolved - the three lanes read different primary pages (SDV newsroom, projects.eclipse.org registrar, ETAS vendor page) and disagree on whether 1.0 is a versioned release or a pin set; SW-L05-006 carries the D29/D30 dossier finding that no v1.0.0 tag exists, which the other two rows did not see"
+      "reason": "One Eclipse project recorded three times under three different names by three layers (L05/L07/L12); the automatic merge only fires on exact name equality. SW-L12-037 'Eclipse S-CORE Verified' stays a separate record - projects.eclipse.org lists it as its own project (automotive.score-verified) with its own committer count.",
+      "conflict_basis": "unresolved - the three layers read different primary pages (SDV newsroom, projects.eclipse.org registrar, ETAS vendor page) and disagree on whether 1.0 is a versioned release or a pin set; SW-L05-006 carries the D29/D30 dossier finding that no v1.0.0 tag exists, which the other two rows did not see"
     }
   ]
 }

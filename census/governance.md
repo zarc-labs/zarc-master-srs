@@ -51,7 +51,7 @@ and none of them was performed by this delegation."
 Restated in `delegated-decisions-2026-12-18.md:6`, `delegated-decisions-2026-12-19.md:11` and `:29`
 (delegation "does NOT extend to fabricating verdicts"),
 `owner-delegated-decisions-2026-12-21.md:9`,
-`delegated-decisions-2026-12-21-wave2-traceability.md:275`,
+`delegated-decisions-2026-12-21-pass 2-traceability.md:275`,
 `delegated-decisions-2026-12-21-studio-vsim-handbacks.md:18`,
 `owner-delegated-decision-2026-12-24-pin-re-anchor.md:94`,
 `owner-delegation-2026-12-17.md:61` ("§30 acceptance states preserved. `Acceptance = NOT RUN` on every review row").
@@ -71,7 +71,7 @@ completed `success` at 2026-12-25, and not from any working copy".
 | Acceptance evidence | NOT RUN | :72 |
 | Independent / physical acceptance | NOT RUN | :73 |
 | Selected scope | null | :74 |
-| Active change request | NONE (issue #345 closed) | :75 |
+| Active change request | NONE (ZARC issue #345 closed) | :75 |
 | Trust anchor for this revision | "comments only, zero admitted keys" | :76 |
 
 `:78-80`: "This table is the ceiling that `docs/governance/delegated-decisions-2026-12-18.md` records, and
@@ -427,7 +427,7 @@ pre-main, not the default branch: main advances only by a fast-forward promotion
    `:122-123`: "Published tags and their assets are immutable, so historical checksum files are never renamed or
    re-published".
 6. **Stale-figure rule (counts must be dated, revision-bound, re-derivable)** —
-   `workflow-selector-census-2026-12-25.md:2` — "the \"63 of 64\" figure does not reproduce, and the wave-6
+   `workflow-selector-census-2026-12-25.md:2` — "the \"63 of 64\" figure does not reproduce, and the census pass-6
    census has itself drifted"; `:9` "Status: non-normative dated observation. It records no approval, review,
    sign-off or certification."; `:22` "Extraction rule (stated so the population is reproducible)";
    `:69-70` "Any register sentence quoting \"63 of 64\" … is stale from this revision forward and must be
@@ -462,7 +462,7 @@ pre-main, not the default branch: main advances only by a fast-forward promotion
    `VERIFIED` (`CHANGELOG.md:43`, `docs/governance/oaif-2.0.0-stale-reference-inventory-2026-12-19.json`).
 9. **Review-register requirement** — revision-bound every-file register
    `docs/governance/audit-snapshots/2026-12-18-exact-revision-review-register.json` (2,975 rows, `"findings": []`
-   when green — `delegated-decisions-2026-12-21-wave2-traceability.md:13`), written by
+   when green — `delegated-decisions-2026-12-21-pass 2-traceability.md:13`), written by
    `python -m engineering governance review-register --write --staged`
    (`owner-delegated-decision-2026-12-24-assessment-rekey.md:90`), checked by `review-register --check`
    (`oaif-2.0.0-candidate-consumption-2026-12-19.md:311`). Declared scope token
@@ -637,7 +637,7 @@ Each bullet is phrased as a candidate obligation and cites the measurement that 
 ## Counts
 
 ```
-$ find docs/governance -type f | wc -l                      # C:\workspace\ZARC
+$ find docs/governance -type f | wc -l                      # in the ZARC repo
 198
 $ find docs/compliance -type f | wc -l ; find docs/traceability -type f | wc -l ; find docs/reviews -type f | wc -l ; find docs/verification -type f | wc -l
 9
@@ -684,10 +684,10 @@ $ grep -n "^version" pyproject.toml ; grep -n '^version' ../OAIF/pyproject.toml 
 4:  "version": "4.0.0",
 ```
 
-### Counts addendum — exact commands re-run and verified (supersedes the two placeholder lines above)
+### Counts addendum — exact commands re-run and verified (the two lines above this are superseded)
 
 ```
-$ cd /c/workspace/ZARC && echo "A: $(ls .github/workflows/*.yml | wc -l)"
+$ cd ZARC && echo "A: $(ls .github/workflows/*.yml | wc -l)"
 A: 59
 $ echo "B: $(grep -Hn '^on:' .github/workflows/*.yml | wc -l)"
 B: 59

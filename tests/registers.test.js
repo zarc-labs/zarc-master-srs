@@ -117,10 +117,18 @@ test("committed text files use LF endings", () => {
       if (e.name === ".git" || e.name === "node_modules") continue;
       const p = path.join(dir, e.name);
       if (e.isDirectory()) walk(p, out);
-      else if (/\.(md|csv|jsonl|json|js|toml|yml|yaml|editorconfig)$/.test(e.name) || /^[A-Z]+$/.test(e.name)) out.push(p);
+      else out.push(p);
     }
     return out;
   };
-  const offenders = walk(ROOT).filter((f) => fs.readFileSync(f).includes(0x0d));
-  assert.deepEqual(offenders.map((f) => path.relative(ROOT, f)), [], "CRLF found in committed text");
+  // No extension filter. `.gitattributes` and `.gitignore` are as load-bearing for every byte-comparison
+  // gate as the CSVs are, and the previous filter — which named the extensions in use plus every-uppercase
+  // names — walked past both. A file is treated as text unless it carries a NUL in its first 8 KiB, the
+  // ordinary binary marker; every tracked file here is text today, so adding a binary is a deliberate act.
+  const offenders = [];
+  for (const f of walk(ROOT)) {
+    const b = fs.readFileSync(f);
+    if (!b.subarray(0, 8192).includes(0) && b.includes(0x0d)) offenders.push(path.relative(ROOT, f));
+  }
+  assert.deepEqual(offenders, [], "CRLF found in committed text");
 });

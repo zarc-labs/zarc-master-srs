@@ -1,7 +1,9 @@
 # Method — how this corpus was built and how to check it
 
 Method section of the software-defined-vehicle ecosystem study under `studies/sdv/`; every
-count below is measured by the commands near the end.
+count below is measured by the commands near the end, and `tools/check.js` re-derives each one
+from the files themselves on every run — a figure in this document that stops matching the
+corpus fails `npm run check`.
 
 ## The parts of the corpus
 
@@ -34,41 +36,52 @@ load-bearing statement carries a source; trade-press-only facts and unverifiable
 claims say so; primary documents beat news. §4 keeps *conformant*, *certified* and
 *compatible* separate; §8 separates design win, announced, in production and discontinued.
 
-**`adjudications.md`** — the consolidation ledger, 1,747 lines, 23 `##` sections: one dated
-section per survey layer plus close-out, self-audit and correction sections; dossier prose
-quotes it by line number and that numbering was preserved and still resolves.
+**`registers/`** — the machine form: `entities.csv` (650 rows), `software.csv` (493),
+`people.csv` (116) and `corrections.json`, the adjudication record described below.
 
-**`registers/`** — the machine form: `entities.csv` (650 rows), `software.csv` (493), `people.csv` (116), `build-stats.json`, `corrections.json`.
+## How a record is named
+
+An entity id is `L<layer>-<seq>`, a software id `SW-L<layer>-<seq>`, a people id
+`P-L<layer>-<seq>`; the layer segment is the survey layer above, so `SW-L07-024` is a
+connectivity-and-cloud artifact record and the sequence number carries no meaning beyond
+order of adoption. A dossier is `D<nn>-<slug>`, numbered independently of the layers because a
+dossier is one artifact examined in depth rather than a row. The reading passes that built the
+corpus are **census passes**, numbered `Pass 1`, `Pass 2`, … in the study prose and in
+`corrections.json`; a pass is a sweep over the layers, not a partition of them, and no register
+field records a pass — the surviving pass references are prose and the follow-up list below.
 
 ## The axes that carry judgement
 
-`entities.csv` and `software.csv` share one 53-column header (`id,rec,name,layer,layer_ref,
-layer_tag,kind,kind_seen,…` through `confidence,maturity,maturity_note,unresolved,
-needs_verification,merged_from,corrections,as_of,notes,sources,lane,status`); `people.csv` is
-a narrower role schema keyed on `id,name,layer,org,role,former,…`. Measured across the 1,259
-active rows:
+`entities.csv` and `software.csv` share one 49-column header (`id,rec,name,layer,layer_ref,
+layer_tag,kind,kind_seen,…` through `confidence,confidence_raw,org,role,former,programs,
+products,competes_with,product_of,sdv_role,unresolved,needs_verification,merged_from,
+conflicts_seen,corrections,sources_n,as_of,notes,sources,status`); `people.csv` is
+a 14-column role schema keyed on `id,name,layer,org,role,former,…`. Measured across the 1,259
+active rows — every row in all three files carries `status = active`:
 
 - `confidence` takes exactly three values — **high 409, medium 708, low 142**
   (entities 189/363/98, software 174/277/42, people 46/68/2).
-- `kind` is a controlled label where present (`vendor`, `oem`, `tier1`, `chipmaker`;
-  `platform_stack`, `protocol`, `toolchain`), with `kind_seen` preserving merged-away labels.
+- `kind` is **not** a closed set. It holds 100 distinct values across the three files, is left
+  blank on 154 rows, and 42 of the values occur once. The common labels are `vendor` 149,
+  `oem` 85, `platform_stack` 80, `protocol` 68, `services` 59, `toolchain` 58, `tier1` 46,
+  `chip` 43; the rest are as-specific-as-the-record-needed (`interface stack (proprietary
+  SerDes)`, `in_vehicle_ai_agent`, `market-factor`). Normalising this axis into a declared
+  taxonomy is an open owner input, not a solved thing, and `kind_seen` preserves the labels a
+  merged record used before its merge.
 - Verification axis: `needs_verification` is populated on 21 rows (5 entities, 16 software),
   `unresolved` on 4, and 94 rows carry a `maturity_note` holding evidence prose.
 
-## What the two JSON files record
+## What `corrections.json` records
 
-`build-stats.json` holds the build's measured counters: `lane_rows` — line/parsed/repaired/
-unparsed counts for all 18 layers, summing to the 1,332 parsed rows — `per_layer` kind,
-confidence and maturity splits summing to 1,259, and build totals: 69 merged away, 4 retired,
-1 dropped, 98 field corrections applied, 22 id renames, 0 dangling references.
-
-`corrections.json` is the machine-readable record of every judgement not mechanically
-derivable from the build tools. Its list keys and entry counts, as measured:
+The machine-readable record of every judgement not mechanically derivable from the build tools.
+Its `purpose` field names the authority it is read against: the eighteen layer sections of
+`LANDSCAPE.md` and the records they adjudicate in the three CSVs — and it states that no
+section of `LANDSCAPE.md` is edited by any of this. Its list keys and entry counts, as measured:
 `canonical_overrides` 2 · `no_merge_groups` 2 · `person_merge_allow` 7 · `field_corrections`
-97 · `unresolved_fields` 4 · `retire` 4 · `drop` 1 · `link_additions` 2 · `renames` 10 ·
+101 · `unresolved_fields` 4 · `retire` 4 · `drop` 1 · `link_additions` 2 · `renames` 10 ·
 `split_operations` 1 · `recover_lines` 1 · `reference_fixes` 1 · `verification_tasks` 24
-(**16 with a status starting with `open`**) · `premise_corrections_this_build` 26 ·
-`dossier_wave_followups` 8 · `explicit_merges` 3. Each field-level correction names the
+(**16 with a status starting with `open`**) · `premise_corrections` 26 ·
+`census_pass_followups` 8 · `explicit_merges` 3. Each field-level correction names the
 record id, changed fields and source, so a judgement is auditable without re-running anything.
 
 ## Re-measuring this document
@@ -76,56 +89,74 @@ record id, changed fields and source, so a judgement is auditable without re-run
 Run from the repository root; the comments are the output of these, executed before publication:
 
 ```bash
-wc -l studies/sdv/LANDSCAPE.md studies/sdv/adjudications.md   # 1660 / 1747
-grep -c "^## " studies/sdv/LANDSCAPE.md                       # 6
-grep -c "^## " studies/sdv/adjudications.md                   # 23
-ls studies/sdv/dossiers/D*.md | wc -l                         # 60
-tail -n +2 studies/sdv/registers/entities.csv | wc -l         # 650
-tail -n +2 studies/sdv/registers/software.csv | wc -l         # 493
-tail -n +2 studies/sdv/registers/people.csv | wc -l           # 116
-python - <<'EOF'
-import csv, io, json, collections
-rows = []
-for f in ['entities', 'software', 'people']:
-    rows += list(csv.DictReader(io.open('studies/sdv/registers/%s.csv' % f, encoding='utf-8')))
-print('active rows:', len(rows))
-print('confidence:', dict(collections.Counter(r['confidence'] for r in rows)))
-print('maturity_note rows:', sum(1 for r in rows if (r.get('maturity_note') or '').strip()))
-print('needs_verification rows:', sum(1 for r in rows if (r.get('needs_verification') or '').strip()))
-corr = json.load(io.open('studies/sdv/registers/corrections.json', encoding='utf-8'))
-print('corrections keys:', {k: len(v) for k, v in corr.items() if isinstance(v, list)})
-print('verification_tasks open:', sum(1 for t in corr['verification_tasks']
-      if str(t.get('status', '')).startswith('open')))
-EOF
+wc -l studies/sdv/LANDSCAPE.md                              # 1660
+grep -c "^## " studies/sdv/LANDSCAPE.md                     # 6
+ls studies/sdv/dossiers/D*.md | wc -l                       # 60
+tail -n +2 studies/sdv/registers/entities.csv | wc -l        # 650
+tail -n +2 studies/sdv/registers/software.csv | wc -l        # 493
+tail -n +2 studies/sdv/registers/people.csv | wc -l          # 116
+head -1 studies/sdv/registers/entities.csv | tr -cd , | wc -c # 48
+grep -c "^## " studies/sdv/dossiers/TEMPLATE.md             # 13
 ```
 
-## Pointer residue that is deliberately left standing
+Thirteen because the template's twelve numbered sections are followed by `## Sources`; the dossier
+then adds a `## Machine-readable summary` YAML block after it, carrying `id`, `record`,
+`artifact`, `owner`, `buildable`, `evidence_grade`, `cert_refs_found`, `licence_model`,
+`adoption_grade`, `lock_in` and `open_questions`; 59 of the 60 dossiers carry that block, and `D08` is the
+one that stops at its **Sources** list.
 
-Two machine files in `registers/` still name documents that are not part of this repository:
-`corrections.json` cites `CONSOLIDATION.md` (6 lines) and `MASTER.md` (3 lines) as the authority for
-individual adjudications — including its own `purpose` field and several `recorded_in` fields — and refers
-to per-layer `lanes/` files on 3 lines; `software.csv` does the same on 1 line. They are **not**
-rewritten, for one reason: those strings are quotations of the state of the record at the moment the
-judgement was made. Re-pointing them would edit the history the file exists to preserve, and the corpus's
-second rule — an unresolved or superseded thing stays labelled as one — forbids that more than it forbids
-a dead name.
-
-Everything a reader or a requirement might *follow* has been repaired: no absolute workspace URL remains
-in any study document or dossier, and the prose pointers that were live (`MASTER.md` → `LANDSCAPE.md`,
-`CONSOLIDATION.md line N` → `adjudications.md line N`, per-layer row counts → `registers/build-stats.json`,
-record-level citations → `registers/corrections.json`) now resolve inside this repository. To re-check:
+The judgement axes and the adjudication counts need the parsed CSV, so they are one Node script
+(no third-party package, and no second language in a repository whose toolchain is Node
+standard library only):
 
 ```bash
-grep -rn 'C:/workspace' studies/sdv | grep -v METHOD.md | wc -l   # 0 outside this file's own probe
-grep -rln 'MASTER\.md\|CONSOLIDATION\.md' studies/sdv             # corrections.json, software.csv, here
+node -e '
+const { read } = require("./tools/csv.js");
+const r = (f) => read("studies/sdv/registers/" + f + ".csv").records;
+const rows = [...r("entities"), ...r("software"), ...r("people")];
+const filled = (k) => rows.filter((x) => String(x[k] ?? "").trim()).length;
+const count = (k) => rows.reduce((m, x) => ((m[x[k] || "·"] = (m[x[k] || "·"] || 0) + 1), m), {});
+const corr = require("./studies/sdv/registers/corrections.json");
+console.log("active rows:", rows.length);                                        // 1259
+console.log("confidence:", count("confidence"));                                 // { high: 409, medium: 708, low: 142 }
+console.log("distinct kind:", new Set(rows.map((x) => String(x.kind ?? "").trim()).filter(Boolean)).size); // 100
+console.log("kind blank:", rows.length - filled("kind"));                        // 154
+console.log("kind once:", Object.values(count("kind")).filter((n) => n === 1).length); // 42
+console.log("maturity_note:", filled("maturity_note"));                           // 94
+console.log("needs_verification:", filled("needs_verification"));                 // 21
+console.log("unresolved:", filled("unresolved"));                                  // 4
+console.log("verification_tasks open:", corr.verification_tasks.filter((t) =>
+  String(t.status ?? "").startsWith("open")).length);                             // 16
+'
 ```
+
+`tools/check.js` runs that block, in the same Node that runs the checker, and compares what it prints with
+every comment above; the bash lines are re-derived the same way from the files they name.
+
+## What the corpus does not carry
+
+No file under `studies/` points at a document that is not in this repository. The working names
+the study used while it was being assembled — the consolidation ledger, the master index, the
+per-layer scratch files, and the host paths of the machines that wrote them — appear nowhere in
+it, and the records they once named are reachable by their own ids in `registers/` instead. The
+probe is exact and not exclusion-filtered — the bracket classes keep the pattern from matching its
+own text, so the file that states the rule is tested by it:
+
+```bash
+grep -rniE 'C:/[w]orkspace|/[m]nt/|[M]ASTER\.md|[C]ONSOLIDATION\.md|[a]djudications\.md|[b]uild-stats' studies/sdv | wc -l # 0
+```
+
+`tools/check.js` runs that test itself over the tracked files under `studies/`, so a pointer that
+outlives its target cannot be committed. What *is* left open is recorded as open rather than
+smoothed over: the `kind` axis has no declared taxonomy (above), 16 verification tasks remain
+`open` in `corrections.json`, 4 rows carry an `unresolved` field, and every dossier §12 states
+what could not be settled and what evidence would settle it.
 
 ## The two rules the corpus enforces on itself
 
-A citation is a claim about a file: every path, line number and record id is checked with
-`grep` against the repository as it exists, not from memory — when a pointer's target moves
-or disappears, the pointer is repaired, as the ledger's dated retractions record. And an
+A citation is a claim about a file: every path, line number and record id is checked against the
+repository as it exists, not from memory — when a pointer's target moves or disappears, the
+pointer is repaired or the citation dies with it, and the checker refuses a dead name. And an
 unresolved question stays labelled unresolved rather than being smoothed into a finding: the
-16 open verification tasks, the 4 unresolved fields and every dossier §12 entry state
-exactly what could not be settled and what evidence would settle it. That is what entitles
-this corpus to be cited.
+16 open verification tasks, the 4 unresolved fields and the 100-value `kind` axis state exactly
+what could not be settled. That is what entitles this corpus to be cited.

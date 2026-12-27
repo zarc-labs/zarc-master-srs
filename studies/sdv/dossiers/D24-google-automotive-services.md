@@ -6,7 +6,7 @@ newsroom, Geely/ZGH and DOJ primary releases, two dated German automotive-press 
 2026-12-26); medium for §7 — the actual money and contract terms are NDA-gated and are described here only
 through their **publicly disclosed anatomy** (US remedies order, EU judgments), not through their amounts.
 
-**Headline for the orchestrator:** GAS is not an OS and not a standard — it is a proprietary binary app/service
+**Headline:** GAS is not an OS and not a standard — it is a proprietary binary app/service
 bundle that an OEM licenses *on top of* the open-source AAOS it already has. Google's own documentation states the
 gate in one sentence: *"For details and access to latest version of GAS applications, reach out to your Google
 point of contact."* That is why this row, not the VHAL/VSS rows, is where the Android-vs-Linux and
@@ -264,7 +264,7 @@ f. **VW row needs scope + a timing caveat.** Census: *"Volkswagen (announced Nov
 g. **Geely timing wording.** Primary text is *"second half of 2027"* and *"outside of China and the United States"*;
    census's "from late 2027" is looser and drops the US carve-out, which is commercially material.
 h. **Hyundai "AAOS core, no GAS" — carried, not verified.** Best available corroboration is absence from Google's own
-   built-in brand list (2026-12-26); no HMG primary statement found in this pass.
+   built-in brand list (2026-12-26); no HMG primary statement found at the study cut-off.
 i. **Gemini rollout specifics ("30 Apr 2026, Polestar US first")** were not verifiable against a primary source;
    Engadget (2026-10-11) independently confirms Gemini replacing Assistant across ~16 brands, but not the date or the
    Polestar-first claim. Keep as unverified census content.
@@ -316,7 +316,7 @@ l. **Open questions:** whether the EU Play-store billing/steering commitments ex
 14. OnStar plan pricing (Connect $14.99/mo, Connect Plus $24.99/mo) — shop.onstar.com, read 2026-12-26. **Primary OEM.**
 15. Wikipedia, "Android Automotive" / "Antitrust cases against Google by the European Union" — used only for the
     naming-conflation observation (§1) and as corroboration flagged as such. **Encyclopedic.**
-16. SW-L10-002 and L10-001 as recorded in L10 (read-only; verbatim row content quoted throughout; conflicts in §12).
+16. SW-L10-002 and L10-001 as recorded in L10 (register not edited; verbatim row content quoted throughout; conflicts in §12).
 17. Cross-references: `dossiers/D21-aaos-vhal-aidl-vsidl.md` (VHAL/VSIDL, CTS-V context, OEM property exposure),
     `dossiers/D23-covesa-kuksa-aosp-sdk.md` (COVESA EG charter "closing gaps between AAOS with/without GAS").
 

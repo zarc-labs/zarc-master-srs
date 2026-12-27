@@ -10,7 +10,7 @@ CCC's own dated certificate showcase*
 
 CCC Digital Key Release 3.0 is a **specification plus a certification scheme for a vehicle-access
 credential that lives in a secure element inside the phone**. It is not a stack you buy, not a
-service you consume, and — decisively for this lane — not a revenue line anyone discloses. Three
+service you consume, and — decisively for this layer — not a revenue line anyone discloses. Three
 separable things are being procured when an OEM "adopts Digital Key 3.0":
 
 1. **The specification.** Published as *Digital Key Release 3.0* on **13 July 2021**; the artefacts
@@ -47,7 +47,7 @@ them:
   that applet owns the ten-year lifecycle of the key.
 - **The wallet is not CCC's.** Apple, Google and Samsung decide which of their own devices may hold a
   car key, and on what terms. CCC certifies components; it does not control the front door. That is
-  the phone-ecosystem dependency wave 1 flagged, and §9/§10 quantify it from Apple's own published
+  the phone-ecosystem dependency the census flags, and §9/§10 quantify it from Apple's own published
   device constraints.
 
 **What the spec does not cover**, from public material: vehicle-side implementation detail (the
@@ -141,7 +141,7 @@ a public Digital Key API is describing an OEM's private cloud, not CCC.
 
 ## 4. Standards and conformance — conformant / certified / compatible
 
-Kept strictly apart, because this lane is dense with the third category:
+Kept strictly apart, because this layer is dense with the third category:
 
 | Claim type | What it looks like here | Evidence route |
 |---|---|---|
@@ -177,7 +177,7 @@ annexes.
 
 ## 5. Certification and safety posture
 
-The brief's discipline — *assessor + reference + date* — can be partly satisfied here, which is
+The discipline — *assessor + reference + date* — can be partly satisfied here, which is
 already more than D54 could say:
 
 - **Assessor:** CCC-recognized **Authorized Test Laboratories**. CCC names them per programme
@@ -212,7 +212,7 @@ already more than D54 could say:
   provisioning). Common Criteria EAL4+ / AVA_VAN.5 on the applet is the closest thing to an externally
   audited security assurance claim in this whole chain — and **it explicitly excludes the vehicle**
   [14]. That asymmetry (a heavily evaluated phone applet, an unassessed vehicle side) is the most
-  interesting security fact in the lane.
+  interesting security fact in this layer.
 
 ---
 
@@ -240,7 +240,7 @@ Silicon and component reach, evidenced by dated CCC certificates [4][11]:
   [15]. Apple U1/U2 in-device, unassessable from outside.
 - **BLE:** NXP KW45/KW47 (2025-09-05), Infineon CYW89829 (2026-04-14).
 - **Applet / SE:** Thales Mobile Digital Key (2025-06-25), Infineon SECORA Connect SLS21 D1
-  (2026-10-24) [4] — note that **the D54 vendors are also in this lane**, and that the same secure
+  (2026-10-24) [4] — note that **the D54 vendors are also in this layer**, and that the same secure
   element in a telematics unit may host the eSIM ISD-R *and* a key applet, which is a real
   resource-contention and supply-concentration issue (§10).
 - **Access hardware / Tier 1:** Ingeek (platform, 2025-09-19), Huf phone-as-a-key (2026-06-12),
@@ -261,7 +261,7 @@ certification schedule, not in the spec marketing.
 
 ## 7. Licensing and commercial terms
 
-This is the best-documented commercial structure of any artefact in this wave, and the only one whose
+This is the best-documented commercial structure of any artefact in the study, and the only one whose
 **price list is public and primary**.
 
 **Membership fees** (CCC /membership/ page, `dateModified` 2026-04-01) [5], verbatim:
@@ -339,19 +339,19 @@ monetary terms in this ecosystem are the membership and certification fees above
 published numbers: >300 members [21] at $5k–$60k/yr puts CCC's membership income in the **low single
 digit millions per year** (order of magnitude, not a disclosure); 115 certifications in 2025 [7] priced
 at the adopter rate ceiling of $7,000 is **≤ $0.8 M**. So the entire direct cash flow of the standard
-is roughly **one mid-tier OEM engineering programme per year**. That is the wave-1 pattern repeated:
+is roughly **one mid-tier OEM engineering programme per year**. That is the census pattern repeated:
 **the standard is not where the money is.** The money is in what the certificate gates — SE applet
 supply (Thales, Infineon, and the OEM's own), UWB/BLE silicon (NXP, Qualcomm), anchor hardware and
 integration (Huf, Ingeek, AUMOVIO), and above all the wallet platform fee/negotiation that each OEM
 cuts with Apple, Google and Samsung, none of which is disclosed anywhere. The only published *price*
 in the whole provisioning-and-access sub-sector remains the GSMA eSA assessor's fee schedule
 (D53 §5/D54 §7); CCC now adds a second one. Two public price lists, both for **conformity**, neither
-for the technology — that is the honest summary of monetisation in this lane.
+for the technology — that is the honest summary of monetisation in this layer.
 
 **Contractual gap:** the operative member contract,
 `/wp-content/uploads/2026/02/CCC-Membership-Agreement-062426_APPROVED-6-24-26.pdf` (9 pages, produced
 by Adobe PDF Library 26.1.187, filename states approval 2026-06-24), **was fetched but its text layer
-is subset-font encoded and did not yield reliable machine-readable prose** in this environment. Its
+is subset-font encoded and did not yield reliable machine-readable prose** at the study cut-off. Its
 existence and date are A-grade; its terms are **not determinable from the fetch route used** — a
 manual read or a proper PDF text extractor is needed (recorded in §12). Fragments confirm the shape:
 an agreement "between CAR CONNECTIVITY CONSORTIUM LLC and [Company] … entered as of [date]".
@@ -394,7 +394,7 @@ analyst only. **D** = third-party market sizing / aspiration.
    them.
 3. **CCC publishes no revenue, no unit volumes, and no per-OEM deployment counts.** The only quantity
    it publishes is certificates/year. Counted certificates are a **proxy for supplier activity, not for
-   cars on the road** — which is exactly the trap wave 1 avoided on the feature-marketplace thesis, and
+   cars on the road** — which is exactly the trap avoided on the feature-marketplace thesis, and
    the reason row D above is scored aspiration-grade.
 
 ---
@@ -431,8 +431,8 @@ Six mechanisms, ranked by how much they actually hurt:
    added at Plugfest #20 cover **Server-Based Owner Device, Server-Based Fleet Device, Fleet Management
    Server and Service Provider Server** [10] — i.e. access as a *managed service* for rentals,
    car-sharing, dealer loaners and delivery drivers. Unlike the falsified feature-marketplace thesis
-   (wave 1: <1 % of OEM revenue), this is a B2B workflow with a real paying customer and a real
-   operational need. **Value in this lane accretes to whoever runs the key lifecycle server and holds
+   (the census: <1 % of OEM revenue), this is a B2B workflow with a real paying customer and a real
+   operational need. **Value in this layer accretes to whoever runs the key lifecycle server and holds
    the certificate** — the same structural conclusion as D53/D54: the money is in provisioning and
    custody, not in the storefront.
 
@@ -525,7 +525,7 @@ cannot do passive entry.
 7. Per-OEM **unit volumes** with UWB digital key → no public source; CCC gives certificates, China
    gives installation-rate percentages from a research house [9]. Neither is auditable.
 
-**Conflicts with the census record (reported, not edited):**
+**Conflicts with the census record:**
 
 | # | Census field / value | Finding | Action |
 |---|---|---|---|
@@ -540,7 +540,7 @@ cannot do passive entry.
 | 9 | `lock_in: "phone-ecosystem … is the real gate, not CCC spec"` | Direction confirmed; magnitude split — **system lock-in high, CCC-level lock-in low/medium** (public FRAND grant + capped fees) [20][5] | Keep prose, add two-value scoring |
 | 10 | `bsp` "NXP Trimension SR040/SR100 + NCX series; Apple U1/U2, Samsung/Broadcom" | Replaceable with **dated certified parts**: NXP NCJ29D6 (2026-02-20), NXP KW45/47 (2025-09-05), Qualcomm FastConnect 7900 (2025-03-28), Infineon CYW89829 (2026-04-14), Infineon SECORA SLS21 D1 (2026-10-24) [4] | Strengthen with register citations |
 | 11 | `integration_risk: medium` | Supported. Drivers: cross-version fragmentation, device whitelist churn, untested 2021–24 base, SE contention with eSIM applets [7][12] | Confirmed |
-| 12 | Census gap | The census omits the **certification economics** entirely (the only public prices in this lane) and the **fleet/server-based v4 scope** that is the actual monetisation signal [3][10] | Add rows: `licence` fees; `commercial_signal` = fleet/server-based key management |
+| 12 | Census gap | The census omits the **certification economics** entirely (the only public prices in this layer) and the **fleet/server-based v4 scope** that is the actual monetisation signal [3][10] | Add rows: `licence` fees; `commercial_signal` = fleet/server-based key management |
 
 ---
 

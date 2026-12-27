@@ -26,7 +26,7 @@ Three components, and the whole argument for the specification lives in how they
 - **SM-DP+** — reused unchanged from the consumer specification, deliberately, so operator
   back ends already built for SGP.22 can serve IoT profiles [2].
 
-The wave-1 framing in SW-L07-024 ("IP eSIM profile download/bind architecture") is correct but
+The framing in SW-L07-024 ("IP eSIM profile download/bind architecture") is correct but
 understates the change. **What SGP.32 changes architecturally versus SGP.21/SGP.22 for in-vehicle
 use is the locus of control, not the transport:**
 
@@ -98,7 +98,7 @@ what the vendor stacks expose. What is public and nameable:
 - **Profile packages.** The eUICC Profile Package format is where the two authority ecosystems
   collide: GSMA's RSP lineage and the **Trusted Connectivity Alliance (TCA)** publish different
   packaging, and the census record's `standards` field already flags that TCA packaging "coexists"
-  with the GSMA delivery spec [4]. GSMA's status page does not adjudicate this; it simply does not
+  with the GSMA delivery spec [4]. GSMA's status page does not settle this; it simply does not
   list TCA. An integrator choosing a module today is choosing which packaging its eUICC OS speaks.
 - **EID and the AC token.** The GSMA eUICC Identity scheme is a separate specification family
   (SGP.29 "GSMA EID Definition and Assignment", V1.1 dated 22 March 2024, listed on the same page)
@@ -283,7 +283,7 @@ last four months of 2026) while the vehicle side is still at sampling.
 
 ## 9. Lock-in mechanics
 
-Wave 1's `lock_in` note — "profile-management vendors become chokepoints instead of operators" —
+The `lock_in` note in SW-L07-024 — "profile-management vendors become chokepoints instead of operators" —
 is right, and the mechanism is now visible in the public artefacts:
 
 1. **The eIM is the new SM-SR.** SGP.32 makes the eIM a *separately accredited scope* in the SAS-SM
@@ -309,7 +309,7 @@ is right, and the mechanism is now visible in the public artefacts:
   profiles are v1.3 items with no numbered public test spec (§2, §4). An OEM building to v1.3 is
   building against a specification whose conformance harness has not shipped.
 - **Modem firmware can break provisioning.** The census record flags this and it remains the truest
-  sentence in the lane: eUICC lifecycle must be coordinated with the update pipeline because a modem
+  sentence in the record: eUICC lifecycle must be coordinated with the update pipeline because a modem
   firmware update can break provisioning, "which almost nobody documents" [4]. No public document in
   any source read for this dossier addresses it.
 - **IPAe hides the failure from the vehicle.** Convenient for integration, hostile for diagnostics:
@@ -346,7 +346,7 @@ is right, and the mechanism is now visible in the public artefacts:
 
 ## 12. Open questions / census conflicts
 
-**Conflicts with the census (reported, not edited):**
+**Conflicts with the census:**
 
 1. **SW-L07-024 `version` field** says "SGP.32 v1.3 (certification milestone referenced 2026-09)".
    Correct, but incomplete in a way that misleads: **SGP.32 v1.3 was published 22 May 2026**, and the
@@ -360,11 +360,11 @@ is right, and the mechanism is now visible in the public artefacts:
 3. **SW-L07-024 `ecosystem`** lists "Cubic3-style integrators" and "Truphone/Obscuri, Hologram".
    Neither Truphone/Obscuri nor Hologram appears in the GSMA SAS-SM accredited-sites register [3];
    Kigen, Thales DIS, IDEMIA, G+D, Valid, 1GLOBAL, 1oT, Samsung and SpaceX do. Worth reconciling in
-   the L07 lane.
+   the L07 layer.
 4. **SW-L07-047 `certification`** carries "post-quantum readiness marketed for long-life vehicle
    fleets" as a standards entry. Per Kigen's own release, **PQC is not part of the GSMA
    specifications** [5]. It should be labelled a vendor-side capability outside the standard.
-5. **Wave-1 monetisation finding, confirmed and refined.** The census/consolidation claim that
+5. **The monetisation finding, confirmed and refined.** The census claim that
    "connected-service subscriptions earn most OEMs under 1 % of revenue" traces to a **Cubic³ blog
    dated 2026-09-24 co-referencing SBD Automotive** [15] — a vendor content-marketing surface, not a
    filed figure. It is directionally supported by Counterpoint (2026-07-07), which reports the

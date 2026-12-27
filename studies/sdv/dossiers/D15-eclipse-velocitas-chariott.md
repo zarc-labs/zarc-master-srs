@@ -2,7 +2,7 @@
 
 **Layer** L05 / L12 · **Census records** SW-L05-046, SW-L12-039 · **As of** 2026-12-26 · **Confidence** A− for the code/release facts (registrar + GitHub API + PyPI index, all primary); C for adoption.
 
-> **This file deliberately splits what wave 1 merged.** SW-L05-046 and SW-L12-039 each carry *two* projects in one record ("Grouped in one record because both are early-stage WG projects with thin public evidence", the L12 record. They are unrelated in purpose, sponsor, licence and — critically — in vitality. **Verdict Velocitas: low-cadence but alive, Bosch-owned toolchain, demonstrator adoption, `adoption_grade: announced`. Verdict Chariott: abandoned in practice since mid-2024, `adoption_grade: discontinued`.** Averaging them produced wave 1's "both are prototype-grade" line, which understates Velocitas and overstates Chariott.
+> **This file deliberately splits what pass 1 merged.** SW-L05-046 and SW-L12-039 each carry *two* projects in one record ("Grouped in one record because both are early-stage WG projects with thin public evidence", the L12 record). They are unrelated in purpose, sponsor, licence and — critically — in vitality. **Verdict Velocitas: low-cadence but alive, Bosch-owned toolchain, demonstrator adoption, `adoption_grade: announced`. Verdict Chariott: abandoned in practice since mid-2024, `adoption_grade: discontinued`.** Averaging them produced pass 1's "both are prototype-grade" line, which understates Velocitas and overstates Chariott.
 
 ## 1. What it actually is
 
@@ -33,7 +33,7 @@ Registrar summary (verbatim): "The Eclipse Chariott project aims to simplify and
 
 The repository README (retrieved 2026-12-26): "Chariott is a **gRPC** service that provides a common interface for interacting with [vehicle functions] … Each has its own gRPC service … fulfill these intents are known as *providers* … client application can be written in any language that supports gRPC." So the model is **intent brokering**: an app expresses an intent, Chariott brokers it to registered data/capability providers. Written in **Rust** (`rust-ci.yml`).
 
-The org contains only **5 repositories**: `chariott` (26 stars), `chariott-example-applications`, `Agemo`, `.github`, `.eclipsefdn`. **There is no `nexo` repository in the org** — the "Nexo federation UI/portal" carried in wave 1's record (`registers/corrections.json`, SW-L05-046) has no public code home in the Eclipse org (a GitHub-wide repository search for `nexo in:name` returns only unrelated third-party projects; retrieved 2026-12-26).
+The org contains only **5 repositories**: `chariott` (26 stars), `chariott-example-applications`, `Agemo`, `.github`, `.eclipsefdn`. **There is no `nexo` repository in the org** — the "Nexo federation UI/portal" carried in pass 1's record (`registers/corrections.json`, SW-L05-046) has no public code home in the Eclipse org (a GitHub-wide repository search for `nexo in:name` returns only unrelated third-party projects; retrieved 2026-12-26).
 
 ### 1c. What neither is
 
@@ -56,7 +56,7 @@ Three version tracks disagree:
 - 0.16.0's pinned dependencies (`grpcio==1.64.1`, `protobuf==5.29.5`, `cloudevents==1.11.0`, `aiohttp==3.10.11`, `paho-mqtt==2.1.0`, OpenTelemetry 0.46b0/1.25.0) match the state of `main` in **July 2025** (protobuf was bumped to 5.29.5 in #158 on 2025-07-02) — i.e. 0.16.0 is a long-queued bump published in November 2026, not a snapshot of current `main`. The **kuksa val v2 migration shipped after it and is unreleased**.
 - The surrounding toolchain, however, is genuinely active in H2 2026: `devenv-runtimes` 2026-12-09, `license-check` 2026-11-30, `devcontainer-base-images` 2026-11-25, `cli` 2026-11-24, `vehicle-model-generator` 2026-10-16, `vehicle-app-java-sdk` 2026-09-21 with a real release (`release/v0.1.3`, 2026-09-17).
 
-**Bus factor (Velocitas):** `vehicle-app-python-sdk` contributors — MP91 24, BjoernAtBosch 15, kse3hi 14, emsameen 12, mml5bg 8, erikbosch 8, doosuu 5, gkreyssing 5, dependabot 2, then five single-commit accounts. Commit-author emails (retrieved 2026-12-26) resolve the concentration: **Björn Hornburg `<Bjoern.Hornburg@de.bosch.com>`**, **Dennis Meister `<dennis.meister@bosch.com>`**, **Erik Jaegervall `<erik.jaegervall@se.bosch.com>`** (GitHub handle `erikbosch`), **Martin Wiedmann `<wda2fe@bosch.com>`** (commit 2026-10-15), **Serhii Korchynskyi `<serhii.korchynskyi@etas.com>`**, **Lukas Mittag `<lukas.mittag@etas.com>`**, plus `Markus Petke <MP91@users.noreply.github.com>` and `Dominic Sudy <99014187+doosuu@…>` whose employers are not stated in the metadata. **Effective bus factor: 2–3 people at Robert Bosch GmbH, with ETAS adjacent.** The wave-1 note "Velocitas initial contributor Bosch" is **confirmed** by commit-email evidence, not just by reputation.
+**Bus factor (Velocitas):** `vehicle-app-python-sdk` contributors — MP91 24, BjoernAtBosch 15, kse3hi 14, emsameen 12, mml5bg 8, erikbosch 8, doosuu 5, gkreyssing 5, dependabot 2, then five single-commit accounts. Commit-author email *domains* (retrieved 2026-12-26; local parts withheld as contact data, which the finding does not need) resolve the concentration: **Björn Hornburg — `de.bosch.com`**, **Dennis Meister — `bosch.com`**, **Erik Jaegervall — `se.bosch.com`** (GitHub handle `erikbosch`), **Martin Wiedmann — `bosch.com`** (commit 2026-10-15), **Serhii Korchynskyi — `etas.com`**, **Lukas Mittag — `etas.com`**, plus GitHub noreply addresses for `Markus Petke` and `Dominic Sudy`, whose employers are not stated in the metadata. **Effective bus factor: 2–3 people at Robert Bosch GmbH, with ETAS adjacent.** The pass 1 note "Velocitas initial contributor Bosch" is **confirmed** by commit-author domain evidence, not just by reputation.
 
 ### 2b. Chariott — dormant, with a false "maintained" badge
 
@@ -65,12 +65,12 @@ Three version tracks disagree:
 - Org last activity: `chariott` and `chariott-example-applications` `pushed_at` **2025-04-13**; `Agemo` 2024-10-14; `.eclipsefdn` 2024-12-20.
 - Eclipse registrar: **no release ever registered** (`latest_release_name` empty).
 - The README still carries a self-declared badge **`status: maintained`** (retrieved 2026-12-26) — contradicted by the commit record. Treat Chariott documentation as stale.
-- Wave 1's "effectively dormant as of 2026 — important negative finding" is **correct and should be hardened to "no release since 2024-03-13, no mainline commit since 2024-07-15"**.
+- Pass 1's "effectively dormant as of 2026 — important negative finding" is **correct and should be hardened to "no release since 2024-03-13, no mainline commit since 2024-07-15"**.
 
 ## 3. Interfaces a developer touches
 
 **Velocitas (Python, the only path with real maturity):**
-- Install `velocitas-sdk` from PyPI (0.16.0, 2026-11-12). **The import package is `velocitas_sdk`** — a rename from the older `vehicle_application` namespace that wave 1's record still uses, i.e. the public API surface has already broken once.
+- Install `velocitas-sdk` from PyPI (0.16.0, 2026-11-12). **The import package is `velocitas_sdk`** — a rename from the older `vehicle_application` namespace that pass 1's record still uses, i.e. the public API surface has already broken once.
 - Signal access: typed getters/setters/subscriptions over **VSS paths**, transported gRPC to a **KUKSA databroker**. The 2026-12-01 commit "Migrate to kuksa val v2 (#161)" means the in-tree code targets the **KUKSA `val` v2 API**, while the newest PyPI artifact (0.16.0) predates that migration — so SDK↔databroker compatibility depends on which KUKSA version you run.
 - App model: job/trigger framework, pre/post hooks, CloudEvents-based eventing (`cloudevents==1.11.0`), MQTT (`paho-mqtt==2.1.0`), OpenTelemetry tracing/metrics, test fixtures for running without a vehicle.
 - Tooling: `cli` (TypeScript) scaffolds from `vehicle-app-*-template`; `vehicle-model-generator` turns a VSS catalogue into typed bindings; `devcontainer-base-images` + `devenv-runtimes` give the reproducible dev loop; `license-check` enforces IP scanning in CI.
@@ -91,14 +91,14 @@ Three version tracks disagree:
 
 ## 5. Certification and safety posture
 
-- **Neither project makes any safety claim.** No safety manual, no ASIL statement, no SEooC, no FMEDA/DFA, no ISO 26262 or SOTIF reference in either repository or in either Eclipse project record (searched 2026-12-26). Wave 1's "none / no safety or AUTOSAR claims" is confirmed.
+- **Neither project makes any safety claim.** No safety manual, no ASIL statement, no SEooC, no FMEDA/DFA, no ISO 26262 or SOTIF reference in either repository or in either Eclipse project record (searched 2026-12-26). Pass 1's "none / no safety or AUTOSAR claims" is confirmed.
 - **No assessor or certificate reference found for either.** `cert_refs_found: [none public]`. There is no exida/TÜV/dekra/SGS engagement in the public record for Velocitas or Chariott — unlike Eclipse S-CORE (D13), which has an exida process-audit report (project 19/02-152_2025, report R087, V4 R0, 2026-11-23).
 - **Practical consequence for a safety case.** Velocitas apps are QM application software. If a programme places a Velocitas-built app on an S-CORE-based platform, the SDK, the KUKSA databroker and the VSS model all enter the argument as unassessed third-party software with **no Assumptions-of-Use documentation**; the adopter owns the entire qualification. The toolchain (devcontainers, CLI, CI templates) is likewise unqualified for ISO 26262-8 Table 13 tool-confidence purposes.
 - **Chariott has no safety story at all** and, being unmaintained, would additionally require a fork-maintenance argument.
 
 ## 6. Hardware and OS reach
 
-- **Velocitas:** Linux container targets (x86_64 and arm64 dev via devcontainers/QEMU), plus "non-containerized in-vehicle applications" per the registrar summary. C++ SDK for tighter targets; Java SDK for JVM-resident apps; **Rust SDK unreleased**. QNX, AUTOSAR, or RTOS support: **not determinable from public material** — no port, recipe or CI job found. Realistically it is a Linux/HPC-side app plane, not an ECU runtime (consistent with wave 1's "neither is an ECU runtime").
+- **Velocitas:** Linux container targets (x86_64 and arm64 dev via devcontainers/QEMU), plus "non-containerized in-vehicle applications" per the registrar summary. C++ SDK for tighter targets; Java SDK for JVM-resident apps; **Rust SDK unreleased**. QNX, AUTOSAR, or RTOS support: **not determinable from public material** — no port, recipe or CI job found. Realistically it is a Linux/HPC-side app plane, not an ECU runtime (consistent with pass 1's "neither is an ECU runtime").
 - **Chariott:** Rust gRPC service for Linux-class systems; example apps are Rust/TypeScript. No embedded port evidence.
 - **Neither ships BSPs, toolchains, or cross-compilation recipes**; both assume a Linux userland with gRPC and (for Velocitas) a reachable KUKSA databroker.
 
@@ -121,8 +121,8 @@ No dual-licensing, no runtime fee, no field-of-use restriction on either project
 - The **Eclipse SDV Blueprints** org is the strongest public usage evidence, and it is active: `fleet-management` (2026-12-22), `scenario-orchestration` (2026-12-16), `blueprints-website` (2026-12-15), `blueprints` (2026-11-25), `e2e-vehicle-signals` (2026-11-11), `commercial-sdv-stack` (2026-11-05), `carmate` (2026-08-28), `companion-application` (2026-05-26), `insurance` (2026-04-02), `ros-racer` (2026-03-11) — org listing via GitHub API, 2026-12-26.
 - A GitHub code search for `velocitas` inside `org:eclipse-sdv-blueprints` returns **10 hits**, concentrated in `companion-application` documentation (`develop-seat-adjuster.md`, `deploy-seat-adjuster.md`, `interact-seat-adjuster.md`, `troubleshooting.md`, `Readme.md`), plus `blueprints/README.md`, `blueprints-website/src/components/HomepageFeatures/index.tsx` and the org profile README. So Velocitas is the documented way to build the seat-adjuster companion app — a tutorial-grade but *working* integration.
 - **Employer concentration of maintainership:** Bosch (Hornburg, Meister, Jaegervall, Wiedmann, and Bosch-style handles kse3hi/mml5bg/pea4hi/emsameen) plus ETAS (Korchynskyi, Mittag). Project leads `ariexinger`, `gkreyssing` — employers not stated in the registrar (not determinable from public material).
-- **Volvo link is weaker than it looks:** the recurring contributor Erik Jaegervall commits under `erik.jaegervall@se.bosch.com` (2024-10-02, 2024-11-25), i.e. Bosch, so the often-cited "Volvo uses Velocitas" signal cannot be substantiated from current commit metadata.
-- **No OEM production claim exists in public material.** Wave 1's "used in Eclipse SDV tutorials, hackathons and blueprints rather than in shipping cars" remains the accurate summary; the blueprint evidence dates it to 2026 rather than to the project's 2022–2023 peak.
+- **Volvo link is weaker than it looks:** the recurring contributor Erik Jaegervall commits under a `se.bosch.com` address (2024-10-02, 2024-11-25), i.e. Bosch, so the often-cited "Volvo uses Velocitas" signal cannot be substantiated from current commit metadata.
+- **No OEM production claim exists in public material.** Pass 1's "used in Eclipse SDV tutorials, hackathons and blueprints rather than in shipping cars" remains the accurate summary; the blueprint evidence dates it to 2026 rather than to the project's 2022–2023 peak.
 
 **Chariott — no adoption evidence:**
 - 26 stars on the main repo, no downstream forks of note in the org, no named user, no case study, no product announcement, no registered Eclipse release, no repository activity since 2025-04-13 (mainline 2024-07-15). Its committer set (ladatz, dekelle, seanse, atifaziz, paschule, roelfauconnier, fprezado) is a small, stable group whose public activity has moved elsewhere; the `Agemo` repo in the same org (a vehicle-service platform, MIT, Rust) is likewise frozen at 2024-10-14.
@@ -137,13 +137,13 @@ No dual-licensing, no runtime fee, no field-of-use restriction on either project
 ## 10. Integration risk and known failure modes
 
 1. **Untraceable artifact (Velocitas).** PyPI `velocitas-sdk` 0.16.0 (2026-11-12) has **no git tag and no GitHub release**. You cannot map the wheel you install to a commit — fatal for SBOM/reproducibility work and for any security response.
-2. **Version-number chaos across registers.** Registrar says 0.1.0, GitHub says v0.15.7, PyPI says 0.16.0. Automated censuses (including wave 1's) pick whichever field they read, so the same project is reported as "0.1.0 Incubating" and "v0.15.7" in two rows of the same study.
+2. **Version-number chaos across registers.** Registrar says 0.1.0, GitHub says v0.15.7, PyPI says 0.16.0. Automated censuses (including pass 1's) pick whichever field they read, so the same project is reported as "0.1.0 Incubating" and "v0.15.7" in two rows of the same study.
 3. **`pushed_at` is not activity.** The 2026-12-14 repo timestamp reflects branch pushes; mainline had 2 commits in 17 months. Any diligence that uses `pushed_at` as a vitality proxy will mis-score incubating projects.
 4. **KUKSA val v2 migration is unreleased and breaking.** Apps built against 0.16.0 target the old val API; `main` targets v2. Upgrading the databroker and the SDK is coupled, and the coupling is undocumented (docs repo stale since 2025-02-13).
 5. **Multi-language promise is uneven.** Python is real; C++ is at 0.7.x (last release 2025-12-15); Java is at 0.1.x (2026-09-17); **Rust has never been tagged**. A team that plans "one app model, four languages" will find three viable ones at best.
 6. **Bus factor 2–3, single employer.** Bosch-side maintenance with ETAS support; no visible second company carrying the SDK. If Bosch reprioritises, the project follows Chariott's path.
 7. **Dependency pin conflicts.** `grpcio==1.64.1` / `protobuf==5.29.5` pins will fight a 2026 platform stack; expect a forked or patched SDK.
-8. **Documentation drift.** `velocitas-docs` last pushed 2025-02-13; wave 1's record still names the pre-rename `vehicle_application` API. Anyone following the published docs will hit import errors.
+8. **Documentation drift.** `velocitas-docs` last pushed 2025-02-13; pass 1's record still names the pre-rename `vehicle_application` API. Anyone following the published docs will hit import errors.
 9. **Chariott's false freshness signal.** A `status: maintained` badge on a repo with no mainline commit since 2024-07-15 is the kind of signal that survives into procurement decks. Do not adopt; if you must, fork at 0.2.1 and budget full ownership.
 10. **Archived deployment paths.** `devenv-runtime-k3d` and `devenv-runtime-local` are archived (2023) — the Kubernetes-style fleet dev story that Velocitas once advertised no longer exists in code.
 
@@ -156,7 +156,7 @@ No dual-licensing, no runtime fee, no field-of-use restriction on either project
 | **Eclipse uProtocol (COVESA)** | Transport-agnostic in-vehicle messaging standardisation, broader industry pull | No app model, no signal catalogue semantics | Complementary; Velocitas once had a `pkg-velocitas-uprotocol` repo (stale since 2024-09-20) |
 | **Android Automotive OS (AAOS)** | A genuine third-party app ecosystem, Play-delivered, huge developer base | Google platform dependence, different vehicle-data model (CarProperty vs VSS), IVI-centric | The real market competitor to "open in-vehicle app toolchain" |
 | **AUTOSAR Adaptive / vendor app frameworks (ETAS, Bosch, Vector)** | Production support, safety-literate tooling, supplier accountability | Cost, opacity, slower iteration | Same engineers appear in both worlds (ETAS contributors to Velocitas) |
-| **OEM in-house app frameworks** | Full control, IP protection | Duplicated effort, no community | Wave 1's "adoption tends to remain with the initiating company" is the mechanism |
+| **OEM in-house app frameworks** | Full control, IP protection | Duplicated effort, no community | Pass 1's "adoption tends to remain with the initiating company" is the mechanism |
 | **Eclipse Chariott** | — | — | **Not a viable alternative**; dormant since 2024. Its abstraction-bus role is filled by KUKSA/uProtocol or by the OEM's own layer |
 | **Eclipse OpenSOVD (D14)** | Diagnostics/fault plane, ISO-aligned | Not an app runtime | Different problem; often confused with app frameworks in censuses |
 
@@ -164,7 +164,7 @@ No dual-licensing, no runtime fee, no field-of-use restriction on either project
 
 ## 12. Open questions / census conflicts
 
-**Corrections to wave 1:**
+**Corrections to pass 1:**
 
 1. **Split the record.** SW-L05-046 and SW-L12-039 each merge two unrelated projects (different purpose, sponsor, licence, vitality). Two artifacts, two verdicts, as above.
 2. **SW-L12-039 "Chariott is a device management and connectivity framework" is wrong** — it contradicts its own L05 sibling and the registrar/README (metadata-driven abstraction layer / intent brokering over gRPC).
@@ -192,12 +192,12 @@ No dual-licensing, no runtime fee, no field-of-use restriction on either project
 2. GitHub API (authenticated, read-only) — org repo listings and `pushed_at`/language/star data for `eclipse-velocitas` (29 repos) and `eclipse-chariott` (5 repos), retrieved 2026-12-26.
 3. `eclipse-velocitas/vehicle-app-python-sdk` — releases list (v0.10.0 2023-08-21 … v0.15.7 2025-07-03), tags (stop at v0.15.7), contributors (MP91 24 …), default-branch commits (`5e078d2` 2025-07-03; `02eebb6` 2026-12-01 "Migrate to kuksa val v2 (#161)"), `setup.py` (`name="velocitas_sdk"`), `setup.cfg` — retrieved 2026-12-26.
 4. PyPI JSON API — `https://pypi.org/pypi/velocitas-sdk/json`: 11 releases, latest **0.16.0**, files `velocitas_sdk-0.16.0-py3-none-any.whl` / `.tar.gz` uploaded 2026-11-12T15:21:54Z, pinned dependencies (grpcio 1.64.1, protobuf 5.29.5, cloudevents 1.11.0, aiohttp 3.10.11, paho-mqtt 2.1.0, OpenTelemetry), `requires_python` empty — retrieved 2026-12-26.
-5. Commit author emails establishing employer concentration — `Bjoern.Hornburg@de.bosch.com`, `dennis.meister@bosch.com`, `erik.jaegervall@se.bosch.com`, `wda2fe@bosch.com`, `serhii.korchynskyi@etas.com`, `lukas.mittag@etas.com` — GitHub commits API, retrieved 2026-12-26.
+5. Commit-author email **domains** establishing employer concentration — `de.bosch.com`, `bosch.com` (two authors), `se.bosch.com`, `etas.com` (two authors) — GitHub commits API, retrieved 2026-12-26; local parts withheld, as the finding is about the domain and the addresses are contact data.
 6. `eclipse-velocitas` secondary repos — `vehicle-app-java-sdk` releases (release/v0.1.3 2026-09-17, v0.1.2 2025-03-05, v0.1.1 2025-01-29), `vehicle-app-cpp-sdk` releases (v0.7.1 2025-12-15, v0.7.0 2025-05-15, v0.6.4 2025-04-10), `vehicle-app-rust-sdk` (no tags), `cli` and `vehicle-model-generator` contributor lists — retrieved 2026-12-26.
 7. `eclipse-chariott/chariott` — tags 0.1.0/0.1.1/0.2.0/0.2.1, releases (0.1.1 2023-09-21, 0.2.0 2024-02-14, **0.2.1 2024-03-13**), last default-branch commits 2024-07-15, contributors (ladatz 34, devkelley 27, atifaziz 12, fprezado 8, bastbu 7, …), README ("Chariott is a gRPC service…providers…any language that supports gRPC", badge `status: maintained`, MIT) — retrieved 2026-12-26.
 8. `eclipse-chariott/Agemo` — README (registers with Chariott, submodules `chariott` proto files, MIT, rust-ci), last push 2024-10-14 — retrieved 2026-12-26.
 9. `eclipse-sdv-blueprints` org — repo push dates (fleet-management 2026-12-22 … ros-racer 2026-03-11) and GitHub code search `velocitas org:eclipse-sdv-blueprints` (total_count 10; companion-application seat-adjuster docs, blueprints README, website homepage features, org profile) — retrieved 2026-12-26.
-10. Wave-1 records under review: SW-L05-046 (L05) and SW-L12-039 (L12), both carried in `../registers/corrections.json`, plus `../adjudications.md` — reviewed 2026-12-26.
+10. Pass 1 records: SW-L05-046 (L05) and SW-L12-039 (L12), both carried in `registers/corrections.json` — read 2026-12-26.
 
 ## Machine-readable summary
 ```yaml

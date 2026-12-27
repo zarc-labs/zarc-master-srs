@@ -1,6 +1,6 @@
 # Automotive HSM / secure-boot software stacks: Vector MICROSAR HSM, ESCRYPT CycurHSM, EB/AUMOVIO, OpenSynergy COQOS, atb — and the R155 CSMS audit surface
 
-**Layer** L06 · **Census record** SW-L06-009 (context: L08-015 R155) · **As of** 2026-12-26 · **Confidence** medium-high (vendor certification claims verified from vendor pages; certificate register refs are NOT public; two products named in the assignment brief could not be substantiated — see §12)
+**Layer** L06 · **Census record** SW-L06-009 (context: L08-015 R155) · **As of** 2026-12-26 · **Confidence** medium-high (vendor certification claims verified from vendor pages; certificate register refs are NOT public; two products named for this category could not be substantiated — see §12)
 
 ## 1. What it actually is
 
@@ -10,9 +10,9 @@ Commercial **HSM firmware / embedded-security stacks** that run *on or beside* a
 - **ESCRYPT CycurHSM** (ETAS/Bosch) — modular HSM security software; current generation **CycurHSM 3.X**, TÜV SÜD certified, marketed for SDV/zonal/vehicle-computer targets (ETAS product page fetched 2026-12-26).
 - **Elektrobit EB tresos** — HSMAbstr/CSRM modules and security stack inside the Classic BSW portfolio.
 - **Chip-vendor HSM firmware** — NXP HSE2/EdgeLock (S32Z/E/N), Infineon AURIX TC3x/TC4x HSM FW, Renesas RH850 HSM — shipped with the silicon, certification does not transfer to your ECU story (census).
-- **HITEX** — HSM integration/testing services and tooling around these stacks (census-listed; no dated public product artifact found this session — treat as services-grade evidence C).
+- **HITEX** — HSM integration/testing services and tooling around these stacks (census-listed; no dated public product artifact found the study cut-off — treat as services-grade evidence C).
 
-**Not substantiable (report in §12, do not edit lane files):** the assignment brief's "OpenSynergy COQOS HSM" — OpenSynergy's catalog as of 2026-12-26 is COQOS Hypervisor SDK and Blue SDK (automotive Bluetooth, "400M+ cars"); **no HSM product exists** on their site, and census SW-L06-009 never mentions OpenSynergy. The brief's "atb/Continental-AUMOVIO" ownership claim also could not be verified from public material (see §12).
+**Not substantiable:** the "OpenSynergy COQOS HSM" attribution — OpenSynergy's catalog as of 2026-12-26 is COQOS Hypervisor SDK and Blue SDK (automotive Bluetooth, "400M+ cars"); **no HSM product exists** on their site, and census SW-L06-009 never mentions OpenSynergy. The "atb/Continental-AUMOVIO" ownership claim also could not be verified from public material (see §12).
 
 ## 2. Version and release reality
 
@@ -47,7 +47,7 @@ Version-claim hygiene for assessors: ETAS talks in "2.x / 3.X" generations, Vect
 
 ## 5. Certification and safety posture — the R155 audit surface per stack
 
-- **Vector MICROSAR HSM**: ISO/SAE 21434 product certification announced **2025-06-05**; Vector is also one of the earliest certified CSMS providers as a company (census/CONSOLIDATION context). **Diligence finding:** the PR names no assessor and no certificate number; grep of the full PR text (2026-12-26) found no TÜV/exida/assessor reference. The claim is dated and attributable (grade B — vendor source), but the artifact (certificate itself) is not public and no register entry was found.
+- **Vector MICROSAR HSM**: ISO/SAE 21434 product certification announced **2025-06-05**; Vector is also one of the earliest certified CSMS providers as a company (census context). **Diligence finding:** the PR names no assessor and no certificate number; grep of the full PR text (2026-12-26) found no TÜV/exida/assessor reference. The claim is dated and attributable (grade B — vendor source), but the artifact (certificate itself) is not public and no register entry was found.
 - **ESCRYPT CycurHSM 3.X**: "**TÜV SÜD certified** solution with support for crypto agility"; "Compliant with ISO 26262 ASIL-D, Automotive SPICE, and ISO/SAE 21434" (ETAS page fetched 2026-12-26). Same caveat: assessor named, certificate/report number not. "ASIL-D compliant" is the classic formulation — a *capability* claim about the development process, not a component safety certificate; HSM firmware is generally not an SEooC with published safety manual publicly obtainable.
 - **EB tresos**: no public product-level certificate found for the security modules (2026-12-26); safety manuals ship under NDA with the BSW license.
 - **Chip-vendor HSM firmware**: certified to smartcard-style schemes in some cases (e.g. Infineon OPTIGA/SLX2 have public Common Criteria certificates — *chip* certs; census: "the silicon HSM certificate does not transfer" — correct: CC for a secure element ≠ 21434 for your ECU firmware).
@@ -90,17 +90,17 @@ Net: **high lock-in** despite an abstraction-layer standard. But note the honest
 
 - **Chip-vendor standard firmware (free)**: NXP HSE2/EdgeLock, Infineon AURIX HSM FW with vendor BSP drivers — zero license cost, fastest path on a single-SoC programme; you inherit the certification gap (§5) and no cross-SoC portability.
 - **Commercial stack (this dossier)**: pay for evidence + integration; optimal for multi-SoC programmes feeding several OEM CSMSs.
-- **In-house on OSS primitives** (mbedTLS/HACL/OP-TEE + open PKCS#11 wrappers, D51 §6): maximum control, zero purchased audit surface — realistic only for OEMs building a permanent security org; the census's D51 punchline (the open chain pushes the certificate purchase to exactly these vendors) closes the loop.
-- **Differentiator vs compliance bundle** — the brief's core question, answer on the evidence: at the CSM/CSIM abstraction level, the stacks are **substitutable compliance bundles**; the genuine differentiators that are visible in public material are (a) certified-evidence completeness (Vector/TÜV SÜD items), (b) PQC/crypto-agility roadmap (CycurHSM 3.X vs 2.x), (c) virtualized-HSM support for zonal/central computers, and (d) the surrounding test/KMS process moat. Call it: a compliance bundle with two real engineering frontiers (multi-app HSM virtualization, PQC migration).
+- **In-house on OSS primitives** (mbedTLS/HACL/OP-TEE + open PKCS#11 wrappers, D51 §6): maximum control, zero purchased audit surface — realistic only for OEMs building a permanent security org; D51's finding (the open chain pushes the certificate purchase to exactly these vendors) closes the loop.
+- **Differentiator vs compliance bundle** — the core question, answered on the evidence: at the CSM/CSIM abstraction level, the stacks are **substitutable compliance bundles**; the genuine differentiators that are visible in public material are (a) certified-evidence completeness (Vector/TÜV SÜD items), (b) PQC/crypto-agility roadmap (CycurHSM 3.X vs 2.x), (c) virtualized-HSM support for zonal/central computers, and (d) the surrounding test/KMS process moat. Call it: a compliance bundle with two real engineering frontiers (multi-app HSM virtualization, PQC migration).
 
-## 12. Open questions and census/brief conflicts
+## 12. Open questions and census conflicts
 
-Conflicts to report (lane files untouched):
-1. **Brief's "OpenSynergy COQOS HSM" — refuted.** OpenSynergy public catalog 2026-12-26: COQOS Hypervisor SDK (virtualization; e.g. Renesas/Parrot Faurecia cockpit design from 2018-09-12) and Blue SDK Bluetooth ("400M+ cars", opensynergy.com). No HSM product; census SW-L06-009 also never lists OpenSynergy. Likely confusion of hypervisor isolation with HSM stacks.
-2. **Brief's "atb/Continental-AUMOVIO" supply-chain claim — not determinable from public material** (2026-12-26): atb-electronic.com fetch failed; no dated press coverage connects atb electronic (Bingen) to Continental or AUMOVIO; AUMOVIO's corporate structure (Wikipedia rev. 2026-12-11) lists no cybersecurity-product subsidiary; census record lists AUMOVIO-era Continental only as ECU context. What *is* dated and public: ETAS acquired ESCRYPT Aug 2012; Bosch press 2017-02-08 describes ETAS+ESCRYPT as one cybersecurity offering under Bosch. Ownership chain for CycurHSM today: **ETAS/Bosch — not Continental/AUMOVIO.**
+Conflicts with the census record:
+1. **"OpenSynergy COQOS HSM" — refuted.** OpenSynergy public catalog 2026-12-26: COQOS Hypervisor SDK (virtualization; e.g. Renesas/Parrot Faurecia cockpit design from 2018-09-12) and Blue SDK Bluetooth ("400M+ cars", opensynergy.com). No HSM product; census SW-L06-009 also never lists OpenSynergy. Likely confusion of hypervisor isolation with HSM stacks.
+2. **The "atb/Continental-AUMOVIO" supply-chain claim — not determinable from public material** (2026-12-26): atb-electronic.com fetch failed; no dated press coverage connects atb electronic (Bingen) to Continental or AUMOVIO; AUMOVIO's corporate structure (Wikipedia rev. 2026-12-11) lists no cybersecurity-product subsidiary; census record lists AUMOVIO-era Continental only as ECU context. What *is* dated and public: ETAS acquired ESCRYPT Aug 2012; Bosch press 2017-02-08 describes ETAS+ESCRYPT as one cybersecurity offering under Bosch. Ownership chain for CycurHSM today: **ETAS/Bosch — not Continental/AUMOVIO.**
 3. Vector 2025-06-05 certification: existence verified with exact date (PR page fetched); **assessor and certificate reference not disclosed anywhere in the PR body** (full-text grep 2026-12-26). Census should ideally grade this "vendor-announced product cert, no public register ref" rather than A.
-4. Census employee/revenue facts re-verified 2026-12-26 via Wikipedia AUMOVIO (rev. 2026-12-11): ~82,000 employees / €18.5bn FY2025 / listing 2025-09-18 / CEO Philipp von Hirschheydt (board appointed 2025-06-05) — consistent with CONSOLIDATION; the 87k spin-off-page figure remains the outlier noted in wave 1.
-5. Census names "HITEX" in this category: plausible (services/test tooling) but no dated public HSM-product artifact found this session — grade C.
+4. Census employee/revenue facts re-verified 2026-12-26 via Wikipedia AUMOVIO (rev. 2026-12-11): ~82,000 employees / €18.5bn FY2025 / listing 2025-09-18 / CEO Philipp von Hirschheydt (board appointed 2025-06-05) — consistent with the census; the 87k spin-off-page figure remains the outlier noted in the first census pass.
+5. Census names "HITEX" in this category: plausible (services/test tooling) but no dated public HSM-product artifact found the study cut-off — grade C.
 
 Open questions:
 - Whether the Vector product cert was issued by a named accredited body — **not determinable from public material**; the certificate PDF or an assessor press release would settle it.
@@ -131,5 +131,5 @@ cert_refs_found: [Vector MICROSAR HSM ISO/SAE 21434 cert announced PR 2025-06-05
 licence_model: proprietary per-programme licence + per-unit royalties; certification evidence packs contract-licensed
 adoption_grade: in-production
 lock_in: high
-open_questions: [assessors and certificate numbers for both headline certs not public; per-programme stack attribution not public; brief's atb/AUMOVIO and OpenSynergy COQOS HSM claims unsubstantiated; CERT-C adoption trajectory]
+open_questions: [assessors and certificate numbers for both headline certs not public; per-programme stack attribution not public; the atb/AUMOVIO and OpenSynergy COQOS HSM claims unsubstantiated; CERT-C adoption trajectory]
 ```

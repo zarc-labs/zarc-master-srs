@@ -26,7 +26,7 @@ Verified directly from the upstream tag pages on 2026-12-26:
 | OP-TEE OS | **4.11.0, tagged 2026-10-16** (signer Jerome Forissier; 4.7.0 tag GPG key `F4629C9E658959A1`, GitHub-verified) | 4.7.0 2025-07-11 → 4.8.0 2025-10-24 → 4.9.0 2026-01-16 → 4.10.0 2026-04-17 → 4.11.0 2026-10-16 ≈ quarterly-stable cadence |
 | U-Boot | **v2026.10, tagged 2026-10-05**; v2027.01-rc5 2026-12-21 (in flight) | Fixed 6-month train (even-year Feb/Aug naming retired; March/October releases). Repo has **no GitHub "Releases" at all** — tags only; any "release channel" claim about U-Boot is a tags-page claim. |
 | RAUC | **v1.15.2, released 2026-03-27**; v1.15.1 2026-01-05 (fixes **CVE-2026-34155**, integer overflow in bundle signature parsing) | ~yearly feature + point fixes; releases GPG-signed by maintainer Jan Lübbe (key `81C07DCEDA5CCBBB`) — **that signing key is expired**, a real hygiene finding: an open-source update agent can be verified-on-GitHub and still have stale release-key ceremony. |
-| SOVD | spec frozen at **1.0.0, 2022-06-30** (wave-1 CONSOLIDATION; no release since on the public channel) | A vehicle-side API surface, not an update agent; nothing in it mandates A/B, payload signing or campaign metadata. |
+| SOVD | spec frozen at **1.0.0, 2022-06-30** (census finding; no release since on the public channel) | A vehicle-side API surface, not an update agent; nothing in it mandates A/B, payload signing or campaign metadata. |
 | Uptane | core standard + "Best Practices" v1.1.0 live on uptane.org; the Python reference implementation repo is now literally named **`uptane/obsolete-reference-implementation`** | uptane.org states in terms that "Uptane is a standard, and does not have an official distribution or implementation". Adoption = model, not artifact. |
 
 **Fork reality vs upstream:** NXP's `nxp-auto-linux/u-boot` default branch is `release/s32n7_bsp6.0-2026.04` (checked 2026-12-26) — i.e. NXP rebases onto upstream ~2 releases back, per-SoC-BSP. Census said BSP forks track "2024/2025 releases"; for the current S32N7 line that is stale (2026-12-26 verification) — the lag is nearer one BSP cycle, not two years. Older S32 parts still ride older branches.
@@ -100,10 +100,10 @@ Lock-in rated **high** on the production artifact even though every upstream is 
 
 ## 10. Integration risk and known failure modes
 
-- **Bootloader is outside the A/B safety net:** the U-Boot/FBL partition is normally *not* dual-slotted (Android requires a separately-updatable `bootloader` slot; NXP UCB pattern differs again) → a bad bootloader update is the classic field-return cause (census + CONSOLIDATION).
+- **Bootloader is outside the A/B safety net:** the U-Boot/FBL partition is normally *not* dual-slotted (Android requires a separately-updatable `bootloader` slot; NXP UCB pattern differs again) → a bad bootloader update is the classic field-return cause (census).
 - **Update-agent vulnerabilities are live:** CVE-2026-34155 (RAUC, bundle signature integer overflow) fixed 2026-01-05 → any fleet on older RAUC has a signature-parsing hole *in the thing that gates installs*.
 - **Signing hygiene drifts:** RAUC's release key was expired on its maintainer key — assume fleet PKIs fare worse; anti-rollback counters in HSM fuse/backup NV are the mitigation nobody audits until a rollback attack.
-- **Two update mechanisms per ECU** (Android-side update_engine + Classic Fbl/UCB, census): campaign semantics, power policy and failure recovery must agree across them — public material shows nobody has standardized the delta format or campaign protocol (CONSOLIDATION).
+- **Two update mechanisms per ECU** (Android-side update_engine + Classic Fbl/UCB, census): campaign semantics, power policy and failure recovery must agree across them — public material shows nobody has standardized the delta format or campaign protocol (census).
 - **Rollback counter / A/B interaction:** slots and counters are separate state; a restore-good-slot-without-bumping-counter defeats Uptane freshness guarantees.
 - **Fork divergence risk:** NXP's optee_os last touched 2026-09-18 while upstream shipped 4.11.0 on 2026-10-16 — a ~one-cycle lag is normal; multi-year lag on end-of-life SoCs is the CVE exposure pattern (census: "older fork on EOL silicon").
 - **YAML/DT drift:** device tree is where BSP porting cost lands (census) — every SoC spin re-validates DRAM timings and boot pin-muxing; there is no test suite for "this tree boots this board", so OEM HIL benches carry the regression load.
@@ -112,13 +112,13 @@ Lock-in rated **high** on the production artifact even though every upstream is 
 
 - **UEFI / EDK II on the cockpit SoC** (Qualcomm pattern, x86 patterns): conformance-tested, signed-bootflow standard, bigger boot time, heavier toolchain. Trade: standards cover (good for R155 evidence) vs per-board BSP obscurity.
 - **Vendor proprietary first-stage + minimal distro U-Boot** vs **full U-Boot + distro bootscript**: the former shrinks audit surface but ties boot to vendor tools (NXP's own stack is exactly this hybrid: proprietary CSIP/IVT + U-Boot).
-- **Buy the certified boot/HSM stack** (Vector MICROSAR, EB tresos, ESCRYPT — D52) instead of qualifying your forks yourself: the census's own conclusion for D51 is that this is *why* the certificate ends up bought from them; engineering-decision = who owns fork governance.
+- **Buy the certified boot/HSM stack** (Vector MICROSAR, EB tresos, ESCRYPT — D52) instead of qualifying your forks yourself: the census record's conclusion is that this is *why* the certificate ends up bought from them; engineering-decision = who owns fork governance.
 - **No Classic-side bootloader at all** on Linux-only ECU (RAUC/SWUpdate only): fine for R155; loses UDS flash compliance for workshop tools.
 - **Uptane-model backend + in-house agent**: what most Tier-1 OTA stacks actually are; just don't cite the obsolete reference implementation as a starting point (it says so itself).
 
 ## 12. Open questions and census conflicts
 
-Conflicts with SW-L06-010 (report only; lane file not edited):
+Conflicts with SW-L06-010:
 1. "BSP forks vendoring U-Boot 2024/2025 releases" — for the NXP flagship S32N7 line the verified default branch base is **2026.04** (2026-12-26); the "2024/2025" characterisation understates freshness on current-generation parts (still likely true on older SKUs).
 2. `repo` field lists only `nxp-auto-linux/u-boot`; the org demonstrably publishes a **whole boot-chain fork family** (TF-A, OP-TEE, optee_test, pkcs11-hse, xen, Yocto layers) — record under-represents the artifact.
 3. "NVIDIA: Orin combines TF-A+OP-TEE into single verified TOS image" — Jetson forum evidence; DRIVE OS composition still not public. Keep as B, not A.
@@ -142,7 +142,7 @@ Open questions:
 - github.com/uptane/obsolete-reference-implementation — found via search 2026-12-26 (renamed repo)
 - source.android.com/docs/core/ota/ab — cited in census SW-L06-010; used for update_engine A/B mechanism
 - Census record SW-L06-010 as recorded in L06, extracted 2026-12-26 — NVIDIA forum, Qualcomm QSEE, AAOS-vs-Fbl split, lock-in formula, device-tree cost claims
-- Wave-1 CONSOLIDATION facts reused: SOVD 1.0.0 (2022-06-30) dead; delta/campaign standard absent; NXP S32 lifecycle states (NXP RM, public copy)
+- Census facts carried forward: SOVD 1.0.0 (2022-06-30) dead; delta/campaign standard absent; NXP S32 lifecycle states (NXP RM, public copy)
 
 ## Machine-readable summary
 ```yaml

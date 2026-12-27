@@ -5,10 +5,13 @@ repository keeps no reviewer, approver or verdict log, because a register that c
 approval would be worthless as evidence. Change history is Git history; this file is a readable index of
 it.
 
-## 0.1.0 — initial register (unreleased)
+## 5.0.0 — 2026-12-27
 
-Status: **not released**. No tag, no signature and no acceptance run is claimed by this repository. Every
-row is `Status = DRAFT`, `Evidence = NOT RUN`.
+First published version. The version number is the estate's publication identity for this register, not
+the fifth revision of this file: nothing was released before it, and there is no earlier section to read
+backwards to. Row status is unchanged by the release — every row is still `Status = DRAFT` and
+`Evidence = NOT RUN`, because this document is the demand side of the estate and no delegated authority can
+record an acceptance against it (§1 and §2 of [`GOVERNANCE.md`](GOVERNANCE.md) state the ceiling).
 
 ### Created
 
@@ -30,7 +33,7 @@ row is `Status = DRAFT`, `Evidence = NOT RUN`.
 - `registers/clauses.csv` — 46 sub-clauses, each resolving to a parent row that exists.
 - `registers/verification.csv` — one `V-<master-id>` record per requirement, 1,183 records, each with
   `Evidence = NOT RUN`.
-- `registers/drafts/` — 20 authored lanes: eight measured against the estate (`A1`–`A8`) and twelve
+- `registers/lanes/` — 20 authored lanes: eight measured against the estate (`A1`–`A8`) and twelve
   derived from the ecosystem study (`S1`–`S12`), using the field contract in
   [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - Derived tables: `coverage-matrix.csv`, `id-blocks.csv`, `needs-coverage.csv`, `defect-metrics.csv`,
@@ -40,14 +43,20 @@ row is `Status = DRAFT`, `Evidence = NOT RUN`.
 - `tools/build.js` — assembles the master register, the identifier ledger and every derived table;
   `--verify` exits 3 when a committed artifact is not the byte output of its inputs.
 - `tools/check.js` — fail-closed validator. Text bands, vocabulary legality, identifier law, citation
-  resolution against the estate repositories, actor and completed-act refusal, and a vacuity plus
-  arithmetic grade on every generated table. An estate repository that is not checked out beside this one
-  is reported as `citations unmeasured here` rather than scored either way; `--strict-estate` promotes that
-  gap to an error for environments expected to hold every checkout, and the four citation defects that
-  depend on the shape of a path rather than on the machine stay errors everywhere. Exits 0 clean, 1 on a
+  resolution against the estate repositories, the line an anchor lands on, actor and completed-act refusal,
+  licence coverage per shipped path together with a refusal of any licence glob that matches no file, the
+  published set of contact addresses against the rule in [`GOVERNANCE.md`](GOVERNANCE.md) §15, the
+  register-trail and ledger-inventory figures `studies/sdv/LANDSCAPE.md` publishes, a sweep of the
+  study and census prose for vocabulary that describes the authoring process rather than the subject, the
+  label the rendered row block puts on a citation, and a vacuity plus arithmetic grade on every generated
+  table. An estate repository that is not checked out
+  beside this one is reported as `citations unmeasured here` rather than scored either way; `--strict-estate`
+  promotes that gap to an error for environments expected to hold every checkout, and the four citation defects
+  that depend on the shape of a path rather than on the machine stay errors everywhere. Exits 0 clean, 1 on a
   violation, 2 when it could not measure.
 - `tools/render.js` — generates `SRS.md` and the coverage annexes; no count in that document is
-  hand-written.
+  hand-written, and the version and date in its header are read from `package.json` and `CHANGELOG.md`
+  rather than typed into either.
 - `tools/test.js` — runs the gate suite by naming each `tests/*.test.js` file. The shorter
   `node --test tests/` is scanned as a directory by one Node major and resolved as a module path by the two
   the workflow pins, so a directory argument can report a passing suite on the author's machine and no suite
@@ -65,14 +74,21 @@ row is `Status = DRAFT`, `Evidence = NOT RUN`.
   so the suite has the same result count on a machine that holds the estate and a machine that holds none —
   which is what makes a runner's green leg mean something. The suite also holds its own harness to account:
   the launcher must discover every test file on disk, the workflow must invoke `npm test` rather than its own
-  copy of the runner, and the licence claim in `GOVERNANCE.md` §11 must still be true of the tree.
+  copy of the runner, and the licence claim in `GOVERNANCE.md` §11 must still be true of the tree. Five of its
+  gates grade the published surface rather than the tool that wrote it: that a rendered row block calls a
+  citation an anchor, that every numbered anchor lands on a written line, that every shipped path is licensed
+  and every licence glob is used, that no study line describes the machine that wrote it, and that no
+  published address is a scraped mailbox. Each is proved by mutation, and each clean run prints the size of
+  the population it measured, because a gate that matched nothing also exits zero.
 - Documentation: [`README.md`](README.md), [`TAXONOMY.md`](TAXONOMY.md), [`GOVERNANCE.md`](GOVERNANCE.md),
   [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`census/README.md`](census/README.md)
   for the evidence corpus, `.editorconfig`, and under `.github/`: the verification workflow, a pull-request
   checklist, and two issue forms with their configuration.
 - Evidence corpus: `census/` — seven files, 3,547 lines measuring the estate's own repositories — and
   `studies/sdv/` — `LANDSCAPE.md` with eighteen survey layers plus sixty supplier dossiers. Anchors in
-  the register point into these files, so they are committed with it.
+  the register point into these files, so they are committed with it. Mailboxes appear only as an
+  organisation's published route; an address that reached a dossier as commit-author metadata is recorded at
+  domain level with its local part withheld, as `GOVERNANCE.md` §15 states and the contact gate enforces.
 
 ### Recorded as measured gaps, not corrected
 

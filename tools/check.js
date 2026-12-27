@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // check.js — fail-closed validator for the master requirements register.
 //
-//   node tools/check.js             # vocabulary + inputs + drafts + master + generated tables
+//   node tools/check.js             # vocabulary + inputs + lanes + master + generated tables
 //   node tools/check.js --master    # registers/master.csv and its coverage obligations
-//   node tools/check.js --drafts    # registers/drafts/*.jsonl only
+//   node tools/check.js --lanes    # registers/lanes/*.jsonl only
 //   node tools/check.js --docs      # prose hygiene over the committed documents
 //
 // Design rules, learned the hard way:
@@ -34,8 +34,18 @@ const R = (...p) => path.join(ROOT, ...p);
 const argv = process.argv.slice(2);
 // Mode flags are enumerated rather than "any --x", so a behaviour switch cannot be mistaken for a mode and
 // silently run the whole check under a name that meant something else.
-const MODES = ["--drafts", "--master", "--docs", "--inputs"];
+const MODES = ["--lanes", "--master", "--docs", "--inputs"];
 const ONLY = argv.find((a) => MODES.includes(a)) || null;
+// An argument nobody recognised used to be ignored, so a typo (--estates) ran the whole check and printed
+// a clean verdict under a flag that meant nothing. Two modes used to silently run only the first one found.
+const RECOGNISED = new Set([...MODES, "--strict-estate"]);
+const unknownArgs = argv.filter((a) => !RECOGNISED.has(a));
+const modeArgs = argv.filter((a) => MODES.includes(a));
+if (unknownArgs.length || modeArgs.length > 1) {
+  if (unknownArgs.length) console.error(`unknown argument(s): ${unknownArgs.join(" ")}\n  recognised: ${[...RECOGNISED].join(" ")}`);
+  if (modeArgs.length > 1) console.error(`more than one mode given: ${modeArgs.join(" ")} — a run measures one layer`);
+  process.exit(2);
+}
 // --strict-estate turns "the estate is not in this workspace" from a reported gap into a failure, for the
 // environments where the sibling checkouts are expected to be present.
 const STRICT_ESTATE = argv.includes("--strict-estate");
@@ -90,7 +100,11 @@ const wc = (t) => String(t || "").trim().split(/\s+/).filter(Boolean).length;
 
 // Judgement vocabulary: the words under which an acceptance criterion stops being decidable by an
 // observer who was not present when the row was written.
-const JUDGEMENT = /(adequatw*|appropriatw*|sufficient|as needed|where necessary|reasonablw*|satisfactorw*|if necessary|properly|judgement|judgment|acceptable manner|generally|typically|ideally|should be|expected to|more or less|as appropriate)/i;
+// Judgement vocabulary: the words under which an acceptance criterion stops being decidable by an
+// observer who was not present when the row was written. The word boundaries are literal \b: an
+// earlier revision carried 0x08 backspace bytes there, which made the pattern unsatisfiable and the
+// gate silently inert while the documents still claimed it ran.
+const JUDGEMENT = /\b(adequa\w*|appropriat\w*|sufficient|as needed|where necessary|reasonabl\w*|satisfactor\w*|if necessary|properly|judgement|judgment|acceptable manner|generally|typically|ideally|should be|expected to|more or less|as appropriate)\b/i;
 
 // Case-sensitivity is load-bearing here: `approved by Responsible` names an actor, while
 // `accepted by one tier` does not. A trailing /i on the actor test produced false positives against
@@ -220,6 +234,11 @@ function checkRow(row, where, opts) {
     else err(`${where}: Profile '${prof}' is neither a declared combination nor a combination of declared atoms (unknown: ${bad.join(", ")})`);
   }
   if (row.Claim_scope && !CLAIMS.has(String(row.Claim_scope).trim())) err(`${where}: Claim_scope '${row.Claim_scope}' is not in the claim vocabulary`);
+  // The split flag is a declaration, not a free-text field: `yes` or the field absent. The build
+  // normalises every other form, so a row written `true`, `"no"` or `""` publishes correctly while
+  // telling the next editor that three spellings of one state are acceptable. They are not.
+  if ("Split_candidate" in row && typeof row.Split_candidate !== "string") err(`${where}: Split_candidate is ${typeof row.Split_candidate}, expected the string 'yes'`);
+  else if (String(row.Split_candidate ?? "").trim() && !/^yes$/i.test(String(row.Split_candidate).trim())) err(`${where}: Split_candidate '${row.Split_candidate}' — the field is 'yes' or absent; a negative is the absence`);
 
   const ap = g("Applicability");
   if (!ap) err(`${where}: empty Applicability`);
@@ -245,7 +264,7 @@ function checkRow(row, where, opts) {
     const grade = g("Anchor_grade");
     if (!["measured", "cited", "documentary", "register", "none"].includes(grade)) err(`${where}: Anchor_grade '${grade}' is not a defined grade`);
     if (o.authored && grade === "none") err(`${where}: authored row with no graded anchor`);
-    if (o.authored && !/[\w-]+\.(md|csv|json|jsonl|py|js|mjs|ts|toml|yaml|yml)/.test(anchor)) warn("anchor-weak", `${where}: authored row cites no file path`);
+    if (o.authored && !/[\w-]+\.(md|csv|json|jsonl|py|js|mjs|ts|toml|yaml|yml|sh|txt|html|repl|dbc|xosc|h|c|cpp|hpp|cc|go|rs|java|kt|m|mm|proto|properties|cfg|ini|xml)/.test(anchor)) warn("anchor-weak", `${where}: authored row cites no file path`);
   }
   return { anchor };
 }
@@ -426,16 +445,16 @@ function checkCitations(row, where) {
   }
 }
 
-// ---------- drafts ----------
-function checkDrafts() {
-  const dir = R("registers", "drafts");
+// ---------- lane files ----------
+function checkLanes() {
+  const dir = R("registers", "lanes");
   if (!fs.existsSync(dir)) return;
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".jsonl")).sort()) {
     const text = fs.readFileSync(path.join(dir, f), "utf8");
-    if (text.includes("\r\n")) err(`drafts/${f}: CRLF — drafts must use LF endings`);
-    if (text.trim() === "") { warn("empty-draft-file", `drafts/${f}: file exists but holds no rows`); continue; }
+    if (text.includes("\r\n")) err(`lanes/${f}: CRLF — lane files must use LF endings`);
+    if (text.trim() === "") { warn("empty-lane-file", `lanes/${f}: file exists but holds no rows`); continue; }
     const body = text.split("\n");
-    if (body[body.length - 1] === "") body.pop(); else err(`drafts/${f}: file must end with a newline`);
+    if (body[body.length - 1] === "") body.pop(); else err(`lanes/${f}: file must end with a newline`);
     const lane = f.replace(/\.jsonl$/, "");
     const seen = new Set();
     body.forEach((l, i) => {
@@ -443,9 +462,9 @@ function checkDrafts() {
       let o;
       try { o = JSON.parse(l); } catch (e) { err(`${where}: not valid JSON — ${e.message}`); return; }
       const extra = Object.keys(o).filter((k) => !DRAFT_FIELDS.includes(k));
-      if (extra.length) err(`${where}: fields outside the draft contract: ${extra.join(",")}`);
+      if (extra.length) err(`${where}: fields outside the lane contract: ${extra.join(",")}`);
       const minted = Object.keys(o).filter((k) => BUILD_MINTED.includes(k));
-      if (minted.length) err(`${where}: draft emits build-minted fields: ${minted.join(",")}`);
+      if (minted.length) err(`${where}: a lane file emits build-minted fields: ${minted.join(",")}`);
       // Must agree with build.js BASIS(), which classifies on the leading letter alone; a stricter
       // pattern here would warn on a two-digit lane such as S10 whose basis build.js does classify.
       if (!/^[AS]/.test(lane)) warn("lane-name", `${f}: lane prefix is not an A* (estate census) or S* (study) lane; basis would be unclassified`);
@@ -454,7 +473,7 @@ function checkDrafts() {
       if (g.anchor) checkCitations(o, where);
       for (const k of ["Title", "Requirement"]) {
         const key = `${o.Domain}|${String(o[k] || "").toLowerCase().replace(/\W+/g, " ").trim()}`;
-        if (o[k] && seen.has(key)) warn("draft-duplicate", `${where}: repeats an earlier ${k} in ${f}`);
+        if (o[k] && seen.has(key)) warn("lane-duplicate", `${where}: repeats an earlier ${k} in ${f}`);
         seen.add(key);
       }
     });
@@ -464,7 +483,10 @@ function checkDrafts() {
 // ---------- master ----------
 function checkMaster() {
   const rows = readCsv("registers/master.csv");
-  if (!rows) { if (!ONLY) return; err("registers/master.csv is absent — run node tools/build.js first"); return; }
+  // An absent register is the most severe finding this tool can make, so it is an error in every mode.
+  // It used to return silently unless a mode flag was given, which made "no register at all" read as a
+  // clean run in the default mode that CI uses.
+  if (!rows) { err("registers/master.csv is absent — run node tools/build.js first"); return; }
   const ids = new Set();
   const seq = {};
   for (const r of rows) {
@@ -527,9 +549,9 @@ function checkNeedsSpine(rows) {
   // lane it is completing: build.js gives the lane precedence, so a bound row must be a lane row that
   // left its need unstated.
   const laneNeeds = new Map();
-  const draftDir = R("registers", "drafts");
-  for (const f of fs.existsSync(draftDir) ? fs.readdirSync(draftDir).filter((x) => x.endsWith(".jsonl")) : []) {
-    for (const l of fs.readFileSync(path.join(draftDir, f), "utf8").split("\n")) {
+  const laneDir = R("registers", "lanes");
+  for (const f of fs.existsSync(laneDir) ? fs.readdirSync(laneDir).filter((x) => x.endsWith(".jsonl")) : []) {
+    for (const l of fs.readFileSync(path.join(laneDir, f), "utf8").split("\n")) {
       if (!l.trim()) continue;
       let o; try { o = JSON.parse(l); } catch { continue; }
       laneNeeds.set(`${String(o.Domain || "").toUpperCase()}#${String(o.Title || "").trim()}`, String(o.Needs || "").trim());
@@ -576,10 +598,10 @@ function checkLedger(rows) {
     byId.set(id, key); byKey.set(key, id);
   }
   const laneTitles = new Map();
-  const draftDir = R("registers", "drafts");
-  for (const f of fs.existsSync(draftDir) ? fs.readdirSync(draftDir).filter((x) => x.endsWith(".jsonl")) : []) {
+  const laneDir = R("registers", "lanes");
+  for (const f of fs.existsSync(laneDir) ? fs.readdirSync(laneDir).filter((x) => x.endsWith(".jsonl")) : []) {
     const set = new Set();
-    for (const l of fs.readFileSync(path.join(draftDir, f), "utf8").split("\n")) {
+    for (const l of fs.readFileSync(path.join(laneDir, f), "utf8").split("\n")) {
       if (!l.trim()) continue;
       let o; try { o = JSON.parse(l); } catch { continue; }
       set.add(`${String(o.Domain || "").toUpperCase()}#${String(o.Title || "").trim()}`);
@@ -592,7 +614,7 @@ function checkLedger(rows) {
     const key = byId.get(r.ID);
     if (!key) { err(`${r.ID}: authored row has no allocation line — its identifier is positional and will move`); continue; }
     const h = key.indexOf("#"); const lane = key.slice(0, h), title = key.slice(h + 1);
-    if (!laneTitles.has(lane)) { err(`${r.ID}: ledger key names lane '${lane}', which has no draft file`); continue; }
+    if (!laneTitles.has(lane)) { err(`${r.ID}: ledger key names lane '${lane}', which has no lane file`); continue; }
     if (title !== String(r.Title || "").trim()) err(`${r.ID}: ledger key says the sentence is titled '${title}' but the row is titled '${r.Title}' — a retitle re-keys a row, it does not move its identifier`);
     if (!laneTitles.get(lane).has(`${r.Domain}#${String(r.Title || "").trim()}`)) err(`${r.ID}: ledger key '${key}' matches no row in ${lane}.jsonl`);
   }
@@ -741,10 +763,15 @@ function checkDocs() {
   if (fs.existsSync(mf)) { const m = CSV.read(mf); rowTotal = m && m.records ? m.records.length : null; }
   for (const rel of ["README.md", "GOVERNANCE.md", "CONTRIBUTING.md", "CHANGELOG.md", "SRS.md", "TAXONOMY.md", "SECURITY.md", "census/README.md", ".github/pull_request_template.md"]) {
     const f = R(rel);
-    if (!fs.existsSync(f)) continue;
+    // Skipping an absent document made the prose sweep vacuous: deleting CHANGELOG.md or the pull-request
+    // checklist reported "check clean". Every path here is tracked, so absence is a finding.
+    if (!fs.existsSync(f)) { err(`${rel}: tracked document is absent — the prose sweep cannot grade it`); continue; }
     const text = fs.readFileSync(f, "utf8");
     if (text.includes("\r\n")) err(`${rel}: CRLF — committed documents must use LF endings`);
-    for (const [re, why] of STALE) if (re.test(text)) err(`${rel}: ${why} (matched ${String(re).replace(/^\/|\/g$/g, "")})`);
+      // String.search ignores lastIndex, so a /g pattern cannot leak state from one document
+      // to the next and hide the second hit (which is how one stale token in README suppressed the
+      // matching error in GOVERNANCE).
+      for (const [re, why] of STALE) if (text.search(re) !== -1) err(`${rel}: ${why} (matched ${String(re).replace(/^\/|\/g$/g, "")})`);
     if (rowTotal !== null) {
       const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
       for (const m of text.matchAll(/(\d{1,3}(?:,\d{3})+)(?: normative)? (?:rows|row|verification records|records|requirements)/g)) {
@@ -935,16 +962,25 @@ function checkStudyCoupling() {
   else {
     const body = text.slice(block, text.indexOf("```", block));
     const printed = [...body.matchAll(/^([A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)?) (-?\d+)$/gm)];
-    agree(printed.length === 7, `GOVERNANCE.md: the study-file transcript prints ${printed.length} lines, §10 names 7 corpus files`);
+    // The corpus file list is a fact about the tree, not a number to remember. Deriving it means the
+    // transcript cannot quietly fall behind the study directory the way a hand-typed count does.
+    const regDir = R("studies", "sdv", "registers");
+    const corpusFiles = ["METHOD.md", ...(fs.existsSync(regDir) ? fs.readdirSync(regDir).filter((x) => /\.(csv|json)$/.test(x)).sort().map((x) => "registers/" + x) : [])];
+    const named = printed.map((p) => p[1]).sort();
+    agree(named.join(" ") === corpusFiles.join(" "),
+      `GOVERNANCE.md: the study-file transcript names [${named.join(" ")}], the study corpus holds [${corpusFiles.join(" ")}]`);
     for (const [, name, n] of printed) {
       const real = lines.filter((l) => l.includes(`studies/sdv/${name}`)).length;
       agree(num(n) === real, `GOVERNANCE.md: the transcript prints "${name} ${n}", the same grep now returns ${real}`);
     }
     // The prose says which of these are zero and which are not; that split is the disclosure, so it is
     // checked against the transcript it points at rather than left as a sentence.
+    const WORD0 = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
     const uncited = printed.filter(([, , n]) => Number(n) === 0).map(([, name]) => name.replace(/^registers\//, ""));
     for (const name of uncited) agree(text.includes(`\`${name}\``), `GOVERNANCE.md: ${name} is uncited in the transcript but not named as such in §10`);
-    agree(uncited.length === 4, `GOVERNANCE.md: §10's prose says four study files are cited by no row, the transcript shows ${uncited.length}`);
+    const said = /are the\s+(\w+)\s+study\s+files\s+cited\s+by\s+no\s+row/.exec(text);
+    if (!said) err("GOVERNANCE.md: §10 names the uncited study files but states no count of them");
+    else agree((WORD0[said[1].toLowerCase()] ?? Number(said[1])) === uncited.length, `GOVERNANCE.md: §10's prose says ${said[1]} study files are cited by no row, the transcript shows ${uncited.length}`);
   }
 
   // §8 — the judgement error bar, which is defect-metrics.csv restated.
@@ -1048,7 +1084,98 @@ function checkLicenceClaims() {
     const stated = Number(m[1].replace(/,/g, ""));
     agree(stated === scripts.length, `GOVERNANCE.md §11: states ${stated} script files, tools/ and tests/ hold ${scripts.length}`);
   }
+  // NOTICE and GOVERNANCE §12 restate the same count as prose a reader may copy into a compliance
+  // document. Neither was pinned, so the gated figure in §11 could go stale in the two places that quote
+  // it while the gate stayed green. Both are now matched against the one measurement above.
+  const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+  const numeral = (s) => (/^\d+$/.test(s) ? Number(s) : WORDS[String(s).toLowerCase()] ?? NaN);
+  const gov = fs.readFileSync(f, "utf8");
+  const mg = /the (\w+) files under `tools\/` and `tests\/` carry\s+SPDX/.exec(gov);
+  if (!mg) err("GOVERNANCE.md §12 states no script-file count, so its SPDX header claim cannot be checked");
+  else agree(numeral(mg[1]) === scripts.length, `GOVERNANCE.md §12: states ${mg[1]} files under tools/ and tests/ carry SPDX headers, the directories hold ${scripts.length}`);
+  if (!fs.existsSync(R("NOTICE"))) {
+    err("NOTICE is absent — the licence coverage claimed above has no published notice");
+  } else {
+    const mn = /the (\w+) script files under tools\/ and tests\//.exec(fs.readFileSync(R("NOTICE"), "utf8"));
+    if (!mn) err("NOTICE states no script-file count, so its SPDX claim cannot be checked");
+    else agree(numeral(mn[1]) === scripts.length, `NOTICE: states ${mn[1]} script files under tools/ and tests/, the directories hold ${scripts.length}`);
+  }
   note("licence-claims", figures);
+}
+
+// NOTICE and REUSE.toml are the licence surface a customer reads first, and the notice this repository
+// shipped was the estate's sibling: a personal holder, a second licence whose text was not in the tree, and
+// four paths that do not exist here. Every path the notice relies on is now resolved, the holder is
+// cross-checked against what REUSE.toml declares, and a licence named without its text is a refusal.
+function checkNotice() {
+  let figures = 0;
+  const agree = (ok, msg) => { if (ok) figures++; else err(msg); };
+  const read = (p) => {
+    const f = R(p);
+    if (!fs.existsSync(f)) { err(`${p} is absent — the release surface cannot state its own licence`); return null; }
+    return fs.readFileSync(f, "utf8");
+  };
+  const n = read("NOTICE"), t = read("REUSE.toml"), l = read("LICENSE");
+  if (n === null || t === null || l === null) return;
+  agree(/Apache License/.test(l) && /Version 2\.0/.test(l), "LICENSE is not the Apache-2.0 text that NOTICE and REUSE.toml declare");
+  const holders = [...new Set([...t.matchAll(/^SPDX-FileCopyrightText\s*=\s*"([^"]+)"/gm)].map((m) => m[1]))];
+  if (!holders.length) err('REUSE.toml declares no SPDX-FileCopyrightText, so the notice cannot be cross-checked against it');
+  for (const h of holders) agree(n.includes(h), `NOTICE does not name the copyright holder REUSE.toml declares: ${h}`);
+  agree(/\bApache-2\.0\b|Apache License, Version 2\.0/.test(n), "NOTICE does not name the Apache-2.0 licence that REUSE.toml declares");
+  for (const other of [...new Set([...n.matchAll(/\b(MIT|GPL-\d[\w.-]*|LGPL-\d[\w.-]*|MPL-\d\.\d|BSD[\dA-Za-z.-]*|EPL-\d\.\d|AGPL-\d\.\d)\b/g)].map((m) => m[1]))]) {
+    err(`NOTICE names ${other}, but this repository ships no such licence text, so the notice asserts a grant it cannot make`);
+  }
+  const body = n.replace(/https?:\/\/\S+/g, " ");
+  const named = new Set([
+    ...[...body.matchAll(/(?:^|[\s(`])([A-Za-z][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9_.-]*)*\/?)(?=$|[\s).,`])/g)].map((m) => m[1]),
+  ].map((p) => p.replace(/\/$/, "")).filter((p) => p.includes("/") || /\.(md|toml|json|js|txt|yml|yaml)$/.test(p)));
+  for (const p of named) {
+    if (p.startsWith("http") || /^[A-Z]+$/i.test(p)) continue;
+    if (!fs.existsSync(R(p))) err(`NOTICE refers to ${p}, which this repository does not contain`);
+  }
+  agree(named.size > 0, "NOTICE names no path at all, so the coupling above was measured against nothing");
+  note("notice-claims", figures);
+}
+
+// One version, three carriers: package.json, the newest CHANGELOG section, and the header row render.js
+// publishes from them. render.js already refuses a package version the changelog has no section for; this
+// closes the third leg and the ordering, so a released document cannot disagree with its own identity or
+// name a version that is not the newest section in the file that records it.
+function checkReleaseIdentity() {
+  let figures = 0;
+  const agree = (ok, msg) => { if (ok) figures++; else err(msg); };
+  let pkg = null;
+  try { pkg = JSON.parse(fs.readFileSync(R("package.json"), "utf8")); } catch (e) {
+    err(`package.json cannot be read, so the release identity cannot be measured: ${e.message}`); return;
+  }
+  const v = String(pkg.version || "");
+  if (!/^\d+\.\d+\.\d+$/.test(v)) { err(`package.json version '${v}' is not a release identifier`); return; }
+  if (!fs.existsSync(R("CHANGELOG.md"))) { err("CHANGELOG.md is absent — the release identity has no record"); return; }
+  const secs = fs.readFileSync(R("CHANGELOG.md"), "utf8").split("\n")
+    .filter((l) => /^##\s+\[?\d+\.\d+\.\d+/.test(l));
+  if (!secs.length) { err("CHANGELOG.md declares no version section, so this repository has no release identity to verify"); return; }
+  const key = (s) => s.split(".").map(Number);
+  const cmpS = (a, b) => key(a).reduce((n, x, i) => n || (x - (key(b)[i] || 0)), 0);
+  const newest = secs.map((l) => /(\d+\.\d+\.\d+)/.exec(l)[1]).sort(cmpS).pop();
+  const topV = /(\d+\.\d+\.\d+)/.exec(secs[0])[1];
+  agree(topV === newest, `CHANGELOG.md lists ${topV} first but its highest section is ${newest}; the file states "newest first"`);
+  agree(topV === v, `package.json declares ${v}, the newest CHANGELOG.md section is ${topV}`);
+  agree(/\d{4}-\d{2}-\d{2}/.test(secs[0]), `CHANGELOG.md section ${topV} carries no release date`);
+  if (!fs.existsSync(R("SRS.md"))) { err("SRS.md is absent — nothing publishes the release identity to a reader"); return; }
+  const row = fs.readFileSync(R("SRS.md"), "utf8").split("\n").find((l) => /^\| \*\*Document version\*\* \|/.test(l)) || null;
+  if (!row) {
+    err("SRS.md publishes no Document version row, so the released document cannot be identified from itself");
+  } else {
+    agree(row.includes(v), `SRS.md's Document version row does not carry ${v}: ${row.trim()}`);
+    const d = (/(\d{4}-\d{2}-\d{2})/.exec(row) || [])[1] || null;
+    agree(d === (/(\d{4}-\d{2}-\d{2})/.exec(secs[0]) || [])[1], "SRS.md and CHANGELOG.md give different release dates");
+  }
+  // The entry document a reader lands on before any of the above has been opened.
+  const rd = fs.existsSync(R("README.md")) ? fs.readFileSync(R("README.md"), "utf8") : null;
+  if (!rd) err("README.md is absent, so the document a reader opens first states no release identity");
+  else agree(new RegExp("\\b" + v.replace(/\./g, "\\.") + "\\b").test(rd.split("\n").slice(0, 12).join("\n")),
+    `README.md's opening lines do not carry version ${v}; a reader cannot tell from the entry page which release they are looking at`);
+  note("release-identity", figures);
 }
 
 // TAXONOMY.md §2 carries a hand-written row count per part. Everything else about the parts is generated
@@ -1149,14 +1276,624 @@ function checkReadmeScale() {
   note("readme-figures", figures);
 }
 
+// ---------- the study method document, checked as data ----------
+// studies/sdv/METHOD.md is the file a reviewer uses to falsify the study corpus, and every figure in it is a
+// measurement of editable files. Those figures rotted once already — a register column that had been dropped,
+// a ledger that had been deleted, a heading count that had never been measured — because nothing re-read them.
+// So each stated figure is re-derived from the tree here, in the same form as the governance and census gates,
+// and the document's own "nothing points outside this repository" claim is tested by walking the corpus rather
+// than by trusting the sentence.
+function checkStudyMethod() {
+  const SDV = path.join("studies", "sdv");
+  const f = R(SDV, "METHOD.md");
+  if (!fs.existsSync(f)) return;
+  const text = fs.readFileSync(f, "utf8");
+  let figures = 0;
+  const agree = (ok, msg) => { if (ok) figures++; else err(msg); };
+  const NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, sixteen: 16, eighteen: 18 };
+  const asNum = (s) => (/^\d+$/.test(s) ? Number(s) : NUMW[String(s).toLowerCase()]);
+  const miss = (label) => { err(`studies/sdv/METHOD.md: no longer states ${label}, so the corpus cannot check it`); return null; };
+  const near = (re, want, label) => {
+    const m = text.match(re);
+    if (!m) return miss(label);
+    agree(asNum(m[1].replace(/,/g, "")) === want, `studies/sdv/METHOD.md: states ${m[1]} for ${label}, the corpus measures ${want}`);
+    return m;
+  };
+  const h2 = (p) => fs.readFileSync(R(p), "utf8").split("\n").filter((l) => l.startsWith("## ")).length;
+  const tally = (rs, k) => rs.reduce((m2, r) => { const v = String(r[k] ?? "").trim() || "·"; m2[v] = (m2[v] || 0) + 1; return m2; }, {});
+  const filled = (rs, k) => rs.filter((r) => String(r[k] ?? "").trim()).length;
+
+  const landPath = path.join(SDV, "LANDSCAPE.md");
+  if (!fs.existsSync(R(landPath))) { err("studies/sdv/METHOD.md: describes a synthesis that is not in the tree"); return; }
+  const landLines = fs.readFileSync(R(landPath), "utf8").split("\n");
+  while (landLines.length && landLines[landLines.length - 1] === "") landLines.pop();
+  near(/the synthesis,\s*([\d,]+)\s*lines/, landLines.length, "the `LANDSCAPE.md` line count");
+  const hd = text.match(/(Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|\d+)\s*`##`\s*headings/);
+  if (!hd) miss("the `LANDSCAPE.md` heading count");
+  else agree(asNum(hd[1]) === h2(landPath), `studies/sdv/METHOD.md: states ${hd[1]} \`##\` headings, ${landPath} has ${h2(landPath)}`);
+
+  const dosDir = R(SDV, "dossiers");
+  const dossiers = fs.readdirSync(dosDir).filter((x) => /^D\d.*\.md$/.test(x));
+  near(/holds\s+([\d,]+)\s+technical dossiers/, dossiers.length, "the dossier count");
+  const tmplH2 = h2(path.join(SDV, "dossiers", "TEMPLATE.md"));
+  const tmplNums = text.match(/(Thirteen|Twelve|\d+)\s*because\s*the\s*template's\s*(twelve|thirteen|\d+)\s*numbered\s*sections/);
+  if (!tmplNums) miss("the template heading counts");
+  else {
+    const numbered = fs.readFileSync(R(path.join(SDV, "dossiers", "TEMPLATE.md")), "utf8").split("\n").filter((l) => /^##\s*\d+\./.test(l)).length;
+    agree(asNum(tmplNums[1]) === tmplH2, `studies/sdv/METHOD.md: states ${tmplNums[1]} \`##\` headings in TEMPLATE.md, it has ${tmplH2}`);
+    agree(asNum(tmplNums[2]) === numbered, `studies/sdv/METHOD.md: states ${tmplNums[2]} numbered template sections, TEMPLATE.md has ${numbered}`);
+  }
+  const withBlock = dossiers.filter((d) => /^## Machine-readable summary/m.test(fs.readFileSync(path.join(dosDir, d), "utf8"))).length;
+  const blk = text.match(/(\d+) of the (\d+)\s+dossiers carry that block/);
+  if (!blk) miss("how many dossiers carry a machine block");
+  else agree(Number(blk[1]) === withBlock && Number(blk[2]) === dossiers.length, `studies/sdv/METHOD.md: states ${blk[1]} of ${blk[2]} dossiers add the machine block, measured ${withBlock} of ${dossiers.length}`);
+
+  const heads = {}, regRows = {};
+  for (const name of ["entities", "software", "people"]) {
+    const parsed = CSV.read(R(SDV, "registers", name + ".csv"));
+    heads[name] = parsed.header;
+    regRows[name] = parsed.records;
+    near(new RegExp("`" + name + `\\.csv` + "`\\s*\\((\\d+)"), regRows[name].length, `the ${name}.csv row count`);
+  }
+  const all = [...regRows.entities, ...regRows.software, ...regRows.people];
+  near(/sum\s+to\s+([\d,]+)\s*—\s*the register's canonical active-record/, all.length, "the active-record total");
+  near(/Measured across the\s+([\d,]+)\s+active rows/, all.length, "the active-row total in the axes section");
+  // "the comments are the output of these, executed before publication" is a claim the file makes about
+  // itself, so the transcript is executed rather than re-read: the node block runs in the same interpreter
+  // as this checker and each printed line must equal the comment that documents it.
+  const blocks = [...text.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) => m[1]);
+  const script = blocks.map((b) => (b.match(/^node -e '([\s\S]*?)'\n?$/) || [])[1]).filter(Boolean)[0];
+  if (!script) err("studies/sdv/METHOD.md: the re-measuring transcript no longer holds an executable node block");
+  else {
+    let printed = null;
+    try { printed = execFileSync(process.execPath, ["-e", script], { cwd: ROOT, encoding: "utf8" }).trim().split("\n"); } catch (e) {
+      err(`studies/sdv/METHOD.md: its own re-measuring script does not run — ${e.message.split("\n")[0]}`);
+    }
+    if (printed) {
+      const asserted = [...script.matchAll(/\/\/\s*(.+)$/gm)].map((m) => m[1].trim());
+      agree(asserted.length === printed.length, `studies/sdv/METHOD.md: the transcript prints ${printed.length} lines and comments ${asserted.length}`);
+      for (let i = 0; i < Math.min(asserted.length, printed.length); i++) {
+        const got = printed[i].replace(/^[^:]+:\s*/, "").trim();
+        agree(got === asserted[i], `studies/sdv/METHOD.md: transcript line ${i + 1} is commented "${asserted[i]}", the corpus prints "${got}"`);
+      }
+    }
+  }
+  const bashWants = [
+    [/wc -l studies\/sdv\/LANDSCAPE\.md\s*#\s*([\d,]+)/, landLines.length, "the transcript line count"],
+    [/grep -c "\^## " studies\/sdv\/LANDSCAPE\.md\s*#\s*(\d+)/, h2(landPath), "the transcript heading count"],
+    [/ls studies\/sdv\/dossiers\/D\*\.md \| wc -l\s*#\s*(\d+)/, dossiers.length, "the transcript dossier count"],
+    [/tail -n \+2 studies\/sdv\/registers\/entities\.csv \| wc -l\s*#\s*(\d+)/, regRows.entities.length, "the transcript entities count"],
+    [/tail -n \+2 studies\/sdv\/registers\/software\.csv \| wc -l\s*#\s*(\d+)/, regRows.software.length, "the transcript software count"],
+    [/tail -n \+2 studies\/sdv\/registers\/people\.csv \| wc -l\s*#\s*(\d+)/, regRows.people.length, "the transcript people count"],
+    [/head -1 studies\/sdv\/registers\/entities\.csv \| tr -cd , \| wc -c\s*#\s*(\d+)/, heads.entities.length - 1, "the transcript column-separator count"],
+    [/grep -c "\^## " studies\/sdv\/dossiers\/TEMPLATE\.md\s*#\s*(\d+)/, tmplH2, "the transcript template heading count"],
+    [/grep -rniE '[^\n]*studies\/sdv \| wc -l\s*#\s*(\d+)/, 0, "the transcript residue count"],
+  ];
+  const bashBlock = blocks.join("\n");
+  for (const [re, want, label] of bashWants) {
+    const m = bashBlock.match(re);
+    if (!m) { miss(label); continue; }
+    agree(Number(m[1].replace(/,/g, "")) === want, `studies/sdv/METHOD.md: the transcript comments ${m[1]} for ${label}, the corpus measures ${want}`);
+  }
+  agree(JSON.stringify(heads.entities) === JSON.stringify(heads.software), "studies/sdv/METHOD.md: calls entities.csv and software.csv one shared header, and they differ");
+  near(/share one\s+(\d+)-column header/, heads.entities.length, "the shared header width");
+  near(/is\s+a\s+(\d+)-column role schema/, heads.people.length, "the people.csv schema width");
+  // The two header enumerations the document quotes have to be real columns, in the real order: that is what
+  // makes a dropped or renamed column fail the run instead of quietly leaving a plausible sentence.
+  const colRuns = [
+    [/header\s*\(`([^`]+)`\s*through/, heads.entities, "entities/software"],
+    [/through\s+`([^`]+)`/, heads.entities, "entities/software tail"],
+    [/role schema keyed on\s+`([^`]+)`/, heads.people, "people"],
+  ];
+  for (const [re, hdr, label] of colRuns) {
+    const m = text.match(re);
+    if (!m) { miss(`the ${label} column enumeration`); continue; }
+    const cols = m[1].replace(/…/g, "").split(",").map((s) => s.trim()).filter(Boolean);
+    let at = -1, ok = true;
+    for (const c of cols) {
+      const i = hdr.indexOf(c);
+      if (i < 0) { err(`studies/sdv/METHOD.md: the ${label} enumeration names \`${c}\`, which the register header does not have`); ok = false; break; }
+      if (i <= at) { err(`studies/sdv/METHOD.md: the ${label} enumeration puts \`${c}\` after a column that follows it in the real header`); ok = false; break; }
+      at = i;
+    }
+    if (ok) figures++;
+    if (label === "people") agree(at === cols.length - 1, "studies/sdv/METHOD.md: people.csv is described as keyed on columns that are not its leading ones");
+  }
+  const st = tally(all, "status");
+  const stKeys = Object.keys(st).filter((k) => k !== "active");
+  agree(/every row in all three files carries `status = active`/.test(text), "studies/sdv/METHOD.md: does not state the status census of the study registers");
+  agree(stKeys.length === 0, `studies/sdv/METHOD.md: claims every study register row is active; other statuses present: ${stKeys.join(", ")}`);
+
+  const conf = tally(all, "confidence");
+  const cm = text.match(/\*\*high\s+(\d+),\s*medium\s+(\d+),\s*low\s+(\d+)\*\*/);
+  if (!cm) miss("the confidence split");
+  else {
+    agree(Number(cm[1]) === (conf.high || 0) && Number(cm[2]) === (conf.medium || 0) && Number(cm[3]) === (conf.low || 0),
+      `studies/sdv/METHOD.md: states high ${cm[1]} / medium ${cm[2]} / low ${cm[3]}, the registers measure high ${conf.high || 0} / medium ${conf.medium || 0} / low ${conf.low || 0}`);
+  }
+  const per = text.match(/\(entities\s+(\d+)\/(\d+)\/(\d+),\s*software\s+(\d+)\/(\d+)\/(\d+),\s*people\s+(\d+)\/(\d+)\/(\d+)\)/);
+  if (!per) miss("the per-file confidence split");
+  else {
+    for (const [base, name] of [[1, "entities"], [4, "software"], [7, "people"]]) {
+      const t = tally(regRows[name], "confidence");
+      const got = [Number(per[base]), Number(per[base + 1]), Number(per[base + 2])];
+      agree(got[0] === (t.high || 0) && got[1] === (t.medium || 0) && got[2] === (t.low || 0), `studies/sdv/METHOD.md: states ${name} high/medium/low ${got.join("/")}, the register measures ${(t.high || 0)}/${(t.medium || 0)}/${(t.low || 0)}`);
+    }
+  }
+  const kinds = tally(all, "kind");
+  delete kinds["·"];
+  const kindList = Object.keys(kinds);
+  near(/holds\s+(\d+)\s+distinct values/, kindList.length, "the distinct `kind` count");
+  near(/blank on\s+(\d+)\s+rows/, all.length - kindList.reduce((n, k) => n + kinds[k], 0), "the blank-`kind` row count");
+  const singletons = kindList.filter((k) => kinds[k] === 1).length;
+  agree(new RegExp(`${singletons} of the values occur once`).test(text), `studies/sdv/METHOD.md: does not state that ${singletons} kind values occur once`);
+  for (const m2 of text.matchAll(/`([a-z][a-z0-9_-]*)`\s+(\d+),\s*(?=`[a-z][a-z0-9_-]*`\s+\d+)/g)) {
+    agree(kinds[m2[1]] === Number(m2[2]), `studies/sdv/METHOD.md: states kind \`${m2[1]}\` ${m2[2]}, the registers hold ${kinds[m2[1]] === undefined ? "no such label" : kinds[m2[1]]}`);
+  }
+  const lastKind = text.match(/`chip`\s+(\d+);/);
+  if (!lastKind) miss("the last label of the kind frequency list");
+  else agree(kinds.chip === Number(lastKind[1]), `studies/sdv/METHOD.md: states kind \`chip\` ${lastKind[1]}, the registers hold ${kinds.chip}`);
+  for (const odd of ["interface stack (proprietary SerDes)", "in_vehicle_ai_agent", "market-factor"]) {
+    agree(odd in kinds, `studies/sdv/METHOD.md: cites \`${odd}\` as a kind label, which the registers no longer hold`);
+  }
+  near(/`needs_verification`\s+is populated on\s+(\d+)\s+rows/, filled(all, "needs_verification"), "the needs_verification count");
+  near(/\((\d+)\s+entities,\s+(\d+)\s+software\)/, filled(regRows.entities, "needs_verification"), "the entities needs_verification count");
+  const nv = text.match(/\((\d+)\s+entities,\s+(\d+)\s+software\)/);
+  if (nv) agree(Number(nv[2]) === filled(regRows.software, "needs_verification"), `studies/sdv/METHOD.md: states ${nv[2]} software rows need verification, the register holds ${filled(regRows.software, "needs_verification")}`);
+  near(/`unresolved`\s+on\s+(\d+)/, filled(all, "unresolved"), "the unresolved count");
+  near(/(\d+)\s+rows carry a `maturity_note`/, filled(all, "maturity_note"), "the maturity_note count");
+
+  const corrPath = path.join(SDV, "registers", "corrections.json");
+  let corr = null;
+  try { corr = JSON.parse(fs.readFileSync(R(corrPath), "utf8")); } catch (e) { err(`corrections.json cannot be parsed: ${e.message}`); }
+  if (corr) {
+    const para = (text.split("## What `corrections.json` records")[1] || "").split("\n## ")[0];
+    const enumerated = [...para.matchAll(/`([a-z_]+)`[\s\n]*(\d+)/g)].map((m2) => [m2[1], Number(m2[2])]);
+    const derived = Object.entries(corr).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length]);
+    agree(derived.length === enumerated.length && derived.every(([k, n]) => {
+      const hit = enumerated.find((e) => e[0] === k);
+      return hit && hit[1] === n;
+    }), `studies/sdv/METHOD.md: the corrections.json key census disagrees with the file — stated [${enumerated.map((e) => e.join("=")).join(" ")}], measured [${derived.map((e) => e.join("=")).join(" ")}]`);
+    near(/\*\*(\d+)\s+with a status starting with `open`\*\*/, (corr.verification_tasks || []).filter((t) => String(t.status ?? "").startsWith("open")).length, "the open verification tasks");
+    near(/(\d+)\s+verification tasks remain\s+`open`/, (corr.verification_tasks || []).filter((t) => String(t.status ?? "").startsWith("open")).length, "the closing open-task figure");
+  }
+  const layerSection = text.split("**`dossiers/`**")[0];
+  const statedCounts = [...layerSection.matchAll(/\((\d{2,3})\)/g)].map((m2) => Number(m2[1]));
+  const wantCounts = [];
+  for (let i = 1; i <= 18; i++) wantCounts.push(all.filter((r) => String(r.layer ?? "").toUpperCase() === "L" + String(i).padStart(2, "0")).length);
+  agree(statedCounts.length === 18, `studies/sdv/METHOD.md: lists ${statedCounts.length} parenthesised layer counts where the eighteen survey layers should give 18`);
+  agree(statedCounts.length === wantCounts.length && statedCounts.every((n, i) => n === wantCounts[i]),
+    `studies/sdv/METHOD.md: the per-layer counts disagree with the registers — stated [${statedCounts.join(" ")}], measured [${wantCounts.join(" ")}]`);
+  agree(statedCounts.reduce((a, b) => a + b, 0) === all.length, "studies/sdv/METHOD.md: its own per-layer counts do not sum to the register total");
+
+  // The document's final claim is a zero: no study file names a document that is not in this repository. The
+  // bracket classes in METHOD.md's own probe keep its pattern text from matching itself, so this walk covers
+  // the whole corpus including the file that states the rule.
+  const DEAD = /C:\/[w]orkspace|\/[m]nt\/|[M]ASTER\.md|[C]ONSOLIDATION\.md|[a]djudications\.md|[b]uild-stats/i;
+  const hits = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (/\.(md|csv|json|txt|yaml|yml)$/.test(e.name) && DEAD.test(fs.readFileSync(p, "utf8"))) hits.push(path.relative(ROOT, p).replace(/\\/g, "/"));
+    }
+  };
+  walk(R("studies"));
+  agree(hits.length === 0, `studies/sdv/METHOD.md: states that nothing in the study corpus points at a document outside this repository; ${hits.length} file(s) do: ${hits.slice(0, 5).join(", ")}`);
+  note("study-method-figures", figures);
+}
+
+// ---------- study register-trail figures ----------
+// `studies/sdv/LANDSCAPE.md` publishes how the three registers were adjudicated: how many records carry a
+// correction trail, how many entries those trails hold, and what `corrections.json` records. Those numbers
+// are the audit path a customer follows from a register row back to the dossier that changed it, and until
+// now they were hand-maintained: a row gaining a trail left the prose silently short. So they are read from
+// the CSVs and the ledger here, the same way every other published figure in this repository is.
+function checkStudyTrailFigures() {
+  const SDV = path.join("studies", "sdv");
+  const land = R(SDV, "LANDSCAPE.md");
+  const corrFile = R(SDV, "registers", "corrections.json");
+  if (!fs.existsSync(land) || !fs.existsSync(corrFile)) return;
+  const text = fs.readFileSync(land, "utf8");
+  let corr;
+  try { corr = JSON.parse(fs.readFileSync(corrFile, "utf8")); } catch (e) { err(`studies/sdv/registers/corrections.json: unparsable (${e.message}), so its published counts cannot be checked`); return; }
+  const num = (s) => Number(String(s).replace(/,/g, ""));
+  let figures = 0;
+  const agree = (ok, msg) => { if (ok) figures++; else err(msg); };
+  const rows = {};
+  for (const f of ["entities", "software", "people"]) {
+    const rs = readCsv(path.join(SDV, "registers", `${f}.csv`));
+    if (!rs) { err(`studies/sdv/registers/${f}.csv is unreadable, so the trail census cannot be computed`); return; }
+    rows[f] = rs;
+  }
+  const all = [...rows.entities, ...rows.software, ...rows.people];
+  const active = all.filter((r) => !/retired/i.test(String(r.status || "")));
+  const withTrail = active.filter((r) => String(r.corrections || "").trim());
+  const entries = withTrail.reduce((n, r) => {
+    try { const a = JSON.parse(r.corrections); return n + (Array.isArray(a) ? a.length : 1); } catch { return n + 1; }
+  }, 0);
+  const withMerge = active.filter((r) => String(r.merged_from || "").trim() || String(r.conflicts_seen || "").trim());
+  const openTasks = (corr.verification_tasks || []).filter((t) => /^open\b/i.test(String(t.status)));
+
+  const trail = text.match(/(\d+) active records carry\s*\n?`merged_from`\/`conflicts_seen` and (\d+) carry a `corrections` trail/);
+  if (!trail) err("LANDSCAPE.md: no longer states the register-trail census, so the audit path is unpublished");
+  else {
+    agree(num(trail[1]) === withMerge.length, `LANDSCAPE.md: states ${trail[1]} records carry a merge trail, the registers hold ${withMerge.length}`);
+    agree(num(trail[2]) === withTrail.length, `LANDSCAPE.md: states ${trail[2]} records carry a correction trail, the registers hold ${withTrail.length}`);
+  }
+  const ent = text.match(/(\d+) correction entries in all/);
+  if (!ent) err("LANDSCAPE.md: states no correction-entry total");
+  else agree(num(ent[1]) === entries, `LANDSCAPE.md: states ${ent[1]} correction entries, the trails hold ${entries}`);
+  const led = text.match(/\*\*(\d+) field-correction records over (\d+) distinct ids\*\*/);
+  if (!led) err("LANDSCAPE.md: states no field-correction record count");
+  else {
+    agree(num(led[1]) === (corr.field_corrections || []).length, `LANDSCAPE.md: states ${led[1]} field-correction records, corrections.json holds ${(corr.field_corrections || []).length}`);
+    const ids = new Set((corr.field_corrections || []).map((r) => r.id)).size;
+    agree(num(led[2]) === ids, `LANDSCAPE.md: states ${led[2]} distinct correction ids, the ledger names ${ids}`);
+  }
+  const unres = text.match(/\*\*(\d+) fields remain genuinely unresolved\*\*/);
+  if (!unres) err("LANDSCAPE.md: states no unresolved-field count");
+  else agree(num(unres[1]) === (corr.unresolved_fields || []).length, `LANDSCAPE.md: states ${unres[1]} unresolved fields, corrections.json carries ${(corr.unresolved_fields || []).length}`);
+  const scale = text.match(/\*\*([\d,]+) canonical active\s*\nrecords\*\* \((\d+) entities, (\d+) software\/firmware artifacts, (\d+) people\)/);
+  if (!scale) err("LANDSCAPE.md: the canonical-active record split is no longer in the form the gate reads");
+  else {
+    agree(num(scale[1]) === active.length, `LANDSCAPE.md: states ${scale[1]} canonical active records, the registers hold ${active.length}`);
+    agree(num(scale[2]) === rows.entities.length, `LANDSCAPE.md: states ${scale[2]} entities, entities.csv has ${rows.entities.length}`);
+    agree(num(scale[3]) === rows.software.length, `LANDSCAPE.md: states ${scale[3]} software records, software.csv has ${rows.software.length}`);
+    agree(num(scale[4]) === rows.people.length, `LANDSCAPE.md: states ${scale[4]} people, people.csv has ${rows.people.length}`);
+  }
+  // The `registers/` inventory row of the §1 table, which is the ledger's own shape in one sentence.
+  const inv = text.match(/data: \*\*(\d+) field corrections, (\d+) renames, (\d+) retirements, (\d+) drop, (\d+) explicit cross-name merges, (\d+) blocked merges, (\d+) split, (\d+) recovered line, (\d+) link additions, (\d+) verification tasks \((\d+) open\), (\d+) premise corrections, (\d+) dossier-pass follow-ups\*\*/);
+  if (!inv) err("LANDSCAPE.md: the corrections.json inventory row is gone, so the ledger cannot be checked against its published shape");
+  else {
+    const want = [
+      (corr.field_corrections || []).length, (corr.renames || []).length, (corr.retire || []).length,
+      (corr.drop || []).length, (corr.explicit_merges || []).length, (corr.no_merge_groups || []).length,
+      (corr.split_operations || []).length, (corr.recover_lines || []).length, (corr.link_additions || []).length,
+      (corr.verification_tasks || []).length, openTasks.length, (corr.premise_corrections || []).length,
+      (corr.census_pass_followups || []).length
+    ];
+    for (let i = 0; i < want.length; i++) {
+      agree(num(inv[i + 1]) === want[i], `LANDSCAPE.md: the inventory row states ${inv[i + 1]} for ledger item ${i + 1}, corrections.json holds ${want[i]}`);
+    }
+  }
+  if (!figures) { err("the register-trail gate graded no figure, so its clean exit measured nothing"); return; }
+  note("trail-figures", figures);
+}
+
+// ---------- anchor line truth ----------
+// Whether a citation lands on a line that exists and carries text is measurable from the string and the
+// file, so it is an error rather than a warning. A bare basename that also happens to exist in this
+// repository binds here silently, and the tell-tale of that mis-binding is a blank target line.
+const anchorFileCache = new Map();
+function checkAnchorLines() {
+  const rows = readCsv("registers/master.csv");
+  if (!rows) return;
+  let n = 0;
+  for (const r of rows) {
+    const anchor = String(r.Source_Anchor || "");
+    for (const m of anchor.matchAll(/((?:census|studies|annexes|registers|tools|tests)\/[\w\/.\-]+\.(?:md|csv|json|jsonl|py|js|toml|yaml|yml)):(\d+)(?:-(\d+))?/g)) {
+      const rel = m[1];
+      if (!fs.existsSync(R(rel))) continue;
+      if (!anchorFileCache.has(rel)) anchorFileCache.set(rel, fs.readFileSync(R(rel), "utf8").split("\n"));
+      const ls = anchorFileCache.get(rel);
+      const a = Number(m[2]), b = Number(m[3] || m[2]);
+      n++;
+      if (a < 1 || b > ls.length) { err(`${r.ID}: anchor '${m[0]}' is past the end of ${rel} (${ls.length} lines)`); continue; }
+      let any = false;
+      for (let i = a; i <= b; i++) if (String(ls[i - 1] || "").trim()) { any = true; break; }
+      if (!any) err(`${r.ID}: anchor '${m[0]}' lands on a blank line in ${rel}`);
+    }
+  }
+  if (!n) { err("no Source_Anchor cites a numbered line in a path this repository holds, so the anchor-line gate measured nothing"); return; }
+  note("anchor-lines", n);
+}
+
+// ---------- citations into this repository's own mutable source ----------
+// A line number into studies/, census/ or annexes/ is a citation of frozen evidence and is checked for
+// existence above. A line number into tools/, tests/ or registers/ is a citation of something the
+// repository itself edits: the tooling, the tests and the hand-maintained registers all move, and the
+// line gate above cannot tell a re-pointed span from a stale one because the new line is usually
+// non-blank too. So those three trees are cited by NAME instead: a block heading, a declared symbol,
+// or a row identifier. Both forms are resolvable from the file, so a renamed block is an error rather
+// than a silently wrong pointer.
+function checkMutableAnchors() {
+  const rows = readCsv("registers/master.csv");
+  if (!rows) return;
+  let named = 0;
+  for (const r of rows) {
+    const anchor = String(r.Source_Anchor || "");
+    for (const m of anchor.matchAll(new RegExp(`(?:^|(?<=[ ,;+]))((?:tools|tests|registers)\\/[\\w.\\/-]+\\.(?:md|csv|json|jsonl|py|js|toml|yaml|yml)):(\\d+)`, "g"))) {
+      err(`${r.ID}: '${m[0]}' cites a line number in the repository's own mutable source; cite the block heading, the declared symbol, or — for a register — the row identifier`);
+    }
+    const blocks = [...anchor.matchAll(/(?:^|(?<=[ ,;+]))(tools|tests)\/([\w.-]+\.(?:js|py))(?:,\s*)block '([^']+)'/g)];
+    for (const b of blocks) {
+      named++;
+      const rel = `${b[1]}/${b[2]}`;
+      if (!fs.existsSync(R(rel))) { err(`${r.ID}: cites ${rel}, which is not in the repository`); continue; }
+      const t = fs.readFileSync(R(rel), "utf8");
+      if (!t.includes(`---------- ${b[3]} ----------`)) err(`${r.ID}: '${b[0]}' names no block in ${rel}`);
+    }
+    const syms = [...anchor.replace(/(?:^|(?<=[ ,;+]))(?:tools|tests)\/[\w.-]+\.(?:js|py)(?:,\s*)block '[^']+'/g, "")
+      .matchAll(/(?:^|(?<=[ ,;+]))(tools|tests)\/([\w.-]+\.(?:js|py)),\s+([A-Za-z_$][\w$]*)\b/g)];
+    for (const s of syms) {
+      named++;
+      const rel = `${s[1]}/${s[2]}`;
+      if (!fs.existsSync(R(rel))) { err(`${r.ID}: cites ${rel}, which is not in the repository`); continue; }
+      const t = fs.readFileSync(R(rel), "utf8");
+      if (!new RegExp(`\\b${s[3].replace(/[$]/g, "\\$")}\\b`).test(t)) err(`${r.ID}: '${s[0]}' names ${s[3]}, which ${rel} does not declare`);
+    }
+    for (const n of anchor.matchAll(/registers\/needs\.csv/g)) {
+      const ids = [...anchor.matchAll(/ZRN-\d{3}/g)].map((x) => x[0]);
+      if (!ids.length) err(`${r.ID}: cites registers/needs.csv without naming the ZRN identifier it means`);
+      for (const id of new Set(ids)) if (!NEED_IDS.has(id)) err(`${r.ID}: cites registers/needs.csv ${id}, which is not a declared need`);
+    }
+  }
+  note("named-source-anchors", named);
+}
+
+// ---------- record identifiers are resolved, not remembered ----------
+// studies/sdv/METHOD.md asks a reviewer to trust one rule: "a citation is a claim about a file: every
+// path, line number and record id is checked against the repository as it exists, not from memory".
+// Paths and line numbers were checked here; record ids were not, so the sentence described an intention
+// rather than a gate. This closes it: every id-shaped token in the tracked tree must resolve. Two
+// resolutions are accepted, and they are accepted in different places. On the normative surface — the
+// registers, SRS.md, the annexes, the census and the root documents — only a row that exists counts,
+// because a requirement pointing at a retired record is a broken reference whoever reads it. Inside
+// studies/, a retired id is additionally accepted where the corpus itself declares it: a live register
+// row that names it (`merged_from`, a conflict, a supersession note) or the adjudication ledger's own
+// from/to, retire, merge, rename and split records. That is what makes "a residue of stale register ids
+// is deliberately left visible" a measurement instead of an excuse: the string must be traceable to the
+// row that replaced it. `tools/` and `tests/` are out of scope because they carry fixture ids that name
+// no real row, and `registers/allocations.csv` is the ledger of retired identifiers itself — its retired
+// lines are the record, not a citation, which is why §4 forbids reusing a number rather than deleting it.
+function checkRecordIds() {
+  const ID = /\b(?:SW|P|E)-L\d{2}-\d{3}[a-z]?\b|\bL\d{2}-\d{3}[a-z]?\b|\bZRS-[A-Z]{2,4}-\d{3}(?:\.\d+)?\b|\bZRN-\d{3}\b/g;
+  const live = new Set();
+  const retired = new Set();
+  const put = (v) => { const s = String(v == null ? "" : v).trim(); if (s) live.add(s); };
+  for (const [f, col] of [["registers/master.csv", "ID"], ["registers/needs.csv", "ID"], ["registers/verification.csv", "ID"],
+    ["registers/clauses.csv", "ID"], ["registers/domains.csv", "Code"], ["registers/adopted.csv", "ID"]]) {
+    for (const r of readCsv(f) || []) put(r[col]);
+  }
+  for (const f of ["studies/sdv/registers/entities.csv", "studies/sdv/registers/software.csv", "studies/sdv/registers/people.csv"]) {
+    for (const r of readCsv(f) || []) {
+      put(r.id);
+      for (const [k, v] of Object.entries(r)) {
+        if (k === "id" || !v) continue;
+        for (const m of String(v).matchAll(ID)) if (m[0] !== r.id) retired.add(m[0]);
+      }
+    }
+  }
+  // The ledger's structured succession records, not its prose: a reason string may quote anything.
+  let led = null;
+  try { led = JSON.parse(fs.readFileSync(R("studies", "sdv", "registers", "corrections.json"), "utf8")); } catch (e) { led = null; }
+  if (!led) { err(`corrections.json cannot be parsed, so retired record ids cannot be resolved: ${e.message}`); return; }
+  let ledgerRecords = 0;
+  const SUCCESSION_KEYS = /^(from|to|id|superseded_by|canonical|record|target|use|plan_canonical)$/;
+  const walkLedger = (node) => {
+    if (Array.isArray(node)) { for (const x of node) walkLedger(x); return; }
+    if (!node || typeof node !== "object") return;
+    for (const [k, v] of Object.entries(node)) {
+      if (typeof v === "string") { if (SUCCESSION_KEYS.test(k)) { retired.add(v); ledgerRecords++; } }
+      else walkLedger(v);
+    }
+  };
+  for (const key of ["renames", "reference_fixes", "explicit_merges", "retire", "split_operations", "canonical_overrides", "field_corrections", "verification_tasks", "unresolved_fields"]) {
+    if (led[key]) walkLedger(led[key]);
+  }
+  if (!ledgerRecords) { err("corrections.json carries no succession record, so retired record ids have nothing to resolve against"); return; }
+
+  const files = [];
+  const walk = (dir, depth) => {
+    if (depth > 5) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === ".git" || e.name === "node_modules" || e.name === "tools" || e.name === "tests") continue;
+      const full = path.join(dir, e.name);
+      const rel = path.relative(ROOT, full).replace(/\\/g, "/");
+      if (rel === "registers/allocations.csv") continue;
+      if (e.isDirectory()) { walk(full, depth + 1); continue; }
+      if (/\.(md|csv|json|jsonl)$/.test(e.name)) files.push(rel);
+    }
+  };
+  walk(ROOT, 0);
+  let resolvedLive = 0, resolvedRetired = 0;
+  const dangling = [];
+  for (const rel of files) {
+    const lines = fs.readFileSync(R(rel), "utf8").split("\n");
+    const normative = !rel.startsWith("studies/");
+    lines.forEach((line, i) => {
+      for (const m of line.matchAll(ID)) {
+        if (live.has(m[0])) { resolvedLive++; continue; }
+        if (!normative && retired.has(m[0])) { resolvedRetired++; continue; }
+        dangling.push(`${rel}:${i + 1}: record id ${m[0]} resolves to no row${normative ? " and sits on the normative surface, where a retired id is a broken reference rather than provenance" : ` and no live register row or succession record names it`}`);
+      }
+    });
+  }
+  for (const d of dangling.slice(0, 20)) err(d);
+  if (dangling.length > 20) err(`... ${dangling.length - 20} more unresolved record identifiers`);
+  // Vacuity probe: a scan that found nothing is a measurement failure, not a pass.
+  if (!resolvedLive) { err(`the record-identifier gate resolved nothing across ${files.length} files, so it measured no citation`); return; }
+  note("record-ids", resolvedLive + resolvedRetired);
+  note("record-ids-retired", resolvedRetired);
+}
+
+// ---------- every shipped path is licensed, and every glob is used ----------
+// REUSE.toml's own comment states the rule: "A file is covered either by its own header or by an entry
+// below". Nothing enforced it, so a path added later could ship with no licence at all, and a glob whose
+// target had been deleted could survive as dead configuration that still looked like coverage. Both are
+// measured here. Dot-files are excluded from the requirement because they are repository machinery rather
+// than shipped content, except the three the file names by hand. A scratch file left in the tree is
+// refused rather than skipped: an artifact that is not licensed is an artifact that was not meant to ship.
+function checkLicenceCoverage() {
+  const txt = (p) => { try { return fs.readFileSync(R(p), "utf8"); } catch { return null; } };
+  const raw = txt("REUSE.toml");
+  if (raw == null) { err("REUSE.toml cannot be read, so licence coverage cannot be measured"); return; }
+  const globs = [];
+  for (const m of raw.matchAll(/^\s*path\s*=\s*"([^"]+)"/gm)) globs.push(m[1]);
+  for (const block of raw.matchAll(/path\s*=\s*\[([^\]]*)\]/gs)) {
+    for (const m of block[1].matchAll(/"([^"]+)"/g)) globs.push(m[1]);
+  }
+  if (!globs.length) { err("REUSE.toml declares no paths, so nothing in this repository is licensed"); return; }
+  const toRe = (g) => new RegExp("^" + g.split("/").map((seg) =>
+    seg === "**" ? ".*" : seg.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*")).join("/") + "$");
+  const matchers = globs.map((g) => ({ g, re: toRe(g.endsWith("/**") ? g : g) }));
+  const files = [];
+  const walk = (dir, depth) => {
+    if (depth > 5) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === ".git" || e.name === "node_modules") continue;
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(full, depth + 1); continue; }
+      files.push(path.relative(ROOT, full).replace(/\\/g, "/"));
+    }
+  };
+  walk(ROOT, 0);
+  const licensed = new Set([".gitignore", ".editorconfig", ".gitattributes"]);
+  let covered = 0;
+  const uncovered = [];
+  const used = new Set();
+  for (const rel of files) {
+    const hit = matchers.find((m) => m.re.test(rel) || (licensed.has(rel) && m.g === rel));
+    if (hit) { used.add(hit.g); covered++; continue; }
+    let head = "";
+    try { head = fs.readFileSync(R(rel), "utf8").split("\n").slice(0, 12).join("\n"); } catch { head = ""; }
+    if (/SPDX-License-Identifier:/.test(head)) { covered++; continue; }
+    if (rel.startsWith(".")) continue;
+    uncovered.push(rel);
+  }
+  for (const u of uncovered.slice(0, 20)) err(`licence: ${u} is covered by no REUSE.toml path and carries no SPDX header`);
+  if (uncovered.length > 20) err(`licence: ... ${uncovered.length - 20} more unlicensed paths`);
+  for (const m of matchers) if (!used.has(m.g) && !licensed.has(m.g)) err(`licence: REUSE.toml names '${m.g}', which matches no file in this tree — a glob whose target is gone is dead configuration, not coverage`);
+  if (!covered) { err(`the licence gate matched no path in ${files.length} files, so it measured nothing`); return; }
+  note("licence-paths", files.length);
+  note("licence-covered", covered);
+}
+
+// ---------- personal data: a published route may be named, a scraped mailbox may not ----------
+// The corpus reached supplier organisations through public pages, commit metadata and downloaded
+// documents, and all three carry mailboxes. An address is shipped only when the organisation itself
+// publishes it as the way to reach a function — sales intake, security contact, a workshop's proposal
+// address. An address that reached this register as commit-author or document-author metadata is contact
+// data about a person, and the finding it supports is about the organisation, so the domain is kept and
+// the local part is withheld. The list is the whole published set: an address absent from it is refused,
+// and an entry whose address has left the corpus is refused too, because a stale allowlist reads as
+// clearance for anything written into the corpus later.
+const CONTACTS = {
+  "info@rti.com": "RTI's published company contact, cited in D19 as the only general route to a vendor that publishes no pricing",
+  "market_dept@hirain.com": "iNTWORK's site footer sales route, cited in D08 as the only pre-sales channel",
+  "purchase@hirain.com": "iNTWORK's site footer purchase route, cited in D08 beside the sales channel",
+  "QiankunCommunity@yinwang.com": "Yinwang's developer-community intake, cited in D29 as the published community channel",
+  "ci@trustedfirmware.org": "TrustedFirmware-A's machine committer identity, cited in D51 as release-committer evidence",
+  "capisecurity@autosar.org": "AUTOSAR CAPI's published security contact, cited in D09 as a governance fact",
+  "capi@autosar.org": "AUTOSAR CAPI's functional project address, cited in D09 as the single squashed commit author",
+  "bernd.wenzel@asam.net": "ASAM's own published proposal address for its SOVD workshop, cited in D14 as an intake route rather than as authorship"
+};
+
+function checkContactData() {
+  const files = [];
+  const walk = (dir, depth) => {
+    if (depth > 5) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === ".git" || e.name === "node_modules") continue;
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(full, depth + 1); continue; }
+      files.push(path.relative(ROOT, full).replace(/\\/g, "/"));
+    }
+  };
+  walk(ROOT, 0);
+  // `[A-Za-z]{2,}` at the tail is what keeps `axe-core@4.10.3` and `playwright@1.58.2` out of this sweep:
+  // a version pin is a package identity, not a mailbox, and a gate that flags it trains authors to widen it.
+  const RE = /[A-Za-z0-9][A-Za-z0-9._+\-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+  const seen = new Set();
+  let tokens = 0;
+  for (const rel of files) {
+    if (rel.startsWith("tools/") || rel.startsWith("tests/")) continue;
+    let text = null;
+    try { text = fs.readFileSync(R(rel), "utf8"); } catch { continue; }
+    for (const m of text.matchAll(RE)) {
+      tokens++;
+      const addr = m[0];
+      seen.add(addr);
+      if (!CONTACTS[addr]) err(`${rel}: '${addr}' is shipped as contact data for no stated reason — publish it only as an organisation's own published route and name that route in CONTACTS, otherwise withhold the local part and keep the domain`);
+    }
+  }
+  for (const addr of Object.keys(CONTACTS)) if (!seen.has(addr)) err(`CONTACTS names '${addr}', which no shipped file carries — an allowlist entry whose target is gone is clearance without a subject`);
+  if (!tokens) { err(`the contact-data gate found no address in ${files.length} files, so it measured nothing`); return; }
+  note("contact-mails", seen.size);
+}
+
+// ---------- the harness that wrote the corpus is not part of the corpus ----------
+// A published study names its method, not its tooling: "retrieved 2026-12-26" is evidence, "WebFetch
+// refused" and "so pass 3 does not re-burn turns" describe the machine that produced the sentence. Two
+// such strings survived the prose sweep, so the class is now refused tree-wide rather than remembered.
+// `tools/` and `tests/` are exempt because the gate's own fixtures must be able to name what it rejects.
+const HARNESS = [
+  [/\bWebFetch\b/, "names the fetching tool instead of the method"],
+  [/\bWebSearch\b/, "names the search tool instead of the method"],
+  [/\bturn[- ](?:cap|budget|limit)s?\b/i, "describes the agent harness rather than the subject"],
+  [/\bre-?burn(?:ing)? (?:a |my |the )?turns?\b/i, "describes the agent harness rather than the subject"],
+  [/\bsub-?agents?\b/i, "describes the authoring process rather than the subject"],
+  [/\blane (?:brief|artefact|artifact)s?\b/i, "describes the authoring campaign rather than the subject"],
+  [/\bthe brief\b/i, "cites an authoring brief that is not in the repository"],
+];
+function checkHarnessVocab() {
+  const files = [];
+  const walk = (dir, depth) => {
+    if (depth > 6) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === ".git" || e.name === "node_modules" || e.name === "tools" || e.name === "tests") continue;
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(full, depth + 1); continue; }
+      if (/\.md$/.test(e.name)) files.push(path.relative(ROOT, full).replace(/\\/g, "/"));
+    }
+  };
+  walk(ROOT, 0);
+  let hits = 0, graded = 0;
+  for (const rel of files) {
+    let text = "";
+    try { text = fs.readFileSync(R(rel), "utf8"); } catch { continue; }
+    graded++;
+    text.split("\n").forEach((line, i) => {
+      for (const [re, why] of HARNESS) {
+        const m = re.exec(line);
+        if (m) { hits++; err(`${rel}:${i + 1}: harness vocabulary — ${why}: '${m[0]}'`); }
+      }
+    });
+  }
+  if (!graded) { err(`the harness-vocabulary sweep opened no markdown file of ${files.length}, so it measured nothing`); return; }
+  note("harness-files", graded);
+}
+
+// ---------- the rendered row block says what it is ----------
+// GOVERNANCE.md §6 reserves the word `Evidence` for the honesty marker whose only value here is `NOT RUN`.
+// A row block that titles its citation `Evidence: <path>` therefore asserts, two lines under a row stating
+// that nothing has been run, that the path evidences something — and the document contradicts itself in the
+// reader's face. The law is graded against `SRS.md` rather than against `render.js`, so a hand edit of the
+// artifact is caught as surely as a change to the tool, and the anchor count is compared with the register
+// so a silently dropped label cannot pass by making the offending line disappear.
+function checkRenderedLabels() {
+  const master = readCsv("registers/master.csv");
+  if (!master) { err("registers/master.csv is unreadable, so the rendered anchor count cannot be checked"); return; }
+  const srs = fs.existsSync(R("SRS.md")) ? fs.readFileSync(R("SRS.md"), "utf8") : null;
+  if (srs === null) { err("SRS.md is absent — the rendered surface cannot be graded"); return; }
+  const mislabeled = (srs.match(/^- Evidence:/gm) || []).length;
+  if (mislabeled) err(`SRS.md: ${mislabeled} row blocks label their Source_Anchor "Evidence"; the rendered label is "Anchor", because "Evidence" names the honesty marker and nothing else in this document`);
+  const withAnchor = master.filter((r) => String(r.Source_Anchor || "").trim()).length;
+  const rendered = (srs.match(/^- Anchor: /gm) || []).length;
+  if (rendered !== withAnchor) err(`SRS.md renders ${rendered} anchor lines against ${withAnchor} rows that carry a Source_Anchor`);
+  if (!/^- \*\*Row labels\.\*\*/m.test(srs)) err("SRS.md renders anchors without stating what the label means; the reading conventions must define it");
+  note("srs-anchors", rendered);
+}
+
 // ---------- run ----------
 checkVocab();
-if (ONLY === "--drafts") checkDrafts();
-else if (ONLY === "--master") checkMaster();
+if (ONLY === "--lanes") checkLanes();
+else if (ONLY === "--master") { checkMaster(); checkAnchorLines(); checkMutableAnchors(); }
 else if (ONLY === "--docs") checkDocs();
 else if (ONLY === "--inputs") { /* vocabulary self-checks above */ }
-else { checkDrafts(); checkMaster(); checkGenerated(); checkDocs(); }
-if (ONLY === "--docs" || !ONLY) { checkPartTable(); checkCensusDoc(); checkStudyCoupling(); checkGapTallies(); checkLicenceClaims(); checkReadmeScale(); }
+else { checkLanes(); checkMaster(); checkGenerated(); checkDocs(); checkAnchorLines(); checkMutableAnchors(); }
+if (ONLY === "--docs" || !ONLY) { checkPartTable(); checkCensusDoc(); checkStudyCoupling(); checkGapTallies(); checkLicenceClaims(); checkNotice(); checkReleaseIdentity(); checkReadmeScale(); checkStudyMethod(); checkRecordIds(); checkStudyTrailFigures(); checkLicenceCoverage(); checkContactData(); checkHarnessVocab(); checkRenderedLabels(); }
 
 const byClass = {};
 for (const w of warns) { const k = w.split(":")[0]; byClass[k] = (byClass[k] || 0) + 1; }
@@ -1181,6 +1918,18 @@ console.log(`estate: ${ESTATE_REPOS.length ? ESTATE_REPOS.join(", ") : "none"} r
 // The comment above the sample is a promise: a tally no one can act on is how an honest residue turns
 // into an unfindable one. Print the examples, not just the counts.
 for (const k of Object.keys(warnSample).sort()) for (const w of warnSample[k]) console.log("  ~ " + w);
-console.log(`measured: ${JSON.stringify({ mode: ONLY || "all", rows: stats.rows || 0, errors: errors.length, docs: stats.docs || 0, "census-figures": stats["census-figures"] || 0, "governance-figures": stats["governance-figures"] || 0, "changelog-figures": stats["changelog-figures"] || 0, "licence-claims": stats["licence-claims"] || 0, "readme-figures": stats["readme-figures"] || 0, "dossiers-cited": stats["dossiers-cited"] || 0, "layers-cited": stats["layers-cited"] || 0 })}`);
+console.log(`measured: ${JSON.stringify({ mode: ONLY || "all", rows: stats.rows || 0, errors: errors.length, docs: stats.docs || 0, "census-figures": stats["census-figures"] || 0, "governance-figures": stats["governance-figures"] || 0, "changelog-figures": stats["changelog-figures"] || 0, "licence-claims": stats["licence-claims"] || 0, "notice-claims": stats["notice-claims"] || 0, "release-identity": stats["release-identity"] || 0, "named-source-anchors": stats["named-source-anchors"] || 0, "readme-figures": stats["readme-figures"] || 0, "study-method-figures": stats["study-method-figures"] || 0, "dossiers-cited": stats["dossiers-cited"] || 0, "layers-cited": stats["layers-cited"] || 0, "record-ids": stats["record-ids"] || 0, "record-ids-retired": stats["record-ids-retired"] || 0, "licence-paths": stats["licence-paths"] || 0, "licence-covered": stats["licence-covered"] || 0, "harness-files": stats["harness-files"] || 0, "srs-anchors": stats["srs-anchors"] || 0, "anchor-lines": stats["anchor-lines"] || 0, "contact-mails": stats["contact-mails"] || 0, "trail-figures": stats["trail-figures"] || 0 })}`);
+// A verdict produced without the inputs it claims to grade is not a pass, and it is not the same thing as
+// a rule violation either. Exit 2 is reserved for that state: the checker could not measure.
+const REQUIRED_INPUTS = ["registers/vocabulary.csv", "registers/domains.csv", "registers/master.csv"];
+const unmeasurable = REQUIRED_INPUTS.filter((rel) => {
+  if (!fs.existsSync(R(rel))) return true;
+  try { CSV.read(R(rel)); return false; } catch { return true; }
+});
+if (unmeasurable.length) {
+  console.error(`CANNOT MEASURE (${unmeasurable.length}): required inputs absent or unparsable`);
+  for (const u of unmeasurable) console.error("  " + u);
+  process.exit(2);
+}
 if (errors.length) process.exit(1);
 console.log(ONLY === "--inputs" ? "inputs consistent" : "check clean");

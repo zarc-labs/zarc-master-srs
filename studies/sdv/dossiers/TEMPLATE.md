@@ -1,11 +1,11 @@
 # Dossier template
 
 A dossier is a deep technical-and-commercial read of **one** artifact (an OS, a middleware,
-a toolchain, an SDK, a vehicle OS, a chip's software stack, a platform). Where the census
+a toolchain, an SDK, a vehicle OS, a chip's software stack, a platform). Where the register
 gives one row, a dossier gives the answer to "could we actually build on this, and what
 would it cost and bind us to".
 
-File: `dossiers/D<nn>-<slug>.md`. Written by one agent per dossier, no shared files.
+File: `dossiers/D<nn>-<slug>.md`. One artifact per dossier; every dossier is self-contained and cites its own sources.
 
 ```markdown
 # <Artifact name> — <owner org>

@@ -24,7 +24,7 @@ The estate's delegated-authority record holds that agent delegation *"does not a
 | `approval.json` | Unsigned, `PENDING` | Untouched. |
 | Acceptance run | NOT RUN | Untouched. All rows carry `Evidence = NOT RUN`. |
 | Conformance band | C0 | Preserved, not advanced. |
-| Release tags | `v1.0.0`, unsigned | No tag is minted from this repository. |
+| Release tags | estate `v1.0.0`, unsigned | Untouched: this register mints no estate tag. Its own release identity is `5.0.0`, carried identically by `package.json`, `CHANGELOG.md` and the `SRS.md` header; a tag cut from this repository is annotated and unsigned, because no signing key is held here and the ceiling above is unchanged by releasing. |
 
 Formal states (`PENDING`, `APPROVED`) belong to the controlled approval record, so a requirement may
 *regulate* those tokens — rows `ZRS-CHG-201` through `ZRS-CHG-205` exist to do exactly that — but may
@@ -152,7 +152,7 @@ grammar. All three are counted in `registers/defect-metrics.csv` and enumerated 
 A change to the register is a change to a CSV or a lane file plus a regenerated artifact, in this order:
 
 ```
-edit registers/drafts/<lane>.jsonl  (or a register under registers/)
+edit registers/lanes/<lane>.jsonl  (or a register under registers/)
 npm run build      # tools/build.js  -> registers/master.csv
 npm run check      # tools/check.js  -> must exit 0
 npm run render     # tools/render.js -> SRS.md, annexes/domain-part-summary.csv, annexes/study-coverage.csv
@@ -216,9 +216,9 @@ and which domains do so: all 60 dossiers and all 18 survey layers are cited; one
 `LANDSCAPE.md` is not, and is reported as uncited rather than quietly excluded.
 
 The study's data files are cited far less than its prose, and the transcript below is the honest form of
-that rather than a summary of it: `adjudications.md` and two of the five files under
-`studies/sdv/registers/` carry anchors, while `METHOD.md`, `entities.csv`, `people.csv` and
-`build-stats.json` are cited by no row. They stay because the dossiers were built from them and a reader
+that rather than a summary of it: within `studies/sdv/registers/`, `corrections.json` carries three
+anchors and `software.csv` one, while `METHOD.md`, `entities.csv` and `people.csv` are the
+three study files cited by no row. They stay because the dossiers were built from them and a reader
 checking a dossier's claim about an entity needs the entity table beneath it. The corpus is the study's
 evidence, not this register's index, and a file is not deleted here for being uncited.
 
@@ -229,15 +229,26 @@ $ grep -c 'LANDSCAPE\.md:[0-9]' registers/master.csv
 128
 $ grep -c 'dossiers/[^:]*:[0-9]' registers/master.csv
 323
-$ for p in METHOD.md adjudications.md registers/entities.csv registers/people.csv registers/software.csv registers/corrections.json registers/build-stats.json; do printf '%s %s\n' "$p" "$(grep -c "studies/sdv/$p" registers/master.csv)"; done
+$ for p in METHOD.md registers/entities.csv registers/people.csv registers/software.csv registers/corrections.json; do printf '%s %s\n' "$p" "$(grep -c "studies/sdv/$p" registers/master.csv)"; done
 METHOD.md 0
-adjudications.md 1
 registers/entities.csv 0
 registers/people.csv 0
 registers/software.csv 1
 registers/corrections.json 3
-registers/build-stats.json 0
 ```
+
+Record identifiers are held to the same standard as paths and line numbers, because a corpus that says its
+ids are "checked against the repository as it exists" is entitled to be believed only as far as its checker
+implements the sentence. `tools/check.js` reads every id-shaped token in the tree and requires it to name a
+row that exists; inside `studies/` only, a retired id is additionally accepted where the corpus itself
+declares it — in a live register row's merge, conflict or supersession field, or in a succession record of
+`corrections.json` (`reference_fixes`, `retire`, `explicit_merges`, `renames`, `split_operations`). That is
+the enforced form of the study's own claim that a residue of stale register ids is left visible: each one is
+a re-pointing to the canonical row, and a stale id that no row or ledger names is an error rather than
+provenance. On the normative surface there is no such exemption, because a requirement that cites a retired
+record is a broken reference whoever follows it. The resolutions the gate made are printed in its verdict
+line as `record-ids` and `record-ids-retired`, and are deliberately not restated here: a number copied out
+of a measurement is a number that can go stale.
 
 ## 11. Open owner inputs
 
@@ -256,13 +267,67 @@ enumerated with their measured counts at the end of `SRS.md`:
 
 ## 12. Licensing
 
-Apache-2.0, matching `ZARC`, `ZARC-Studio`, `OAIF`, `OAIF-verification` and `.github`. The text is in
-[`LICENSE`](LICENSE), the attribution notice in [`NOTICE`](NOTICE), and per-path SPDX data in
-[`REUSE.toml`](REUSE.toml); the tools carry SPDX headers in their own files. Requirements text and
-registers are data rather than code, which is why they are covered by `REUSE.toml` instead of headers.
+Apache-2.0 only, matching `ZARC`, `ZARC-Studio`, `OAIF`, `OAIF-verification` and `.github`. There is no
+second grant and no legacy dual-license carve-out: this repository holds no material whose terms differ.
+The text is in [`LICENSE`](LICENSE), the attribution and third-party-text posture in [`NOTICE`](NOTICE), and
+per-path SPDX data in [`REUSE.toml`](REUSE.toml); the eight files under `tools/` and `tests/` carry SPDX
+headers of their own. The copyright holder named in `NOTICE` is the holder `REUSE.toml` declares, and the
+source files say the same in their headers — one holder, stated three ways, which is why `tools/check.js`
+re-reads all three rather than trusting the sentence. Requirements text and registers are data rather than
+code, which is why they are covered by `REUSE.toml` instead of headers.
 
 ## 13. What a contribution may not claim
 
 [`CONTRIBUTING.md`](CONTRIBUTING.md) states the authoring rules; [`SECURITY.md`](SECURITY.md) states how
 to report a defect. Neither this file, nor a pull request, nor a commit message records a reviewer, an
 approval or a passing verification on behalf of a human. If a check has not run, the change says so.
+
+## 14. What the rendered surface and the corpus may not say
+
+Three classes of text are refused by `tools/check.js` rather than left to review, because each one is a
+sentence the register cannot afford to get wrong and a reader cannot audit without running something.
+
+**A citation is never called evidence.** The row block that `SRS.md` renders under an obligation prints
+`Applicability`, `Anchor` and `Notes`. The word `Evidence` belongs to the honesty marker of §6, whose only
+value in this repository is `NOT RUN`; a line reading `Evidence: <path>` would assert, two lines under a row
+that says nothing has been run, that the path is evidence of something. `checkGenerated()` counts the
+rendered `Anchor` lines against the rows carrying a `Source_Anchor` and refuses any block that labels the
+anchor otherwise — so the law holds over the artifact, not only over the tool that made it.
+
+**Every shipped path is licensed, and every licence glob is used.** §12 states the rule; the gate reads
+`REUSE.toml`, matches it against the tree, and accepts a path only if an entry covers it or the file carries
+its own SPDX header. A glob that matches nothing is an error too: dead configuration reads like coverage
+while protecting no file, and a directory removed from the tree is exactly when a stale entry is written.
+
+**The harness that produced the corpus is not part of it.** A study line says what was retrieved and when.
+It does not name the fetching or search tool that retrieved it, the runtime limits of the machine that wrote
+the sentence, or the instruction a lane worked from: those describe the authoring process rather than the
+subject of the finding, and none of them is resolvable by a reader of a published register. The patterns
+`tools/check.js` refuses are named in its own `HARNESS` list, and the sweep runs over every markdown file
+outside `tools/` and `tests/`, which are exempt so the gate can hold a fixture that names what it rejects.
+
+## 15. Personal data in the corpus
+
+The study reached its suppliers through public web pages, public commit metadata and downloaded
+documents. All three carry mailboxes, and the register quotes from all three, so the corpus holds
+addresses. It holds only one kind of them.
+
+**An address is published when its own organisation publishes it as a route to a function** — a sales
+channel, a security contact, the intake address a standards workshop names for proposals. Those appear in
+the dossiers with the page that states them, because the finding is that the route exists.
+
+**An address is withheld when it reached the register as authorship metadata.** A commit author field names
+a person's mailbox whether or not anyone meant to publish it there. The finding such a line supports is
+about the organisation behind the commit, so the dossier keeps the domain and withholds the local part, and
+says that it has done so. Every such site in the corpus states its withholding in the sentence that carries
+the evidence — `studies/sdv/dossiers/D15-eclipse-velocitas-chariott.md` §Bus factor and its source list, and
+two commit-history lines in `studies/sdv/dossiers/D16-eclipse-tsf.md` — because the concentration measurements
+they support are domain measurements, and a domain resolves an employer where a local part resolves a person.
+
+`tools/check.js` grades both limbs. `CONTACTS` is the whole published set, each entry carrying the reason it
+is published; an address the corpus states that the list does not name is an error, and a list entry whose
+address no shipped file carries is an error too, because an allowlist that outlives its subject quietly
+clears whatever is written into the corpus next. The sweep runs over every published path, and is exempt for
+`tools/` and `tests/` for the same reason §14's sweep is: a gate has to be able to hold a fixture naming the
+thing it refuses. The shape it refuses is an address, not a version pin — the pattern requires an alphabetic
+top-level label, so a dependency written as `package@1.2.3` is not a mailbox and is not reported.

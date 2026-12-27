@@ -1,58 +1,47 @@
-ZARC
-Copyright 2026 Susmith Manalil Radhakrishnan and ZARC contributors
+zarc-master-srs
+Copyright 2026 zarc-labs
 
-This product follows the dual licensing posture recorded in LICENSING.md:
+Licensed under the Apache License, Version 2.0 (the "License"). You may not use this
+file except in compliance with the License. The full text of the License is in
+LICENSE, and a copy is available at http://www.apache.org/licenses/LICENSE-2.0.
 
-1. Apache-2.0 is the default license for eligible new first-party ZARC
-   software, specifications, documentation, tests and tooling. The Apache
-   License, Version 2.0 grant, including its copyright and patent provisions,
-   applies to that material as stated in the LICENSE file.
+Unless required by applicable law or agreed to in writing, software distributed under
+the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF
+ANY KIND, either express or implied. See the License for the specific language
+governing permissions and limitations under the License.
 
-2. The original project MIT grant is preserved verbatim for applicable legacy
-   material that has not yet been cleared through the LC-01-B/C provenance
-   screening. The preserved notice is:
+COVERAGE
 
---------------------------------------------------------------------------
-MIT License
+Every tracked path in this repository is Apache-2.0, with zarc-labs as the copyright
+holder. That is stated twice, on purpose:
 
-Copyright (c) 2026 Susmith Manalil Radhakrishnan
+  - REUSE.toml declares it per path, so a machine can read the grant without parsing
+    this file, and
+  - the eight script files under tools/ and tests/ also carry an
+    SPDX-License-Identifier header, because source files are read individually.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Requirements text, registers, census measurements and study dossiers are data rather
+than code, so they are covered by REUSE.toml instead of by headers in each file.
+tools/check.js refuses the sentence above when either half of it stops being true, so
+this paragraph cannot go stale quietly.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+TRADEMARKS AND THIRD-PARTY NAMES
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
---------------------------------------------------------------------------
+This specification names organizations, products, standards and projects to identify
+them. Names remain the property of their respective owners; nothing here is a
+sponsorship, endorsement, affiliation or warranty, and no trademark right is granted.
 
-Redistributions of applicable legacy material must therefore carry both the
-Apache-2.0 root license and this preserved MIT notice. Third-party assets,
-code, dependencies and notices retain their own terms as recorded in REUSE.toml.
-The full license texts are available under LICENSES/.
+THIRD-PARTY TEXT
 
---------------------------------------------------------------------------
-Vendored OAIF 2.0.0 reference subset (docs/upstream/oaif-2.0.0/)
+studies/sdv/ quotes third-party material — registry records, standards abstracts,
+release notes and vendor documentation — to identify a subject and to comment on it.
+Each quotation is attributed in the dossier that carries it, with the source and the
+date it was read. Quoted material remains under its own terms; the Apache-2.0 grant
+above covers the material this repository authors, not the material it cites.
 
-This directory holds verbatim copies of declarative interface-authority files from
-the independent OAIF project at the frozen review-candidate revision
-932cdee7d47ff94adbf844ca27daca90bb932a30. The copies are unmodified; each byte is
-fixed by the upstream integrity record governance/baseline-2.0.0.json, whose own
-git blob identity is recorded in docs/oaif-2.0.0-candidate-pin.json.
+NO WARRANTY OF CONFORMANCE
 
-OAIF proposes Apache-2.0 for eligible original material and records no explicit
-copyright line at that revision. OAIF also records rights_clearance as
-NOT_RECORDED and consumer_cutover as NOT_AUTHORIZED at that revision, so these
-files are carried as review reference only. Their presence transfers no contract
-authority away from ZARC and implies no normative admission, qualification,
-rights clearance or product acceptance.
+The register records requirements that have not been verified. Every row carries
+Status = DRAFT and Evidence = NOT RUN, and no document in this repository certifies,
+qualifies or accepts anything. See GOVERNANCE.md §2 for the baseline ceiling this
+repository inherits and does not change.

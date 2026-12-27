@@ -2,8 +2,9 @@
 
 | | |
 | --- | --- |
-| **Document status** | DRAFT — all 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
-| **Register digest** | `ab1e71063369f499` — SHA-256 over `registers/master.csv`, first 16 hex characters |
+| **Document version** | 5.0.0 — released 2026-12-27; the identity held in `package.json` and `CHANGELOG.md`, which this render refuses to contradict |
+| **Document status** | Published for customer review — 1183 of 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
+| **Register digest** | `3030383edbc31b22` — SHA-256 over `registers/master.csv`, first 16 hex characters |
 | **Rows** | 1183 — 382 carried from the estate's controlled register, 801 newly written |
 | **Basis of the new rows** | 407 against measured conditions in the estate repositories, 394 against the ecosystem study |
 | **Structure** | 12 parts · 57 domains · 62 stakeholder needs · 46 sub-clauses · 1183 verification records |
@@ -15,14 +16,16 @@
 
 ```bash
 node tools/build.js            # assemble master.csv and every derived table from registers/
-node tools/check.js            # fail-closed validation; exit 1 on any error
+node tools/check.js            # fail-closed validation; exit 1 on any error, exit 2 when a measurement cannot be taken
 node tools/render.js           # regenerate SRS.md
-npm run verify                 # build --verify && render --verify && check --master
+npm test                       # node tools/test.js
+npm run verify                 # node tools/build.js --verify && node tools/render.js --verify && node tools/check.js && node tools/test.js
 ```
 
 Both `--verify` gates exit 3 when a committed artifact is not the byte output of its inputs, so a
-generated file cannot be quietly hand-edited. Nothing in this document is typed by hand except the
-paragraphs you are reading; every number, table and identifier range is computed from the registers.
+generated file cannot be quietly hand-edited, and `npm run verify` ends by running the gate suite that
+mutates each rule to prove it can still fail. Every count and table here is computed from `registers/`;
+what the register actually contains.
 
 Identifiers never move. `ZRS-<DOM>-<nnn>` uses permanent blocks — `001-199` for rows carried from the
 estate's controlled register, `200` reserved and permanently empty, `201-999` for authored rows — so
@@ -156,6 +159,10 @@ no requirement is a build error, not a gap in prose.
 
 - **Status and evidence.** Every row is `DRAFT` with `Evidence=NOT RUN`. This specification is the demand
   side of the estate, not the result side; it records what must be true, not what has been shown.
+- **Row labels.** A row block prints `Applicability`, `Anchor` and `Notes` beneath the obligation. `Anchor`
+  is that row's `Source_Anchor` — the file whose measured state motivated the requirement — and is never
+  labelled `Evidence`, because in this register that word belongs only to the honesty marker
+  `Evidence=NOT RUN`. A citation is not a claim that the cited file satisfies the row.
 - **One obligation per row.** A requirement contains exactly one `shall`. A row holding two is either split
   or flagged `Split_candidate: yes` with both halves stated; the counts are in section V.5.
 - **Applicability** is written `<activation> / <qualifier>`. Both halves must exist in the condition
@@ -360,10 +367,10 @@ every row that has a linkage states it in `Needs`.
 | `ZRN-207` | Independent corroboration of ecosystem intelligence | 38 | 0 | 38 | 1 9 10 11 12 | D G1 G2 G5 H0 |
 | `ZRN-208` | Open-source and third-party licence obligation completeness | 39 | 0 | 39 | 3 5 6 7 8 9 11 12 | D G1 G2 G3 P R |
 
-0 needs are served by no row;
-37 are served by twenty or more. 0 rows
-carry no need linkage. The build does not infer one: fabricating a demand linkage a row never stated would
-turn traceability into decoration, so the count is published as an open input (section V.7, item 4).
+0 needs are served by no row; 37 are served by twenty or
+more, and 0 rows carry no need linkage. The build does not infer one: fabricating a demand
+linkage a row never stated would turn traceability into decoration, so an unfinished spine is published as
+an open input in section V.7 rather than filled in.
 
 ---
 
@@ -395,7 +402,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Analysis · 
 **Acceptance.** Merge two benign supplier change sets with one conflict and one compatible edit; detect conflict, preserve both revisions and require recorded accountable disposition before admission.
 
 - Applicability: `SELECTED:PARALLEL_INTEGRATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-002
+- Anchor: annexes/lineage.csv#ZARC-ENG-002
 - Notes: title:derived; domain-reason:conflict admission disposition for revised inputs
 
 #### ZRS-CHG-002 — Associate each approved engineering change set
@@ -407,7 +414,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Apply a versioned benign change twice to the same input and compare resolved identities; identify modified facts and preserve previous accepted configuration.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-004
+- Anchor: annexes/lineage.csv#ZARC-ENG-004
 - Notes: title:derived; domain-reason:change set before-after configuration identity
 
 #### ZRS-CHG-003 — Assess significant changes in applicable technology, standards
@@ -419,7 +426,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Use predefined trigger examples for provider obsolescence, changed standard and new stakeholder requirement; record impact, alternatives and reviewed reuse/defer/develop decision.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-030
+- Anchor: annexes/lineage.csv#ZARC-ENG-030
 - Notes: title:derived; domain-reason:change assessment before baseline scope revision
 
 #### ZRS-CHG-004 — Reconcile changes to requirements and acceptance criteria
@@ -431,7 +438,7 @@ Gate `H0` · Scope `H0` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** An independent reviewer checks every changed or removed clause against its approved disposition, including applicability, owner, verification and evidence requirements.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: annexes/lineage.csv#ZARC-R3-GV-05
+- Anchor: annexes/lineage.csv#ZARC-R3-GV-05
 - Notes: title:derived; domain-reason:Pre-baseline change reconciliation record
 
 #### ZRS-CHG-005 — Define release scope by profile and supported
@@ -443,7 +450,7 @@ Gate `H0` · Scope `H0` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** Review the release manifest against applicable rows. Confirm that unresolved mandatory allocations block the affected claim and that deferred capabilities are identified.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: annexes/lineage.csv#ZARC-R3-GV-06
+- Anchor: annexes/lineage.csv#ZARC-R3-GV-06
 - Notes: title:derived; domain-reason:Release scope and evidence owners
 
 #### ZRS-CHG-006 — Control amendments to a frozen requirements snapshot
@@ -455,7 +462,7 @@ Gate `H0` · Scope `H0` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** Trace one proposed change through affected requirements, configurations, owners and verification. Reconstruct the prior snapshot and reproduce its digest independently.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: annexes/lineage.csv#ZARC-R3-GV-07
+- Anchor: annexes/lineage.csv#ZARC-R3-GV-07
 - Notes: title:derived; split_candidate; domain-reason:Frozen snapshot amendment control
 
 #### ZRS-CHG-007 — Before promotion of a normative technical clause
@@ -467,7 +474,7 @@ Gate `D` · Scope `D` · Owner Verification Owner · Method Independent review a
 **Acceptance.** Pass cross-implementation exchanges for the selected scope. Document shared components; two ports of one implementation alone do not satisfy the proposed promotion rule.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-036
+- Anchor: annexes/lineage.csv#ZARC-STD-036
 - Notes: title:derived; domain-reason:Normative clause promotion gate
 
 #### ZRS-CHG-201 — Formal approval state enumeration
@@ -481,7 +488,7 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Seeding a third status token in an approval field makes the register check exit non-zero; PENDING and APPROVED pass.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 3 GOV rows for an entire approval system — census/governance.md:446-448 + ZARC/src/engineering/tooling/governance/approval_vocabulary.py:42
+- Anchor: GAP: 3 GOV rows for an entire approval system — census/governance.md:446-448 + ZARC/src/engineering/tooling/governance/approval_vocabulary.py:42
 
 #### ZRS-CHG-202 — Owner direction state separation
 
@@ -494,7 +501,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** The check rejects an OWNER_DIRECTION token placed in an approval field and accepts it in a direction field.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:449-455, 581 + ZARC/src/engineering/tooling/governance/approval_vocabulary.py:47
+- Anchor: census/governance.md:449-455, 581 + ZARC/src/engineering/tooling/governance/approval_vocabulary.py:47
 
 #### ZRS-CHG-203 — Prohibited cross-document approval synonym
 
@@ -507,7 +514,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A vocabulary scan fails any record pairing APPROVED in prose with status PENDING in the approval record.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: word APPROVED is a banned synonym — census/requirement-model.md:446-454 + ZARC/src/engineering/tooling/governance/approval_vocabulary.py:21-24
+- Anchor: GAP: word APPROVED is a banned synonym — census/requirement-model.md:446-454 + ZARC/src/engineering/tooling/governance/approval_vocabulary.py:21-24
 
 #### ZRS-CHG-204 — Pending record null discipline
 
@@ -520,7 +527,7 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Populating signer or approved_at while status stays PENDING makes the verifier fail with the pending-claims-assent error.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/requirement-model.md:398 + ZARC/docs/verify_requirements.py:443-456
+- Anchor: census/requirement-model.md:398 + ZARC/docs/verify_requirements.py:443-456
 
 #### ZRS-CHG-205 — Approval refusal without anchor
 
@@ -533,7 +540,7 @@ Gate `D` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** With no admitted key the approval-required run exits non-zero; adding an anchor key and a valid signature makes it pass.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:576, 67-76 + ZARC/docs/verify_requirements.py:462-475
+- Anchor: census/governance.md:576, 67-76 + ZARC/docs/verify_requirements.py:462-475
 
 #### ZRS-CHG-206 — Controlling change request statement
 
@@ -541,12 +548,12 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Test and Inspection · P
 
 **Requirement.** Every approval record shall state its controlling change request, using the literal NONE where no request exists.
 
-**Rationale.** Legacy ZARC/docs/requirements/approval.json:11 records NONE because issue 345 closed; no legacy row mentions a change request.
+**Rationale.** Legacy ZARC/docs/requirements/approval.json:11 records NONE for this anchor; no legacy row mentions a change request.
 
 **Acceptance.** Omitting the change_request key fails the record-shape check; the value NONE is printed and passes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: change_request 0 hits in 382 rows — census/governance.md:588, 86 + ZARC/docs/requirements/approval.json:11
+- Anchor: GAP: change_request 0 hits in 382 rows — census/governance.md:588, 86 + ZARC/docs/requirements/approval.json:11
 
 #### ZRS-CHG-207 — Baseline identity cross-reference
 
@@ -554,12 +561,12 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 
 **Requirement.** The baseline record shall name the register revision, the publication revision and the tag that each freezes.
 
-**Rationale.** Three numbering systems coexist: register 3.0.0, publication 5.0.0, lane 5.1.0, with no mapping rule.
+**Rationale.** Three numbering systems coexist in the estate's own material: register baseline 3.0.0, publication cover 5.0.0, and a 5.1.0 lane, with no mapping rule between them.
 
 **Acceptance.** The check rejects a baseline record whose revision fields are not pairwise resolvable to a tag or a named revision.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: no mapping between two numbering systems — census/requirement-model.md:742-745 + ZARC/docs/architecture/baseline.json:4-8
+- Anchor: GAP: no mapping between two numbering systems — census/requirement-model.md:742-745 + ZARC/docs/architecture/baseline.json:4-8
 
 #### ZRS-CHG-208 — Append-only row supersession
 
@@ -572,7 +579,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Deleting or rewriting a baselined row fails the diff check; a superseding row with a named predecessor passes.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: supersed 0 of 382 Requirement cells — census/governance.md:422-428, 594 + ZARC/GOVERNANCE.md:91
+- Anchor: GAP: supersed 0 of 382 Requirement cells — census/governance.md:422-428, 594 + ZARC/GOVERNANCE.md:91
 
 #### ZRS-CHG-209 — Governance record state ceiling
 
@@ -585,7 +592,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A seeded delegation record that flips a row status is rejected; only a signature act changes the state.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 0 register rows carry the ceiling — census/governance.md:44-58 + ZARC/docs/governance/delegated-decisions-2026-12-17.md:5-11
+- Anchor: GAP: 0 register rows carry the ceiling — census/governance.md:44-58 + ZARC/docs/governance/delegated-decisions-2026-12-17.md:5-11
 
 #### ZRS-CHG-210 — Signer admission as reviewed change
 
@@ -598,7 +605,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Test · Profil
 **Acceptance.** An automated or agent-authored anchor edit is refused; a reviewed commit naming a principal admits the key.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: census/governance.md:103-105, 592 + ZARC/.github/allowed-signers/README.md
+- Anchor: census/governance.md:103-105, 592 + ZARC/.github/allowed-signers/README.md
 
 #### ZRS-CHG-211 — Agent record provenance token
 
@@ -611,7 +618,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A record asserting a human approver without a matching authority entry is refused by the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:415-421, 591 + ZARC/docs/governance/workflow-selector-census-2026-12-25.md:4
+- Anchor: census/governance.md:415-421, 591 + ZARC/docs/governance/workflow-selector-census-2026-12-25.md:4
 
 #### ZRS-CHG-212 — Approval state in publication front matter
 
@@ -624,7 +631,7 @@ Gate `D` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A publication whose cover omits the approval or acceptance state fails the publication check.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/governance.md:584 + ZARC/src/engineering/tooling/publication/verify_publications.py:205-210
+- Anchor: census/governance.md:584 + ZARC/src/engineering/tooling/publication/verify_publications.py:205-210
 
 #### ZRS-CHG-213 — Hardware Action From Software Debt
 
@@ -637,7 +644,7 @@ Gate `P` · Scope `R` · Owner Quality Owner · Method Test and Review · Profil
 **Acceptance.** The action record links to a configuration change entry naming the affected vehicle range; an action with no linked change is refused by the audit.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / RELEASE`
-- Evidence: studies/sdv/LANDSCAPE.md:117-120
+- Anchor: studies/sdv/LANDSCAPE.md:117-120
 
 #### ZRS-CHG-214 — Pre-Migration Full State Capture
 
@@ -650,7 +657,7 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The migration record names the capture artefact and its digest; a run with an empty capture field or a mismatched digest is refused.
 
 - Applicability: `SELECTED:EXISTING_SYSTEM_IMPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D41-ibm-doors.md:204 + studies/sdv/dossiers/D41-ibm-doors.md:274
+- Anchor: studies/sdv/dossiers/D41-ibm-doors.md:204 + studies/sdv/dossiers/D41-ibm-doors.md:274
 
 #### ZRS-CHG-215 — Tool Version Change Evidence Impact
 
@@ -663,7 +670,7 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Test and Analysis · Pro
 **Acceptance.** Each evidence row names a producing tool release; bumping that release on a live row creates a change record or the check fails.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D42-ptc-codebeamer.md:129 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:79
+- Anchor: studies/sdv/dossiers/D42-ptc-codebeamer.md:129 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:79
 
 #### ZRS-CHG-216 — Decommission Inbound Reference Gate
 
@@ -676,7 +683,7 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The retirement gate prints inbound references per record class and refuses the change while any remain unresolved after the export is measured.
 
 - Applicability: `SELECTED:DECOMMISSION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D41-ibm-doors.md:213 + studies/sdv/dossiers/D41-ibm-doors.md:274
+- Anchor: studies/sdv/dossiers/D41-ibm-doors.md:213 + studies/sdv/dossiers/D41-ibm-doors.md:274
 
 #### ZRS-CHG-217 — Migration Scope Asset Count
 
@@ -689,7 +696,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Analysis · Prof
 **Acceptance.** The plan holds both counts and the automation figure is re-derived from the inventory file; a plan quoting only a requirement total is refused.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D41-ibm-doors.md:213 + studies/sdv/dossiers/D42-ptc-codebeamer.md:60
+- Anchor: studies/sdv/dossiers/D41-ibm-doors.md:213 + studies/sdv/dossiers/D42-ptc-codebeamer.md:60
 
 #### ZRS-CHG-218 — Vocabulary Amendment Change Record
 
@@ -702,7 +709,7 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Test and Analysis · Pro
 **Acceptance.** The amendment record lists affected rows; a vocabulary change with an empty list while a row carries the old token fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1055 + census/requirement-model.md:86
+- Anchor: studies/sdv/LANDSCAPE.md:1055 + census/requirement-model.md:86
 
 ### IV.1.MET — Engineering method and lifecycle
 
@@ -717,7 +724,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Independent process gap assessment and action register published. Record the agreed Automotive SPICE assessment model and edition, process scope, accountable owner, and evidence references for the independent gap assessment. Record every open gap and its disposition in the action register.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-032
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-032
 - Notes: title:derived; domain-reason:Automotive SPICE work products and reviews
 
 #### ZRS-MET-201 — Shipped publication generator
@@ -731,7 +738,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** Deleting a publication and re-running the generator restores a byte-identical file; absence of the generator fails the run.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: no shipped publication generator exists — census/requirement-model.md:404-410 + ZARC/docs/verify_requirements.py:510-511
+- Anchor: GAP: no shipped publication generator exists — census/requirement-model.md:404-410 + ZARC/docs/verify_requirements.py:510-511
 
 #### ZRS-MET-202 — Quantitative claim measurement predicate
 
@@ -744,7 +751,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** A quote lacking a command is reported by the document check; the same quote with its command passes.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: figures quoted without predicate — census/governance.md:429-436, 595 + ZARC/docs/governance/workflow-selector-census-2026-12-25.md:69-70
+- Anchor: GAP: figures quoted without predicate — census/governance.md:429-436, 595 + ZARC/docs/governance/workflow-selector-census-2026-12-25.md:69-70
 
 #### ZRS-MET-203 — Numeric allocation register entry
 
@@ -757,7 +764,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** A document citing an unallocated numeric identifier fails the run; promoting it to a row clears the failure.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: NFRs are not register rows — census/requirement-model.md:248-265 + ZARC/docs/architecture/20-nfr-allocation.md:7
+- Anchor: GAP: NFRs are not register rows — census/requirement-model.md:248-265 + ZARC/docs/architecture/20-nfr-allocation.md:7
 
 #### ZRS-MET-204 — Aggregated violation reporting
 
@@ -770,7 +777,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Seeding three violations of different kinds produces one report naming all three and a non-zero exit.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: fail-fast on the first violation — census/requirement-model.md:358-360 + ZARC/docs/verify_requirements.py:126-128
+- Anchor: GAP: fail-fast on the first violation — census/requirement-model.md:358-360 + ZARC/docs/verify_requirements.py:126-128
 
 #### ZRS-MET-205 — Gate value definition table
 
@@ -783,7 +790,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** A gate token without a definition row fails the check; the published table covers all eleven values.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: gate column is an uninterpreted enum — census/requirement-model.md:267-280 + ZARC/docs/verify_requirements.py:70
+- Anchor: GAP: gate column is an uninterpreted enum — census/requirement-model.md:267-280 + ZARC/docs/verify_requirements.py:70
 
 #### ZRS-MET-206 — Rule set version recorded
 
@@ -796,7 +803,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** An applicability output without a ruleset version fails the check; the recorded value matches the shipped module.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/requirement-model.md:320-324, 351-353 + ZARC/src/engineering/services/configuration_applicability.py:11
+- Anchor: census/requirement-model.md:320-324, 351-353 + ZARC/src/engineering/services/configuration_applicability.py:11
 
 #### ZRS-MET-207 — Verification method list as data
 
@@ -809,7 +816,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** Seeding a method outside the published list fails the run; the thirteen inherited strings pass unchanged.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/requirement-model.md:186-194 + ZARC/docs/verify_requirements.py:76, 99-101
+- Anchor: census/requirement-model.md:186-194 + ZARC/docs/verify_requirements.py:76, 99-101
 
 #### ZRS-MET-208 — Unsupported Identifier Minting Refused
 
@@ -817,12 +824,12 @@ Gate `D` · Scope `P` · Owner Quality Owner · Method Review and Test · Profil
 
 **Requirement.** An identifier requested for a record that no dated source supports shall be refused, and the refusal recorded, rather than minting a placeholder that later citations treat as evidence.
 
-**Rationale.** LANDSCAPE lines 803-806 show one brief's own example record found fabricated and deliberately not minted.
+**Rationale.** LANDSCAPE lines 803-806 show that L12 has no person records and that none was minted to fill the gap.
 
 **Acceptance.** The request log holds the refused identifier with the missing-source reason; a placeholder appearing in a later citation fails the reference check.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: studies/sdv/LANDSCAPE.md:803-806
+- Anchor: studies/sdv/LANDSCAPE.md:803-806
 
 #### ZRS-MET-209 — Output Verified From Disk
 
@@ -830,12 +837,12 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Analysis · Pro
 
 **Requirement.** A task completion record shall be derived from the files present in its output directory, with their count and names, rather than from the closing summary of the worker.
 
-**Rationale.** LANDSCAPE line 1491: a lane's final message describes its belief about its output while the directory listing describes the output.
+**Rationale.** LANDSCAPE line 1486: a completion note describes a belief about its output while the bytes on disk are the output.
 
 **Acceptance.** Compare the reported count with the count read from the directory; a mismatch blocks the record and prints both numbers.
 
 - Applicability: `SELECTED:AI_ASSISTED_DEV / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1491 + studies/sdv/dossiers/D16-eclipse-tsf.md:153
+- Anchor: studies/sdv/LANDSCAPE.md:1486 + studies/sdv/dossiers/D16-eclipse-tsf.md:153
 
 #### ZRS-MET-210 — Cross-Layer Seam Sweep
 
@@ -843,12 +850,12 @@ Gate `G1` · Scope `PORT` · Owner Quality Owner · Method Test and Analysis · 
 
 **Requirement.** Each survey run shall list the engineering objects claimed by two layers or by none and name the owning layer for every artefact cited in more than one record.
 
-**Rationale.** LANDSCAPE line 1479 warns that partitioning by layer inherits every hole at the seams; line 479 shows two lanes meeting at one seam.
+**Rationale.** LANDSCAPE line 1479 warns that partitioning by layer inherits every hole at the seams; line 479 shows two records meeting at one seam.
 
 **Acceptance.** The run emits a double-claimed list and an unclaimed list; a sweep producing neither while a known cross-layer tool exists fails the check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1479 + studies/sdv/LANDSCAPE.md:479
+- Anchor: studies/sdv/LANDSCAPE.md:1479 + studies/sdv/LANDSCAPE.md:479
 
 #### ZRS-MET-211 — Disagreement Cause Token List
 
@@ -856,12 +863,12 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 
 **Requirement.** A conflict entered for adjudication shall carry one cause token from a published closed list, so resolution effort is measured by cause instead of by record count.
 
-**Rationale.** LANDSCAPE line 1641 describes a five-cause taxonomy of cross-lane disagreement: vocabulary, granularity, unit basis, method and genuine error.
+**Rationale.** LANDSCAPE line 1641 describes a five-cause taxonomy of cross-layer disagreement: vocabulary, granularity, unit basis, method and genuine error.
 
 **Acceptance.** Adjudication records use only listed tokens; a record with free-text cause or no cause is refused and appears in the count of refusals.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1641 + studies/sdv/LANDSCAPE.md:1644
+- Anchor: studies/sdv/LANDSCAPE.md:1641 + studies/sdv/LANDSCAPE.md:1644
 
 #### ZRS-MET-212 — Unreachable Source Gate Bar
 
@@ -869,12 +876,12 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 
 **Requirement.** An obligation whose only source cannot be fetched by the checking environment shall be marked unreachable and excluded from standing alone as the basis of a gate.
 
-**Rationale.** LANDSCAPE line 677 records a corpus cited by every other lane and readable by none of them, so its reach cannot be checked.
+**Rationale.** LANDSCAPE line 677 records a corpus cited by every other layer and readable by none of them, so its reach cannot be checked.
 
 **Acceptance.** The gate inventory lists each criterion with source reachability; a criterion resting only on an unreachable source is refused at the gate build.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:677 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:207
+- Anchor: studies/sdv/LANDSCAPE.md:677 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:207
 
 #### ZRS-MET-213 — Cited Rulebook Edition Date
 
@@ -887,20 +894,20 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** Each citation carries a source date; a row citing a document older than the edition it governs is listed by the staleness check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1055 + studies/sdv/dossiers/D40-sim-standards-coupling.md:19
+- Anchor: studies/sdv/LANDSCAPE.md:1055 + studies/sdv/dossiers/D40-sim-standards-coupling.md:19
 
-#### ZRS-MET-214 — Briefed Premise Source Attribution
+#### ZRS-MET-215 — Premise Source Attribution
 
 Gate `D` · Scope `R` · Owner Quality Owner · Method Review and Analysis · Profile Programme / Governance · Need `ZRN-036,ZRN-011` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** A premise supplied inside a tasking document and carried into a register row shall name the primary source read for it, so a premise that fails checking stays attributable to the asserting document.
+**Requirement.** A premise carried into a register row shall name the primary source read for it, so a premise that fails checking stays attributable to the document that asserted it.
 
-**Rationale.** LANDSCAPE lines 1194 to 1195 list seven premises the campaign brief asserted that its own agents could not support.
+**Rationale.** LANDSCAPE lines 1194-1195 record seven assertions the library itself had carried that no dated source supported.
 
 **Acceptance.** Each premise row carries a source path; a row whose premise has no path is listed as unattributed by the study intake listing.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1194-1196
+- Anchor: studies/sdv/LANDSCAPE.md:1194-1196
 
 ### IV.1.REG — Requirement registers and controlled data
 
@@ -915,7 +922,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Trace two variants through at least two independent tools and deployments; detect conflicting inputs, missing identifiers and stale or incorrect observed identity; preserve source, scope and identifiers on round trip. Every exported record identifies its schema version and unsupported fields, and no second configuration authority is created.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-006
+- Anchor: annexes/lineage.csv#ZARC-OUT-006
 - Notes: title:derived; multi-obligation:2; domain-reason:exchangeable engineering record consistency
 
 #### ZRS-REG-002 — Distinguish normative text, normative schemas and non-normative
@@ -927,7 +934,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Independent review and te
 **Acceptance.** A seeded disagreement between example, machine schema and normative clause is detected and dispositioned under the published rule.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-012
+- Anchor: annexes/lineage.csv#ZARC-STD-012
 - Notes: title:derived; domain-reason:Normative versus non-normative text precedence
 
 #### ZRS-REG-003 — Maintain one canonical requirement catalog
@@ -939,7 +946,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** An automated check finds no duplicate identifiers, missing required catalog fields or unresolved requirement links. A reviewer confirms necessity, scope and acceptance consistency. Verify execution-register completeness at its assigned lifecycle gate without treating unexecuted work as evidence.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-VER-008
+- Anchor: annexes/lineage.csv#ZARC-VER-008
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:Canonical requirement catalog and execution register
 
 #### ZRS-REG-201 — Register field hygiene contract
@@ -948,12 +955,12 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 
 **Requirement.** Every column of every register file shall be non-empty, unpadded and bound to the published header tuple.
 
-**Rationale.** ZARC/docs/verify_requirements.py:319-320 enforces a zero null rate; the master schema adds six further columns.
+**Rationale.** ZARC/docs/verify_requirements.py:319-320 enforces a zero null rate; the master schema publishes 23 columns against requirements.csv's 14.
 
 **Acceptance.** A row with one blank cell or a leading space fails the field-hygiene check; the same row completed passes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: header contract covers 6 legacy files, master carries 20 columns — census/requirement-model.md:25-28 + tools/build.js:22-26
+- Anchor: GAP: the legacy header contract covers 6 files while this master schema publishes 23 columns — census/requirement-model.md:25-28, 30 + tools/build.js, MASTER_COLS
 
 #### ZRS-REG-202 — Single obligation per row
 
@@ -966,7 +973,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** A seeded row with two shall clauses is emitted carrying the split flag; a single-obligation row carries none.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: no obligation-count rule exists — census/requirement-model.md:44, 96 + ZARC/docs/verify_requirements.py:541-542
+- Anchor: GAP: no obligation-count rule exists — census/requirement-model.md:44, 96 + ZARC/docs/verify_requirements.py:541-542
 
 #### ZRS-REG-203 — Acceptance decidability predicate
 
@@ -976,10 +983,10 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 
 **Rationale.** Acceptance has no validator predicate and the quality tool measured 74 SHORT_ACCEPTANCE records.
 
-**Acceptance.** The quality check reports zero judgement-dependent acceptance cells after first detecting a seeded vague one.
+**Acceptance.** Running the quality check over this register reports zero cells matching its subjectivity vocabulary, and reports one when a cell reading "the response is acceptable" is seeded into a copy.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: Acceptance column carries no rule — census/requirement-model.md:45, 696-698 + ZARC/src/engineering/tooling/verification/requirements_quality.py
+- Anchor: GAP: Acceptance column carries no rule — census/requirement-model.md:45, 696-698 + ZARC/src/engineering/tooling/verification/requirements_quality.py
 
 #### ZRS-REG-204 — Clause normative verb parity
 
@@ -992,7 +999,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** A clause written as prose without the normative verb fails the check; the same text with it passes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: clause text escapes normative law — census/requirement-model.md:152-158 + ZARC/docs/verify_requirements.py:541-542
+- Anchor: GAP: clause text escapes normative law — census/requirement-model.md:152-158 + ZARC/docs/verify_requirements.py:541-542
 
 #### ZRS-REG-205 — Typed applicability slot grammar
 
@@ -1005,7 +1012,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Seeding a reversed or single-token applicability value fails the build; the two-slot form passes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: slash grammar unenforced — census/requirement-model.md:106-110, 656-659 + ZARC/src/engineering/services/configuration_applicability.py:235-237
+- Anchor: GAP: slash grammar unenforced — census/requirement-model.md:106-110, 656-659 + ZARC/src/engineering/services/configuration_applicability.py:235-237
 
 #### ZRS-REG-206 — Single applicability rule source
 
@@ -1018,7 +1025,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Analysis · Prof
 **Acceptance.** A value accepted by one tier and rejected by the other fails a differential run over the whole register.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: two-tier rule system inherited — census/requirement-model.md:320-353 + ZARC/src/engineering/services/configuration_applicability.py:11
+- Anchor: GAP: two-tier rule system inherited — census/requirement-model.md:320-353 + ZARC/src/engineering/services/configuration_applicability.py:11
 
 #### ZRS-REG-207 — Controlled value set single source
 
@@ -1031,7 +1038,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Diffing the register list against the resolver list returns empty; a seeded divergence makes the check fail.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: duplicate profile enum — census/requirement-model.md:313-318, 562-564 + ZARC/src/engineering/services/configuration_applicability.py:55-69
+- Anchor: GAP: duplicate profile enum — census/requirement-model.md:313-318, 562-564 + ZARC/src/engineering/services/configuration_applicability.py:55-69
 
 #### ZRS-REG-208 — Profile code catalogue reconciliation
 
@@ -1044,7 +1051,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** Selecting P-ZBUS, a validator-only code, fails the reconciliation report until a catalogue entry defines it.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: validator 26 codes versus catalogue 21 — census/requirement-model.md:306-312, 688-691 + ZARC/docs/architecture/30-deployment-profiles.md:26-46
+- Anchor: GAP: validator 26 codes versus catalogue 21 — census/requirement-model.md:306-312, 688-691 + ZARC/docs/architecture/30-deployment-profiles.md:26-46
 
 #### ZRS-REG-209 — Manufacturing profile label carry-over
 
@@ -1057,7 +1064,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** The check rejects P-MANUFACTURING in a row and accepts the label Programme / Manufacturing for that obligation.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: documented profile unusable — census/requirement-model.md:308-312 + ZARC/docs/architecture/30-deployment-profiles.md:33
+- Anchor: GAP: documented profile unusable — census/requirement-model.md:308-312 + ZARC/docs/architecture/30-deployment-profiles.md:33
 
 #### ZRS-REG-210 — Derived activation condition declaration
 
@@ -1070,7 +1077,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** A derived condition lacking a vocabulary declaration fails the resolver consistency check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: activation-condition gap — census/requirement-model.md:335-338 + ZARC/src/engineering/services/configuration_applicability.py:194-206
+- Anchor: GAP: activation-condition gap — census/requirement-model.md:335-338 + ZARC/src/engineering/services/configuration_applicability.py:194-206
 
 #### ZRS-REG-211 — One null representation
 
@@ -1083,7 +1090,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Review and Analysis · P
 **Acceptance.** A derived output carrying the hyphen where the register forbids it fails the equality check between the two.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: two null models — census/requirement-model.md:28, 588-591 + ZARC/docs/traceability/schema/master-rtm.schema.json
+- Anchor: GAP: two null models — census/requirement-model.md:28, 588-591 + ZARC/docs/traceability/schema/master-rtm.schema.json
 
 #### ZRS-REG-212 — Declared row order sort key
 
@@ -1096,7 +1103,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** Reordering rows without changing the recorded key fails the publication check; the recorded key reproduces the order exactly.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: row order normative by accident — census/requirement-model.md:419-421 + ZARC/src/engineering/tooling/publication/verify_publications.py:118-121
+- Anchor: GAP: row order normative by accident — census/requirement-model.md:419-421 + ZARC/src/engineering/tooling/publication/verify_publications.py:118-121
 
 #### ZRS-REG-213 — Census recomputation at check time
 
@@ -1109,7 +1116,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Deleting one vocabulary row fails the run with a count mismatch naming the differing field.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: prose census drift of exactly one — census/requirement-model.md:86-92, 374 + ZARC/docs/requirements/README.md:9
+- Anchor: GAP: prose census drift of exactly one — census/requirement-model.md:86-92, 374 + ZARC/docs/requirements/README.md:9
 
 #### ZRS-REG-214 — Register Export Self Description
 
@@ -1122,7 +1129,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Load a fixture snapshot with a reader that ignores vendor state; every column and controlled token resolves, and an undeclared revision is refused.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D41-ibm-doors.md:203 + census/requirement-model.md:30
+- Anchor: studies/sdv/dossiers/D41-ibm-doors.md:203 + census/requirement-model.md:30
 
 #### ZRS-REG-215 — No Automation-Only Obligation
 
@@ -1135,7 +1142,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Analysis · Pro
 **Acceptance.** Compare the automation asset inventory against row fields; a check existing only inside tool logic is listed and the export run refuses it.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D41-ibm-doors.md:9 + studies/sdv/dossiers/D43-perforce-helix-alm.md:41
+- Anchor: studies/sdv/dossiers/D41-ibm-doors.md:9 + studies/sdv/dossiers/D43-perforce-helix-alm.md:41
 
 #### ZRS-REG-216 — Checked Column Predicate Inventory
 
@@ -1148,7 +1155,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Analysis · Prof
 **Acceptance.** The build prints one entry per column with its predicate; a relied-upon column lacking one is listed there or the run fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D42-ptc-codebeamer.md:60 + census/requirement-model.md:51
+- Anchor: studies/sdv/dossiers/D42-ptc-codebeamer.md:60 + census/requirement-model.md:51
 
 #### ZRS-REG-217 — Malformed Draft Row Reporting
 
@@ -1161,20 +1168,20 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Inject two broken rows into a fixture draft; both are named with file and line and the remaining rows still build into register output.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1611 + studies/sdv/LANDSCAPE.md:1634
+- Anchor: studies/sdv/LANDSCAPE.md:1611 + studies/sdv/LANDSCAPE.md:1634
 
 #### ZRS-REG-218 — Cross-Lane Duplicate Obligation Refusal
 
 Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Analysis · Profile Engineering handoff · Need `ZRN-040` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** The register check shall refuse two draft rows carrying identical obligation text and name both draft files, so parallel lanes cannot mint one duty twice.
+**Requirement.** The register check shall refuse two draft rows carrying identical obligation text and name both draft files, so parallel layers cannot mint one duty twice.
 
-**Rationale.** LANDSCAPE line 479 records two lanes at two layers producing the same seam claim, and line 1479 lets each lane add rows independently.
+**Rationale.** LANDSCAPE line 479 records two rows at two layers meeting at one seam claim, and line 1479 lets each dossier add rows independently.
 
 **Acceptance.** A fixture with one repeated Requirement across two draft files fails the check and lists both file names with their line numbers.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:479 + studies/sdv/LANDSCAPE.md:1479
+- Anchor: studies/sdv/LANDSCAPE.md:479 + studies/sdv/LANDSCAPE.md:1479
 
 #### ZRS-REG-219 — Unresolved Anchor Path Refusal
 
@@ -1182,12 +1189,12 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 
 **Requirement.** A draft row citing a source path absent from the repository shall be refused at build time, because an unresolvable citation is an unevidenced obligation.
 
-**Rationale.** LANDSCAPE line 1034 records a retracted sentence whose citation named a dossier not containing the claim; line 1659 makes checking files the rule.
+**Rationale.** LANDSCAPE line 1034 records a refused sentence whose citation named a dossier not containing the claim; lines 1659-1660 make checking files the rule.
 
 **Acceptance.** Point a fixture row at a nonexistent file; the build fails that row and prints the unresolved path instead of warning about it.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1034 + studies/sdv/LANDSCAPE.md:1659
+- Anchor: studies/sdv/LANDSCAPE.md:1034 + studies/sdv/LANDSCAPE.md:1659-1660
 
 #### ZRS-REG-220 — Unresolved Disagreement State
 
@@ -1200,7 +1207,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** A conflict record without a disposition marker or cause token is refused; one carrying both readings, two sources and a cause is admitted.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1641 + studies/sdv/LANDSCAPE.md:1644
+- Anchor: studies/sdv/LANDSCAPE.md:1641 + studies/sdv/LANDSCAPE.md:1644
 
 #### ZRS-REG-221 — Formatting Repair Writes No Claim
 
@@ -1213,7 +1220,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Review · Profil
 **Acceptance.** A repair moving a nested value onto a declared key preserves the value bytes and lists the keys; a repair altering a figure is reported as an adjudication.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: studies/sdv/LANDSCAPE.md:1409-1413
+- Anchor: studies/sdv/LANDSCAPE.md:1409-1413
 
 #### ZRS-REG-222 — Undeclared Field Correction Refusal
 
@@ -1226,7 +1233,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test · Profile Core · N
 **Acceptance.** Applying a correction whose field name is absent from the declared header leaves the record byte-identical and prints the field name in the run output.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: studies/sdv/LANDSCAPE.md:1631-1635
+- Anchor: studies/sdv/LANDSCAPE.md:1631-1635
 
 ### IV.1.TER — Terminology vocabulary and localisation
 
@@ -1241,7 +1248,7 @@ Gate `D` · Scope `D` · Owner Developer Experience Owner · Method Test and Ins
 **Acceptance.** Reviewed glossary and localized quickstart preserve technical meaning. Independent acceptance case. Review selected Chinese and Korean glossary and quickstart and any further locale actually selected; preserve technical IDs and constraints, report unavailable translations and require competent review.
 
 - Applicability: `Explicit selection required / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-041
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-041
 - Notes: title:derived; domain-reason:terminology glossary translation process
 
 #### ZRS-TER-201 — Applicability token resolution
@@ -1255,7 +1262,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Selecting an undeclared token fails the build naming the row; declared tokens of either kind pass.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: prose census drifted by one — census/requirement-model.md:86-92 + ZARC/docs/requirements/vocabulary.csv
+- Anchor: GAP: prose census drifted by one — census/requirement-model.md:86-92 + ZARC/docs/requirements/vocabulary.csv
 
 #### ZRS-TER-202 — Declared implication target
 
@@ -1268,7 +1275,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** The check rejects a meaning whose implied term has no condition row and accepts the amended wording.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: implication prose is never machine-checked — census/requirement-model.md:117-123, 339-342 + ZARC/docs/requirements/vocabulary.csv:29
+- Anchor: GAP: implication prose is never machine-checked — census/requirement-model.md:117-123, 339-342 + ZARC/docs/requirements/vocabulary.csv:29
 
 #### ZRS-TER-203 — Single slot per vocabulary token
 
@@ -1281,7 +1288,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** A token declared in both kinds fails the vocabulary check until one of the two entries is renamed.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: one word is both activation and qualifier — census/requirement-model.md:130-134 + ZARC/docs/requirements/vocabulary.csv
+- Anchor: GAP: one word is both activation and qualifier — census/requirement-model.md:130-134 + ZARC/docs/requirements/vocabulary.csv
 
 #### ZRS-TER-204 — Qualifier token form
 
@@ -1294,7 +1301,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** The check rejects a qualifier containing a sentence-ending clause and accepts the single-token form.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: qualifier space mixes two forms — census/requirement-model.md:130-134, 750-766 + ZARC/docs/requirements/vocabulary.csv
+- Anchor: GAP: qualifier space mixes two forms — census/requirement-model.md:130-134, 750-766 + ZARC/docs/requirements/vocabulary.csv
 
 #### ZRS-TER-205 — Terminology check over all paths
 
@@ -1307,7 +1314,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** A file named with an uppercase underscore stem fails the check; the kebab-case form passes without an exception.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: one terminology row in 382 — census/governance.md:440-444, 487-492 + ZARC/src/engineering/tooling/publication/check_terminology.py:509-519
+- Anchor: GAP: one terminology row in 382 — census/governance.md:440-444, 487-492 + ZARC/src/engineering/tooling/publication/check_terminology.py:509-519
 
 #### ZRS-TER-206 — Naming exception completeness
 
@@ -1320,7 +1327,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** An exception entry lacking any one of the four fields is refused; a complete entry admits only that path.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:484-486 + ZARC/docs/standards/naming-conventions.md:48
+- Anchor: census/governance.md:484-486 + ZARC/docs/standards/naming-conventions.md:48
 
 #### ZRS-TER-207 — One definition per controlled term
 
@@ -1333,7 +1340,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** A second entry defining an existing term fails the check; a localised rendering citing that term passes.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: i18n 0 hits, localisation only in prose — census/governance.md:446-454 + census/requirement-model.md:489
+- Anchor: GAP: i18n 0 hits, localisation only in prose — census/governance.md:446-454 + census/requirement-model.md:489
 
 #### ZRS-TER-208 — Out-Of-Vocabulary Value Mapped Per Record
 
@@ -1346,7 +1353,7 @@ Gate `D` · Scope `P` · Owner Quality Owner · Method Test and Review · Profil
 **Acceptance.** The load step refuses each unmapped value and lists its record; a mapping added without a change entry is reported by the vocabulary check.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: studies/sdv/LANDSCAPE.md:522-525
+- Anchor: studies/sdv/LANDSCAPE.md:522-525
 
 #### ZRS-TER-209 — Availability Term Precision
 
@@ -1359,7 +1366,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** The vocabulary check refuses a record using the open-source term while its grant depends on membership, payment or a signed agreement.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D09-autosar-capi-rights.md:353 + studies/sdv/dossiers/D14-eclipse-opensovd.md:90
+- Anchor: studies/sdv/dossiers/D09-autosar-capi-rights.md:353 + studies/sdv/dossiers/D14-eclipse-opensovd.md:90
 
 #### ZRS-TER-210 — Borrowed Term Defining Revision
 
@@ -1372,7 +1379,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Review and Analysis · P
 **Acceptance.** Each borrowed term names its defining revision; reuse without one is refused, and a newer defining revision raises a review item.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D13-eclipse-s-core.md:31 + studies/sdv/dossiers/D16-eclipse-tsf.md:4
+- Anchor: studies/sdv/dossiers/D13-eclipse-s-core.md:31 + studies/sdv/dossiers/D16-eclipse-tsf.md:5
 
 #### ZRS-TER-211 — Designation Expansion Matched Publisher
 
@@ -1385,7 +1392,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review · Profile Core ·
 **Acceptance.** The entry holds designation, expansion and the publishing source path; an entry whose expansion matches no source path is listed by the terminology check.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: studies/sdv/LANDSCAPE.md:1244-1245 + studies/sdv/dossiers/D16-eclipse-tsf.md:5
+- Anchor: studies/sdv/LANDSCAPE.md:1244-1245 + studies/sdv/dossiers/D16-eclipse-tsf.md:5
 
 ### IV.1.TRC — Identity traceability and impact
 
@@ -1400,7 +1407,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Repeatable benign factory fixture creates unit record; wrong version, duplicate serial or incomplete mandatory tests prevent acceptance; credential lifecycle follows ZARC-ASR-005. Independent acceptance case. Use benign factory fixture with correct and inconsistent part/configuration identity; discrepancy remains unresolved and unit record retains source and required test outcome.
 
 - Applicability: `SELECTED:MANUFACTURING / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-009
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-009
 - Notes: title:derived; domain-reason:Object is the traceability record linking unit to configuration.
 
 #### ZRS-TRC-002 — Associate component versions and configuration fingerprints
@@ -1412,7 +1419,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Reconcile controller identity, installed component, image, configuration and selected model fingerprints to authorized deployment and resolved build records at manufacture/service and before/after update. Missing or inconsistent values carry explicit provenance and disposition; never substitute desired for observed version.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-019
+- Anchor: annexes/lineage.csv#ZARC-ASR-019
 - Notes: title:derived; domain-reason:released inventory controller identity association
 
 #### ZRS-TRC-003 — Identify the authoritative origin, version and responsible
@@ -1424,7 +1431,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Analysis · 
 **Acceptance.** Import two versioned facts with equal and conflicting values; retain provenance and owner and distinguish derived information from authority.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-001
+- Anchor: annexes/lineage.csv#ZARC-ENG-001
 - Notes: title:derived; domain-reason:provenance identity of imported engineering facts
 
 #### ZRS-TRC-004 — Preserve separately controlled stage-specific component identity, compatibility
@@ -1436,7 +1443,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Two synthetic build stages retain distinct ownership and identities; incompatible or missing authorization is unresolved, external approval holder retains final decision.
 
 - Applicability: `SELECTED:MULTISTAGE_VEHICLE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ENG-025
+- Anchor: annexes/lineage.csv#ZARC-ENG-025
 - Notes: title:derived; domain-reason:retrofit stage component identity preservation
 
 #### ZRS-TRC-005 — Reconcile intended, configured, built, deployed and observed
@@ -1448,7 +1455,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Exercise matching identity, wrong image, absent controller, unexpected component and stale report. Reconcile each with origin, time, quality and scope. Report inaccessible fields explicitly. Use the supported local image manifest or admitted inventory interface. Build identity follows ZARC-PL-008. Update installation requires P-UPDATE admission.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-024
+- Anchor: annexes/lineage.csv#ZARC-PL-024
 - Notes: title:derived; domain-reason:intended versus observed identity reconciliation
 
 #### ZRS-TRC-006 — Preserve change history and evidence references across
@@ -1460,7 +1467,7 @@ Gate `H1` · Scope `H1` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** An independent importer traces a decision to its original evidence and applicability across two versions and reports a known unrepresentable field. The migration record identifies the lost field, its impact, the responsible owner and the rollback status.
 
 - Applicability: `SELECTED:ASSESS_CHANGE / ASSESS_CHANGE`
-- Evidence: annexes/lineage.csv#ZARC-R3-CH-03
+- Anchor: annexes/lineage.csv#ZARC-R3-CH-03
 - Notes: title:derived; domain-reason:Change history across migration
 
 #### ZRS-TRC-007 — Maintain a machine-readable engineering graph linking component
@@ -1472,7 +1479,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Construct the graph from the resolved native configuration and product allocations. Verify two configurations and a contradictory fixture; reject unresolved references, ambiguous exclusive ownership, undeclared mandatory dependencies and evidence claims without identifiers. Every fact records source and version.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-018
+- Anchor: annexes/lineage.csv#ZARC-SYS-018
 - Notes: title:derived; domain-reason:Engineering graph linking artifacts and sources
 
 #### ZRS-TRC-008 — Trace each allocated requirement bidirectionally from stakeholder
@@ -1484,7 +1491,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** Audit every applicable stable identifier against a documented need or rationale, objective, design allocation, implementation or external owner, verification record and profile assignment. Orphans, missing links, unassigned profiles and unsupported acceptance block closure; derived records match the requirements register under ZARC-VER-008.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-001
+- Anchor: annexes/lineage.csv#ZARC-VER-001
 - Notes: title:derived; domain-reason:Bidirectional requirement trace links
 
 #### ZRS-TRC-009 — Trigger trace-based impact assessment before release, including
@@ -1496,7 +1503,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** Controlled requirement change identifies downstream and upstream links, invalidates affected evidence until re-verification and preserves unchanged evidence identity. Missing links block baseline acceptance. The version decision and affected fixtures are recorded.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-VER-021
+- Anchor: annexes/lineage.csv#ZARC-VER-021
 - Notes: title:derived; multi-obligation:2; domain-reason:Trace-based change impact assessment
 
 #### ZRS-TRC-201 — Immutable assigned identifier
@@ -1510,7 +1517,7 @@ Gate `D` · Scope `D` · Owner Verification Owner · Method Test and Inspection 
 **Acceptance.** A build that reissues a retired sequence number fails; the identifier inventory stays monotonic per domain.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: identifier law lives only in code — census/requirement-model.md:54-67 + GOVERNANCE.md:67-72
+- Anchor: GAP: identifier law lives only in code — census/requirement-model.md:54-67 + GOVERNANCE.md:67-72
 
 #### ZRS-TRC-202 — Identifier block overflow refusal
 
@@ -1523,7 +1530,7 @@ Gate `G1` · Scope `D` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Writing the 200th inherited row for a domain raises an overflow error rather than shifting any identifier.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: identifier width unvalidated — census/requirement-model.md:557 + tools/build.js:7-11, 154-156
+- Anchor: GAP: identifier width unvalidated — census/requirement-model.md:66, 557 + tools/build.js, block 'identifier allocation'
 
 #### ZRS-TRC-203 — Inherited identifier alias
 
@@ -1536,7 +1543,7 @@ Gate `D` · Scope `D` · Owner Verification Owner · Method Test and Inspection 
 **Acceptance.** A row with an empty mapping column and no newly-authored marker fails the build; coverage prints both directions.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/requirement-model.md:239-244 + annexes/lineage.csv
+- Anchor: census/requirement-model.md:239-244 + annexes/lineage.csv
 
 #### ZRS-TRC-204 — Alias coverage set equality
 
@@ -1549,7 +1556,7 @@ Gate `G1` · Scope `D` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** A seeded duplicate master identifier or an unmapped legacy row fails the set-equality check by name.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: word alias appears in 0 of 382 rows — census/requirement-model.md:221-224 + ZARC/docs/verify_requirements.py:555
+- Anchor: GAP: word alias appears in 0 of 382 rows — census/requirement-model.md:221-224 + ZARC/docs/verify_requirements.py:555
 
 #### ZRS-TRC-205 — Namespace prefix non-collision
 
@@ -1562,7 +1569,7 @@ Gate `D` · Scope `D` · Owner Verification Owner · Method Test and Inspection 
 **Acceptance.** Grepping the master pattern over the inherited identifier file returns zero matches; the reverse holds too.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: one regex serves both namespaces — census/requirement-model.md:535-536 + GOVERNANCE.md:64-66
+- Anchor: GAP: one regex serves both namespaces — census/requirement-model.md:535-536 + GOVERNANCE.md:64-66
 
 #### ZRS-TRC-206 — Document identity outside grammar
 
@@ -1575,7 +1582,7 @@ Gate `G1` · Scope `D` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** The dangling-identifier check passes with an empty exemption list; a seeded cover token matching the grammar fails.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: single hard-coded ID exemption — census/requirement-model.md:726-741 + ZARC/docs/verify_requirements.py:578-580
+- Anchor: GAP: single hard-coded ID exemption — census/requirement-model.md:726-741 + ZARC/docs/verify_requirements.py:578-580
 
 #### ZRS-TRC-207 — Verification identity per clause
 
@@ -1588,7 +1595,7 @@ Gate `D` · Scope `D` · Owner Verification Owner · Method Test and Inspection 
 **Acceptance.** A clause without a verification identity fails the coverage check; adding one makes the two sets equal.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: clause rows excluded from trace — census/requirement-model.md:159-162, 384-385 + ZARC/docs/verify_requirements.py:548-554
+- Anchor: GAP: clause rows excluded from trace — census/requirement-model.md:159-162, 384-385 + ZARC/docs/verify_requirements.py:548-554
 
 #### ZRS-TRC-208 — Need enumeration held as data
 
@@ -1601,7 +1608,7 @@ Gate `D` · Scope `D` · Owner Verification Owner · Method Test and Inspection 
 **Acceptance.** Appending a need row to the needs file passes without any source edit; an unresolved link still fails.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: need enumeration is a literal — census/requirement-model.md:79-81, 559-561 + ZARC/docs/verify_requirements.py:525
+- Anchor: GAP: need enumeration is a literal — census/requirement-model.md:79-81, 559-561 + ZARC/docs/verify_requirements.py:525
 
 #### ZRS-TRC-209 — Split candidate identity stability
 
@@ -1609,12 +1616,12 @@ Gate `D` · Scope `D` · Owner Verification Owner · Method Review and Analysis 
 
 **Requirement.** A row flagged as a split candidate shall retain one identifier until an owner records a disposition for it.
 
-**Rationale.** Classification marked 2 of the 21 inherited rows in my five domains as split candidates without dividing them.
+**Rationale.** The classification marked 2 of the 21 inherited rows in five domains as split candidates without dividing them.
 
 **Acceptance.** The controlled row count is unchanged by a split flag; a silently divided row fails the row-count check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: rows classified split but never divided — census/requirement-model.md:231-232
+- Anchor: GAP: rows classified split but never divided — census/requirement-model.md:231-232
 
 #### ZRS-TRC-210 — External mirror identifier retention
 
@@ -1627,7 +1634,7 @@ Gate `D` · Scope `P` · Owner Verification Owner · Method Test and Inspection 
 **Acceptance.** Assigning a master identifier to a mirrored obligation fails the mapping check; the source form still resolves.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/requirement-model.md:544, 702-703 + ZARC/docs/traceability/schema/master-rtm.schema.json
+- Anchor: census/requirement-model.md:544, 702-703 + ZARC/docs/traceability/schema/master-rtm.schema.json
 
 #### ZRS-TRC-211 — Record Merge Needs Corroborated Attributes
 
@@ -1640,7 +1647,7 @@ Gate `G2` · Scope `P` · Owner Quality Owner · Method Review and Analysis · P
 **Acceptance.** The merge log lists the affiliation and corroborated attribute for each pair; a merge citing only a name match is reverted by the audit.
 
 - Applicability: `SELECTED:COLLABORATIVE_ENGINEERING / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:786-788
+- Anchor: studies/sdv/LANDSCAPE.md:786-788
 
 #### ZRS-TRC-212 — Upstream Identifier Rename Map
 
@@ -1653,7 +1660,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Resolve every external identifier against its pinned revision; an identifier missing there is reported unresolved rather than dropped.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D13-eclipse-s-core.md:41 + studies/sdv/dossiers/D41-ibm-doors.md:204
+- Anchor: studies/sdv/dossiers/D13-eclipse-s-core.md:41 + studies/sdv/dossiers/D41-ibm-doors.md:204
 
 #### ZRS-TRC-213 — Product Rename Alias History
 
@@ -1666,7 +1673,7 @@ Gate `G1` · Scope `PORT` · Owner Verification Owner · Method Test and Inspect
 **Acceptance.** Search the register for each superseded name; a rename without a dated alias entry, or a procedure citing an unlisted name, fails the check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:102 + studies/sdv/dossiers/D16-eclipse-tsf.md:4
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:102 + studies/sdv/dossiers/D16-eclipse-tsf.md:5
 
 #### ZRS-TRC-214 — Maintainer Concentration Record
 
@@ -1679,7 +1686,7 @@ Gate `G1` · Scope `PORT` · Owner Verification Owner · Method Test and Analysi
 **Acceptance.** Intake refuses a dependency record with an empty concentration field and admits one naming the measurement command with its employer groups.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D14-eclipse-opensovd.md:115 + studies/sdv/dossiers/D16-eclipse-tsf.md:116
+- Anchor: studies/sdv/dossiers/D14-eclipse-opensovd.md:115 + studies/sdv/dossiers/D16-eclipse-tsf.md:116
 
 #### ZRS-TRC-215 — Trace Link Portability Class
 
@@ -1692,7 +1699,7 @@ Gate `G2` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Link counts are reported per resolution class; a coverage figure merging text mentions with navigable links fails the check.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:41 + studies/sdv/dossiers/D42-ptc-codebeamer.md:60
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:41 + studies/sdv/dossiers/D42-ptc-codebeamer.md:60
 
 #### ZRS-TRC-216 — Link Derivation Class Disclosure
 
@@ -1705,7 +1712,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Analysis �
 **Acceptance.** Coverage is recomputed per derivation class and a single blended figure over a mixed class set fails the check.
 
 - Applicability: `SELECTED:VERIFY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D41-ibm-doors.md:224 + census/requirement-model.md:206
+- Anchor: studies/sdv/dossiers/D41-ibm-doors.md:224 + census/requirement-model.md:206
 
 #### ZRS-TRC-217 — Negative Search Reproducibility Record
 
@@ -1718,7 +1725,7 @@ Gate `G1` · Scope `D` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Re-running the recorded predicate returns the same result; an absence claim without sources or predicate is refused by the citation check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1456 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:31
+- Anchor: studies/sdv/LANDSCAPE.md:1456 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:31
 
 ## IV.2 Interface and data contract
 
@@ -1741,7 +1748,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Exercise supported patch and API upgrades; compatibility fixtures pass or documented breaking-version and remediation decisions are approved before release.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-038
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-038
 - Notes: title:derived; domain-reason:API compatibility and deprecation policy
 
 #### ZRS-API-002 — Preserve approved state-schema compatibility across supported replacement
@@ -1753,7 +1760,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** For each admitted activation boundary (whole image, independent unit or data-only artifact as applicable), verify supported state-schema transition, failed health confirmation, unsupported migration refusal and approved recovery. Confirm actual active identity, state validity and independent functions; physical evidence required for physical claims. Model-specific admission/recovery follows ZARC-ADOPT-061/062; calibration activation follows ZARC-ADOPT-005.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-030
+- Anchor: annexes/lineage.csv#ZARC-ASR-030
 - Notes: title:derived; domain-reason:state-schema compatibility activation boundaries
 
 #### ZRS-API-003 — Refuse writes when major contract versions
@@ -1765,7 +1772,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Mismatch fixtures return incompatible and no state change.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-003
+- Anchor: annexes/lineage.csv#ZARC-CON-003
 - Notes: title:derived; domain-reason:major contract version compatibility enforcement
 
 #### ZRS-API-004 — Provide long-term-support releases, semantic versioning, deprecation windows
@@ -1777,7 +1784,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review · Profile Program
 **Acceptance.** An LTS release record exists; deprecation notices are published before removal; the support matrix identifies the supported duration; a backport request is traceable to a released fix.
 
 - Applicability: `PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-GOV-002
+- Anchor: annexes/lineage.csv#ZARC-GOV-002
 - Notes: title:derived; split_candidate; domain-reason:Release support versioning and backport policy
 
 #### ZRS-API-005 — Specify semantic API compatibility and applicable ABI
@@ -1789,7 +1796,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Cross-target golden vectors and supported compiler/ABI checks pass. For selected C++ or Rust bindings, verify layout, error and ownership behavior. No raw-structure wire ABI assumption.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-011
+- Anchor: annexes/lineage.csv#ZARC-PL-011
 - Notes: title:derived; domain-reason:public interface API ABI semantics specification
 
 #### ZRS-API-006 — Define supported version pairs, extension namespaces, mandatory
@@ -1801,7 +1808,7 @@ Gate `H1` · Scope `H1` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** Exercise overlapping and disjoint versions, unknown optional extensions and unsupported mandatory capabilities. Compare outcomes with the published rules and report every deviation; unknown mandatory capability shall fail closed.
 
 - Applicability: `SELECTED:VALIDATE / VALIDATE`
-- Evidence: annexes/lineage.csv#ZARC-R3-CO-02
+- Anchor: annexes/lineage.csv#ZARC-R3-CO-02
 - Notes: title:derived; multi-obligation:2; domain-reason:Version pairs and deprecation windows
 
 #### ZRS-API-201 — Authoritative version token grammar
@@ -1815,7 +1822,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The declaration names one grammar and a contract carrying the other token is refused by the registry check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 1.0.0 and /1 coexist + census/interfaces.md:344, :357
+- Anchor: GAP: 1.0.0 and /1 coexist + census/interfaces.md:344, :357
 
 #### ZRS-API-202 — Per file supported version pairs
 
@@ -1828,7 +1835,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Resolving each published file through the registry yields a supported pair, and a file absent from the registry is reported by name.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: registry lists 12 of 16 files + census/interfaces.md:138, :284, :356 + ZARC/interfaces/schemas/local-engineering/registry.json:2
+- Anchor: GAP: registry lists 12 of 16 files + census/interfaces.md:138, :284, :356 + ZARC/interfaces/schemas/local-engineering/registry.json:2
 
 #### ZRS-API-203 — Major mismatch explicit refusal
 
@@ -1841,7 +1848,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** A fixture presenting an unsupported major produces a recorded refusal naming the observed and supported majors.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interfaces.md:284, :294 + ZARC/src/engineering/local_exchange/registry.py:42-60
+- Anchor: census/interfaces.md:284, :294 + ZARC/src/engineering/local_exchange/registry.py:42-60
 
 #### ZRS-API-204 — Deprecation window annotation
 
@@ -1854,7 +1861,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A retiring family shows the annotation with a removal version and the registry check refuses a supported-major list excluding current without one.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: deprecated whitelisted at ZARC/src/engineering/local_exchange/json_schema.py:22-57 with 0 usages + census/interfaces.md:278
+- Anchor: GAP: deprecated whitelisted at ZARC/src/engineering/local_exchange/json_schema.py:22-57 with 0 usages + census/interfaces.md:278
 
 #### ZRS-API-205 — Declared keyword extension registration
 
@@ -1867,7 +1874,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A gate compares keywords used in the package against the whitelist plus the declared extension list and refuses any remainder.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: census/interfaces.md:170, :269, :279, :367 + ZARC/interfaces/schemas/coverage-manifest.json:declared_extensions
+- Anchor: census/interfaces.md:170, :269, :279, :367 + ZARC/interfaces/schemas/coverage-manifest.json:declared_extensions
 
 #### ZRS-API-206 — Extension namespace registration
 
@@ -1880,7 +1887,7 @@ Gate `G2` · Scope `PORT` · Owner Platform Owner · Method Test and Review · P
 **Acceptance.** Each extension in a fixture resolves to a registered namespace entry and an unregistered prefix is refused at admission.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:368 + OAIF/extensions/register.json:144-154
+- Anchor: census/interoperability.md:368 + OAIF/extensions/register.json:144-154
 
 #### ZRS-API-207 — Mandatory capability refusal
 
@@ -1893,7 +1900,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** A fixture removing one declared capability name yields a refusal naming it, and a fully matching record is admitted.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:251 + ZARC/interfaces/schemas/engineering-exchange/delivery.json:15-21
+- Anchor: census/interfaces.md:251 + ZARC/interfaces/schemas/engineering-exchange/delivery.json:15-21
 
 #### ZRS-API-208 — Compatibility dimension declaration
 
@@ -1906,7 +1913,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Each claim record names at least one dimension from the published set and an unqualified claim is refused by the gate.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interfaces.md:336 + annexes/lineage.csv#ZARC-PL-011, ZARC-R3-CO-05
+- Anchor: census/interfaces.md:336 + annexes/lineage.csv#ZARC-PL-011, ZARC-R3-CO-05
 
 #### ZRS-API-209 — Unshared artifact citation bar
 
@@ -1919,7 +1926,7 @@ Gate `G1` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** A check compares every citation in a claim record against the manifest status field and refuses any citation marked not-shared.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: 12 of 16 published files status not-shared + census/interfaces.md:152, :156 + ZARC/interfaces/schemas/coverage-manifest.json:status_definitions
+- Anchor: GAP: 12 of 16 published files status not-shared + census/interfaces.md:152, :156 + ZARC/interfaces/schemas/coverage-manifest.json:status_definitions
 
 #### ZRS-API-210 — Compatibility Window Expiry Record
 
@@ -1932,7 +1939,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture pair dated past its recorded expiry is refused with both releases printed; a pair with an empty expiry field is refused as undated rather than treated as open.
 
 - Applicability: `SELECTED:INTEROPERABILITY / RELEASE`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:82-86 + studies/sdv/dossiers/D22-vss-viss-ifex.md:114-115
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:82-86 + studies/sdv/dossiers/D22-vss-viss-ifex.md:114-115
 
 #### ZRS-API-211 — Member Removal Consumer Evidence
 
@@ -1945,7 +1952,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Removing a fixture member without a census artefact path fails the removal check; an artefact path reporting zero references passes and its digest is recorded.
 
 - Applicability: `SELECTED:DECOMMISSION / ASSESS_CHANGE`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:95-98 + studies/sdv/dossiers/D22-vss-viss-ifex.md:87-94
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:95-98 + studies/sdv/dossiers/D22-vss-viss-ifex.md:87-94
 
 #### ZRS-API-212 — Retired Interface Successor Reference
 
@@ -1958,7 +1965,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test · Profile P-PLATF
 **Acceptance.** A fixture manifest citing a retired name fails with the successor printed; a retirement entry lacking a successor field is refused at the register check.
 
 - Applicability: `SELECTED:DECOMMISSION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D18-eclipse-uprotocol.md:42 + studies/sdv/dossiers/D18-eclipse-uprotocol.md:111
+- Anchor: studies/sdv/dossiers/D18-eclipse-uprotocol.md:42 + studies/sdv/dossiers/D18-eclipse-uprotocol.md:111
 
 #### ZRS-API-213 — Absent Upstream Edition Marker
 
@@ -1971,7 +1978,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A fixture interface with an empty edition field is refused and the field named; the same fixture carrying the absence marker resolves as unaligned.
 
 - Applicability: `SELECTED:INTEROPERABILITY / Explicit selection required`
-- Evidence: studies/sdv/dossiers/D31-autbus.md:41-47 + studies/sdv/dossiers/D45-un-r185-gtr26.md:320-326
+- Anchor: studies/sdv/dossiers/D31-autbus.md:41-47 + studies/sdv/dossiers/D45-un-r185-gtr26.md:320-326
 
 #### ZRS-API-214 — Negotiation Window Derived From Registry
 
@@ -1984,7 +1991,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Adding a fixture version line to the registry makes it negotiable without rebuilding the validator; the check fails where the validator holds a literal list of version strings.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D18-eclipse-uprotocol.md:24-42 + studies/sdv/LANDSCAPE.md:1578-1583
+- Anchor: studies/sdv/dossiers/D18-eclipse-uprotocol.md:24-42 + studies/sdv/LANDSCAPE.md:1578-1583
 
 #### ZRS-API-215 — Version Statement Source Of Record
 
@@ -1997,7 +2004,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** A fixture citing the generated documentation host fails the claim check and names the release object; the equivalent citation of the tagged release resolves.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:50-64 + studies/sdv/dossiers/D22-vss-viss-ifex.md:99-101
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:50-64 + studies/sdv/dossiers/D22-vss-viss-ifex.md:99-101
 
 ### IV.2.EXO — Exchange and import-export envelopes
 
@@ -2012,7 +2019,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** An independent selected consumer validates trace, measurement or diagnostic description export, such as ASAM TDF, MDF or ODX where allocated; unsupported fields are explicit and units and loss documented. No conformity claim is made without a pinned scope and evidence identifier.
 
 - Applicability: `SELECTED:TOOL_INTEROP / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-CON-033
+- Anchor: annexes/lineage.csv#ZARC-CON-033
 - Notes: title:derived; multi-obligation:2; domain-reason:engineering record export schema declaration
 
 #### ZRS-EXO-002 — Import and export the formats pinned
@@ -2024,7 +2031,7 @@ Gate `H0` · Scope `H0` · Owner Tooling Owner · Method Test · Profile P-INTER
 **Acceptance.** For each selected format, compare an independent golden semantic inventory before and after the documented round trip. Report all unsupported elements, preserve exact input and schema identity, refuse unknown required values and distinguish unknown, unavailable and not applicable. A format outside the declaration has no verdict.
 
 - Applicability: `SELECTED:TOOL_INTEROP`
-- Evidence: annexes/lineage.csv#ZARC-INT-002
+- Anchor: annexes/lineage.csv#ZARC-INT-002
 - Notes: title:derived; domain-reason:Import export format round-trip losslessness
 
 #### ZRS-EXO-003 — Inspect an authorized native export locally
@@ -2036,7 +2043,7 @@ Gate `H0` · Scope `H0` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** Run a prepared fixture with network blocked and the workspace mounted read-only. Compare the inventory with the reference and verify source/build artifacts are untouched.
 
 - Applicability: `SELECTED:INSPECT / INSPECT`
-- Evidence: annexes/lineage.csv#ZARC-R3-AD-01
+- Anchor: annexes/lineage.csv#ZARC-R3-AD-01
 - Notes: title:derived; domain-reason:Local offline export inspection access
 
 #### ZRS-EXO-004 — Define a portable exchange envelope that binds
@@ -2048,7 +2055,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Independent review and te
 **Acceptance.** Two readers reconcile a package and its referenced artifacts, including unavailable or withheld items, without relying on filename conventions.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-028
+- Anchor: annexes/lineage.csv#ZARC-STD-028
 - Notes: title:derived; domain-reason:Evidence exchange envelope identity and media types
 
 #### ZRS-EXO-005 — Support auditable supersession, expiry, withdrawal and attribution
@@ -2060,7 +2067,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Independent review and te
 **Acceptance.** A reader identifies the current decision and rejects a withdrawn or unapproved derivative without needing access to protected originals.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-031
+- Anchor: annexes/lineage.csv#ZARC-STD-031
 - Notes: title:derived; domain-reason:Evidence supersession and withdrawal exchange
 
 #### ZRS-EXO-006 — Preserve stable requirement, configuration, test and evidence
@@ -2072,7 +2079,7 @@ Gate `G5` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis �
 **Acceptance.** Independent import and export round trip using the selected format, such as ReqIF where applicable, retains identifiers, links and verdicts; unsupported fields are explicitly reported; no silent loss or uncontrolled change to the canonical requirements register. Export an approved fixture and import it into a second independent tool; compare identifiers, versions, links, semantic types and unsupported fields; no mandatory original tool is required to inspect the export.
 
 - Applicability: `SELECTED:TOOL_INTEROP / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-SUP-014
+- Anchor: annexes/lineage.csv#ZARC-SUP-014
 - Notes: title:derived; multi-obligation:2; domain-reason:Engineering exchange identifier round-trip
 
 #### ZRS-EXO-007 — Contain sufficient versioned interface, build, dependency, license
@@ -2084,7 +2091,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** An independent integrator consumes two benign packages using the public SDK, verifies compatibility and runs conformance without private core tools. Missing metadata or incompatible dependencies fail admission; proprietary implementation source is not required beyond agreed licensing. The admission record names the exact package versions and unresolved dependencies.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-SUP-018
+- Anchor: annexes/lineage.csv#ZARC-SUP-018
 - Notes: title:derived; domain-reason:Component exchange package metadata completeness
 
 #### ZRS-EXO-201 — One record naming grammar
@@ -2098,7 +2105,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Every record_type value under interfaces/ matches the one published grammar and no entry carries a null schema identifier.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: bare, dotted and namespaced-versioned record names coexist + census/interfaces.md:339, :357
+- Anchor: GAP: bare, dotted and namespaced-versioned record names coexist + census/interfaces.md:339, :357
 
 #### ZRS-EXO-202 — Media type enumeration coverage
 
@@ -2111,7 +2118,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The candidate encoding list is compared against the enum and every admitted route is either listed or refused by name.
 
 - Applicability: `SELECTED:SERIALIZATION / CONFIGURATION`
-- Evidence: GAP: 2-value media_type enum vs CBOR and proto2 candidates + census/interfaces.md:305, :375 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:91
+- Anchor: GAP: 2-value media_type enum vs CBOR and proto2 candidates + census/interfaces.md:305, :375 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:91
 
 #### ZRS-EXO-203 — Per record digest seal
 
@@ -2124,7 +2131,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A package copied between media validates every record digest and an edited record is detected as a digest mismatch.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:253, :350, :371 + ZARC/interfaces/schemas/engineering-exchange/delivery.json:217-220,428-431
+- Anchor: census/interfaces.md:253, :350, :371 + ZARC/interfaces/schemas/engineering-exchange/delivery.json:217-220,428-431
 
 #### ZRS-EXO-204 — Import loss naming
 
@@ -2137,7 +2144,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** An import carrying one unresolvable record type emits a report naming it while the resolvable records continue to import.
 
 - Applicability: `SELECTED:EXISTING_SYSTEM_IMPORT / CONFIGURATION`
-- Evidence: GAP: 22 of 23 shared record types ad-hoc-pending + census/interfaces.md:166, :178, :284
+- Anchor: GAP: 22 of 23 shared record types ad-hoc-pending + census/interfaces.md:166, :178, :284
 
 #### ZRS-EXO-205 — Record name collision refusal
 
@@ -2150,7 +2157,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A collision check over the published definitions returns none and a fixture reusing a name for a disjoint shape is refused.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: IFC-DEF-004 name collision + census/interfaces.md:179
+- Anchor: GAP: IFC-DEF-004 name collision + census/interfaces.md:179
 
 #### ZRS-EXO-206 — Envelope supersession reference
 
@@ -2163,7 +2170,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A superseding package resolves its predecessor reference and a package with a known predecessor is refused without one.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / CONFIGURATION`
-- Evidence: GAP: 0 occurrences of supersede or withdraw in interfaces/schemas + annexes/lineage.csv#ZARC-STD-031
+- Anchor: GAP: 0 occurrences of supersede or withdraw in interfaces/schemas + annexes/lineage.csv#ZARC-STD-031
 
 #### ZRS-EXO-207 — Derived package attribution
 
@@ -2176,7 +2183,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** A fixture withdrawing the source leaves the derived package attributable and a derived package without attribution is refused at publication.
 
 - Applicability: `SELECTED:PERSONAL_DATA_OR_PRIVACY / CONFIGURATION`
-- Evidence: GAP: derived-package attribution absent + annexes/lineage.csv#ZARC-STD-031 + ZARC/interfaces/schemas/local-engineering/permissions.schema.json:10
+- Anchor: GAP: derived-package attribution absent + annexes/lineage.csv#ZARC-STD-031 + ZARC/interfaces/schemas/local-engineering/permissions.schema.json:10
 
 #### ZRS-EXO-208 — Change history loss report
 
@@ -2189,7 +2196,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** A migration fixture between two generator versions emits a non-empty list naming each dropped change record.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: census/studio.md:83 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:30-38 + annexes/lineage.csv#ZARC-R3-CH-03
+- Anchor: census/studio.md:83 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:30-38 + annexes/lineage.csv#ZARC-R3-CH-03
 
 #### ZRS-EXO-209 — Envelope size bound
 
@@ -2202,7 +2209,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A package exceeding the declared bound is refused at seal time and the bound is readable from the published schema.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: no size cap in any schema for the exchange package + census/interfaces.md:343 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:93
+- Anchor: GAP: no size cap in any schema for the exchange package + census/interfaces.md:343 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:93
 
 #### ZRS-EXO-210 — Cross-organisation identifier map
 
@@ -2215,7 +2222,7 @@ Gate `G2` · Scope `PORT` · Owner Platform Owner · Method Test and Inspection 
 **Acceptance.** Each ZARC-prefixed identifier in a fixture export resolves through the mapping record and an unmapped one is refused at import.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: GAP: ZARC ids fail both OAIF identity patterns + census/interoperability.md:332-358
+- Anchor: GAP: ZARC ids fail both OAIF identity patterns + census/interoperability.md:332-358
 
 #### ZRS-EXO-211 — Link Endpoint Rename Stability
 
@@ -2228,7 +2235,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Round-trip a fixture in which one package is renamed; both endpoints resolve and any name-keyed endpoint appears in the refusal report.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:133 + studies/sdv/dossiers/D41-ibm-doors.md:224
+- Anchor: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:133 + studies/sdv/dossiers/D41-ibm-doors.md:224
 
 #### ZRS-EXO-212 — Link Direction Export Completeness
 
@@ -2241,7 +2248,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare link endpoint counts before and after export on a reciprocal-link fixture; a one-sided result is named in the transfer manifest.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D41-ibm-doors.md:274 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:153
+- Anchor: studies/sdv/dossiers/D41-ibm-doors.md:274 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:153
 
 #### ZRS-EXO-213 — Vendor Extension Content Restriction
 
@@ -2254,7 +2261,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Import a fixture whose verdict travels only inside extension data; the intake refuses that record and names the extension group carrying it.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:132 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:62
+- Anchor: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:132 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:62
 
 #### ZRS-EXO-214 — Droppable Annotation Content Ban
 
@@ -2267,7 +2274,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Run a fixture where a review note exists only as a comment; the report names the dropped annotation class instead of importing quietly.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:63 + studies/sdv/dossiers/D41-ibm-doors.md:203
+- Anchor: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:63 + studies/sdv/dossiers/D41-ibm-doors.md:203
 
 #### ZRS-EXO-215 — Producer Release Declaration
 
@@ -2280,20 +2287,20 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture export header resolves to one recorded producer release; an artefact naming no release is refused at intake.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D42-ptc-codebeamer.md:129 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:134
+- Anchor: studies/sdv/dossiers/D42-ptc-codebeamer.md:129 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:134
 
 #### ZRS-EXO-216 — Per-Tool Round-Trip Fixture
 
 Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / P-INTEROP · Need `ZRN-044,ZRN-201` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Before a tool is admitted for regulated data exchange, a round-trip fixture over our own content shall be run and its object and link deltas recorded per tool pair.
+**Requirement.** Before a tool is admitted for regulated data exchange, a round-trip fixture over the organisation's own content shall be run and its object and link deltas recorded per tool pair.
 
 **Rationale.** D44 line 87: the interchange obligations are normative but no public test suite, conformance mark or report register implements them.
 
 **Acceptance.** The admission record names fixture, tool pair and both counted deltas; a record without measured deltas is refused whatever the vendor states.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:87 + studies/sdv/dossiers/D42-ptc-codebeamer.md:37
+- Anchor: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:87 + studies/sdv/dossiers/D42-ptc-codebeamer.md:37
 
 #### ZRS-EXO-217 — Re-Import Duplicate Identity Refusal
 
@@ -2306,7 +2313,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Import one fixture twice with a single changed record; the run reports zero new identities and one changed record, not two live rows.
 
 - Applicability: `SELECTED:EXISTING_SYSTEM_IMPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:107 + studies/sdv/dossiers/D43-perforce-helix-alm.md:41
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:107 + studies/sdv/dossiers/D43-perforce-helix-alm.md:41
 
 #### ZRS-EXO-218 — Import Mapping Revision Pin
 
@@ -2319,7 +2326,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Every import record names a mapping revision that resolves in the repository; a record with an unresolvable revision fails the intake check.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:109 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:161
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:109 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:161
 
 #### ZRS-EXO-219 — Malformed Record Salvage Output
 
@@ -2332,7 +2339,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile P-TOOLIN
 **Acceptance.** Importing a fixture with one deliberately malformed line yields a quarantine entry carrying the offset and field, and the remaining records import unchanged.
 
 - Applicability: `SELECTED:EXISTING_SYSTEM_IMPORT / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1611-1614 + studies/sdv/LANDSCAPE.md:1616-1634
+- Anchor: studies/sdv/LANDSCAPE.md:1611-1614 + studies/sdv/LANDSCAPE.md:1616-1634
 
 #### ZRS-EXO-220 — Extension Region Round Trip
 
@@ -2345,7 +2352,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture envelope with an extension region round-trips byte-identically; a target that drops the region fails and prints its path.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:213-218 + studies/sdv/dossiers/D40-sim-standards-coupling.md:21
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:213-218 + studies/sdv/dossiers/D40-sim-standards-coupling.md:21
 
 ### IV.2.IFC — Universal interface definition
 
@@ -2360,7 +2367,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Contract schema includes all mandatory fields; valid, invalid and incompatible-version golden fixtures meet the contract. External contracts do not confer raw hardware authority (ZARC-SYS-003).
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-001
+- Anchor: annexes/lineage.csv#ZARC-CON-001
 - Notes: title:derived; domain-reason:external operation contract semantics
 
 #### ZRS-IFC-002 — Reject mandatory values that are unknown
@@ -2372,7 +2379,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Invalid enum/required-field fixtures fail deterministically.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-004
+- Anchor: annexes/lineage.csv#ZARC-CON-004
 - Notes: title:derived; domain-reason:mandatory value validation in contract
 
 #### ZRS-IFC-003 — Preserve consistent outcomes for repeated desired-state requests
@@ -2384,7 +2391,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Same session/principal/method/ID fixture matches retained outcome; changed payload refused.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-006
+- Anchor: annexes/lineage.csv#ZARC-CON-006
 - Notes: title:derived; domain-reason:idempotent desired-state request semantics
 
 #### ZRS-IFC-004 — Separate acknowledgment of a request from completion
@@ -2396,7 +2403,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Event fixture reports actual outcome independently of acceptance.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-007
+- Anchor: annexes/lineage.csv#ZARC-CON-007
 - Notes: title:derived; domain-reason:acknowledgement separated from feedback confirmation
 
 #### ZRS-IFC-005 — Report unknown outcome after timeout when confirmation
@@ -2408,7 +2415,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Client reconciles snapshot rather than declaring false failure.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-008
+- Anchor: annexes/lineage.csv#ZARC-CON-008
 - Notes: title:derived; domain-reason:unknown outcome reporting after timeout
 
 #### ZRS-IFC-006 — Detect gaps and reconcile generations; verification follows
@@ -2420,7 +2427,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Event during snapshot and missing-event cases recover without stale valid claim.
 
 - Applicability: `SELECTED:EVENTS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-015
+- Anchor: annexes/lineage.csv#ZARC-CON-015
 - Notes: title:derived; domain-reason:snapshot event handover gap reconciliation
 
 #### ZRS-IFC-007 — Enforce schema-defined maximum encoded size, collection length
@@ -2432,7 +2439,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Valid maximum-size fixture decodes; size/depth/count one-over-limit and malformed fixtures are refused without state mutation or excess resource use. Unknown mandatory fields follow ZARC-CON-004.
 
 - Applicability: `SELECTED:SERIALIZATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-023
+- Anchor: annexes/lineage.csv#ZARC-CON-023
 - Notes: title:derived; domain-reason:wire decoder size and nesting limits
 
 #### ZRS-IFC-008 — Publish a coherent generation containing all mandatory
@@ -2444,7 +2451,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Boundary fixtures cover concurrent producer updates, missing member, old generation and complete group; consumers never accept a mixed generation as valid.
 
 - Applicability: `SELECTED:GROUPED_SIGNALS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-028
+- Anchor: annexes/lineage.csv#ZARC-CON-028
 - Notes: title:derived; domain-reason:grouped signal generation coherence
 
 #### ZRS-IFC-009 — Implement its approved frame-to-signal encode/decode contract independently
@@ -2456,7 +2463,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent golden vectors cover selected frame ID, length, bit position/order, signedness, scaling, multiplexer where applicable, invalid encoding and numeric boundaries; decoded values match the approved contract. Incompatible mappings are rejected; timing is verified under ZARC-CON-030 and semantic transformations under ZARC-SVC-021.
 
 - Applicability: `SELECTED:PACKED_SIGNALS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-031
+- Anchor: annexes/lineage.csv#ZARC-CON-031
 - Notes: title:derived; domain-reason:packed frame to signal encode decode contract
 
 #### ZRS-IFC-010 — Preserve agreed semantic behavior and authority across
@@ -2468,7 +2475,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Selected pinned peer fixtures verify versions, units, quality, availability, direction, timing and restart behavior; physical or independent peer evidence where applicable, no blanket protocol claim.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-OUT-005
+- Anchor: annexes/lineage.csv#ZARC-OUT-005
 - Notes: title:derived; domain-reason:peer semantic behavior standards preservation
 
 #### ZRS-IFC-011 — Publish the versioned schema, normative behaviour, examples
@@ -2480,7 +2487,7 @@ Gate `H1` · Scope `H1` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** A second implementation that does not import ZARC internals runs the same positive and negative fixtures and produces the specified verdicts. The second implementation records its version, environment and unsupported fields; no private ZARC tool is required to inspect the fixtures.
 
 - Applicability: `SELECTED:VALIDATE / VALIDATE`
-- Evidence: annexes/lineage.csv#ZARC-R3-CO-01
+- Anchor: annexes/lineage.csv#ZARC-R3-CO-01
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:Published contract schema and fixtures
 
 #### ZRS-IFC-012 — Publish a versioned descriptor for each selected
@@ -2492,7 +2499,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Registry is complete and unique; compare resolved service manifest to authorized catalog; unavailable, stopped and degraded services distinguishable. Missing mandatory service blocks readiness under ZARC-SYS-006.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-001
+- Anchor: annexes/lineage.csv#ZARC-SVC-001
 - Notes: title:derived; domain-reason:Published versioned service descriptor
 
 #### ZRS-IFC-013 — Distinguish request cancellation from the independently observed
@@ -2504,7 +2511,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** In-flight cancellation does not fabricate reversed/completed state.
 
 - Applicability: `SELECTED:CANCELLATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-012
+- Anchor: annexes/lineage.csv#ZARC-SVC-012
 - Notes: title:derived; domain-reason:Cancellation versus physical effect semantics
 
 #### ZRS-IFC-014 — Express requests as typed intent rather than
@@ -2516,7 +2523,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Review the semantic catalog and exercise the selected benign reference with a permitted typed request, a denied request and a raw-device request. Only the permitted request reaches its local authority. Confirm behavior against the applicable capability table and ZARC-SYS-002.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-003
+- Anchor: annexes/lineage.csv#ZARC-SYS-003
 - Notes: title:derived; domain-reason:Typed intent request versus raw hardware access
 
 #### ZRS-IFC-015 — Provide a versioned placement-independent descriptor defining identity
@@ -2528,7 +2535,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Build a standalone and two-component composition from the same schema. Replace one component with an independently authored conforming implementation without modifying unrelated component or generic core source; reject duplicate identity, unresolved dependency, incompatible port, invalid trigger and missing allocation. Isolation assessed under ZARC-RT-026.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-011
+- Anchor: annexes/lineage.csv#ZARC-SYS-011
 - Notes: title:derived; domain-reason:Placement-independent component descriptor schema
 
 #### ZRS-IFC-201 — Published Schema Identifier Presence
@@ -2542,7 +2549,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A scan of record schemas under `interfaces/schemas` for a missing `$id` returns an empty list; resolution of that record through SchemaRegistry succeeds.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: ZARC/interfaces/schemas/engineering-exchange/delivery.json 0 $id, compatibility policy unenforced + census/interfaces.md:H1, C16 + ZARC/interfaces/schemas/engineering-exchange/delivery.json
+- Anchor: GAP: ZARC/interfaces/schemas/engineering-exchange/delivery.json 0 $id, compatibility policy unenforced + census/interfaces.md:H1, C16 + ZARC/interfaces/schemas/engineering-exchange/delivery.json
 
 #### ZRS-IFC-202 — Duplicate Object Member Refusal
 
@@ -2555,7 +2562,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** A fixture document with one repeated key is refused and names the repeated member, identically under both repositories' validators.
 
 - Applicability: `SELECTED:SERIALIZATION / CONFIGURATION`
-- Evidence: census/interfaces.md:H8 + ZARC/src/engineering/local_exchange/studio_protocol.py:39
+- Anchor: census/interfaces.md:H8 + ZARC/src/engineering/local_exchange/studio_protocol.py:39
 
 #### ZRS-IFC-203 — Schema Identifier Grammar Conformance
 
@@ -2568,7 +2575,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Re-testing every `$id` string under `interfaces/` against that pattern yields no non-matching value; deviations appear in the declared-exception list.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:H1 + ZARC/interfaces/schemas/local-engineering/workspace.schema.json:70
+- Anchor: census/interfaces.md:H1 + ZARC/interfaces/schemas/local-engineering/workspace.schema.json:70
 
 #### ZRS-IFC-204 — Schema Registry Enumeration Completeness
 
@@ -2581,7 +2588,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Comparing registry entries against the record schemas found under `interfaces/schemas` reports no unlisted file and no stale entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: registry enumerates 12 of 16 published files + census/interfaces.md:H2, C17 + ZARC/interfaces/schemas/local-engineering/registry.json
+- Anchor: GAP: registry enumerates 12 of 16 published files + census/interfaces.md:H2, C17 + ZARC/interfaces/schemas/local-engineering/registry.json
 
 #### ZRS-IFC-205 — Registry Entry Digest Pins
 
@@ -2594,7 +2601,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Recomputing each listed file's sha256 equals its registry entry value; an entry with a missing or null digest fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:B ZARC/interfaces/schemas/local-engineering/registry.json + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:58
+- Anchor: census/interfaces.md:B ZARC/interfaces/schemas/local-engineering/registry.json + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:58
 
 #### ZRS-IFC-206 — Authoritative Version Precision Grammar
 
@@ -2607,7 +2614,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** One package document names the authoritative grammar; every identifier deviating from it appears in the declared-exception list.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:H3 + G3 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json:2
+- Anchor: census/interfaces.md:H3 + G3 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json:2
 
 #### ZRS-IFC-207 — Supported Range Coherence Rules
 
@@ -2620,7 +2627,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Review · Pr
 **Acceptance.** Fixtures with minimum above maximum and with differing major endpoints are refused through the schema-validating path, not only through Python.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interfaces.md:D2 lines 101-104 + ZARC/src/engineering/local_exchange/studio_protocol.py
+- Anchor: census/interfaces.md:D2 lines 101-104 + ZARC/src/engineering/local_exchange/studio_protocol.py
 
 #### ZRS-IFC-208 — Negotiation Outcome Enumeration Publication
 
@@ -2633,7 +2640,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** The published file lists all four values, and a fixture per outcome reports exactly that value with no compatible default assumed.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interfaces.md:H6 + ZARC/src/engineering/local_exchange/studio_protocol.py:32
+- Anchor: census/interfaces.md:H6 + ZARC/src/engineering/local_exchange/studio_protocol.py:32
 
 #### ZRS-IFC-209 — Bridge Advertisement Field Set Schema
 
@@ -2646,7 +2653,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Review · Pr
 **Acceptance.** A document missing one field or adding a seventh is refused by the schema path reporting the same names as the Python path.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: GAP: advertisement rules undocumented + census/interfaces.md:H4, D-CORRECTION + ZARC/src/engineering/local_exchange/studio_protocol.py:29
+- Anchor: GAP: advertisement rules undocumented + census/interfaces.md:H4, D-CORRECTION + ZARC/src/engineering/local_exchange/studio_protocol.py:29
 
 #### ZRS-IFC-210 — Advertisement Size And Encoding Limits
 
@@ -2659,7 +2666,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** A 4097-byte advertisement and a byte-invalid UTF-8 advertisement are each refused, reporting a distinct reason for each cause.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interfaces.md:H7 + ZARC/src/engineering/local_exchange/studio_protocol.py:25
+- Anchor: census/interfaces.md:H7 + ZARC/src/engineering/local_exchange/studio_protocol.py:25
 
 #### ZRS-IFC-211 — Bridge Message Shape Inventory
 
@@ -2672,7 +2679,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** Each of the five items is either a defined key path in the published file or appears in its explicit out-of-scope list.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: GAP: bridge carries only a six-key handshake + census/interfaces.md:H5, C31 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json
+- Anchor: GAP: bridge carries only a six-key handshake + census/interfaces.md:H5, C31 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json
 
 #### ZRS-IFC-212 — Bridge Identity Echo Declaration
 
@@ -2685,7 +2692,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Review · Pr
 **Acceptance.** The negotiation response contains a non-empty identity value matching the counterpart project; a version-only response fails the check.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interfaces.md:D2 line 221 + ZARC/docs/governance/prog-e/e04-project-identity.md:69
+- Anchor: census/interfaces.md:D2 line 221 + ZARC/docs/governance/prog-e/e04-project-identity.md:69
 
 #### ZRS-IFC-213 — Advertisement Acceptance Constant Refusal
 
@@ -2698,7 +2705,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture whose acceptance value is a passing marker is refused by the published definition rather than only by Python.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:H14, D2 lines 92-93 + ZARC/src/engineering/local_exchange/studio_protocol.py
+- Anchor: census/interfaces.md:H14, D2 lines 92-93 + ZARC/src/engineering/local_exchange/studio_protocol.py
 
 #### ZRS-IFC-214 — Closed Object Declaration At Every Level
 
@@ -2711,7 +2718,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A recursive scan for object nodes without the false declaration returns an empty list across `interfaces/schemas`.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: needs, design, requirements and change-request stop at depth two + census/interfaces.md:H9, D-CORRECTION table
+- Anchor: GAP: needs, design, requirements and change-request stop at depth two + census/interfaces.md:H9, D-CORRECTION table
 
 #### ZRS-IFC-215 — Embedded Record Constraint Parity
 
@@ -2724,7 +2731,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Validating a package whose verdict item omits a pinned claim field fails; the standalone record with the same item passes the equivalent check.
 
 - Applicability: `SELECTED:VALIDATE / CONFIGURATION`
-- Evidence: census/interfaces.md:H9, B exchange-package + ZARC/interfaces/schemas/local-engineering/conformance.schema.json:37
+- Anchor: census/interfaces.md:H9, B exchange-package + ZARC/interfaces/schemas/local-engineering/conformance.schema.json:37
 
 #### ZRS-IFC-216 — Identifier Pattern Unification
 
@@ -2737,7 +2744,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Field-name comparison of identifier patterns across published schemas reports one pattern per identifier and no family-specific variant.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:H11 + ZARC/interfaces/schemas/engineering-exchange/delivery.json:54
+- Anchor: census/interfaces.md:H11 + ZARC/interfaces/schemas/engineering-exchange/delivery.json:54
 
 #### ZRS-IFC-217 — Anchored Pattern Matching Semantics
 
@@ -2750,7 +2757,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** A fixture value of an identifier plus one trailing newline is refused by the dialect, identically under both repositories.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: re.search plus dollar anchor admits newline + census/interfaces.md:H12, F + ZARC/src/engineering/local_exchange/json_schema.py:178
+- Anchor: GAP: re.search plus dollar anchor admits newline + census/interfaces.md:H12, F + ZARC/src/engineering/local_exchange/json_schema.py:178
 
 #### ZRS-IFC-218 — Schema Dialect Keyword Subset Publication
 
@@ -2763,7 +2770,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Every keyword used by a published schema appears in the published list, and a fixture using a listed-but-unknown keyword is refused.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:H13, C26 + ZARC/src/engineering/local_exchange/json_schema.py:22
+- Anchor: census/interfaces.md:H13, C26 + ZARC/src/engineering/local_exchange/json_schema.py:22
 
 #### ZRS-IFC-219 — Verification Method Alphabet Alignment
 
@@ -2776,7 +2783,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Review · 
 **Acceptance.** Validating a record for each register method value succeeds; a record naming an unlisted method is refused.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: schema alphabet narrower than register alphabet + census/interfaces.md:B verification + registers/vocabulary.csv + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
+- Anchor: GAP: schema alphabet narrower than register alphabet + census/interfaces.md:B verification + registers/vocabulary.csv + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
 
 #### ZRS-IFC-220 — Honesty Marker Vocabulary Publication
 
@@ -2789,7 +2796,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Each marker-bearing field resolves to the published enumeration, and a value differing only in separator case fails validation.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:B verification, A status language + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:134 + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
+- Anchor: census/interfaces.md:B verification, A status language + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:134 + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
 
 #### ZRS-IFC-221 — Disclosure Default Deny Coverage
 
@@ -2802,7 +2809,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Test and Inspection · 
 **Acceptance.** Enumerating data-carrying published families against the deny constant reports a pin for each; an unpinned family fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:H16, F.6 + ZARC/interfaces/schemas/local-engineering/permissions.schema.json:10
+- Anchor: census/interfaces.md:H16, F.6 + ZARC/interfaces/schemas/local-engineering/permissions.schema.json:10
 
 #### ZRS-IFC-222 — Canonicalisation Constant Coverage
 
@@ -2815,7 +2822,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Each package record validated without the two constants is refused; each published package record shows both as constants.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:H17, E + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:170
+- Anchor: census/interfaces.md:H17, E + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:170
 
 #### ZRS-IFC-223 — Coverage Manifest Self Verification
 
@@ -2828,7 +2835,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** An offline check recomputes the manifest size and digest and passes, or reports the declared exclusion instead of a mismatch.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: coverage-manifest self-size 34916 vs 41049 measured + census/interfaces.md:C, C32
+- Anchor: GAP: coverage-manifest self-size 34916 vs 41049 measured + census/interfaces.md:C, C32
 
 #### ZRS-IFC-224 — Manifest Basis Commit Containment
 
@@ -2841,7 +2848,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Comparing each published file blob against the named basis commit reports no difference; any difference blocks the package gate.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: package_commit does not contain published ZARC/interfaces/schemas/engineering-exchange/delivery.json + census/interfaces.md:C refresh text, C33
+- Anchor: GAP: package_commit does not contain published ZARC/interfaces/schemas/engineering-exchange/delivery.json + census/interfaces.md:C refresh text, C33
 
 #### ZRS-IFC-225 — Coverage Ratio Expression
 
@@ -2854,7 +2861,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Recomputing numerator and denominator from the source trees reproduces the published ratio exactly; a file count in its place fails the check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: denominator 23 understates 535 measured identifiers + census/interfaces.md:H19, C10b, F.7
+- Anchor: GAP: denominator 23 understates 535 measured identifiers + census/interfaces.md:H19, C10b, F.7
 
 #### ZRS-IFC-226 — Manifest Count Self Consistency
 
@@ -2867,7 +2874,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** Recomputing each count from its collection yields equality for all counts; the 23 against 22 pair fails until resolved.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: total_identified 23 versus 22 entries + census/interfaces.md:C, C12
+- Anchor: GAP: total_identified 23 versus 22 entries + census/interfaces.md:C, C12
 
 #### ZRS-IFC-227 — Unpublished Identifier Gap Declaration
 
@@ -2880,7 +2887,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The set difference between code identifiers, published identifiers and listed gaps is empty when recomputed by the coverage check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 535 code literals versus 44 published, 507 code-only + census/interfaces.md:F.6, C10b
+- Anchor: GAP: 535 code literals versus 44 published, 507 code-only + census/interfaces.md:F.6, C10b
 
 #### ZRS-IFC-228 — Shared Record Definition Publication
 
@@ -2893,7 +2900,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Test · Prof
 **Acceptance.** Each entry either resolves to a published schema identifier or names an increment, verified against the registry listing.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: GAP: 22 ad-hoc-pending shared record types + census/interfaces.md:C, IFC-DEF-003 + ZARC/interfaces/schemas/coverage-manifest.json + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
+- Anchor: GAP: 22 ad-hoc-pending shared record types + census/interfaces.md:C, IFC-DEF-003 + ZARC/interfaces/schemas/coverage-manifest.json + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
 
 #### ZRS-IFC-229 — Record Name Collision Prohibition
 
@@ -2906,7 +2913,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Name-to-field-set comparison across both repositories reports no name bound to two field sets; a collision fails the parity test.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interfaces.md:C IFC-DEF-004 + ZARC/interfaces/schemas/coverage-manifest.json
+- Anchor: census/interfaces.md:C IFC-DEF-004 + ZARC/interfaces/schemas/coverage-manifest.json
 
 #### ZRS-IFC-230 — Metadata Document Validating Schema
 
@@ -2919,7 +2926,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Positive and negative fixtures for each metadata document validate and fail respectively against its published schema.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 3 of 16 files carry no schema machinery + census/interfaces.md:B ZARC/interfaces/schemas/local-engineering/registry.json, C, C19
+- Anchor: GAP: 3 of 16 files carry no schema machinery + census/interfaces.md:B ZARC/interfaces/schemas/local-engineering/registry.json, C, C19
 
 #### ZRS-IFC-231 — Interface Record Schema Publication
 
@@ -2932,7 +2939,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Mapping each inventory interface identifier to a schema identifier produces no unmapped row, or a recorded explicit exemption per row.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interfaces.md:F.1, F.3, C4 + ZARC/docs/architecture/interfaces.csv + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
+- Anchor: census/interfaces.md:F.1, F.3, C4 + ZARC/docs/architecture/interfaces.csv + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
 
 #### ZRS-IFC-232 — Mandatory Error Behaviour Field
 
@@ -2945,7 +2952,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** An interface record with the error-behaviour field absent or empty fails validation; each inventory row maps to a populated field.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: census/interfaces.md:F.1, F.8 rule 3 + ZARC/docs/architecture/08-interfaces.md:25
+- Anchor: census/interfaces.md:F.1, F.8 rule 3 + ZARC/docs/architecture/08-interfaces.md:25
 
 #### ZRS-IFC-233 — Timing Value Restraint
 
@@ -2958,7 +2965,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Test · Prof
 **Acceptance.** Listing numeric timing fields against register allocations returns no unallocated value; an unallocated figure fails the check.
 
 - Applicability: `SELECTED:HARDWARE_TIMING / CONFIGURATION`
-- Evidence: census/interfaces.md:F.8 rule 6, F.5 + ZARC/docs/architecture/09-network.md:52
+- Anchor: census/interfaces.md:F.8 rule 6, F.5 + ZARC/docs/architecture/09-network.md:52
 
 #### ZRS-IFC-234 — Transport Contract Record Publication
 
@@ -2971,7 +2978,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Resolving the published transport record identifier through the schema registry succeeds and yields the five declared contract fields.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: GAP: zarc.host-transport-contracts/1 has 0 files + census/interfaces.md:H20, G2, C29 + ZARC/src/engineering/simulation/transport_contracts.py
+- Anchor: GAP: zarc.host-transport-contracts/1 has 0 files + census/interfaces.md:H20, G2, C29 + ZARC/src/engineering/simulation/transport_contracts.py
 
 #### ZRS-IFC-235 — Wire Format Decision Freeze
 
@@ -2984,7 +2991,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Intersecting schema-frozen encoding values with the open selection register returns an empty set; a non-empty intersection fails the gate.
 
 - Applicability: `SELECTED:SERIALIZATION / CONFIGURATION`
-- Evidence: GAP: 0 CBOR and 0 proto files under interfaces/ + census/interfaces.md:H21, G4 + ZARC/docs/architecture/08-interfaces.md:92
+- Anchor: GAP: 0 CBOR and 0 proto files under interfaces/ + census/interfaces.md:H21, G4 + ZARC/docs/architecture/08-interfaces.md:92
 
 #### ZRS-IFC-236 — Referenced Code Vocabulary Publication
 
@@ -2997,7 +3004,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Review · Pr
 **Acceptance.** Validating a case record with an unlisted code fails, and every code referenced by a published schema resolves to the published enumeration.
 
 - Applicability: `SELECTED:DIAGNOSTICS / CONFIGURATION`
-- Evidence: GAP: verdict code vocabulary referenced but not enumerated + census/interfaces.md:B case + ZARC/interfaces/schemas/local-engineering/case.schema.json:50
+- Anchor: GAP: verdict code vocabulary referenced but not enumerated + census/interfaces.md:B case + ZARC/interfaces/schemas/local-engineering/case.schema.json:50
 
 #### ZRS-IFC-237 — File Reference Authority Prefix
 
@@ -3010,7 +3017,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A record naming a path outside the published prefix set is refused, and every file-reference field cites that set as its resolution root.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: file scheme in 1 repo file, 0 under interfaces/ + census/interfaces.md:F.6 + ZARC/src/engineering/simulation/protocol_runtime.py:34
+- Anchor: GAP: file scheme in 1 repo file, 0 under interfaces/ + census/interfaces.md:F.6 + ZARC/src/engineering/simulation/protocol_runtime.py:34
 
 #### ZRS-IFC-238 — File Reference Traversal Rejection
 
@@ -3023,7 +3030,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Fixtures with an empty authority, a parent-directory segment and a backslash separator are each refused, reporting a distinct reason.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:F.6, G3 path pattern + ZARC/interfaces/schemas/local-engineering/workspace.schema.json:56
+- Anchor: census/interfaces.md:F.6, G3 path pattern + ZARC/interfaces/schemas/local-engineering/workspace.schema.json:56
 
 #### ZRS-IFC-239 — Structured Refusal Error Shape
 
@@ -3036,7 +3043,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Each refusal fixture reports a code drawn from the published enumeration; a refusal carrying no code fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: no error object in the interface layer + census/interfaces.md:D2, F.1 + ZARC/src/engineering/local_exchange/studio_protocol.py:35
+- Anchor: GAP: no error object in the interface layer + census/interfaces.md:D2, F.1 + ZARC/src/engineering/local_exchange/studio_protocol.py:35
 
 #### ZRS-IFC-240 — Artifact Media Type Coverage
 
@@ -3049,7 +3056,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Enumerating artifact roles against media types reports no unmapped role; a record pairing an unlisted role and media type is refused.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: census/interfaces.md:B exchange-package, F.6 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:91
+- Anchor: census/interfaces.md:B exchange-package, F.6 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:91
 
 #### ZRS-IFC-241 — Endpoint Scope Declaration
 
@@ -3062,7 +3069,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Every interface record has a populated endpoint field set or the marker; a record with neither fails the structural scan.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: addressing enforced in code only + census/interfaces.md:G1, F.6 + ZARC/src/engineering/simulation/communication_rest.py:44 + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
+- Anchor: GAP: addressing enforced in code only + census/interfaces.md:G1, F.6 + ZARC/src/engineering/simulation/communication_rest.py:44 + vocabulary-gap:SELECTED:INTERFACE_CONFORMANCE
 
 #### ZRS-IFC-242 — Unknown Member Handling Policy
 
@@ -3075,7 +3082,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture carrying an unlisted required member is refused with the member named, and a fixture carrying an unlisted optional member is re-emitted intact by the export check.
 
 - Applicability: `SELECTED:SERIALIZATION / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1616-1634 + studies/sdv/dossiers/D19-dds-family.md:31
+- Anchor: studies/sdv/LANDSCAPE.md:1616-1634 + studies/sdv/dossiers/D19-dds-family.md:31
 
 #### ZRS-IFC-243 — Vendor Extension Region Declaration
 
@@ -3088,7 +3095,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Generating a fixture carrying extension content yields a report naming each extension node as non-portable; a comparison of two such artefacts emits no equivalence claim.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D40-sim-standards-coupling.md:21 + studies/sdv/dossiers/D40-sim-standards-coupling.md:57
+- Anchor: studies/sdv/dossiers/D40-sim-standards-coupling.md:21 + studies/sdv/dossiers/D40-sim-standards-coupling.md:57
 
 #### ZRS-IFC-244 — Interface Source Model Registration
 
@@ -3101,7 +3108,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile P-INTER
 **Acceptance.** Registering a fixture interface against a previously unlisted description model resolves without source change; a resolver holding one global model constant fails that fixture.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:34-43 + studies/sdv/dossiers/D19-dds-family.md:12
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:34-43 + studies/sdv/dossiers/D19-dds-family.md:12
 
 ### IV.2.TYP — Type unit and range system
 
@@ -3116,7 +3123,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Physical analog, digital, encoder and environmental fixtures pass normal and disconnected cases.
 
 - Applicability: `SELECTED:SENSORS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-002
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-002
 - Notes: title:derived; domain-reason:sensor sample type unit quality semantics
 
 #### ZRS-TYP-002 — Preserve type, scale, units, timestamp, quality
@@ -3128,7 +3135,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Golden vectors cover signed ranges, saturation, rounding, unavailable and invalid values; independent peer agrees on results.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-021
+- Anchor: annexes/lineage.csv#ZARC-SVC-021
 - Notes: title:derived; domain-reason:Unit and quality preservation in conversion
 
 #### ZRS-TYP-003 — Represent measured value and validity independently
@@ -3140,7 +3147,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Use a benign bench with independently measured feedback and known requested/actual disagreement, delayed feedback and unavailable sensor cases. The observation matches the measurement within the allocated tolerance and quality policy; simulated results are separately labeled.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-004
+- Anchor: annexes/lineage.csv#ZARC-SYS-004
 - Notes: title:derived; domain-reason:Measured value and validity quality semantics
 
 #### ZRS-TYP-004 — Specify interaction type, units and valid value
@@ -3152,7 +3159,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Local and remote fixtures cover initial validity, repeated events or coalescing, correlation, expiry, producer restart and supported old/new consumers. Incompatible versions refused or explicitly adapted without silent semantic change; unsupported mappings fail composition; authority follows ZARC-SYS-002/003. Inspect local and remote typed contracts for units, bounds or explicit nonapplicability, clock domain and allocated quality semantics. Incompatible units, value domains or time contracts must fail or use an explicitly approved conversion.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-017
+- Anchor: annexes/lineage.csv#ZARC-SYS-017
 - Notes: title:derived; split_candidate; domain-reason:Typed port units bounds and evolution
 
 #### ZRS-TYP-005 — Define admission of input against the allocated
@@ -3164,7 +3171,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** For a selected benign consumer, test valid samples, exact value and age boundaries, missing input, invalid quality, out-of-range and stale input. For same-clock reference input, test a future timestamp and clock regression; for cross-clock input, apply declared uncertainty and validity limits under ZARC-CON-014. Confirm allocated response and no false valid result. Physical behavior requires corresponding physical evidence.
 
 - Applicability: `SELECTED:SAMPLE_CONSUMER / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-TEC-012
+- Anchor: annexes/lineage.csv#ZARC-TEC-012
 - Notes: title:derived; multi-obligation:2; domain-reason:sample admission quality value age domain
 
 #### ZRS-TYP-006 — Define producer epoch, sequence ordering and reuse
@@ -3176,7 +3183,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Exercise benign duplicate and out-of-order sequences, wrap boundary and producer restart. A reused sequence identity must not be interpreted as a fresh sample without the approved new epoch or session semantics. Verify declared same-clock timestamp ordering where applicable; unordered delivery profiles must not inherit an increasing-sequence claim.
 
 - Applicability: `SELECTED:ORDERED_SAMPLES / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-TEC-013
+- Anchor: annexes/lineage.csv#ZARC-TEC-013
 - Notes: title:derived; domain-reason:producer epoch sequence ordering semantics
 
 #### ZRS-TYP-201 — Result State Domain Unification
@@ -3190,7 +3197,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Comparing enumerations by field name across `interfaces/schemas` reports one domain per name; a package-only value in an evidence record is refused.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: result_state 5 versus 8 values across families + census/interfaces.md:H10 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:118
+- Anchor: GAP: result_state 5 versus 8 values across families + census/interfaces.md:H10 + ZARC/interfaces/schemas/local-engineering/exchange-package.schema.json:118
 
 #### ZRS-TYP-202 — Shared Vocabulary Reference Reuse
 
@@ -3203,7 +3210,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A scan locating each value set finds one definition plus references; two independent literal copies of one set fail the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:B permissions, E + ZARC/interfaces/schemas/local-engineering/evidence.schema.json:33
+- Anchor: census/interfaces.md:B permissions, E + ZARC/interfaces/schemas/local-engineering/evidence.schema.json:33
 
 #### ZRS-TYP-203 — Primitive Value Type Domain
 
@@ -3216,7 +3223,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Validating a typed field naming an unpublished primitive type fails; each published value type matches the shared domain exactly.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: census/interfaces.md:B inventory + ZARC/interfaces/schemas/local-engineering/inventory.schema.json:50
+- Anchor: census/interfaces.md:B inventory + ZARC/interfaces/schemas/local-engineering/inventory.schema.json:50
 
 #### ZRS-TYP-204 — Unit Symbol Registry Publication
 
@@ -3229,7 +3236,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A record whose unit value is absent from the published registry is refused; each unit field resolves against that registry.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: GAP: free-string unit versus two-value enum + census/interfaces.md:B inventory, E + ZARC/interfaces/schemas/engineering-exchange/delivery.json:92
+- Anchor: GAP: free-string unit versus two-value enum + census/interfaces.md:B inventory, E + ZARC/interfaces/schemas/engineering-exchange/delivery.json:92
 
 #### ZRS-TYP-205 — Numeric Upper Bound Declaration
 
@@ -3242,7 +3249,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Test · Prof
 **Acceptance.** Listing numeric fields with a lower bound and no upper bound returns only entries carrying the unlimited-domain marker.
 
 - Applicability: `SELECTED:NUMERIC / CONFIGURATION`
-- Evidence: census/interfaces.md:H2, E + ZARC/interfaces/schemas/engineering-exchange/delivery.json:156
+- Anchor: census/interfaces.md:H2, E + ZARC/interfaces/schemas/engineering-exchange/delivery.json:156
 
 #### ZRS-TYP-206 — Non Finite Value Exclusion
 
@@ -3255,7 +3262,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** A fixture record carrying a NaN numeric value is refused by both repositories with a reported canonical error.
 
 - Applicability: `SELECTED:SERIALIZATION / CONFIGURATION`
-- Evidence: census/interfaces.md:F canonical_bytes + ZARC/src/engineering/local_exchange/serialization.py:21
+- Anchor: census/interfaces.md:F canonical_bytes + ZARC/src/engineering/local_exchange/serialization.py:21
 
 #### ZRS-TYP-207 — Digest Pattern Single Literal
 
@@ -3268,7 +3275,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Grouping digest patterns by literal reports one pattern, or a test proves the orderings accept an identical value set.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:G3 + ZARC/interfaces/schemas/engineering-exchange/delivery.json:227
+- Anchor: census/interfaces.md:G3 + ZARC/interfaces/schemas/engineering-exchange/delivery.json:227
 
 #### ZRS-TYP-208 — Timestamp Grammar Pinning
 
@@ -3281,7 +3288,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Fixtures with an offset, a trailing zone letter and no zone each receive the verdict the named grammar states.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: census/interfaces.md:F format + ZARC/src/engineering/local_exchange/json_schema.py:129
+- Anchor: census/interfaces.md:F format + ZARC/src/engineering/local_exchange/json_schema.py:129
 
 #### ZRS-TYP-209 — Freshness And Epoch Domain
 
@@ -3294,7 +3301,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A record asserting an age or epoch resolves that field to the published domain; an inline redefinition fails the structural check.
 
 - Applicability: `SELECTED:ORDERED_SAMPLES / CONFIGURATION`
-- Evidence: GAP: no published age or epoch field among 16 files + census/interfaces.md:G2 + ZARC/src/engineering/simulation/communication_dds.py
+- Anchor: GAP: no published age or epoch field among 16 files + census/interfaces.md:G2 + ZARC/src/engineering/simulation/communication_dds.py
 
 #### ZRS-TYP-210 — Integer Width Admissibility Statement
 
@@ -3307,7 +3314,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Fixtures at the width limit, one above it and at zero return the declared verdict for every published numeric domain.
 
 - Applicability: `SELECTED:NUMERIC / CONFIGURATION`
-- Evidence: census/interfaces.md:G2, C29 + ZARC/src/engineering/simulation/communication_dds.py:40
+- Anchor: census/interfaces.md:G2, C29 + ZARC/src/engineering/simulation/communication_dds.py:40
 
 #### ZRS-TYP-211 — Bounded Comparison Algebra
 
@@ -3320,7 +3327,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** An observation pairing a minimum comparison with a maximum-type limit fails, and other records reach the same rule through the shared definition.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: census/interfaces.md:E + ZARC/interfaces/schemas/engineering-exchange/delivery.json:118
+- Anchor: census/interfaces.md:E + ZARC/interfaces/schemas/engineering-exchange/delivery.json:118
 
 #### ZRS-TYP-212 — Outcome Field Naming Alignment
 
@@ -3333,7 +3340,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A name-to-domain table over published enumerations shows a single outcome domain; a second synonym fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: one semantic domain under four field names + census/interfaces.md:B + ZARC/interfaces/schemas/local-engineering/conformance.schema.json:41
+- Anchor: GAP: one semantic domain under four field names + census/interfaces.md:B + ZARC/interfaces/schemas/local-engineering/conformance.schema.json:41
 
 #### ZRS-TYP-213 — Quantity And Unit Admission Record
 
@@ -3346,7 +3353,7 @@ Gate `D` · Scope `P` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** Registering a fixture unit and re-running the same export generates it; the check fails where a source file lists unit symbols the registry does not hold.
 
 - Applicability: `SELECTED:SERIALIZATION / ALL_PROFILES`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:14-20 + studies/sdv/dossiers/D22-vss-viss-ifex.md:119-125
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:14-20 + studies/sdv/dossiers/D22-vss-viss-ifex.md:119-125
 
 #### ZRS-TYP-214 — Unit Presence Obligation Per Value
 
@@ -3359,7 +3366,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Analysis and Test · Pro
 **Acceptance.** A fixture value with an empty unit field fails the build naming that field; a fixture whose prose holds a scale word but whose field is empty fails identically.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1394-1401 + studies/sdv/LANDSCAPE.md:1584-1589
+- Anchor: studies/sdv/LANDSCAPE.md:1394-1401 + studies/sdv/LANDSCAPE.md:1584-1589
 
 #### ZRS-TYP-215 — Enumerated Value Amendment Traceability
 
@@ -3372,7 +3379,7 @@ Gate `D` · Scope `P` · Owner Platform Owner · Method Test and Review · Profi
 **Acceptance.** Adding one fixture member leaves the exported type signature byte-identical and appends one amendment entry; a fixture that alters the signature fails the diff.
 
 - Applicability: `SELECTED:SERIALIZATION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:87-94 + studies/sdv/dossiers/D22-vss-viss-ifex.md:119-125
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:87-94 + studies/sdv/dossiers/D22-vss-viss-ifex.md:119-125
 
 #### ZRS-TYP-216 — Range Assertion Status Field
 
@@ -3385,7 +3392,7 @@ Gate `G2` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** A fixture requirement citing a range recorded as descriptive fails and prints the status; the same requirement passes once the status field reads enforced.
 
 - Applicability: `SELECTED:NUMERIC / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:196-203 + studies/sdv/dossiers/D22-vss-viss-ifex.md:119-131
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:196-203 + studies/sdv/dossiers/D22-vss-viss-ifex.md:119-131
 
 ## IV.3 Architecture, implementation and delivery
 
@@ -3408,7 +3415,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Demonstrate autonomous standalone operation without a host; independent conventional CAN, CAN FD and LIN peer fixtures on selected physical reference targets; and a hybrid/zonal reference with at least four physical controllers and approved independent failure domains. These may be separate benches. Compare equivalent allocated typed behavior across placements; record actual protocols, topology, failure results and unvalidated scope. Missing physical interfaces remain OPEN; simulation cannot close the physical criterion. In the portfolio placement matrix, separately record distributed, domain, zonal, central and real-time island cases; for each claimed placement, demonstrate representative admitted composition, typed behavior, resources and authority with applicable independent evidence. Missing placements remain OPEN, not automatically supported.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-022
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-022
 - Notes: title:derived; domain-reason:ECU zonal topology coexistence portfolio
 
 #### ZRS-ARC-002 — Allocate raw camera, radar and LiDAR data
@@ -3420,7 +3427,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Architecture and workload evidence show perception traffic does not violate allocated MCU budgets.
 
 - Applicability: `SELECTED:PERCEPTION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-023
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-023
 - Notes: title:derived; split_candidate; domain-reason:Obligation is allocation of data paths to processing stages, not model behaviour.
 
 #### ZRS-ARC-003 — Separate reusable framework code from product algorithms
@@ -3432,7 +3439,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Build benign body, sensor and thermal-supervision reference packs against same core; document domain-specific dependencies and scope exclusions.
 
 - Applicability: `SELECTED:DOMAIN_PACK / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-074
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-074
 - Notes: title:derived; domain-reason:framework and domain pack code boundaries
 
 #### ZRS-ARC-004 — Keep guest lifecycle independent of physical state
@@ -3444,7 +3451,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Guest restart does not cause unapproved transition.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-007
+- Anchor: annexes/lineage.csv#ZARC-HOST-007
 - Notes: title:derived; domain-reason:guest lifecycle physical state independence
 
 #### ZRS-ARC-005 — Aggregate required guest shutdown readiness through bounded
@@ -3456,7 +3463,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Missing readiness follows approved fallback status.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-008
+- Anchor: annexes/lineage.csv#ZARC-HOST-008
 - Notes: title:derived; domain-reason:guest shutdown readiness coordination
 
 #### ZRS-ARC-006 — Substantiate actual resource assignment and isolation
@@ -3468,7 +3475,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** VM/physical device access, reset and failure-domain assumptions reviewed.
 
 - Applicability: `SELECTED:VIRTUALIZATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-011
+- Anchor: annexes/lineage.csv#ZARC-HOST-011
 - Notes: title:derived; domain-reason:hypervisor resource assignment isolation proof
 
 #### ZRS-ARC-007 — Specify independent startup, reset, maintenance and communication
@@ -3480,7 +3487,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Restart host and guests independently in benign test; controller availability and session epochs follow allocated policy.
 
 - Applicability: `SELECTED:VIRTUALIZATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-013
+- Anchor: annexes/lineage.csv#ZARC-HOST-013
 - Notes: title:derived; domain-reason:host guest independent startup recovery order
 
 #### ZRS-ARC-008 — Contain loss of a zonal endpoint
@@ -3492,7 +3499,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Other benign endpoints remain within allocated resource limits.
 
 - Applicability: `Z / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-004
+- Anchor: annexes/lineage.csv#ZARC-NET-004
 - Notes: title:derived; domain-reason:Zonal endpoint loss containment
 
 #### ZRS-ARC-009 — Enable a common application to move
@@ -3504,7 +3511,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Common workload on at least two physical MCU vendors and two selected host configurations with pinned source and configuration, exact source diff, timing, resource, port effort and unavailable evidence disclosed.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-002
+- Anchor: annexes/lineage.csv#ZARC-OUT-002
 - Notes: title:derived; domain-reason:application portability across execution targets
 
 #### ZRS-ARC-010 — Enable a versioned application composition to be
@@ -3516,7 +3523,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Reference standalone and selected zonal/hybrid topology with common application source, explicit physical ownership, two customer variants, independent integration and invalid configuration refusal; report placement and migration limits.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-003
+- Anchor: annexes/lineage.csv#ZARC-OUT-003
 - Notes: title:derived; domain-reason:composition portability across topologies variants
 
 #### ZRS-ARC-011 — Keep generic services free of dependencies
@@ -3528,7 +3535,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** For each admitted reference pair, both reproducible builds pass the dependency audit and changing the native provider does not require a generic-core source edit. For a physical and simulated pair, report their evidence separately. The host engineering handoff does not claim embedded portability. Assign the actual pair before admitting the embedded claim.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-002
+- Anchor: annexes/lineage.csv#ZARC-PL-002
 - Notes: title:derived; domain-reason:service boundaries versus vendor-private dependencies
 
 #### ZRS-ARC-012 — Contain application or service failure so independent
@@ -3540,7 +3547,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** In an admitted benign isolation fixture, component timeout, resource exhaustion and restart preserve independent function within budget or report allocated degradation. Hardware isolation claims require physical evidence; simulation evidence is labelled separately.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-013
+- Anchor: annexes/lineage.csv#ZARC-SVC-013
 - Notes: title:derived; multi-obligation:2; domain-reason:Failure containment across isolation boundary
 
 #### ZRS-ARC-013 — Continue its allocated autonomous behavior
@@ -3552,7 +3559,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** For every allocated autonomous function, verify approved physical host/link outage and reconnection where such links exist; local function remains within its allocated behavior and remote status reports unavailable. For standalone targets with no external link, demonstrate independent cold start and operation; absent links are recorded as not present, not passed HIL cases.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-001
+- Anchor: annexes/lineage.csv#ZARC-SYS-001
 - Notes: title:derived; domain-reason:Autonomous operation without host connectivity
 
 #### ZRS-ARC-014 — Assign exactly one designated owner or
@@ -3564,7 +3571,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Manifest and resource assignment review resolve all owners and arbitration.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-002
+- Anchor: annexes/lineage.csv#ZARC-SYS-002
 - Notes: title:derived; domain-reason:Exclusive physical resource ownership assignment
 
 #### ZRS-ARC-015 — Maintain distinct lifecycle ownership for the vehicle
@@ -3576,7 +3583,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Authority matrix covers independent states and transition owners.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-005
+- Anchor: annexes/lineage.csv#ZARC-SYS-005
 - Notes: title:derived; domain-reason:Lifecycle ownership separation by layer
 
 #### ZRS-ARC-016 — Allocate physical resource authority throughout reset, boot
@@ -3588,7 +3595,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Ownership and startup-state matrix approved; no gap or competing owner.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-007
+- Anchor: annexes/lineage.csv#ZARC-SYS-007
 - Notes: title:derived; domain-reason:Resource authority across boot and shutdown
 
 #### ZRS-ARC-017 — Define explicit precedence, arbitration and conflict resolution
@@ -3600,7 +3607,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Conflicting intent fixture produces approved result without implicit last-writer authority.
 
 - Applicability: `SELECTED:SHARED_RESOURCE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-008
+- Anchor: annexes/lineage.csv#ZARC-SYS-008
 - Notes: title:derived; domain-reason:Arbitration precedence among authorized requesters
 
 #### ZRS-ARC-018 — Allocate authority, explicit resource budgets and unavailable-state
@@ -3612,7 +3619,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Ownership and bounded workload evidence show independent local functions remain within allocations.
 
 - Applicability: `SELECTED:ACCELERATOR / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-009
+- Anchor: annexes/lineage.csv#ZARC-SYS-009
 - Notes: title:derived; split_candidate; domain-reason:Accelerator authority plus resource budgets
 
 #### ZRS-ARC-019 — Enable relocatable components to execute in admitted
@@ -3624,7 +3631,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Build the same benign component source in a standalone controller, a local consolidated composition and a distributed placement; compare typed semantic outputs and timing within predeclared tolerances. Source diff excludes domain algorithm edits. Reject incompatible placement; link loss respects ZARC-SYS-001.
 
 - Applicability: `SELECTED:RELOCATABLE_COMPONENTS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-012
+- Anchor: annexes/lineage.csv#ZARC-SYS-012
 - Notes: title:derived; domain-reason:Component placement relocation authority
 
 #### ZRS-ARC-020 — Specify single-owner failover authority, synchronization assumptions
@@ -3636,7 +3643,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Independent analysis and benign physical bench verify single authorized owner or approved non-actuating state across peer loss, partial communication and restart; synchronization and degraded state meet allocated bounds.
 
 - Applicability: `SELECTED:REDUNDANT_CONTROL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-015
+- Anchor: annexes/lineage.csv#ZARC-SYS-015
 - Notes: title:derived; split_candidate; domain-reason:Failover authority plus synchronisation assumptions
 
 #### ZRS-ARC-021 — Remain independent of RTOS and vendor APIs
@@ -3648,7 +3655,7 @@ Gate `G0` · Scope `LAB` · Owner Platform Owner · Method Review and Analysis �
 **Acceptance.** Review and compile the same benign portable domain source against admitted reference boundaries; no direct RTOS/vendor-private dependency; disclose any explicitly allocated platform-specific implementation.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-TEC-001
+- Anchor: annexes/lineage.csv#ZARC-TEC-001
 - Notes: title:derived; domain-reason:portable logic independence from vendor APIs
 
 #### ZRS-ARC-201 — Native Runtime Tree Outside Distribution
@@ -3662,7 +3669,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Build an import graph over installed packages; no edge reaches a runtime module, and a seeded import makes the graph check exit non-zero.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B + ZARC/pyproject.toml:115-117
+- Anchor: census/implementation.md:A/B + ZARC/pyproject.toml:115-117
 
 #### ZRS-ARC-202 — Single Installed Console Entry Point
 
@@ -3675,7 +3682,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** List the console entry points in the built wheel metadata; one entry appears and it resolves to engineering.cli:main.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B, C + ZARC/pyproject.toml:73, ZARC/src/engineering/cli.py:236-272
+- Anchor: census/implementation.md:A/B, C + ZARC/pyproject.toml:73, ZARC/src/engineering/cli.py:236-272
 
 #### ZRS-ARC-203 — Tool Catalog Domain Registration
 
@@ -3688,7 +3695,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Enumerate command modules and catalog entries; the sets are equal, each entry names one domain, and each non-executable entry carries a recorded reason.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:Counts + ZARC/src/engineering/cli.py:236-272
+- Anchor: census/implementation.md:Counts + ZARC/src/engineering/cli.py:236-272
 
 #### ZRS-ARC-204 — Website Surface In Same Distribution
 
@@ -3701,7 +3708,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Install the wheel into a clean environment and import each top-level package; both resolve under site-packages and no namespace path is created.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B + ZARC/pyproject.toml:115-117
+- Anchor: census/implementation.md:A/B + ZARC/pyproject.toml:115-117
 
 #### ZRS-ARC-205 — Published Portal Content Volume Boundary
 
@@ -3714,7 +3721,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Start the compose project with the publication mount removed; the portal refuses to serve and no image-resident content is reachable on the port.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F/G + ZARC/docker/compose.yaml
+- Anchor: census/implementation.md:F/G + ZARC/docker/compose.yaml
 
 #### ZRS-ARC-206 — Upstream Toolchain Isolation In Image
 
@@ -3727,7 +3734,7 @@ Gate `R` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection ·
 **Acceptance.** Compare the resolved toolchain identities inside the built image with the argument values; each agrees and an unpinned fetch fails the comparison.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/implementation.md:F/G + ZARC/docker/dockerfile
+- Anchor: census/implementation.md:F/G + ZARC/docker/dockerfile
 
 #### ZRS-ARC-207 — Short-Lived Listener Ownership
 
@@ -3740,7 +3747,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Run a listener-starting command to completion and poll its port afterwards; the socket is closed and no orphan process remains.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:surprising finding 2 + ZARC/docker/entrypoint.sh:455
+- Anchor: census/implementation.md:surprising finding 2 + ZARC/docker/entrypoint.sh:455
 
 #### ZRS-ARC-208 — Platform Provenance Tier Recorded
 
@@ -3753,7 +3760,7 @@ Gate `D` · Scope `PORT` · Owner Platform Owner · Method Review and Analysis �
 **Acceptance.** The architecture record carries a tier token from the closed list; a row naming a platform in-house without a tier token is rejected by the inventory check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:99-108
+- Anchor: studies/sdv/LANDSCAPE.md:99-108
 
 #### ZRS-ARC-209 — Bundle Level Substitution Boundary
 
@@ -3766,7 +3773,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile P-PLATF
 **Acceptance.** A substitution fixture removing the whole unit leaves no dangling reference; the check fails when a component calls an interface not declared reachable at that boundary.
 
 - Applicability: `SELECTED:OTHER_EXECUTION_PROVIDER / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1005-1009 + studies/sdv/LANDSCAPE.md:894-895
+- Anchor: studies/sdv/LANDSCAPE.md:1005-1009 + studies/sdv/LANDSCAPE.md:894-895
 
 #### ZRS-ARC-210 — Opaque Component Seam Inventory
 
@@ -3779,7 +3786,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture component with no published interface artifact is admitted only where a seam inventory exists; the boundary check fails if a module outside the seam references it.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D29-huawei-qiankun-ads.md:35-42 + studies/sdv/dossiers/D29-huawei-qiankun-ads.md:135
+- Anchor: studies/sdv/dossiers/D29-huawei-qiankun-ads.md:35-42 + studies/sdv/dossiers/D29-huawei-qiankun-ads.md:135
 
 #### ZRS-ARC-211 — Extension Module Base Mapping Field
 
@@ -3792,7 +3799,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Registering a fixture module with neither a mapping field nor the marker fails the architecture check; either one populated makes the same entry pass.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D11-neusoft-reach-neusar.md:36 + studies/sdv/dossiers/D11-neusoft-reach-neusar.md:96-97
+- Anchor: studies/sdv/dossiers/D11-neusoft-reach-neusar.md:36 + studies/sdv/dossiers/D11-neusoft-reach-neusar.md:96-97
 
 #### ZRS-ARC-212 — Canonical Home And Repeatable Tags
 
@@ -3805,7 +3812,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core ·
 **Acceptance.** A fixture artifact carrying two homes is refused while one home with several tags is accepted; the derived listing counts each record exactly once.
 
 - Applicability: `SELECTED:DOMAIN_PACK / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1593-1595 + studies/sdv/LANDSCAPE.md:1475-1481
+- Anchor: studies/sdv/LANDSCAPE.md:1593-1595 + studies/sdv/LANDSCAPE.md:1475-1481
 
 #### ZRS-ARC-213 — Unforeseen Component Intake Procedure
 
@@ -3818,7 +3825,7 @@ Gate `G1` · Scope `PORT` · Owner Program Owner · Method Test and Inspection �
 **Acceptance.** A fixture class missing from the register routes to the intake check, which names the absent evidence field; one added register entry admits it with no source change.
 
 - Applicability: `SELECTED:COMPONENTS / Explicit selection required`
-- Evidence: studies/sdv/LANDSCAPE.md:1454-1473 + studies/sdv/LANDSCAPE.md:1601-1604
+- Anchor: studies/sdv/LANDSCAPE.md:1454-1473 + studies/sdv/LANDSCAPE.md:1601-1604
 
 ### IV.3.BLD — Build packaging and distribution
 
@@ -3833,7 +3840,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Independently reconstruct a selected earlier supported release from archived inputs; record lawful restrictions, reproducibility differences, dependency availability, fallback owner and any unresolved input. A release without reconstructable inputs cannot be declared supported.
 
 - Applicability: `RELEASE / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-ENG-021
+- Anchor: annexes/lineage.csv#ZARC-ENG-021
 - Notes: title:derived; domain-reason:release reconstruction input inventory
 
 #### ZRS-BLD-002 — Maintain an immutable composition manifest containing ISA
@@ -3845,7 +3852,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Manifest records exact resolved hardware and build inputs; correlate component descriptors and native configuration with explicit absent capabilities. Deployment reconciliation follows ZARC-PL-024.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-001
+- Anchor: annexes/lineage.csv#ZARC-PL-001
 - Notes: title:derived; domain-reason:immutable composition manifest record
 
 #### ZRS-BLD-003 — Refuse unsupported execution modes, conflicting hardware resources
@@ -3857,7 +3864,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Invalid feature/core/resource combinations fail before deployment, including contradictory or unknown capability predicates and mandatory dependency omission. Applicability resolution is verified under ZARC-VER-023. Evaluate valid exact-budget and one-over-budget aggregate composition fixtures for each declared additive resource, including CPU and memory where allocated; reject overflow, missing allocations and unsupported placement. Declared totals do not establish measured schedulability or runtime isolation.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-003
+- Anchor: annexes/lineage.csv#ZARC-PL-003
 - Notes: title:derived; domain-reason:build-time composition admission rejections
 
 #### ZRS-BLD-004 — Bind each released target to its exact
@@ -3869,7 +3876,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Build metadata fully reconstructs approved inputs.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-PL-008
+- Anchor: annexes/lineage.csv#ZARC-PL-008
 - Notes: title:derived; domain-reason:released target input identity binding
 
 #### ZRS-BLD-201 — Wheel Content Parity Record
@@ -3883,7 +3890,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Build the wheel and diff zipinfo output against the emitted inventory; the sets are identical and each exclusion appears as a declared entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B + ZARC/pyproject.toml:115-117
+- Anchor: census/implementation.md:A/B + ZARC/pyproject.toml:115-117
 
 #### ZRS-BLD-202 — Build Backend Version Agreement
 
@@ -3896,7 +3903,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Capture the backend version used by the isolated build and compare it with the declared pin; any difference aborts the build with a recorded phrase.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B + ZARC/pyproject.toml:11, ZARC/tests/test_distribution_packaging.py
+- Anchor: census/implementation.md:A/B + ZARC/pyproject.toml:11, ZARC/tests/test_distribution_packaging.py
 
 #### ZRS-BLD-203 — Reproducible Artifact Timestamp Source
 
@@ -3909,7 +3916,7 @@ Gate `R` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pro
 **Acceptance.** Build the same revision twice on different hosts and compare digests; they are equal, and unsetting the field makes them differ.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/implementation.md:F/G + ZARC/docker/dockerfile
+- Anchor: census/implementation.md:F/G + ZARC/docker/dockerfile
 
 #### ZRS-BLD-204 — Typing Marker Distribution Inclusion
 
@@ -3922,7 +3929,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** List wheel contents per installed package; each typed package carries the marker at its top level and the content inventory records that entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B + ZARC/pyproject.toml:127-128
+- Anchor: census/implementation.md:A/B + ZARC/pyproject.toml:127-128
 
 #### ZRS-BLD-205 — Distribution Licence Expression Agreement
 
@@ -3935,7 +3942,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Analysis · Prof
 **Acceptance.** Collect SPDX identifiers across the packaged file set and compare them with the metadata expression; a missing or extra identifier fails the check.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/implementation.md:A/B + ZARC/pyproject.toml:61; census/requirement-model.md:434-437
+- Anchor: census/implementation.md:A/B + ZARC/pyproject.toml:61; census/requirement-model.md:434-437
 
 #### ZRS-BLD-206 — Clean Environment Installation Check
 
@@ -3948,7 +3955,7 @@ Gate `R` · Scope `P` · Owner Platform Owner · Method Independent review and t
 **Acceptance.** Review and rerun the job against the fixture of a container holding only the built wheel; the version verb exits zero and a repository-file target exits with the recorded code.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/implementation.md:A/B, C + ZARC/src/engineering/cli.py:70
+- Anchor: census/implementation.md:A/B, C + ZARC/src/engineering/cli.py:70
 
 #### ZRS-BLD-207 — Distribution Name And Version Declaration
 
@@ -3961,7 +3968,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Grep workflows and build scripts for the name and version literals; each occurrence outside the metadata block fails the structural check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B, F/G + ZARC/pyproject.toml:15-16
+- Anchor: census/implementation.md:A/B, F/G + ZARC/pyproject.toml:15-16
 
 #### ZRS-BLD-208 — Normative Publication Generator Presence
 
@@ -3974,7 +3981,7 @@ Gate `R` · Scope `P` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** Run the generator at the recorded revision and compare its output bytes with the committed publication; they match, and deleting the generator fails the check.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: no DOCX or PDF writer exists + census/requirement-model.md:404-410 + ZARC/docs/verify_requirements.py:510-511
+- Anchor: GAP: no DOCX or PDF writer exists + census/requirement-model.md:404-410 + ZARC/docs/verify_requirements.py:510-511
 
 ### IV.3.CFG — Configuration and feature resolution
 
@@ -3989,7 +3996,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Golden records and invalid-range, incompatible-schema, stale-revision and interrupted-activation fixtures preserve last accepted configuration or report allocated unavailable state. Calibration interface authority remains ZARC-SVC-014.
 
 - Applicability: `SELECTED:CALIBRATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-005
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-005
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:calibration record versioning and atomic activation
 
 #### ZRS-CFG-002 — Resolve versioned feature, calibration, product-policy and board-wiring
@@ -4001,7 +4008,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Identical input fingerprints produce identical resolved artifacts; two variants differ only in allocated selections. Contradictory or invalid inputs fail admission with field-specific diagnostics; ZARC-PL-005 and ZARC-PL-009 govern separation/conflict rules.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-036
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-036
 - Notes: title:derived; domain-reason:deterministic build-time configuration resolution
 
 #### ZRS-CFG-003 — Expose the reason and source constraint
@@ -4013,7 +4020,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Submit valid and invalid benign placement candidates with authority, resource and dependency conflicts; report the responsible constraints and preserve valid configuration.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-032
+- Anchor: annexes/lineage.csv#ZARC-ENG-032
 - Notes: title:derived; domain-reason:rejected placement constraint disclosure
 
 #### ZRS-CFG-004 — Allow product policy configuration independently of board
@@ -4025,7 +4032,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Second product policy does not modify generic implementation.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-005
+- Anchor: annexes/lineage.csv#ZARC-PL-005
 - Notes: title:derived; domain-reason:product policy configuration independence
 
 #### ZRS-CFG-005 — Reject conflicts between product configuration, Kconfig
@@ -4037,7 +4044,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Contradictory fixture rejected; manifest records actual resolved values.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-009
+- Anchor: annexes/lineage.csv#ZARC-PL-009
 - Notes: title:derived; domain-reason:Kconfig devicetree conflict rejection
 
 #### ZRS-CFG-006 — Publish a versioned manifest of independently selectable
@@ -4049,7 +4056,7 @@ Gate `G5` · Scope `LAB` · Owner Program Owner · Method Review and Analysis ·
 **Acceptance.** Select Inspect alone from a clean environment. Reject a missing mandatory prerequisite and accept omission of each dependency marked optional for that profile.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: annexes/lineage.csv#ZARC-R3-AD-02
+- Anchor: annexes/lineage.csv#ZARC-R3-AD-02
 - Notes: title:derived; domain-reason:Selectable profile manifest publication
 
 #### ZRS-CFG-007 — Reject cyclic dependencies, unresolved feature dependencies
@@ -4061,7 +4068,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Invalid dependency fixtures fail admission. Test unresolved feature dependencies and missing mandatory dependencies using the same build-time invalid-combination fixture as ZARC-PL-003.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-002
+- Anchor: annexes/lineage.csv#ZARC-SVC-002
 - Notes: title:derived; domain-reason:Composition dependency validation
 
 #### ZRS-CFG-008 — Prevent controller readiness whenever required capabilities, dependency
@@ -4073,7 +4080,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Missing capability and invalid configuration fixtures prevent readiness.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-006
+- Anchor: annexes/lineage.csv#ZARC-SYS-006
 - Notes: title:derived; domain-reason:Readiness gating on configuration admission
 
 #### ZRS-CFG-009 — Identify its minimal mandatory core and build-time
@@ -4085,7 +4092,7 @@ Gate `G0` · Scope `PORT` · Owner Product Owner · Method Analysis and Test · 
 **Acceptance.** Build admitted feature-on and feature-off configurations for every declared profile, including AI. Map and binary inspection find no exclusive disabled-feature runtime symbols or model data, and applicable core regressions pass. The release fails if any requirement is unassigned to a core or profile, or if a profile dependency is undeclared.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-SYS-010
+- Anchor: annexes/lineage.csv#ZARC-SYS-010
 - Notes: title:derived; multi-obligation:3; split_candidate; domain-reason:Feature graph and profile composition declaration
 
 #### ZRS-CFG-010 — Describe each selected zonal deployment in machine-readable
@@ -4097,7 +4104,7 @@ Gate `G0` · Scope `LAB` · Owner Product Owner · Method Analysis and Test · P
 **Acceptance.** Validate the topology against reviewed bench wiring and the declared profile manifest; reject duplicate exclusive ownership, missing mandatory endpoints, contradictory routes and undeclared profile dependencies. Resource authority follows ZARC-SYS-002.
 
 - Applicability: `SELECTED:ZONE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SYS-014
+- Anchor: annexes/lineage.csv#ZARC-SYS-014
 - Notes: title:derived; multi-obligation:2; domain-reason:Machine-readable zonal deployment description
 
 #### ZRS-CFG-011 — Derive applicability from approved deployment configuration manifests
@@ -4109,7 +4116,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** For every requirement ID, produce applicable, not applicable with reviewed rationale, or unresolved with owner. Test standalone, distributed, zonal, companion, integrated and AI-enabled/disabled cases; unknown predicates, inconsistent aliases, missing implied dependencies or unresolved mandatory allocations block the affected admission. Portfolio obligations are tracked separately from image requirements and cannot be waived by an image flag.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-023
+- Anchor: annexes/lineage.csv#ZARC-VER-023
 - Notes: title:derived; domain-reason:Configuration-derived requirement applicability
 
 #### ZRS-CFG-201 — Declared Environment Variable Contract
@@ -4123,7 +4130,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare the names at the os.environ and getenv call sites with the contract entries; the sets are equal and each entry names its reader module.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: environment surface undeclared as a contract + census/implementation.md:D + ZARC/src/engineering, ZARC/docker/entrypoint.sh:26
+- Anchor: GAP: environment surface undeclared as a contract + census/implementation.md:D + ZARC/src/engineering, ZARC/docker/entrypoint.sh:26
 
 #### ZRS-CFG-202 — Peer Repository Root Resolution Refusal
 
@@ -4136,7 +4143,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Unset each root variable in turn and rerun the dependent command; it exits non-zero and its output names the exact variable that is unset.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/implementation.md:D + ZARC/src/engineering os.environ reads
+- Anchor: census/implementation.md:D + ZARC/src/engineering os.environ reads
 
 #### ZRS-CFG-203 — Configuration Source Precedence Order
 
@@ -4149,7 +4156,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core ·
 **Acceptance.** Supply one conflicting value through all three sources; the resolved setting equals the precedence winner and the run log names the winning source.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:D + ZARC/docker/entrypoint.sh:26
+- Anchor: census/implementation.md:D + ZARC/docker/entrypoint.sh:26
 
 #### ZRS-CFG-204 — Ephemeral Default Network Port
 
@@ -4162,7 +4169,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Start two instances of the same server concurrently; both bind successfully and each reports the distinct port the operating system assigned it.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:surprising finding 2 + ZARC/src/website/project_pages.py:496
+- Anchor: census/implementation.md:surprising finding 2 + ZARC/src/website/project_pages.py:496
 
 #### ZRS-CFG-205 — Lab Image Variable Namespace Prefix
 
@@ -4175,7 +4182,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** List every variable expansion in the entrypoint; each non-standard name begins with the declared prefix and each exception appears in the contract file.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:D + ZARC/docker/entrypoint.sh:26
+- Anchor: census/implementation.md:D + ZARC/docker/entrypoint.sh:26
 
 #### ZRS-CFG-206 — Pinned Upstream Version-Commit Pair Agreement
 
@@ -4188,7 +4195,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Override the commit argument with a foreign revision and build; the build stops with the mismatch phrase before performing any checkout.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F/G + ZARC/docker/dockerfile
+- Anchor: census/implementation.md:F/G + ZARC/docker/dockerfile
 
 #### ZRS-CFG-207 — Portal Port Single Authority
 
@@ -4201,7 +4208,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Change only the declared port value and recreate the container; the host mapping and the served port both change with no file edit.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F/G + ZARC/docker/compose.yaml, ZARC/docker/entrypoint.sh:26
+- Anchor: census/implementation.md:F/G + ZARC/docker/compose.yaml, ZARC/docker/entrypoint.sh:26
 
 #### ZRS-CFG-208 — Optional Peer Dependency Selection Flags
 
@@ -4214,7 +4221,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Run with each state of the flag; the peer report records the admission decision and the isolated state refuses the non-isolated path.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/implementation.md:D + ZARC_COMMONAPI_ prefix reads in ZARC/src/engineering
+- Anchor: census/implementation.md:D + ZARC_COMMONAPI_ prefix reads in ZARC/src/engineering
 
 #### ZRS-CFG-209 — Variant Overlay Rather Than Fork
 
@@ -4227,7 +4234,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture variant expressed as an overlay resolves; the check fails for a variant whose files duplicate the base tree without an overlay reference.
 
 - Applicability: `SELECTED:PARTNER / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D08-hirain-intework.md:303 + studies/sdv/dossiers/D22-vss-viss-ifex.md:124-125
+- Anchor: studies/sdv/dossiers/D08-hirain-intework.md:303 + studies/sdv/dossiers/D22-vss-viss-ifex.md:124-125
 
 #### ZRS-CFG-210 — Admitted Set Derived At Resolution
 
@@ -4240,7 +4247,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture binding added only to the register resolves; the gate fails when resolver source contains a literal list of binding, market or instrument names.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D18-eclipse-uprotocol.md:135 + studies/sdv/LANDSCAPE.md:153-158
+- Anchor: studies/sdv/dossiers/D18-eclipse-uprotocol.md:135 + studies/sdv/LANDSCAPE.md:153-158
 
 #### ZRS-CFG-211 — Claimed Threshold Bound To Instrument
 
@@ -4253,7 +4260,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A fixture market supplying its own boundary value resolves without shared-source change; the check fails where a boundary constant sits in shared logic without a reference.
 
 - Applicability: `SELECTED:VEHICLE_MODE / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1119-1123 + studies/sdv/LANDSCAPE.md:153-158
+- Anchor: studies/sdv/LANDSCAPE.md:1119-1123 + studies/sdv/LANDSCAPE.md:153-158
 
 #### ZRS-CFG-212 — Feature Flag Governing Source Field
 
@@ -4266,7 +4273,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile P-PLATF
 **Acceptance.** A fixture flag with an empty source field is dropped from resolution and reported; one carrying the no-clause value is retained and marked.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1150-1159 + studies/sdv/dossiers/D09-autosar-capi-rights.md:88-92
+- Anchor: studies/sdv/LANDSCAPE.md:1150-1159 + studies/sdv/dossiers/D09-autosar-capi-rights.md:88-92
 
 ### IV.3.CLI — Command surface and exit contract
 
@@ -4283,7 +4290,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core · 
 **Acceptance.** Invoke a misspelled domain and a misspelled command; both exit 2 with the same diagnostic, and a help invocation still exits 0.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:C + ZARC/src/engineering/cli.py:257, :268, ZARC/tests/test_tooling_layout.py:77
+- Anchor: census/implementation.md:C + ZARC/src/engineering/cli.py:257, :268, ZARC/tests/test_tooling_layout.py:77
 
 #### ZRS-CLI-202 — Installed Distribution File Target Refusal
 
@@ -4296,7 +4303,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core · 
 **Acceptance.** From a wheel install with the source tree absent, pass a repository file path; the command exits 2 and its output names the missing checkout.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:C + ZARC/src/engineering/cli.py:70
+- Anchor: census/implementation.md:C + ZARC/src/engineering/cli.py:70
 
 #### ZRS-CLI-203 — Doctor Verb Environment Diagnosis
 
@@ -4309,7 +4316,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core · 
 **Acceptance.** Run doctor with one declared variable unset; the report marks that name unresolved and the verb exits with a non-zero code.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:C, D + ZARC/src/engineering/cli.py:236-272
+- Anchor: census/implementation.md:C, D + ZARC/src/engineering/cli.py:236-272
 
 #### ZRS-CLI-204 — Version Verb Metadata Agreement
 
@@ -4322,7 +4329,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Compare the output of each version spelling with the metadata version; all agree, and a grep finds no version literal under the dispatcher module.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B, C + ZARC/pyproject.toml:15-16
+- Anchor: census/implementation.md:A/B, C + ZARC/pyproject.toml:15-16
 
 #### ZRS-CLI-205 — List Verb Catalog Enumeration
 
@@ -4335,7 +4342,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Diff the list output against the catalog records; entry counts, domain names and executability flags agree with no extra or missing row.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:Counts, C + ZARC/src/engineering/cli.py:236-272
+- Anchor: census/implementation.md:Counts, C + ZARC/src/engineering/cli.py:236-272
 
 #### ZRS-CLI-206 — Exchange Verb Envelope Conformance
 
@@ -4348,7 +4355,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Force a renamed field or an unlisted generation token in the emitter; the verb exits non-zero and names the offending field or token.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/implementation.md:C + ZARC/src/engineering/cli.py:236-272 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json
+- Anchor: census/implementation.md:C + ZARC/src/engineering/cli.py:236-272 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json
 
 ### IV.3.DEP — Dependencies and pinning
 
@@ -4363,7 +4370,7 @@ Gate `G5` · Scope `PORT` · Owner Platform Owner · Method Review and Analysis 
 **Acceptance.** Change review verifies compatibility, support and license impact; inventory governed by ZARC-VER-003.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-034
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-034
 - Notes: title:derived; domain-reason:dependency inventory upgrade policy review
 
 #### ZRS-DEP-002 — Publish an impact and transition disposition
@@ -4375,7 +4382,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Review a synthetic discontinuation against affected configurations, maintenance obligations, alternative provider feasibility, required reverification and unresolved customer responsibility. The disposition names the owner, deadline, migration path and residual risk.
 
 - Applicability: `RELEASE / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-ENG-022
+- Anchor: annexes/lineage.csv#ZARC-ENG-022
 - Notes: title:derived; domain-reason:critical dependency obsolescence disposition
 
 #### ZRS-DEP-003 — Pin toolchain versions and upstream build inputs
@@ -4387,7 +4394,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** Immutable manifest, hashes and reproducible result recorded.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-VER-002
+- Anchor: annexes/lineage.csv#ZARC-VER-002
 - Notes: title:derived; domain-reason:Toolchain and build input pinning
 
 #### ZRS-DEP-201 — Single Resolved Dependency Inventory
@@ -4401,7 +4408,7 @@ Gate `R` · Scope `P` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** Diff the published inventory against the union of the nine pin files; every name, version and hash appears once with no divergence either way.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: no OAIF/requirements.txt and no lockfile measured + census/implementation.md:A/B + ZARC/.github/dependencies/
+- Anchor: GAP: no OAIF/requirements.txt and no lockfile measured + census/implementation.md:A/B + ZARC/.github/dependencies/
 
 #### ZRS-DEP-202 — Hash-Pinned Container Dependency Installation
 
@@ -4414,7 +4421,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Add an unhashed entry to an installed requirement file and build; the step exits non-zero, and a hash-only install passes with digests recorded.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:surprising finding 3 + ZARC/docker/dockerfile:121-139, ZARC/.github/dependencies/build-requirements.txt
+- Anchor: census/implementation.md:surprising finding 3 + ZARC/docker/dockerfile:121-139, ZARC/.github/dependencies/build-requirements.txt
 
 #### ZRS-DEP-203 — Unpinned Dependency Residual Record
 
@@ -4427,7 +4434,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Run the residual check; it lists exactly the installed-without-hash inputs, and an unlisted floating install fails the build.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: residual documented only in prose comments + census/implementation.md:surprising finding 3 + ZARC/docker/dockerfile:123-139
+- Anchor: GAP: residual documented only in prose comments + census/implementation.md:surprising finding 3 + ZARC/docker/dockerfile:123-139
 
 #### ZRS-DEP-204 — Declared Interpreter Floor Coverage
 
@@ -4440,7 +4447,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** List workflow jobs grouped by interpreter version; a job at the declared floor exists and appears in the admitted gate inventory.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: floor 3.10 run by 2 of 51 jobs + census/implementation.md:F/G + ZARC/pyproject.toml:33, ZARC/tests/test_distribution_packaging.py
+- Anchor: GAP: floor 3.10 run by 2 of 51 jobs + census/implementation.md:F/G + ZARC/pyproject.toml:33, ZARC/tests/test_distribution_packaging.py
 
 #### ZRS-DEP-205 — Dependency File Provenance Header
 
@@ -4453,7 +4460,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Parse each pin file header; every file yields a component name and an upstream source, and an empty field fails the structural check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B + ZARC/.github/dependencies/, ZARC/.github/scripts/verify-dependency-source.sh
+- Anchor: census/implementation.md:A/B + ZARC/.github/dependencies/, ZARC/.github/scripts/verify-dependency-source.sh
 
 #### ZRS-DEP-206 — Non-Package-Manager Toolchain Identity Record
 
@@ -4466,7 +4473,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Compare inventory entries for west and cmake against pip show output captured in the built image; version and digest agree exactly.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:surprising finding 3 + ZARC/docker/dockerfile:176-177
+- Anchor: census/implementation.md:surprising finding 3 + ZARC/docker/dockerfile:176-177
 
 #### ZRS-DEP-207 — Dependency File Licence Declaration
 
@@ -4479,7 +4486,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare each pin file's licence field with the declared licence of its upstream project; a mismatch or an absent field fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:A/B + ZARC/.github/dependencies/, ZARC/pyproject.toml:61
+- Anchor: census/implementation.md:A/B + ZARC/.github/dependencies/, ZARC/pyproject.toml:61
 
 #### ZRS-DEP-208 — Subcomponent Swap Triggers Interface Recheck
 
@@ -4492,7 +4499,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The dependency diff shows the module rename and opens the re-verification item; a diff recording only the product line is rejected.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ASSESS_CHANGE`
-- Evidence: studies/sdv/dossiers/D05-eb-tresos.md:99 + studies/sdv/dossiers/D05-eb-tresos.md:253-256
+- Anchor: studies/sdv/dossiers/D05-eb-tresos.md:99 + studies/sdv/dossiers/D05-eb-tresos.md:253-256
 
 ### IV.3.IMP — Source implementation discipline
 
@@ -4507,7 +4514,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Dependency audit and minimal build show no mandatory parallel RTOS, duplicate generic scheduler, driver, storage framework or hardware facade. Each exception records a capability gap, rejected alternatives and maintenance owner. For representative runtime, host, tool and integration changes, inspect need trace, alternatives, legal access, gap, measured or allocated benefit and maintenance ownership. Refuse unexplained redundant implementations.
 
 - Applicability: `REFERENCE:NATIVE_ZEPHYR / REFERENCE`
-- Evidence: annexes/lineage.csv#ZARC-RT-001
+- Anchor: annexes/lineage.csv#ZARC-RT-001
 - Notes: title:derived; multi-obligation:2; domain-reason:Native kernel reuse without parallel RTOS
 
 #### ZRS-IMP-002 — Specify numerical precision, overflow, rounding and floating-point
@@ -4519,7 +4526,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Golden boundary vectors pass on selected compiler and CPU configurations.
 
 - Applicability: `SELECTED:NUMERIC / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-025
+- Anchor: annexes/lineage.csv#ZARC-RT-025
 - Notes: title:derived; domain-reason:Numerical precision and rounding assumptions
 
 #### ZRS-IMP-201 — Relative Output Anchoring On Repository Root
@@ -4533,7 +4540,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Emit one artifact from a nested directory and from the root; both runs write the same repo-root-relative path with byte-identical content.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:E + ZARC/src/engineering/output_policy.py:14-32
+- Anchor: census/implementation.md:E + ZARC/src/engineering/output_policy.py:14-32
 
 #### ZRS-IMP-202 — Tracked Path Write Refusal
 
@@ -4546,7 +4553,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Target a tracked file and a new file in a tracked directory; both invocations exit non-zero and the tracked bytes are unchanged afterwards.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:E + ZARC/src/engineering/output_policy.py:14-32
+- Anchor: census/implementation.md:E + ZARC/src/engineering/output_policy.py:14-32
 
 #### ZRS-IMP-203 — Sanctioned Untracked Output Area
 
@@ -4559,7 +4566,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Run the full tool set and execute git status --porcelain; every listed addition lies under the sanctioned area and no other untracked path appears.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:E + ZARC/src/engineering/output_policy.py:42, :51
+- Anchor: census/implementation.md:E + ZARC/src/engineering/output_policy.py:42, :51
 
 #### ZRS-IMP-204 — Atomic Register File Replacement
 
@@ -4572,7 +4579,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Launch two concurrent rewrites of the same register file; one is refused by the lock and the surviving file matches a digest read after the write.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:E + ZARC/src/engineering/tooling/governance/update_master_task_register.py:140
+- Anchor: census/implementation.md:E + ZARC/src/engineering/tooling/governance/update_master_task_register.py:140
 
 #### ZRS-IMP-205 — Lowercase Source Stem Convention
 
@@ -4585,7 +4592,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Run the naming check over the tree; each path either matches the grammar or appears in an exception entry carrying path, reason, owner and requirement.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/requirement-model.md:434-444 + ZARC/src/engineering/tooling/publication/check_terminology.py:509-519
+- Anchor: census/requirement-model.md:434-444 + ZARC/src/engineering/tooling/publication/check_terminology.py:509-519
 
 #### ZRS-IMP-206 — SPDX Header On Every Tracked Path
 
@@ -4598,7 +4605,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Run the REUSE coverage test and the reuse scan; both exit zero and the tracked-file count assertion remains above its recorded bound.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F + ZARC/tests/test_reuse_coverage.py:243; census/requirement-model.md:893 records SPDX=0
+- Anchor: census/implementation.md:F + ZARC/tests/test_reuse_coverage.py:243; census/requirement-model.md:893 records SPDX=0
 
 #### ZRS-IMP-207 — Mixed Licence Declaration By Subtree
 
@@ -4611,7 +4618,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare annotation blocks against every subtree of the tracked tree; each subtree resolves to one declared identifier with no unmapped path.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: none of 7 REUSE.toml blocks lists docs/requirements/** + census/requirement-model.md:434-439 + ZARC/REUSE.toml
+- Anchor: GAP: none of 7 REUSE.toml blocks lists docs/requirements/** + census/requirement-model.md:434-439 + ZARC/REUSE.toml
 
 #### ZRS-IMP-208 — Assertion Prohibition In Shipping Modules
 
@@ -4624,7 +4631,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Run the layout test; it exits zero, and seeding an assert into a shipping module makes it fail naming that module path.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F + ZARC/tests/test_tooling_layout.py:323
+- Anchor: census/implementation.md:F + ZARC/tests/test_tooling_layout.py:323
 
 #### ZRS-IMP-209 — Typing Marker Consumer Configuration
 
@@ -4637,7 +4644,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core ·
 **Acceptance.** Seed an argument type mismatch in a shipped module; the type check job fails on it, and removing the marker fails as an undeclared surface.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: no type checker configured anywhere + census/implementation.md:surprising finding 1 + ZARC/pyproject.toml:127-128
+- Anchor: GAP: no type checker configured anywhere + census/implementation.md:surprising finding 1 + ZARC/pyproject.toml:127-128
 
 #### ZRS-IMP-210 — Library Server Loopback Bind Default
 
@@ -4650,7 +4657,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Inspect every bind call in the source tree and the entrypoint; each non-loopback bind names its authorising entry and a test asserts the bound address.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:surprising finding 2 + ZARC/src/engineering/simulation/service_web.py:45, ZARC/docker/entrypoint.sh:455
+- Anchor: census/implementation.md:surprising finding 2 + ZARC/src/engineering/simulation/service_web.py:45, ZARC/docker/entrypoint.sh:455
 
 ### IV.3.RTX — Real-time execution
 
@@ -4665,7 +4672,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Use a benign approved fixture for state-valid and state-incompatible cases, dependency and timing budget, single ownership, failed transition and approved recovery; no dynamic migration required by ordinary design-time portability.
 
 - Applicability: `SELECTED:RUNTIME_RELOCATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-037
+- Anchor: annexes/lineage.csv#ZARC-ENG-037
 - Notes: title:derived; domain-reason:runtime relocation state timing allocation
 
 #### ZRS-RTX-002 — Allocate an end-to-end response and data-freshness budget
@@ -4677,7 +4684,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Review traceable chain budget, measured timing and freshness with uncertainty; verify selected nominal and degraded benign chain, and explicit unavailable or invalid state when allocated end-to-end limits cannot be established.
 
 - Applicability: `SELECTED:DISTRIBUTED_FUNCTION_CHAIN / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-038
+- Anchor: annexes/lineage.csv#ZARC-ENG-038
 - Notes: title:derived; domain-reason:distributed chain response freshness budget
 
 #### ZRS-RTX-003 — Preserve the allocated timing, resource, energy
@@ -4689,7 +4696,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Approved target-specific timing and resource analysis and physical measurements; exercise allocated host loss, restart, overload, power modes and independent function behavior; never infer production acceptance from lab data.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-OUT-004
+- Anchor: annexes/lineage.csv#ZARC-OUT-004
 - Notes: title:derived; domain-reason:timing resource preservation operating modes
 
 #### ZRS-RTX-004 — Inventory every runnable context, including interrupts, callbacks
@@ -4701,7 +4708,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Reconcile all runnable contexts with the resolved build/runtime inventory under ZARC-RT-019; each entry has an owner, trigger or period, deadline, priority, resource and blocking allocation with units or approved inapplicability. No context without an approved allocation enters the admitted configuration.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-002
+- Anchor: annexes/lineage.csv#ZARC-RT-002
 - Notes: title:derived; domain-reason:Runnable context allocation inventory
 
 #### ZRS-RTX-005 — Bound interrupt service work and prevent it
@@ -4713,7 +4720,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Reviewed ISR path and measured bound within approved allocation.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-003
+- Anchor: annexes/lineage.csv#ZARC-RT-003
 - Notes: title:derived; domain-reason:Interrupt service work bound
 
 #### ZRS-RTX-006 — Keep real-time local execution independent of waits
@@ -4725,7 +4732,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Local timing remains within allocated bound during host outage.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-004
+- Anchor: annexes/lineage.csv#ZARC-RT-004
 - Notes: title:derived; domain-reason:Local execution independent of host waits
 
 #### ZRS-RTX-007 — Assign explicit device-state writer and snapshot ownership
@@ -4737,7 +4744,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Single approved writer and coherent versioned snapshots. Review independent writer or explicitly approved synchronization for selected shared application state; exercise conflicting access and snapshot consistency in an allocated benign fixture. No universal shared-state mechanism or physical safety claim is implied.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-006
+- Anchor: annexes/lineage.csv#ZARC-RT-006
 - Notes: title:derived; split_candidate; domain-reason:Writer ownership plus shared-state concurrency model
 
 #### ZRS-RTX-008 — Specify shared-lock acquisition order, maximum hold time
@@ -4749,7 +4756,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Review every shared-lock acquisition path, including error paths, for absence of remote or I/O waits. On the admitted physical reference, measure worst-case hold and blocking under the approved contention workload, with named priorities, acquisition count, endpoints, clock and sample policy. Compare both values against approved limits, and report tracer overhead and uncertainty separately. An unallocated limit blocks the verdict.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-007
+- Anchor: annexes/lineage.csv#ZARC-RT-007
 - Notes: title:derived; multi-obligation:2; domain-reason:Lock ordering hold time inversion control
 
 #### ZRS-RTX-009 — Analyze timing interference from interrupts, DMA, caches
@@ -4761,7 +4768,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Approved analysis and measurements cover worst allocated conditions; observed maxima are not WCET proof.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-009
+- Anchor: annexes/lineage.csv#ZARC-RT-009
 - Notes: title:derived; domain-reason:Timing interference analysis per operating mode
 
 #### ZRS-RTX-010 — Protect reserved core capacity from bulk workloads
@@ -4773,7 +4780,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Core requests accepted within allocation under bulk load.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-014
+- Anchor: annexes/lineage.csv#ZARC-RT-014
 - Notes: title:derived; domain-reason:Reserved core capacity versus bulk work
 
 #### ZRS-RTX-011 — Service each internal and external watchdog according
@@ -4785,7 +4792,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Loss of required progress produces allocated reaction; independent supervision where required; no unconditional feed.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-016
+- Anchor: annexes/lineage.csv#ZARC-RT-016
 - Notes: title:derived; domain-reason:Watchdog servicing and progress ownership
 
 #### ZRS-RTX-012 — Preserve critical event occurrence counts independently
@@ -4797,7 +4804,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Repeated events accounted for or explicit overflow reported; no lost required item.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-017
+- Anchor: annexes/lineage.csv#ZARC-RT-017
 - Notes: title:derived; domain-reason:Critical event count preservation
 
 #### ZRS-RTX-013 — Analyze observer execution context, notification and wait
@@ -4809,7 +4816,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Observer types, timeout, resource budget and measured path documented.
 
 - Applicability: `SELECTED:ZBUS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-018
+- Anchor: annexes/lineage.csv#ZARC-RT-018
 - Notes: title:derived; domain-reason:Zbus observer context and wait limits
 
 #### ZRS-RTX-014 — Reconcile actual application, kernel and vendor runnable
@@ -4821,7 +4828,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Compare startup and steady-state inventories with build analysis and authorized observation. Every runnable thread, workqueue, interrupt context and enabled provider context resolves to an approved record or allocation; any unexpected context fails. Reconcile per-context stack reservations and separate kernel/ISR reserves with the build memory report.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-019
+- Anchor: annexes/lineage.csv#ZARC-RT-019
 - Notes: title:derived; domain-reason:Runnable context inventory reconciliation
 
 #### ZRS-RTX-015 — Keep work buffers valid until completion or
@@ -4833,7 +4840,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Ownership fixtures cover pending and canceled work; no premature reuse.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-020
+- Anchor: annexes/lineage.csv#ZARC-RT-020
 - Notes: title:derived; domain-reason:Work buffer lifetime until completion
 
 #### ZRS-RTX-016 — Use an approved core and interrupt allocation
@@ -4845,7 +4852,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Review affinity, interrupt routing, mailbox behavior, cache/interconnect contention and cross-core synchronization budgets; physical stress and response-time analysis meet allocation or exclude the configuration.
 
 - Applicability: `SELECTED:SMP / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-022
+- Anchor: annexes/lineage.csv#ZARC-RT-022
 - Notes: title:derived; domain-reason:SMP core and interrupt allocation
 
 #### ZRS-RTX-017 — Apply target coherency, alignment, memory barrier
@@ -4857,7 +4864,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Independent benign producer/consumer fixtures validate transfer integrity and completion/cancellation behavior.
 
 - Applicability: `SELECTED:DMA / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-023
+- Anchor: annexes/lineage.csv#ZARC-RT-023
 - Notes: title:derived; domain-reason:DMA coherency and buffer ownership rules
 
 #### ZRS-RTX-018 — Define a deadline-miss response and supervision strategy
@@ -4869,7 +4876,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Trace every time-critical context in ZARC-RT-002 to its specified reaction; controlled late-release and overrun fixtures demonstrate detection and allocated response within its approved bound. If no context is time-critical, document the allocation and rationale; physical timing evidence is required for physical claims. For allocated independent supervision, a benign missed-activation fixture verifies detection and response when the supervised context does not execute. Evidence distinguishes logical simulation from applicable physical timing.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-034
+- Anchor: annexes/lineage.csv#ZARC-RT-034
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:Deadline-miss response plus supervision independence
 
 #### ZRS-RTX-201 — Timing Figure Substrate Identity
@@ -4883,7 +4890,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Read the retained run record behind each timing figure; a figure whose image digest or build identity is absent is reported unmatched rather than passed.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: census/implementation.md:F/G + docker/dockerfile:171-177 + ZARC/docker/entrypoint.sh:21
+- Anchor: census/implementation.md:F/G + docker/dockerfile:171-177 + ZARC/docker/entrypoint.sh:21
 
 #### ZRS-RTX-202 — Generated Runtime Context Inventory
 
@@ -4896,7 +4903,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Run the generator on a clean build and diff its output against the committed inventory; any difference not listed as an allocation fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:Counts and three-surprising 1 + src/runtime
+- Anchor: census/implementation.md:Counts and three-surprising 1 + src/runtime
 
 #### ZRS-RTX-203 — Profiling Variant Availability Record
 
@@ -4909,7 +4916,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Review and Test · Pr
 **Acceptance.** Inspect the published variant list; a request for an unlisted variant returns NOT_AVAILABLE in the run record and no timing figure appears for it.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: GAP: single image and CMD + census/implementation.md:F/G + ZARC/docker/entrypoint.sh:46-49 + ZARC/docker/compose.yaml
+- Anchor: GAP: single image and CMD + census/implementation.md:F/G + ZARC/docker/entrypoint.sh:46-49 + ZARC/docker/compose.yaml
 
 ### IV.3.SVC — Service model and lifecycle
 
@@ -4924,7 +4931,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Independent service client verifies inventory, history and unavailable states before and after a benign maintenance event. Where selected, use an independent authorized repair or bodybuilder fixture to verify permitted access, refusal outside scope and auditable maintenance actions; retain external legal responsibility.
 
 - Applicability: `SELECTED:SERVICE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-077
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-077
 - Notes: title:derived; split_candidate; domain-reason:Service lifecycle tooling acts on services; OBS is telemetry emission.
 
 #### ZRS-SVC-002 — Reject new work outside explicitly permitted scope
@@ -4936,7 +4943,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Approved state transitions and request results observed.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-005
+- Anchor: annexes/lineage.csv#ZARC-SVC-005
 - Notes: title:derived; domain-reason:Quiescence state work rejection
 
 #### ZRS-SVC-003 — Revalidate dependencies and feedback; stopped services
@@ -4948,7 +4955,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Suspend/resume and stop/start fixtures prove distinct paths.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-006
+- Anchor: annexes/lineage.csv#ZARC-SVC-006
 - Notes: title:derived; multi-obligation:2; domain-reason:Resume revalidation and restart readiness
 
 #### ZRS-SVC-004 — Invalidate prior session assumptions and assess reset
@@ -4960,7 +4967,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Old epoch rejected; retained-state validity and fresh snapshot verified on selected reset modes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-007
+- Anchor: annexes/lineage.csv#ZARC-SVC-007
 - Notes: title:derived; domain-reason:Session validity across reset
 
 #### ZRS-SVC-005 — Specify preconditions, deadline and failure disposition
@@ -4972,7 +4979,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Review each allocated lifecycle transition for preconditions, deadline and defined failure disposition. Exercise valid, disallowed and deadline-expired transitions; verify resulting state and bounded completion against the approved transition table.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-011
+- Anchor: annexes/lineage.csv#ZARC-SVC-011
 - Notes: title:derived; domain-reason:Service transition preconditions and deadlines
 
 #### ZRS-SVC-201 — Socket Bind And Port Declaration
@@ -4986,7 +4993,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** List binding sites and compare each against the published descriptors; a socket bound at an undeclared address or an undeclared fixed port fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:G1 + ZARC/src/engineering/simulation/communication_coap.py:150 + ZARC/src/engineering/simulation/native_networks.py:137
+- Anchor: census/interfaces.md:G1 + ZARC/src/engineering/simulation/communication_coap.py:150 + ZARC/src/engineering/simulation/native_networks.py:137
 
 #### ZRS-SVC-202 — Composition Mode Omitted Steps
 
@@ -4999,7 +5006,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Compare the published mode records; each names its omitted steps, and a summary reporting a mode as complete while steps are omitted fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:46-49
+- Anchor: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:46-49
 
 #### ZRS-SVC-203 — Loopback Host-Pinning Contract Text
 
@@ -5012,7 +5019,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A published contract names the Host rule; sending a mismatched Host returns the declared refusal and the refusal appears in the retained run record.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:G1 + ZARC/src/engineering/simulation/multi_telemetry.py:202 + ZARC/src/engineering/simulation/communication_rest.py:44
+- Anchor: census/interfaces.md:G1 + ZARC/src/engineering/simulation/multi_telemetry.py:202 + ZARC/src/engineering/simulation/communication_rest.py:44
 
 #### ZRS-SVC-204 — Service Access Classification Enumeration
 
@@ -5025,7 +5032,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Submit a descriptor naming an unlisted classification; the validator refuses it and names the accepted set held in the published enumeration.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:E + ZARC/interfaces/schemas/local-engineering/permissions.schema.json:10
+- Anchor: census/interfaces.md:E + ZARC/interfaces/schemas/local-engineering/permissions.schema.json:10
 
 ### IV.3.TST — Test architecture and structural guards
 
@@ -5040,7 +5047,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent HIL report records expected and actual outcomes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-050
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-050
 - Notes: title:derived; domain-reason:Obligation is to verify fault cases; the fault model itself is DBG.
 
 #### ZRS-TST-002 — Evaluate proposed regression selection against an approved
@@ -5052,7 +5059,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Analysis · 
 **Acceptance.** Use benign predefined requirement, configuration and interface changes; report missed affected checks, unnecessary reruns, uncertainty and unresolved dependencies. Do not waive mandatory tests without approval.
 
 - Applicability: `SELECTED:IMPACT_SELECTION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-008
+- Anchor: annexes/lineage.csv#ZARC-ENG-008
 - Notes: title:derived; domain-reason:regression selection reducing mandatory verification
 
 #### ZRS-TST-003 — Support one admitted standard-compatible test-bench interface
@@ -5064,7 +5071,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Select legally accessible ASAM XIL or justified equivalent; execute independent MIL/SIL/HIL interface fixtures as applicable with same test logic, report unsupported scopes and mapping effort.
 
 - Applicability: `SELECTED:TEST_TOOL_EXCHANGE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-014
+- Anchor: annexes/lineage.csv#ZARC-ENG-014
 - Notes: title:derived; domain-reason:standard test-bench interface portability
 
 #### ZRS-TST-004 — Link each admitted reproduced field issue
@@ -5076,7 +5083,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Independent reviewer follows synthetic incident to reproducible benign scenario or documented unresolved limitation; scenario records exact versions and verdict.
 
 - Applicability: `SELECTED:FIELD_REPRODUCTION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-016
+- Anchor: annexes/lineage.csv#ZARC-ENG-016
 - Notes: title:derived; domain-reason:field issue regression scenario linkage
 
 #### ZRS-TST-005 — Enable authorized engineering and service teams
@@ -5088,7 +5095,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Independent engineer uses authorized observation and versioned scenario package to identify a known configuration or behavior discrepancy and reproduce it; measure time and missing data against comparison workflow.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-009
+- Anchor: annexes/lineage.csv#ZARC-OUT-009
 - Notes: title:derived; split_candidate; domain-reason:problem history reconstruction failure reproduction
 
 #### ZRS-TST-006 — Record the exact test configuration and raw
@@ -5100,7 +5107,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** Procedure, expected/actual, verdict, reviewer and identity present.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-004
+- Anchor: annexes/lineage.csv#ZARC-VER-004
 - Notes: title:derived; domain-reason:Test report configuration and observations
 
 #### ZRS-TST-007 — Review coding-standard applicability, static analysis findings, compiler
@@ -5112,7 +5119,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** Approved C coding rules and deviation register reconcile with actual analysis results and build flags.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-VER-010
+- Anchor: annexes/lineage.csv#ZARC-VER-010
 - Notes: title:derived; split_candidate; domain-reason:Coding standard and static analysis review
 
 #### ZRS-TST-008 — Verify each applicable software requirement with positive
@@ -5124,7 +5131,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** The evidence gate detects a missing required test category; reports link each test and exact configuration to its acceptance criterion, profile and evidence identifier. An approved rationale for an inapplicable category names the reviewer and the basis.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-011
+- Anchor: annexes/lineage.csv#ZARC-VER-011
 - Notes: title:derived; multi-obligation:2; domain-reason:Positive negative boundary test cases
 
 #### ZRS-TST-009 — Track structural coverage at the allocated assurance
@@ -5136,7 +5143,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Test · Profil
 **Acceptance.** Independent coverage report reconciles build identity, test execution and exclusions; unreviewed deficits block selected gate.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-012
+- Anchor: annexes/lineage.csv#ZARC-VER-012
 - Notes: title:derived; domain-reason:Structural coverage measurement
 
 #### ZRS-TST-010 — Build and verify all admitted release configurations
@@ -5148,7 +5155,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** CI evidence lists all admitted release configurations, positive and rejected combinations and rationale for feature-interaction coverage; unsupported combinations are not claimed. Controlled build, regression and budget failures fail their gate and identify affected configuration. Physical evidence remains separate.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-VER-016
+- Anchor: annexes/lineage.csv#ZARC-VER-016
 - Notes: title:derived; split_candidate; domain-reason:Release configuration CI verification
 
 #### ZRS-TST-201 — Structural Guard Population Floor
@@ -5162,7 +5169,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Read the guard output after a run; the scanned count equals the value recomputed from the checkout and a zero count fails the guard.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F + ZARC/tests/test_reuse_coverage.py:243
+- Anchor: census/implementation.md:F + ZARC/tests/test_reuse_coverage.py:243
 
 #### ZRS-TST-202 — Changed Checkout Refusal Gate
 
@@ -5175,7 +5182,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test · Profile Cor
 **Acceptance.** Modify one tracked file and rerun the job; it exits non-zero with the refusal phrase and appends no measured result to its record.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F + ZARC/tests/test_verify_source_syntax.py:49
+- Anchor: census/implementation.md:F + ZARC/tests/test_verify_source_syntax.py:49
 
 #### ZRS-TST-203 — Workflow Action Digest Pinning Guard
 
@@ -5188,7 +5195,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test · Profile Cor
 **Acceptance.** Replace one uses: digest with a version tag and run the guard; it exits non-zero naming that workflow file and that step.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F + ZARC/tests/test_workflow_actions.py:13; census/governance.md:CI supply-chain posture
+- Anchor: census/implementation.md:F + ZARC/tests/test_workflow_actions.py:13; census/governance.md:CI supply-chain posture
 
 #### ZRS-TST-204 — Automated Static Analysis Presence
 
@@ -5201,7 +5208,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test · Profile Cor
 **Acceptance.** Add an unused import and an unreachable statement to a source file; the analysis job fails naming both locations before any test job runs.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: no linter or formatter configured + census/implementation.md:surprising finding 1; complements ZARC-VER-010 review-only rule
+- Anchor: GAP: no linter or formatter configured + census/implementation.md:surprising finding 1; complements ZARC-VER-010 review-only rule
 
 #### ZRS-TST-205 — Suite Inventory Publication In Record
 
@@ -5214,7 +5221,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Read the record after a full run and recompute both counts from the checkout at its stated revision; the four numbers agree.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 604 files and 5216 methods recorded nowhere + census/implementation.md:Counts + ZARC/tests
+- Anchor: GAP: 604 files and 5216 methods recorded nowhere + census/implementation.md:Counts + ZARC/tests
 
 #### ZRS-TST-206 — Guard Registration In Verdict Inventory
 
@@ -5227,7 +5234,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test · Profile Cor
 **Acceptance.** Add a guard job without registering it and run the verdict; it fails with the inventory drift message and names the unregistered job.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:F (338, 348-349) + ZARC/src/engineering/tooling/verification/aggregate_verification.py
+- Anchor: census/governance.md:F (338, 348-349) + ZARC/src/engineering/tooling/verification/aggregate_verification.py
 
 #### ZRS-TST-207 — Gate Inventory Derived Not Restated
 
@@ -5240,7 +5247,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test · Profile Cor
 **Acceptance.** Add one gate workflow and rerun the verdict; it admits the new gate with no numeric edit, and a stale literal count fails the completeness step.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:F (341-343) + ZARC/.github/workflows/main-verification.yml:174-177
+- Anchor: census/governance.md:F (341-343) + ZARC/.github/workflows/main-verification.yml:174-177
 
 #### ZRS-TST-208 — Verdict Output Non-Acceptance Marker
 
@@ -5253,7 +5260,7 @@ Gate `R` · Scope `P` · Owner Verification Owner · Method Test and Inspection 
 **Acceptance.** Capture the output of a successful consolidated run; it contains the recorded scope sentence and the literal NOT RUN marker for product acceptance.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/governance.md:F (344-347) + ZARC/.github/workflows/main-verification.yml:208-214
+- Anchor: census/governance.md:F (344-347) + ZARC/.github/workflows/main-verification.yml:208-214
 
 #### ZRS-TST-209 — Verdict Preservation Across Rapid Pushes
 
@@ -5266,7 +5273,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Analysis �
 **Acceptance.** Push two revisions in quick succession; both runs reach a recorded terminal state and each revision has a non-cancelled verdict entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:F (353-356) + ZARC/.github/workflows/main-verification.yml
+- Anchor: census/governance.md:F (353-356) + ZARC/.github/workflows/main-verification.yml
 
 #### ZRS-TST-210 — Trigger Declaration And Verdict Treatment
 
@@ -5279,7 +5286,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Parse the declaration in all 59 workflows; the manual-only ones are listed, and removing a declaration fails the structural check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:F (322-326, 358-365) + ZARC/.github/workflows/publish-engineering-portal.yml:4-14, ZARC/tests/test_workflow_actions.py:13
+- Anchor: census/governance.md:F (322-326, 358-365) + ZARC/.github/workflows/publish-engineering-portal.yml:4-14, ZARC/tests/test_workflow_actions.py:13
 - Notes: single-shall reword after validation
 
 #### ZRS-TST-211 — Generator Evidence Scope Triple
@@ -5293,7 +5300,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Test and Review · Profil
 **Acceptance.** The check flags any record whose release is absent from the supplier coverage table, and the flagged row is excluded from claims.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / RELEASE`
-- Evidence: studies/sdv/dossiers/D34-mathworks-certified-codegen.md:20 + studies/sdv/dossiers/D35-ansys-scade.md:80
+- Anchor: studies/sdv/dossiers/D34-mathworks-certified-codegen.md:20 + studies/sdv/dossiers/D35-ansys-scade.md:80
 
 #### ZRS-TST-212 — In-House Script Tool Classification
 
@@ -5306,20 +5313,20 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Review and Analysis · P
 **Acceptance.** An inventory diff against the repository script set raises an entry for every unclassified script found in a build path.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D35-ansys-scade.md:142
+- Anchor: studies/sdv/dossiers/D35-ansys-scade.md:142
 
 #### ZRS-TST-213 — Generated Support File Listing
 
 Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test and Inspection · Profile Core · Need `ZRN-020,ZRN-043` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** The build inventory for generated software shall list every supplier-authored source file entering the compilation unit, so one analysis pass covers them and our own sources alike.
+**Requirement.** The build inventory for generated software shall list every supplier-authored source file entering the compilation unit, so one analysis pass covers them and the organisation's own sources alike.
 
 **Rationale.** D34 records supplier-authored files entering the customer compilation unit outside the generated body.
 
 **Acceptance.** The file list is diffed against the linker inputs; a supplier-authored translation unit absent from the list blocks the build record.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / VERIFY`
-- Evidence: studies/sdv/dossiers/D34-mathworks-certified-codegen.md:132
+- Anchor: studies/sdv/dossiers/D34-mathworks-certified-codegen.md:132
 
 ## IV.4 Target runtime, platform and observability
 
@@ -5342,7 +5349,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent physical peer passes approved frame sizes, nominal and allocated peak bus load, lost-link and approved recovery fixtures. Report unavailable state until approved recovery and no unsupported link claim.
 
 - Applicability: `SELECTED:CAN / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-011
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-011
 - Notes: title:derived; domain-reason:CAN and CAN FD bus profiles
 
 #### ZRS-BUS-002 — Meet admitted role, frame and schedule profiles
@@ -5354,7 +5361,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent physical peer passes admitted schedule, frame, timeout and sleep/wake fixtures; unsupported schedule or role is rejected.
 
 - Applicability: `SELECTED:LIN / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-012
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-012
 - Notes: title:derived; domain-reason:LIN role frame schedule profiles
 
 #### ZRS-BUS-003 — Meet link and electrical configuration requirements
@@ -5366,7 +5373,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Physical link, throughput and recovery evidence against approved configuration.
 
 - Applicability: `SELECTED:ETHERNET / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-013
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-013
 - Notes: title:derived; domain-reason:automotive Ethernet PHY link configuration
 
 #### ZRS-BUS-004 — Meet allocated bandwidth, latency, queue mapping, switch/offload
@@ -5378,7 +5385,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent competing-traffic and switch/offload tests verify selected schedule, queue mapping and latency bounds; loss of synchronization triggers defined traffic disposition. Clock quality follows ZARC-ADOPT-014.
 
 - Applicability: `SELECTED:TSN / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-015
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-015
 - Notes: title:derived; domain-reason:TSN traffic scheduling and queue mapping
 
 #### ZRS-BUS-005 — Conform to the admitted physical and access
@@ -5390,7 +5397,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent physical multidrop segment verifies declared access, timing, node configuration and peer loss; unsupported PHY/access combination fails admission.
 
 - Applicability: `SELECTED:T1S / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-016
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-016
 - Notes: title:derived; domain-reason:10BASE-T1S physical and access conformance
 
 #### ZRS-BUS-006 — Maintain independent session state for each physical
@@ -5402,7 +5409,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Two simulated links reset independently without shared stale state.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-002
+- Anchor: annexes/lineage.csv#ZARC-CON-002
 - Notes: title:derived; domain-reason:independent session state per physical link
 
 #### ZRS-BUS-007 — Expose bounded transmission/reception, readiness and lifecycle through
@@ -5414,7 +5421,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Provider conformance passes declared capabilities.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-010
+- Anchor: annexes/lineage.csv#ZARC-CON-010
 - Notes: title:derived; domain-reason:transport provider capability and lifecycle exposure
 
 #### ZRS-BUS-008 — Invalidate that link's remote observations and pending
@@ -5426,7 +5433,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Independent link loss reports unavailable and reconciles upon return; local autonomy verified under ZARC-SYS-001.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-012
+- Anchor: annexes/lineage.csv#ZARC-CON-012
 - Notes: title:derived; split_candidate; domain-reason:link loss invalidation and local authority
 
 #### ZRS-BUS-009 — Specify capacity, retention and eviction for pending
@@ -5438,7 +5445,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Exhaustion returns BUSY; evicted outcomes reported unknown; bounded cache under stress.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-016
+- Anchor: annexes/lineage.csv#ZARC-CON-016
 - Notes: title:derived; domain-reason:pending work capacity retention eviction
 
 #### ZRS-BUS-010 — Publish its ordering, delivery, sizing, backpressure
@@ -5450,7 +5457,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Provider capability/mapping conformance available for each selected binding.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-018
+- Anchor: annexes/lineage.csv#ZARC-CON-018
 - Notes: title:derived; domain-reason:transport ordering backpressure failure mapping
 
 #### ZRS-BUS-011 — Interoperate with an independent peer
@@ -5462,7 +5469,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** An independent protocol peer verifies supported normal exchange, version mismatch, link loss and recovery on the admitted configuration, including Ethernet edge where selected. Physical PHY evidence is governed separately by ZARC-ADOPT-013 and ZARC-ADOPT-016. The report identifies the exact binding, profile and unsupported features.
 
 - Applicability: `SELECTED:ETHERNET / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-001
+- Anchor: annexes/lineage.csv#ZARC-NET-001
 - Notes: title:derived; multi-obligation:2; domain-reason:Ethernet binding interoperability and profile
 
 #### ZRS-BUS-012 — Preserve approved semantic contracts and physical network
@@ -5474,7 +5481,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent peer passes scoped protocol and availability fixtures.
 
 - Applicability: `SELECTED:ADVANCED_NETWORK / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-005
+- Anchor: annexes/lineage.csv#ZARC-NET-005
 - Notes: title:derived; domain-reason:CAN XL and FlexRay binding constraints
 
 #### ZRS-BUS-013 — Specify admission, bandwidth, latency and congestion disposition
@@ -5486,7 +5493,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Under an approved competing traffic workload, allocated real-time classes meet timing while lower-priority drops are reported with counts and queue occupancy. The result records the exact interface, profile, workload and measurement uncertainty.
 
 - Applicability: `SELECTED:ZONE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-007
+- Anchor: annexes/lineage.csv#ZARC-NET-007
 - Notes: title:derived; multi-obligation:2; domain-reason:Zonal traffic class admission and congestion policy
 
 #### ZRS-BUS-014 — Define duplicate handling, path quality, recovery
@@ -5498,7 +5505,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Benign test removes each path independently and restores it; duplicates and stale data handled per approved contract.
 
 - Applicability: `SELECTED:REDUNDANT_NETWORK / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-010
+- Anchor: annexes/lineage.csv#ZARC-NET-010
 - Notes: title:derived; domain-reason:Redundant path delivery and recovery guarantees
 
 #### ZRS-BUS-015 — Coordinate communication availability and sleep/wake under explicit
@@ -5510,7 +5517,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent peer verifies mode transitions, repeated wake events, simultaneous wake reasons and network loss; local autonomy and power allocations remain valid.
 
 - Applicability: `SELECTED:NETWORK_MANAGEMENT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-019
+- Anchor: annexes/lineage.csv#ZARC-SVC-019
 - Notes: title:derived; domain-reason:Network-management sleep and wake coordination
 
 #### ZRS-BUS-201 — Bus Identifier Allocation Record
@@ -5524,7 +5531,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** List the constants each simulation module assigns and compare them with the record; an identifier absent from the record is refused when the run starts.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: census/interfaces.md:G2 + ZARC/src/engineering/simulation/communication_dds.py:22 + ZARC/src/engineering/simulation/native_networks.py:137
+- Anchor: census/interfaces.md:G2 + ZARC/src/engineering/simulation/communication_dds.py:22 + ZARC/src/engineering/simulation/native_networks.py:137
 
 #### ZRS-BUS-202 — DDS Profile Schema And Defaults
 
@@ -5537,7 +5544,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Resolve zarc.dds-binding-profile/1 from the registry; the file states domain, binding, sdk and admitted profile, and a field set that differs is refused.
 
 - Applicability: `SELECTED:ETHERNET / CONFIGURATION`
-- Evidence: census/interfaces.md:F item 4 and G2 + ZARC/src/engineering/simulation/communication_dds.py:10-37
+- Anchor: census/interfaces.md:F item 4 and G2 + ZARC/src/engineering/simulation/communication_dds.py:10-37
 
 #### ZRS-BUS-203 — LDF Importer Conformance Corpus
 
@@ -5550,7 +5557,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Independent review an
 **Acceptance.** Run the importer over each shipped fixture; admitted fixtures parse, refused fixtures raise the named refusal, and an absent fixture set fails the row.
 
 - Applicability: `SELECTED:LIN / CONFIGURATION`
-- Evidence: GAP: zero .ldf files + census/interfaces.md:G3 + ZARC/src/engineering/simulation/ldf.py:2-22
+- Anchor: GAP: zero .ldf files + census/interfaces.md:G3 + ZARC/src/engineering/simulation/ldf.py:2-22
 
 #### ZRS-BUS-204 — Fixture Signal Table Digest Pinning
 
@@ -5563,7 +5570,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Compare inventory digests with the files on disk; a fixture whose signal table is unlisted, or whose digest differs, invalidates the decoded values it produced.
 
 - Applicability: `SELECTED:CAN / CONFIGURATION`
-- Evidence: census/interfaces.md:G3 + simulation/vehicle/wp06-graph.dbc + ZARC/src/engineering/simulation/studio_provider_inputs.py:51
+- Anchor: census/interfaces.md:G3 + simulation/vehicle/wp06-graph.dbc + ZARC/src/engineering/simulation/studio_provider_inputs.py:51
 
 #### ZRS-BUS-205 — Provider Edition Inventory File
 
@@ -5576,7 +5583,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read the inventory and the runtime table; the two agree field for field, and an edition present in only one of them fails the check.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: census/interfaces.md:G2 + ZARC/src/engineering/simulation/protocol_runtime.py:19-29
+- Anchor: census/interfaces.md:G2 + ZARC/src/engineering/simulation/protocol_runtime.py:19-29
 
 #### ZRS-BUS-206 — Reserved Element Reason Class
 
@@ -5589,7 +5596,7 @@ Gate `G3` · Scope `R` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Each reserved element carries a reason token; an unclassified absence in a conformance matrix is reported by the mapping check.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:577-580
+- Anchor: studies/sdv/LANDSCAPE.md:577-580
 
 #### ZRS-BUS-207 — Link Bandwidth Gear Qualifier
 
@@ -5602,7 +5609,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The comparison job rejects a link record whose rate field lacks a gear qualifier; a bare aggregate figure raises a defect.
 
 - Applicability: `SELECTED:SENSORS / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D50-aphy-mass.md:69 + studies/sdv/dossiers/D50-aphy-mass.md:50
+- Anchor: studies/sdv/dossiers/D50-aphy-mass.md:69 + studies/sdv/dossiers/D50-aphy-mass.md:50
 
 #### ZRS-BUS-208 — Interface Conformance Evidence Attribution
 
@@ -5615,7 +5622,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Review and Test · 
 **Acceptance.** The record holds all three fields; an entry resting on supplier marketing wording alone is marked UNVERIFIED and excluded from conformance claims.
 
 - Applicability: `SELECTED:ETHERNET / ALL`
-- Evidence: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:71
+- Anchor: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:71
 
 #### ZRS-BUS-209 — Link Protection Supply Attribution
 
@@ -5628,7 +5635,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Review and Test · Prof
 **Acceptance.** The record carries one of two markers, FIRMWARE or PLATFORM; an entry marked ARCHITECTURE only is refused at admission.
 
 - Applicability: `SELECTED:SENSORS / ALL`
-- Evidence: studies/sdv/dossiers/D50-aphy-mass.md:58
+- Anchor: studies/sdv/dossiers/D50-aphy-mass.md:58
 
 #### ZRS-BUS-210 — Second-Source Link Behaviour Capture
 
@@ -5641,20 +5648,20 @@ Gate `G2` · Scope `P` · Owner Verification Owner · Method Test and Analysis �
 **Acceptance.** Both captures are archived against the pair of component identifiers; a candidate admitted with no reference capture fails the check.
 
 - Applicability: `SELECTED:SENSORS / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D50-aphy-mass.md:51
+- Anchor: studies/sdv/dossiers/D50-aphy-mass.md:51
 
 #### ZRS-BUS-211 — Traffic Shaping Claim Provenance
 
 Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Review · Profile P-INTEROP · Need `ZRN-201,ZRN-017` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** A quality-of-service claim for a scheduled traffic class shall cite a measurement we produced rather than an automotive TSN profile, which the study records as nonexistent.
+**Requirement.** A quality-of-service claim for a scheduled traffic class shall cite a measurement produced by the claiming organisation rather than an automotive TSN profile, which the study records as nonexistent.
 
 **Rationale.** D49 and L15 both record no automotive TSN profile, with production use limited to sync and priority.
 
 **Acceptance.** Each claim row links a measurement artifact identifier; a row whose basis names a profile label is rejected at publication.
 
 - Applicability: `SELECTED:TSN / ALL`
-- Evidence: studies/sdv/LANDSCAPE.md:866 + studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:10
+- Anchor: studies/sdv/LANDSCAPE.md:866 + studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:10
 
 ### IV.4.CLK — Time synchronisation wake and power
 
@@ -5669,7 +5676,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Physical current and wake latency meet product allocations.
 
 - Applicability: `SELECTED:SYSTEM_SLEEP / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-008
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-008
 - Notes: title:derived; domain-reason:wake sources sleep modes wake reason
 
 #### ZRS-CLK-002 — Expose synchronized time together with uncertainty
@@ -5681,7 +5688,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent clock comparison meets allocated accuracy and degraded policy.
 
 - Applicability: `SELECTED:TIME_SYNC / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-014
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-014
 - Notes: title:derived; domain-reason:synchronised time uncertainty and sync loss
 
 #### ZRS-CLK-003 — Bound request validity and disallow admission outside
@@ -5693,7 +5700,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Expired request refused without effect; retention governed by ZARC-CON-016.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-005
+- Anchor: annexes/lineage.csv#ZARC-CON-005
 - Notes: title:derived; domain-reason:request validity time window enforcement
 
 #### ZRS-CLK-004 — Include quality, producer boot epoch and generation
@@ -5705,7 +5712,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Host stale and restarted producer/peer fixtures preserve boot/session distinction.
 
 - Applicability: `SELECTED:OBSERVATIONS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-009
+- Anchor: annexes/lineage.csv#ZARC-CON-009
 - Notes: title:derived; domain-reason:observation boot epoch generation identity
 
 #### ZRS-CLK-005 — Distinguish producer and receiver clock identities, synchronization
@@ -5717,7 +5724,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Test independent clock drift, restart, unknown synchronization and stale samples; observations are refused or marked as required, with no false freshness claim.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-014
+- Anchor: annexes/lineage.csv#ZARC-CON-014
 - Notes: title:derived; domain-reason:freshness clock identity and transit age
 
 #### ZRS-CLK-006 — Enforce configured transmit period, receive deadline
@@ -5729,7 +5736,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Nominal, boundary and missed-period fixtures demonstrate transmission timing and timeout quality within allocated uncertainty; stale data is not represented as current.
 
 - Applicability: `SELECTED:CYCLIC_SIGNALS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-030
+- Anchor: annexes/lineage.csv#ZARC-CON-030
 - Notes: title:derived; domain-reason:cyclic signal period and deadline policy
 
 #### ZRS-CLK-007 — Measure periodic releases and deadlines against
@@ -5741,7 +5748,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Test release drift, late cycles, time-base wrap and wall-clock adjustment. No unapproved duplicate release or deadline reset; late-cycle disposition matches policy.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-008
+- Anchor: annexes/lineage.csv#ZARC-RT-008
 - Notes: title:derived; domain-reason:Monotonic clock identity and counter wrap
 
 #### ZRS-CLK-008 — Preserve allocated local deadlines, time quality, peripheral
@@ -5753,7 +5760,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** On each admitted physical power/frequency mode and transition, verify native driver capabilities, balanced references, wake latency, timestamp validity and deadlines against allocation. Incompatible modes are rejected or disabled.
 
 - Applicability: `SELECTED:PM / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-021
+- Anchor: annexes/lineage.csv#ZARC-RT-021
 - Notes: title:derived; domain-reason:Power transitions preserve time quality
 
 #### ZRS-CLK-009 — Coordinate application availability, network modes, wake sources
@@ -5765,7 +5772,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** State-transition matrix covers normal, sleep, wake, service and degraded modes and independent host restart; denied or incompatible transitions leave state unchanged.
 
 - Applicability: `SELECTED:VEHICLE_MODE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-018
+- Anchor: annexes/lineage.csv#ZARC-SVC-018
 - Notes: title:derived; domain-reason:Vehicle-mode wake and shutdown coordination
 
 #### ZRS-CLK-010 — Specify power-domain sequencing dependencies, feedback validity, inrush
@@ -5777,7 +5784,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Low-voltage benign bench validates approved sequences, feedback loss and independent protection behavior; no production electrical claim from simulation.
 
 - Applicability: `SELECTED:POWER / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-023
+- Anchor: annexes/lineage.csv#ZARC-SVC-023
 - Notes: title:derived; domain-reason:Power-domain sequencing and inrush constraints
 
 #### ZRS-CLK-011 — Initiate only the product-allocated bounded shutdown or
@@ -5789,7 +5796,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** On an approved low-voltage fixture, verify time available, defined state outcome and bounded work at minimum allocated hold-up; missing notification is handled under the storage recovery contract.
 
 - Applicability: `SELECTED:POWER_LOSS_NOTIFICATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-027
+- Anchor: annexes/lineage.csv#ZARC-SVC-027
 - Notes: title:derived; domain-reason:Power-loss notification bounded shutdown response
 
 #### ZRS-CLK-201 — Clock Provider Host Binary Record
@@ -5803,7 +5810,7 @@ Gate `G2` · Scope `PORT` · Owner Platform Owner · Method Test and Inspection 
 **Acceptance.** Run the provider on a host missing that binary; the record names the binary and reports NOT_AVAILABLE instead of skipping the step silently.
 
 - Applicability: `SELECTED:TIME_SYNC / CONFIGURATION`
-- Evidence: census/implementation.md:F/G runners + ZARC/src/engineering/simulation/linuxptp_provider.py:1-10
+- Anchor: census/implementation.md:F/G runners + ZARC/src/engineering/simulation/linuxptp_provider.py:1-10
 
 #### ZRS-CLK-202 — Clock Source Identifier Set
 
@@ -5816,7 +5823,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Inspect the published set and a sample of retained records; each time value resolves to one listed identifier and an unlabelled value fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:G + ZARC/src/engineering/simulation/diagnostic_identity.py:6-8 + ZARC/src/engineering/simulation/multi_telemetry.py:7
+- Anchor: census/interfaces.md:G + ZARC/src/engineering/simulation/diagnostic_identity.py:6-8 + ZARC/src/engineering/simulation/multi_telemetry.py:7
 
 #### ZRS-CLK-203 — Clock Reader Bound Publication
 
@@ -5829,7 +5836,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** Feed the reader a response one byte past the published bound; the recorded refusal is returned, and an unpublished bound fails the row.
 
 - Applicability: `SELECTED:TIME_SYNC / CONFIGURATION`
-- Evidence: census/interfaces.md:G2 + ZARC/src/engineering/simulation/linuxptp_provider.py:20-22 + ZARC/src/engineering/simulation/gptp_quality.py:7
+- Anchor: census/interfaces.md:G2 + ZARC/src/engineering/simulation/linuxptp_provider.py:20-22 + ZARC/src/engineering/simulation/gptp_quality.py:7
 
 #### ZRS-CLK-204 — Sync Loss Behaviour Matrix
 
@@ -5842,7 +5849,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** A test injects loss, hold and re-acquisition per consumer; a consumer with no recorded state transition fails the suite.
 
 - Applicability: `SELECTED:TIME_SYNC / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D59-zonal-controller-software.md:9 + studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:10
+- Anchor: studies/sdv/dossiers/D59-zonal-controller-software.md:9 + studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:10
 
 #### ZRS-CLK-205 — Network Wake Signal Attribution
 
@@ -5855,7 +5862,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and HIL · Profile
 **Acceptance.** The wake record names profile, generator and observer; a node whose wake source is unattributed blocks the power-state test set.
 
 - Applicability: `SELECTED:NETWORK_MANAGEMENT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:36
+- Anchor: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:36
 
 #### ZRS-CLK-206 — Global Time Base Ownership Map
 
@@ -5868,7 +5875,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Review and Analysis · Pr
 **Acceptance.** Each co-hosted function resolves to one named owner; a function with an unowned time base is excluded from mixed-criticality admission.
 
 - Applicability: `SELECTED:MIXED_CRITICALITY / ALL`
-- Evidence: studies/sdv/dossiers/D27-tttech-motionwise-ttp.md:179
+- Anchor: studies/sdv/dossiers/D27-tttech-motionwise-ttp.md:179
 
 #### ZRS-CLK-207 — Generated Schedule Constraint Provenance
 
@@ -5881,7 +5888,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Review and Analysis · Pr
 **Acceptance.** The constraint export names its source model revision; a constraint present in the binary with no source revision is raised as a defect.
 
 - Applicability: `SELECTED:HARDWARE_TIMING / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D27-tttech-motionwise-ttp.md:177
+- Anchor: studies/sdv/dossiers/D27-tttech-motionwise-ttp.md:177
 
 ### IV.4.DBG — Diagnostics and fault reporting
 
@@ -5896,7 +5903,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** For selected UDS or other admitted protocol scope, independent approved tester verifies supported service/identifier catalog, diagnostic-code mapping, unsupported service and unavailable behavior. Where selected, an authorized ODX description or equivalent machine-readable tester input matches the catalog. Session, transport and event behavior remain independently verified.
 
 - Applicability: `Explicit selection required / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-017
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-017
 - Notes: title:derived; domain-reason:diagnostic service catalog and code mapping
 
 #### ZRS-DBG-002 — Allocated silicon diagnostic mechanisms, including ECC, hardware
@@ -5908,7 +5915,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Vendor assumptions and approved benign diagnostic fixtures verify reporting, readiness and allocated escalation.
 
 - Applicability: `SELECTED:SILICON_DIAGNOSTICS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-012
+- Anchor: annexes/lineage.csv#ZARC-ASR-012
 - Notes: title:derived; domain-reason:silicon diagnostics vendor facility reporting
 
 #### ZRS-DBG-003 — Report valid status for allocated external safety
@@ -5920,7 +5927,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Reviewed ownership and approved bench status fixtures demonstrate allocated behavior without replacing hardware protection.
 
 - Applicability: `SELECTED:POWER_SUPERVISION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-013
+- Anchor: annexes/lineage.csv#ZARC-ASR-013
 - Notes: title:derived; domain-reason:external hardware monitor status reporting
 
 #### ZRS-DBG-004 — Maintain semantic contract behavior across the UART
@@ -5932,7 +5939,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Golden fixtures pass approved UART target configuration.
 
 - Applicability: `C:UART / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-011
+- Anchor: annexes/lineage.csv#ZARC-CON-011
 - Notes: title:derived; domain-reason:UART companion link contract behaviour
 
 #### ZRS-DBG-005 — Support the admitted ISO-TP CAN diagnostic profile
@@ -5944,7 +5951,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent ISO-TP peer exchanges benign short and segmented payloads; boundary size, timeout and capacity tests pass.
 
 - Applicability: `SELECTED:CAN_DIAGNOSTICS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-019
+- Anchor: annexes/lineage.csv#ZARC-CON-019
 - Notes: title:derived; domain-reason:ISO-TP CAN diagnostic segmentation bounds
 
 #### ZRS-DBG-006 — Preserve approved diagnostic authority, connection lifecycle
@@ -5956,7 +5963,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent compliant peer validates admitted discovery and diagnostic exchange, inactive routing and connection-limit handling.
 
 - Applicability: `SELECTED:DOIP / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-020
+- Anchor: annexes/lineage.csv#ZARC-CON-020
 - Notes: title:derived; domain-reason:DoIP routing activation and authority binding
 
 #### ZRS-DBG-007 — Distinguish liveness, deadline and logical supervision
@@ -5968,7 +5975,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Missing or invalid required progress produces defined degraded report.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-015
+- Anchor: annexes/lineage.csv#ZARC-RT-015
 - Notes: title:derived; domain-reason:Health report supervision classification
 
 #### ZRS-DBG-008 — Make profiling independently selectable and quantify
@@ -5980,7 +5987,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Compare builds with tracing enabled and disabled; report timing, CPU, RAM, flash and collection bandwidth overhead under declared workloads. Reject evidence from incompatible instrumented images.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-033
+- Anchor: annexes/lineage.csv#ZARC-RT-033
 - Notes: title:derived; domain-reason:Selectable profiling and overhead quantification
 
 #### ZRS-DBG-009 — Identify diagnostic records by source, epoch, monotonic
@@ -5992,7 +5999,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Golden records validate fields and correlation across a benign multi-service scenario; missing clock synchronization explicit; protected data excluded. Distributed correlation follows ZARC-CON-032.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-008
+- Anchor: annexes/lineage.csv#ZARC-SVC-008
 - Notes: title:derived; domain-reason:Diagnostic record identity fields
 
 #### ZRS-DBG-010 — Represent configured event-to-diagnostic-code mappings, event status, qualification
@@ -6004,7 +6011,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Golden event sequences verify code mapping, threshold transitions, aging, counter saturation, freeze-frame association and reset retention; unavailable persistence or unmapped codes are reported according to the configured policy. Diagnostic protocol exposure is separately verified under ZARC-ADOPT-017.
 
 - Applicability: `SELECTED:DIAGNOSTICS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-015
+- Anchor: annexes/lineage.csv#ZARC-SVC-015
 - Notes: title:derived; domain-reason:Event to diagnostic-code mapping and aging
 
 #### ZRS-DBG-011 — Specify state preconditions, authorization, timeout, response semantics
@@ -6016,7 +6023,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent benign diagnostic client verifies allowed and refused requests, session expiration and simultaneous client limits.
 
 - Applicability: `SELECTED:DIAGNOSTICS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-016
+- Anchor: annexes/lineage.csv#ZARC-SVC-016
 - Notes: title:derived; domain-reason:Diagnostic session preconditions and authorization
 
 #### ZRS-DBG-012 — Enforce configured event enable and storage conditions
@@ -6028,7 +6035,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Test enabled/disabled transitions and event qualification boundaries; disabled storage does not fabricate healthy status or erase independently required evidence.
 
 - Applicability: `SELECTED:DIAGNOSTICS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-025
+- Anchor: annexes/lineage.csv#ZARC-SVC-025
 - Notes: title:derived; domain-reason:Diagnostic event enable and storage conditions
 
 #### ZRS-DBG-013 — Determine availability of each allocated benign function
@@ -6040,7 +6047,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Golden event combinations, stale event and unknown state produce specified availability; inhibited function cannot be represented as available, and independent functions are unaffected.
 
 - Applicability: `SELECTED:FUNCTION_INHIBITION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-026
+- Anchor: annexes/lineage.csv#ZARC-SVC-026
 - Notes: title:derived; domain-reason:Function availability inhibition policy
 
 #### ZRS-DBG-201 — Diagnostic Tester Input Artifact
@@ -6054,7 +6061,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Build the catalog and compare it field for field with the shipped tester input; a missing file, or a differing response code, fails the row.
 
 - Applicability: `SELECTED:DIAGNOSTICS / CONFIGURATION`
-- Evidence: GAP: no tester input file + ZARC/src/runtime/core/include/zarc/diagnostic_catalog.h:10-16
+- Anchor: GAP: no tester input file + ZARC/src/runtime/core/include/zarc/diagnostic_catalog.h:10-16
 
 #### ZRS-DBG-202 — Diagnostic Identity Record Definition
 
@@ -6067,7 +6074,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Validate a captured record against the published definition from an environment holding no source checkout; an unresolvable definition leaves the row unmet.
 
 - Applicability: `SELECTED:DIAGNOSTICS / CONFIGURATION`
-- Evidence: census/interfaces.md:G3 + ZARC/src/engineering/simulation/diagnostic_identity.py:6-8
+- Anchor: census/interfaces.md:G3 + ZARC/src/engineering/simulation/diagnostic_identity.py:6-8
 
 #### ZRS-DBG-203 — DoIP Refusal Set Disclosure
 
@@ -6080,7 +6087,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Send each refused payload type and an out-of-range length; each returns the published refusal, recorded beside the port allocation the run used.
 
 - Applicability: `SELECTED:DOIP / CONFIGURATION`
-- Evidence: census/interfaces.md:G1 + ZARC/src/engineering/simulation/diagnostic_doip.py:21-221
+- Anchor: census/interfaces.md:G1 + ZARC/src/engineering/simulation/diagnostic_doip.py:21-221
 
 #### ZRS-DBG-204 — Debug Support Availability Date
 
@@ -6093,7 +6100,7 @@ Gate `G0` · Scope `P` · Owner Platform Owner · Method Review and Test · Prof
 **Acceptance.** The bring-up plan cites a support date or the marker NO_DATE; a plan scheduled earlier than the recorded date fails validation.
 
 - Applicability: `SELECTED:SILICON_DIAGNOSTICS / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:172
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:172
 
 #### ZRS-DBG-205 — Debug Build Variant Declaration
 
@@ -6106,7 +6113,7 @@ Gate `H0` · Scope `P` · Owner Security Owner · Method Test and Inspection · 
 **Acceptance.** The checklist refuses an image whose metadata omits the port state field, or whose field reads OPEN without a recorded allocation.
 
 - Applicability: `SELECTED:VERIFIED_BOOT / ALL`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:74 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:180
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:74 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:180
 
 ### IV.4.HWP — Hardware BSP and board reality
 
@@ -6121,7 +6128,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Run the common benign application against the three declared target classes with exact manifests, limitations, measured footprint and no-host operation for the standalone targets. A physical target class remains open until independently validated; an unavailable eligible SoC does not invalidate unrelated configuration-specific evidence. ZARC-PL-006 governs vendor portability.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-001
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-001
 - Notes: title:derived; domain-reason:Object is which silicon targets are admitted, not how layers are separated.
 
 #### ZRS-HWP-002 — Specify target electrical voltage/current, transceiver, power integrity
@@ -6133,7 +6140,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Reviewed hardware specification and appropriate current-limited bench evidence match declared electrical constraints, power budget and hardware protection assumptions. No high-voltage or production claim from simulation.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-004
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-004
 - Notes: title:derived; domain-reason:electrical transceiver and board constraints
 
 #### ZRS-HWP-003 — Track silicon errata, stepping, board revisions, vendor
@@ -6145,7 +6152,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Reviewed change impact and regression evidence for selected revisions.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-010
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-010
 - Notes: title:derived; domain-reason:silicon errata and board revision tracking
 
 #### ZRS-HWP-004 — Publish reproducible low-voltage benign intelligent-edge and zonal
@@ -6157,7 +6164,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent reproduction verifies at least 50 configured representative signal contracts across the published reference kits. Enumerate physically exercised versus simulated channels separately; every claimed physical interface has an approved physical fixture. Publish BOM, wiring, manifests, measured footprint, integration effort and limitations; simulated channels cannot count as physically validated.
 
 - Applicability: `SELECTED:REFERENCE_BENCH / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-045
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-045
 - Notes: title:derived; domain-reason:zonal reference kit hardware publication
 
 #### ZRS-HWP-005 — Maintain reference ports for each silicon family
@@ -6169,7 +6176,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Each declared reference port passes core conformance; the declared family list is part of the conformance declaration; the matrix is generated from authoritative evidence; stale or unsupported entries are blocked from publication; the exact board, revision and toolchain are identified.
 
 - Applicability: `SELECTED:TOOL_INTEROP`
-- Evidence: annexes/lineage.csv#ZARC-DX-002
+- Anchor: annexes/lineage.csv#ZARC-DX-002
 - Notes: title:derived; split_candidate; domain-reason:Reference ports and release support matrix
 
 #### ZRS-HWP-006 — Record cross-domain device, reset, clock, memory, boot-image
@@ -6181,7 +6188,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Review SoC ownership, firmware dependency versions and initialization evidence; approved compatible sets work across independent restarts, incompatible sets fail admission or configuration is excluded.
 
 - Applicability: `I / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-003
+- Anchor: annexes/lineage.csv#ZARC-NET-003
 - Notes: title:derived; domain-reason:Processor-domain ownership and initialization data
 
 #### ZRS-HWP-007 — Maintain bounded communication, ownership and restart behavior
@@ -6193,7 +6200,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent peer verifies approved contract, buffer ownership and restart behavior.
 
 - Applicability: `SELECTED:SOC_IPC / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-006
+- Anchor: annexes/lineage.csv#ZARC-NET-006
 - Notes: title:derived; domain-reason:PCIe mailbox vendor IPC binding limits
 
 #### ZRS-HWP-008 — Describe wiring using native board/device configuration, approved
@@ -6205,7 +6212,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Resolved DTS/pinctrl and ownership match reviewed schematic and hardware facts.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-004
+- Anchor: annexes/lineage.csv#ZARC-PL-004
 - Notes: title:derived; domain-reason:board wiring description against schematic facts
 
 #### ZRS-HWP-009 — State unsupported target capabilities and classify admitted
@@ -6217,7 +6224,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Manifest distinguishes integration paths; required unavailable capability blocks admission.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-007
+- Anchor: annexes/lineage.csv#ZARC-PL-007
 - Notes: title:derived; domain-reason:target capability admission classification claims
 
 #### ZRS-HWP-010 — Maintain authoritative capability maturity records for exact
@@ -6229,7 +6236,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** For each exact target and capability, publish separately attributable software, simulation, physical validation and independent qualification verdicts, evidence references and open gaps. An unavailable or failed gate cannot be represented as passed; a qualified subset cannot promote a different board, build, driver or application. Public output is generated from the authoritative records under ZARC-DX-002.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-PL-010
+- Anchor: annexes/lineage.csv#ZARC-PL-010
 - Notes: title:derived; multi-obligation:2; domain-reason:capability maturity target records
 
 #### ZRS-HWP-011 — Admit only targets with a maintained or
@@ -6241,7 +6248,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** For each selected target, record the board, revision, ISA, port owner, license, toolchain and measured support status. Reproduce a representative build and, for physical support, boot the named board. A failed or unexecuted check leaves the physical target unadmitted.
 
 - Applicability: `REFERENCE:NATIVE_ZEPHYR / REFERENCE`
-- Evidence: annexes/lineage.csv#ZARC-PL-012
+- Anchor: annexes/lineage.csv#ZARC-PL-012
 - Notes: title:derived; domain-reason:target admission record port ownership
 
 #### ZRS-HWP-012 — Respect target TCM, cacheability, executable regions, MPU
@@ -6253,7 +6260,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Linker map and native configuration demonstrate approved placement and initialization dependencies; physical startup and bounded memory behavior meet allocated constraints when external memory is selected. The evidence records the exact board, build and profile; simulation alone cannot close a physical memory claim.
 
 - Applicability: `SELECTED:MEMORY / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-013
+- Anchor: annexes/lineage.csv#ZARC-PL-013
 - Notes: title:derived; multi-obligation:2; domain-reason:memory placement hardware constraint respect
 
 #### ZRS-HWP-013 — Explicitly configure selected lockstep or split-lock operation
@@ -6265,7 +6272,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Mode evidence and approved vendor diagnostic status demonstrate correct admitted configuration.
 
 - Applicability: `SELECTED:LOCKSTEP / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-014
+- Anchor: annexes/lineage.csv#ZARC-PL-014
 - Notes: title:derived; domain-reason:lockstep vendor firmware topology reconciliation
 
 #### ZRS-HWP-014 — Declare privilege separation, MPU or MMU regions
@@ -6277,7 +6284,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Build fixtures reject unprotected layouts; a physical benign isolation test and review confirm allocated region boundaries. The admission record names the exact target, profile and unavailable capability; no claim is promoted from a different configuration.
 
 - Applicability: `SELECTED:ISOLATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-019
+- Anchor: annexes/lineage.csv#ZARC-PL-019
 - Notes: title:derived; multi-obligation:3; domain-reason:target protection capability declaration
 
 #### ZRS-HWP-015 — Specify consistency, schema version, defaults, integrity, storage-specific
@@ -6289,7 +6296,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Corrupt, interrupted, capacity-limit and reset fixtures produce specified validity or recovery. Each supported schema transition verifies migration, unsupported-transition refusal and recovery; endurance analysis and physical interruption evidence for selected storage.
 
 - Applicability: `SELECTED:PERSISTENCE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-010
+- Anchor: annexes/lineage.csv#ZARC-SVC-010
 - Notes: title:derived; split_candidate; domain-reason:Persistent block storage and schema contract
 
 #### ZRS-HWP-201 — Virtual Target Board Attribution
@@ -6303,7 +6310,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Read each catalog entry for its board field; an entry with neither a physical board nor the uncorrelated marker is reported as not admitted.
 
 - Applicability: `SELECTED:VIRTUAL_PHYSICAL_CORRELATION / CONFIGURATION`
-- Evidence: GAP: 5 qemu boards and 1 board repl + ZARC/simulation/hardware-validation/catalog.json + simulation/renode/nucleo_h743zi.repl
+- Anchor: GAP: 5 qemu boards and 1 board repl + ZARC/simulation/hardware-validation/catalog.json + simulation/renode/nucleo_h743zi.repl
 
 #### ZRS-HWP-202 — Verified Host Substrate Declaration
 
@@ -6316,7 +6323,7 @@ Gate `G1` · Scope `PORT` · Owner Platform Owner · Method Test and Inspection 
 **Acceptance.** Compare each target's recorded host image with the workflow that produced it; a record naming a floating label instead of an image is reported undeclared.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:F/G runners + .github/workflows
+- Anchor: census/implementation.md:F/G runners + .github/workflows
 
 #### ZRS-HWP-203 — Upstream Checkout Verification Pair
 
@@ -6329,7 +6336,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Read the build log; each upstream-checkout step names two verification results, and a step with one or none is reported unverified rather than passed.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: census/implementation.md:F/G + docker/dockerfile:117-124 + ZARC/.github/scripts/verify-dependency-source.sh
+- Anchor: census/implementation.md:F/G + docker/dockerfile:117-124 + ZARC/.github/scripts/verify-dependency-source.sh
 
 #### ZRS-HWP-204 — BSP Fork Train Attribution Record
 
@@ -6342,7 +6349,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The target record lists a branch identifier for every boot-chain component; a component carrying an empty or unpinned branch entry is refused at admission.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:44
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:44
 
 #### ZRS-HWP-205 — Silicon Qualification Grade Disclosure
 
@@ -6355,7 +6362,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Review and Analysis · P
 **Acceptance.** The stored wording matches the cited vendor page character for character, or the record carries an explicit NO_PUBLISHED_GRADE entry.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ALL`
-- Evidence: studies/sdv/LANDSCAPE.md:386 + studies/sdv/LANDSCAPE.md:389
+- Anchor: studies/sdv/LANDSCAPE.md:386 + studies/sdv/LANDSCAPE.md:389
 
 #### ZRS-HWP-206 — Supplier Integrity Wording Fidelity
 
@@ -6368,7 +6375,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Review and Analysis · Pr
 **Acceptance.** The stored wording matches the vendor page; a register row paraphrasing it as a part-level rating fails the comparison.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / ALL`
-- Evidence: studies/sdv/LANDSCAPE.md:394
+- Anchor: studies/sdv/LANDSCAPE.md:394
 
 #### ZRS-HWP-207 — Accelerator Throughput Measurement Basis
 
@@ -6381,7 +6388,7 @@ Gate `G1` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The published table has a basis field per cell; a cell with an empty basis field is dropped rather than filled by estimate.
 
 - Applicability: `SELECTED:ACCELERATOR / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:383
+- Anchor: studies/sdv/LANDSCAPE.md:383
 
 #### ZRS-HWP-208 — Substitution Cycle Time Record
 
@@ -6394,7 +6401,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Analysis and Test · Pro
 **Acceptance.** The change record names both durations with their source lines; a substitution proposed without them is refused at the change gate.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ASSESS_CHANGE`
-- Evidence: studies/sdv/LANDSCAPE.md:404 + studies/sdv/dossiers/D59-zonal-controller-software.md:106
+- Anchor: studies/sdv/LANDSCAPE.md:404 + studies/sdv/dossiers/D59-zonal-controller-software.md:106
 
 #### ZRS-HWP-209 — Architecture Admission Evidence Gap
 
@@ -6407,7 +6414,7 @@ Gate `G0` · Scope `R` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** The admission pack separates toolchain evidence from target evidence; an entry claiming target readiness with an empty evidence column is rejected.
 
 - Applicability: `SELECTED:OTHER_EXECUTION_PROVIDER / ALL`
-- Evidence: studies/sdv/LANDSCAPE.md:397 + studies/sdv/LANDSCAPE.md:399
+- Anchor: studies/sdv/LANDSCAPE.md:397 + studies/sdv/LANDSCAPE.md:399
 
 #### ZRS-HWP-210 — Probing Access Condition Record
 
@@ -6420,7 +6427,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The record names the granted access or the marker NO_PROBE_ACCESS; a bring-up plan citing probe capture on a withheld target fails comparison.
 
 - Applicability: `SELECTED:SDV / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:95
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:95
 
 #### ZRS-HWP-211 — Supplier Entity Attribution
 
@@ -6433,7 +6440,7 @@ Gate `G1` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The inventory resolves every deliverable to one entity identifier with a name history; a record citing a superseded name is flagged stale.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:199 + studies/sdv/LANDSCAPE.md:200
+- Anchor: studies/sdv/LANDSCAPE.md:199 + studies/sdv/LANDSCAPE.md:200
 
 #### ZRS-HWP-212 — Electronic Control Unit Count Basis
 
@@ -6446,7 +6453,7 @@ Gate `D` · Scope `PORT` · Owner Platform Owner · Method Review · Profile P-Z
 **Acceptance.** The architecture record stores a counting-rule reference and a source class per figure; a bare count carried from a market report fails the intake check.
 
 - Applicability: `SELECTED:ZONE / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1426-1429 + studies/sdv/LANDSCAPE.md:1544-1546
+- Anchor: studies/sdv/LANDSCAPE.md:1426-1429 + studies/sdv/LANDSCAPE.md:1544-1546
 - Notes: Line 1310 carries the 100-to-10 reduction line with no bill of materials behind it.
 
 ### IV.4.OBS — Observability and telemetry
@@ -6462,7 +6469,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** End-to-end fixture reconciles observed nodes/components to intended topology, reports missing/unexpected identities and distinguishes measured, simulated, stale and unavailable. The reference dashboard is observation-only.
 
 - Applicability: `Explicit selection required / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-046
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-046
 - Notes: title:derived; domain-reason:controller telemetry to visualization
 
 #### ZRS-OBS-002 — Preserve allocated trace correlation across controller, peer
@@ -6474,7 +6481,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Trace a benign interaction across at least two participating endpoints and the allocated services; include a host only where selected. Correlate identity, epochs and time uncertainty across restart and event loss; missing spans are explicit. Allocated control budgets remain satisfied; no arbitrary memory or raw-device access.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-032
+- Anchor: annexes/lineage.csv#ZARC-CON-032
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:distributed trace correlation and loss accounting
 
 #### ZRS-OBS-003 — Export only approved data with controller identity
@@ -6486,7 +6493,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Host fixture verifies controller identity, actual installed/configuration identity where allocated, stale/unavailable quality, buffer pressure and out-of-scope export refusal. Reconcile delayed reports without inventing installed state; privacy follows ZARC-ADOPT-029.
 
 - Applicability: `SELECTED:FLEET / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-014
+- Anchor: annexes/lineage.csv#ZARC-HOST-014
 - Notes: title:derived; domain-reason:fleet telemetry export data policy scope
 
 #### ZRS-OBS-004 — Enforce allocated retention, priority, sampling and resource
@@ -6498,7 +6505,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Under normal and overload workloads, retention and drop counters reconcile with observed records, reserved resources remain available, and allocated control timing is preserved.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-009
+- Anchor: annexes/lineage.csv#ZARC-SVC-009
 - Notes: title:derived; domain-reason:Log and telemetry retention limits
 
 #### ZRS-OBS-005 — Expose authorized observation descriptors or explicit visibility
@@ -6510,7 +6517,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Reconcile every allocated component, service, resource, interface and deployment unit to the catalog; verify state, validity and access classification. Missing or protected detail is explicit, never healthy by default. The minimal local view requires no network or cloud; the report identifies the profile and authorization basis.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-028
+- Anchor: annexes/lineage.csv#ZARC-SVC-028
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:Observation descriptor exposure plus authorization
 
 #### ZRS-OBS-006 — Expose allocated health and resource indicators
@@ -6522,7 +6529,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Compare independent observations of CPU, memory, task progress, communication, I/O, power, storage and update status where allocated and measurable; unavailable values carry reason. Bounds/drop accounting follows ZARC-SVC-009.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-029
+- Anchor: annexes/lineage.csv#ZARC-SVC-029
 - Notes: title:derived; domain-reason:Health and resource indicator exposure
 
 #### ZRS-OBS-201 — Retained Output File Inventory
@@ -6536,7 +6543,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Compare the declared output list with the inventory; a path recorded absent differs from one unlisted, and an unlisted path fails the run.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/implementation.md:D + ZARC/docker/entrypoint.sh:18-21 + ZARC/docker/compose.yaml
+- Anchor: census/implementation.md:D + ZARC/docker/entrypoint.sh:18-21 + ZARC/docker/compose.yaml
 
 #### ZRS-OBS-202 — Telemetry Stream Bound Record
 
@@ -6549,7 +6556,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Connect to the stream and read its record; each bound appears with its value, and a stream omitting a bound it enforces fails the row.
 
 - Applicability: `SELECTED:OBSERVATIONS / CONFIGURATION`
-- Evidence: census/interfaces.md:G1 + ZARC/src/engineering/simulation/multi_telemetry.py:15-22 + ZARC/src/engineering/simulation/multi_telemetry.py:202
+- Anchor: census/interfaces.md:G1 + ZARC/src/engineering/simulation/multi_telemetry.py:15-22 + ZARC/src/engineering/simulation/multi_telemetry.py:202
 
 #### ZRS-OBS-203 — Derived Trace Raw Capture
 
@@ -6562,7 +6569,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Select a retained derived trace file; the run directory holds the raw capture it names and the producing command, and a missing pair is reported.
 
 - Applicability: `SELECTED:OBSERVATIONS / CONFIGURATION`
-- Evidence: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:257-261 + ZARC/docker/entrypoint.sh:362
+- Anchor: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:257-261 + ZARC/docker/entrypoint.sh:362
 
 #### ZRS-OBS-204 — External Viewer Citation Record
 
@@ -6575,7 +6582,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Open the run directory for an externally viewed artifact; the record names the viewer repository and revision, and a bare reference fails the row.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:452 + ZARC-Studio/runtime/native-host-revision.txt
+- Anchor: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:452 + ZARC-Studio/runtime/native-host-revision.txt
 
 ### IV.4.PER — Peripherals and I/O services
 
@@ -6590,7 +6597,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Benign lamp, fan and servo fixtures demonstrate feedback and approved fallback.
 
 - Applicability: `SELECTED:ACTUATORS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-003
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-003
 - Notes: title:derived; domain-reason:actuator I/O service semantics and fallback
 
 #### ZRS-PER-002 — Use supported native interfaces, including GPIO, ADC
@@ -6602,7 +6609,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Each advertised interface has independent physical conformance evidence.
 
 - Applicability: `SELECTED:PERIPHERALS / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-006
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-006
 - Notes: title:derived; domain-reason:native peripheral interface support
 
 #### ZRS-PER-003 — Report typed device status and allocated voltage
@@ -6614,7 +6621,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Current-limited low-voltage load and approved fault-response fixtures validate feedback, unavailable states and allocated hardware protection ownership. Power sequencing is ZARC-SVC-023.
 
 - Applicability: `SELECTED:POWER / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-007
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-007
 - Notes: title:derived; domain-reason:Device status and measurement reporting is a peripheral service surface.
 
 #### ZRS-PER-004 — Use one selected target UART API, assign
@@ -6626,7 +6633,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Native driver supports chosen API; no conflicting callbacks; buffer lifecycle and recovery verified.
 
 - Applicability: `C:UART / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-017
+- Anchor: annexes/lineage.csv#ZARC-CON-017
 - Notes: title:derived; split_candidate; domain-reason:UART peripheral ownership and console split
 
 #### ZRS-PER-005 — Maintain declared timing accuracy and report event
@@ -6638,7 +6645,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** External timestamp measurements meet allocated accuracy, synchronization and jitter including clock transitions; missed trigger and full-buffer fixtures report overrun, never silently lose required events.
 
 - Applicability: `SELECTED:HARDWARE_TIMING / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-024
+- Anchor: annexes/lineage.csv#ZARC-RT-024
 - Notes: title:derived; split_candidate; domain-reason:Hardware-triggered timing accuracy and event age
 
 #### ZRS-PER-201 — Peripheral Coverage Inventory Artifact
@@ -6652,7 +6659,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Compare the published inventory with the retained steps.tsv rows; a peripheral with no step record is reported NOT_RUN and never as covered.
 
 - Applicability: `SELECTED:PERIPHERALS / CONFIGURATION`
-- Evidence: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:28-29 + ZARC/docker/entrypoint.sh:21
+- Anchor: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:28-29 + ZARC/docker/entrypoint.sh:21
 
 #### ZRS-PER-202 — Unexercised Peripheral Suite Declaration
 
@@ -6665,7 +6672,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Diff suite names against the inventory; dac, io-control and silkit each carry a recorded reason, and a suite listed in neither set fails the check.
 
 - Applicability: `SELECTED:PERIPHERALS / CONFIGURATION`
-- Evidence: GAP: 18 suites versus 15 lab names + census/implementation.md:F/G + simulation/renode/peripherals
+- Anchor: GAP: 18 suites versus 15 lab names + census/implementation.md:F/G + simulation/renode/peripherals
 
 #### ZRS-PER-203 — Peripheral Model Fidelity Record
 
@@ -6678,20 +6685,20 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Inspect each model directory for its fidelity record; a model without one is excluded from any claim that depends on the behaviour it omits.
 
 - Applicability: `SELECTED:VIRTUAL_PROVIDER / CONFIGURATION`
-- Evidence: census/implementation.md:Counts + simulation/peripheral-models
+- Anchor: census/implementation.md:Counts + simulation/peripheral-models
 
 #### ZRS-PER-204 — Zone Channel Allocation Inventory
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile P-ZONAL · Need `ZRN-010,ZRN-002` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Each zone target shall publish the allocated count of every admitted input or output primitive, including high-side, low-side, strapping, wake-line and redundant supply paths, from our own build.
+**Requirement.** Each zone target shall publish the allocated count of every admitted input or output primitive, including high-side, low-side, strapping, wake-line and redundant supply paths, from the organisation's own build.
 
 **Rationale.** L15 defines the zone box as a power distribution device first, with supplier channel matrices unpublished.
 
 **Acceptance.** The inventory artifact lists one count per primitive type; a primitive with an unallocated count blocks the board admission step.
 
 - Applicability: `SELECTED:PERIPHERALS / Z`
-- Evidence: studies/sdv/dossiers/D59-zonal-controller-software.md:9
+- Anchor: studies/sdv/dossiers/D59-zonal-controller-software.md:9
 
 #### ZRS-PER-205 — Electronic Fuse Tooling Attribution
 
@@ -6704,7 +6711,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The profile manifest carries family and toolchain fields; a profile whose producer field is generic or absent fails the build precheck.
 
 - Applicability: `SELECTED:POWER / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D59-zonal-controller-software.md:31 + studies/sdv/dossiers/D59-zonal-controller-software.md:101
+- Anchor: studies/sdv/dossiers/D59-zonal-controller-software.md:31 + studies/sdv/dossiers/D59-zonal-controller-software.md:101
 
 #### ZRS-PER-206 — Split Interface Specification Binding
 
@@ -6717,7 +6724,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** The driver manifest names a version for both sides; a build pairing mismatched versions raises a refusal before flashing.
 
 - Applicability: `SELECTED:T1S / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:33
+- Anchor: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:33
 
 #### ZRS-PER-207 — Driver Substitution Reimplementation Record
 
@@ -6730,7 +6737,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** The substitution artifact marks every incumbent behaviour reimplemented or dropped; an unmarked entry blocks the substitution decision.
 
 - Applicability: `SELECTED:PERIPHERALS / ASSESS_CHANGE`
-- Evidence: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:58
+- Anchor: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:58
 
 ### IV.4.SIM — Simulation SIL/HIL and providers
 
@@ -6745,7 +6752,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Repeat identical scenario and compare normalized observations; changed seed and model assumptions recorded; injected benign faults reproduce expected transitions. Physical correlation follows ZARC-VER-005.
 
 - Applicability: `SELECTED:VIRTUAL_ECU / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-047
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-047
 - Notes: title:derived; domain-reason:virtual ECU deterministic scenario replay
 
 #### ZRS-SIM-002 — Provide repeatable SIL/HIL orchestration based on versioned
@@ -6757,7 +6764,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Independent runner recreates selected virtual and physical reference tests; records raw observations, fixture calibration, test limits and deviations. A second admitted physical bench verifies portability of the fixture where selected.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-052
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-052
 - Notes: title:derived; domain-reason:SIL HIL orchestration fixtures target identity
 
 #### ZRS-SIM-003 — Define each selected simulation provider's supported execution
@@ -6769,7 +6776,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Compare declared and measured capabilities on a benign fixture; unsupported timing or device functionality explicitly prevents inappropriate physical claims.
 
 - Applicability: `SELECTED:VIRTUAL_PROVIDER / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-010
+- Anchor: annexes/lineage.csv#ZARC-ENG-010
 - Notes: title:derived; domain-reason:simulation provider fidelity coverage declaration
 
 #### ZRS-SIM-004 — Demonstrate replacement of a selected virtual execution
@@ -6781,7 +6788,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Two independent admitted providers run the same versioned logical inputs and oracle with provider-specific configuration isolated; report source differences, unsupported functions and result tolerances; no invented simulator.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-011
+- Anchor: annexes/lineage.csv#ZARC-ENG-011
 - Notes: title:derived; domain-reason:virtual provider replacement scenario reuse
 
 #### ZRS-SIM-005 — Predefine measurable virtual-to-physical comparison tolerances and conditions
@@ -6793,7 +6800,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Compare selected same logical stimulus on virtual and instrumented physical fixture against predefined tolerances; record model, instrumentation uncertainty, mismatch and unvalidated scope.
 
 - Applicability: `SELECTED:VIRTUAL_PHYSICAL_CORRELATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-012
+- Anchor: annexes/lineage.csv#ZARC-ENG-012
 - Notes: title:derived; domain-reason:virtual physical comparison tolerance predefinition
 
 #### ZRS-SIM-006 — Specify responsibility for advancing logical time
@@ -6805,7 +6812,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Run a benign multi-participant scenario with controlled time; verify ordering and allocated synchronization assumptions, time reset behavior and explicit unavailable provider state.
 
 - Applicability: `SELECTED:CO_SIMULATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-013
+- Anchor: annexes/lineage.csv#ZARC-ENG-013
 - Notes: title:derived; domain-reason:co-simulation logical time sync responsibility
 
 #### ZRS-SIM-007 — Enable equivalent logical verification scenarios to run
@@ -6817,7 +6824,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Run a common scenario through two independent selected virtual providers and an admitted physical bench where feasible, preserve logical stimulus and verdict identity, quantify allocated comparison tolerances and mark unvalidated scope OPEN.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-007
+- Anchor: annexes/lineage.csv#ZARC-OUT-007
 - Notes: title:derived; domain-reason:virtual physical verification scenario equivalence
 
 #### ZRS-SIM-008 — State simulation model limits and required physical
@@ -6829,7 +6836,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Model scope and differential plan complete; virtual execution does not imply physical qualification.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-005
+- Anchor: annexes/lineage.csv#ZARC-VER-005
 - Notes: title:derived; domain-reason:Simulation model limits and correlation
 
 #### ZRS-SIM-009 — Expose versioned inputs, outputs, time-step behavior
@@ -6841,7 +6848,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Independent simulator executes benign reference scenario and compares outputs against native simulation within declared tolerance.
 
 - Applicability: `SELECTED:CO_SIMULATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-014
+- Anchor: annexes/lineage.csv#ZARC-VER-014
 - Notes: title:derived; split_candidate; domain-reason:Co-simulation model interface exposure
 
 #### ZRS-SIM-201 — Hardware Validation Case Floor
@@ -6855,7 +6862,7 @@ Gate `G1` · Scope `LAB` · Owner Verification Owner · Method Test and Inspecti
 **Acceptance.** Parse ZARC/docs/upstream/oaif-2.0.0/bindings/catalog.json and select entries with an empty case array; each carries the marker, and an unmarked empty entry fails the check.
 
 - Applicability: `SELECTED:VIRTUAL_PROVIDER / CONFIGURATION`
-- Evidence: GAP: entries with cases empty + census/implementation.md:Counts + ZARC/simulation/hardware-validation/catalog.json
+- Anchor: GAP: entries with cases empty + census/implementation.md:Counts + ZARC/simulation/hardware-validation/catalog.json
 
 #### ZRS-SIM-202 — Renode Platform And Suite Inventory
 
@@ -6868,7 +6875,7 @@ Gate `G2` · Scope `LAB` · Owner Verification Owner · Method Test and Inspecti
 **Acceptance.** Compare the inventory with the files on disk; a suite naming an unlisted platform, or a pair with no release field, fails the check.
 
 - Applicability: `SELECTED:VIRTUAL_ECU / CONFIGURATION`
-- Evidence: census/implementation.md:F/G + simulation/renode/nucleo_h743zi.repl + docker/dockerfile:95-99
+- Anchor: census/implementation.md:F/G + simulation/renode/nucleo_h743zi.repl + docker/dockerfile:95-99
 
 #### ZRS-SIM-203 — Observed Step Exit Preservation
 
@@ -6881,7 +6888,7 @@ Gate `G1` · Scope `LAB` · Owner Verification Owner · Method Test and Inspecti
 **Acceptance.** Read steps.tsv beside the rendered summary; every row keeps its numeric code and observed tag, and a collapsed pass in the summary fails the row.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:33-40 + ZARC/docker/entrypoint.sh:21
+- Anchor: census/implementation.md:F/G + ZARC/docker/entrypoint.sh:33-40 + ZARC/docker/entrypoint.sh:21
 
 #### ZRS-SIM-204 — Scenario Format Admitted Subset
 
@@ -6894,7 +6901,7 @@ Gate `G2` · Scope `LAB` · Owner Verification Owner · Method Independent revie
 **Acceptance.** Run each reader over the shipped fixtures; every admitted construct has a passing fixture and every refused construct an expected-refusal record.
 
 - Applicability: `SELECTED:CO_SIMULATION / CONFIGURATION`
-- Evidence: GAP: 1 xosc and 1 xodr repo-wide + census/studio.md:A.1 + ZARC-Studio tests/fixtures/w2/mini-story.xosc
+- Anchor: GAP: 1 xosc and 1 xodr repo-wide + census/studio.md:A.1 + ZARC-Studio tests/fixtures/w2/mini-story.xosc
 
 #### ZRS-SIM-205 — Scenario Equivalence Measured Per Pair
 
@@ -6907,7 +6914,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Test and Simulation
 **Acceptance.** Each format pair carries a divergence report from two engines on identical scenarios; an untested pair is excluded from the reusable-evidence claim.
 
 - Applicability: `SELECTED:CO_SIMULATION / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:555-557
+- Anchor: studies/sdv/LANDSCAPE.md:555-557
 
 #### ZRS-SIM-206 — HIL Rig Definition Mirror
 
@@ -6920,7 +6927,7 @@ Gate `G1` · Scope `LAB` · Owner Tooling Owner · Method Test and Review · Pro
 **Acceptance.** The mirror and the vendor project are compared per bench; a bench whose mirror predates its last rig change fails the comparison.
 
 - Applicability: `SELECTED:VIRTUAL_PHYSICAL_CORRELATION / ALL`
-- Evidence: studies/sdv/dossiers/D37-dspace.md:94
+- Anchor: studies/sdv/dossiers/D37-dspace.md:94
 
 #### ZRS-SIM-207 — Rig Artifact Removal Response
 
@@ -6933,7 +6940,7 @@ Gate `G1` · Scope `LAB` · Owner Tooling Owner · Method Test and Inspection ·
 **Acceptance.** The register lists affected benches per removed format; a frozen bench with no migration entry is withdrawn from the eligible set.
 
 - Applicability: `SELECTED:VIRTUAL_PROVIDER / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D37-dspace.md:25
+- Anchor: studies/sdv/dossiers/D37-dspace.md:25
 
 #### ZRS-SIM-208 — Tool Release Change Regression Trigger
 
@@ -6946,7 +6953,7 @@ Gate `R` · Scope `P` · Owner Verification Owner · Method Test and Simulation 
 **Acceptance.** The comparison job refuses two results whose release fields straddle a semantic-change entry, and the refusal appears in the job log.
 
 - Applicability: `SELECTED:VIRTUAL_PROVIDER / RELEASE`
-- Evidence: studies/sdv/dossiers/D37-dspace.md:103
+- Anchor: studies/sdv/dossiers/D37-dspace.md:103
 
 #### ZRS-SIM-209 — Co-Simulation Binary Platform Tag
 
@@ -6959,7 +6966,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and HIL · Pro
 **Acceptance.** The evidence manifest lists one platform tag per artifact; a manifest mixing tags for one result is rejected by the loader.
 
 - Applicability: `SELECTED:CO_SIMULATION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D37-dspace.md:68
+- Anchor: studies/sdv/dossiers/D37-dspace.md:68
 
 #### ZRS-SIM-210 — Emulated Channel Fidelity Record
 
@@ -6972,7 +6979,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Analysis, Test and 
 **Acceptance.** A job comparing software and hardware results refuses any channel whose recorded fidelity state differs between the two fixtures.
 
 - Applicability: `SELECTED:VIRTUAL_PHYSICAL_CORRELATION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D37-dspace.md:95
+- Anchor: studies/sdv/dossiers/D37-dspace.md:95
 
 #### ZRS-SIM-211 — Bench Automation Edition Attribution
 
@@ -6985,7 +6992,7 @@ Gate `R` · Scope `P` · Owner Tooling Owner · Method Test and Review · Profil
 **Acceptance.** The job artifact carries edition and licence class; a job whose recorded edition is desktop-class is marked invalid by the pipeline.
 
 - Applicability: `SELECTED:TEST_TOOL_EXCHANGE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D38-vector-canoe-canape.md:67
+- Anchor: studies/sdv/dossiers/D38-vector-canoe-canape.md:67
 
 ### IV.4.UPD — Update rollback and activation
 
@@ -7000,7 +7007,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Benign multi-node fixtures cover mixed supported versions, dependency order, interrupted activation, offline node, failed health check and approved recovery or degradation. Report actual versions and compatibility per node; local recovery follows ZARC-ASR-007.
 
 - Applicability: `SELECTED:COORDINATED_UPDATE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-028
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-028
 - Notes: title:derived; domain-reason:multi-controller update activation coordination
 
 #### ZRS-UPD-002 — Be preserved; the last accepted model or
@@ -7012,7 +7019,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Interrupt model activation and restart device; exact model identity and fallback state verified; unsupported rollback refused.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-062
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-062
 - Notes: title:derived; multi-obligation:2; domain-reason:model rollback compatibility and recovery
 
 #### ZRS-UPD-003 — Verify authenticity, artifact identity, target hardware, configuration
@@ -7024,7 +7031,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Approved test artifacts cover valid and incompatible image/component/configuration combinations; unapproved authenticity, hardware, dependency or eligibility causes refusal. A configuration without a declared trust anchor, key custodian and revocation path is refused at approval. Physical trust and recovery follow ZARC-ASR-026 and ZARC-ASR-007 where selected.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-006
+- Anchor: annexes/lineage.csv#ZARC-ASR-006
 - Notes: title:derived; multi-obligation:2; domain-reason:update admission authenticity compatibility checks
 
 #### ZRS-UPD-004 — Validate recovery for each admitted deployment-unit
@@ -7036,7 +7043,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Interrupt approved activation at each allocated durable state boundary and restart the admitted configuration. Verify an approved compatible artifact, recoverable state or explicitly allocated unavailable disposition with actual identity reported; use physical flash/boot evidence when firmware activation is selected. State-schema compatibility follows ZARC-ASR-030; model-specific recovery follows ZARC-ADOPT-062.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-007
+- Anchor: annexes/lineage.csv#ZARC-ASR-007
 - Notes: title:derived; domain-reason:activation interruption recovery validation
 
 #### ZRS-UPD-005 — Distinguish artifact release version, compatibility version
@@ -7048,7 +7055,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** For each admitted artifact class, review independent release, interface/state compatibility and security-epoch fields and exercise compatible activation, incompatible target, policy-refused rollback and authorized recovery with approved test artifacts. An inapplicable security epoch requires approved rationale. Physical trust-chain evidence follows ZARC-ASR-026 where selected.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-017
+- Anchor: annexes/lineage.csv#ZARC-ASR-017
 - Notes: title:derived; domain-reason:release compatibility anti-rollback epoch fields
 
 #### ZRS-UPD-006 — Distinguish installation completion from approved post-activation health
@@ -7060,7 +7067,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Use approved benign update fixture; show installed but not accepted, accepted and failed health states with exact identities and authorized recovery disposition.
 
 - Applicability: `SELECTED:COORDINATED_UPDATE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-033
+- Anchor: annexes/lineage.csv#ZARC-ENG-033
 - Notes: title:derived; domain-reason:activation acceptance versus install completion
 
 #### ZRS-UPD-007 — Report approved deployment progress and support policy-defined
@@ -7072,7 +7079,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Benign simulated cohort covers planned, staged, installed, unavailable, failed and recovered states; allocated stop criterion prevents further eligible activation by coordinator and reports actual state. No mandatory embedded fleet cloud.
 
 - Applicability: `SELECTED:FLEET / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-015
+- Anchor: annexes/lineage.csv#ZARC-HOST-015
 - Notes: title:derived; domain-reason:fleet rollout progress reporting coordination
 
 #### ZRS-UPD-008 — Maintain controlled software, configuration and model evolution
@@ -7084,7 +7091,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Exact installed identity, selected interrupted activation, incompatible combination, approved recovery, offline coordinator disposition and end-of-support transition review; use approved benign lab artifacts.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-OUT-010
+- Anchor: annexes/lineage.csv#ZARC-OUT-010
 - Notes: title:derived; domain-reason:deployment unit controlled lifecycle evolution
 
 #### ZRS-UPD-009 — Be assigned to a declared deployment unit
@@ -7096,7 +7103,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Inventory firmware, selected bootloader, providers, config, calibration and models; map to whole-image, multi-image, isolated module, data-only or vendor/service replacement with constraints. Reject missing owner or policy; no dynamic loading presumed.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-PL-025
+- Anchor: annexes/lineage.csv#ZARC-PL-025
 - Notes: title:derived; domain-reason:deployment unit replacement recovery policy
 
 #### ZRS-UPD-010 — Report startup readiness only after allocated hardware
@@ -7108,7 +7115,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** For each admitted mandatory hardware and service dependency, execute successful, failed and delayed initialization fixtures. Readiness is published only after all required checks succeed; dependent functions remain explicitly unavailable otherwise.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-003
+- Anchor: annexes/lineage.csv#ZARC-SVC-003
 - Notes: title:derived; domain-reason:Startup readiness after boot dependencies
 
 #### ZRS-UPD-011 — Release initialized resources in the specified order
@@ -7120,7 +7127,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Rollback fixture confirms resource disposition.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-004
+- Anchor: annexes/lineage.csv#ZARC-SVC-004
 - Notes: title:derived; domain-reason:Initialization failure resource rollback order
 
 #### ZRS-UPD-012 — Permit only explicitly approved paths
@@ -7132,7 +7139,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Exercise policy-refused rollback and authorized recovery with approved benign artifacts; record independent release/compatibility/security-epoch fields, exact installed identities and recovery disposition; trust-chain evidence remains configuration-specific.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-TEC-004
+- Anchor: annexes/lineage.csv#ZARC-TEC-004
 - Notes: title:derived; domain-reason:approved update recovery rollback paths
 
 #### ZRS-UPD-201 — Update Qualification Role Coverage
@@ -7146,7 +7153,7 @@ Gate `G3` · Scope `P` · Owner Safety and Security Owner · Method Test and Ins
 **Acceptance.** Parse a retained qualification record; all six roles appear with a listed verdict, and a record omitting a role is refused rather than accepted.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: census/interfaces.md:H item 14 + ZARC/src/engineering/services/update_qualification.py:10-12
+- Anchor: census/interfaces.md:H item 14 + ZARC/src/engineering/services/update_qualification.py:10-12
 
 #### ZRS-UPD-202 — Candidate Authority Limitation Field
 
@@ -7159,7 +7166,7 @@ Gate `G3` · Scope `P` · Owner Safety and Security Owner · Method Test and Ins
 **Acceptance.** Emit an admission record and inspect its fields; the limitation appears verbatim, and a record without it is rejected by the validator.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: census/interfaces.md:E + ZARC/src/engineering/services/signed_update.py:3 + ZARC/src/engineering/services/update_qualification.py:3
+- Anchor: census/interfaces.md:E + ZARC/src/engineering/services/signed_update.py:3 + ZARC/src/engineering/services/update_qualification.py:3
 
 #### ZRS-UPD-203 — Delivery Record Non-Claim Refusal
 
@@ -7172,7 +7179,7 @@ Gate `G3` · Scope `P` · Owner Safety and Security Owner · Method Test and Ins
 **Acceptance.** Submit a delivery record with its acceptance changed to a passing value; admission refuses it and retains the refusal beside the record digest.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: census/interfaces.md:E + ZARC/interfaces/schemas/engineering-exchange/delivery.json:411-422 + ZARC/src/engineering/services/update_admission.py
+- Anchor: census/interfaces.md:E + ZARC/interfaces/schemas/engineering-exchange/delivery.json:411-422 + ZARC/src/engineering/services/update_admission.py
 
 #### ZRS-UPD-204 — Claimed Cadence Paired With Delivery
 
@@ -7185,7 +7192,7 @@ Gate `G3` · Scope `P` · Owner Program Owner · Method Analysis and Test · Pro
 **Acceptance.** The cadence record holds a stated interval and an observed interval; a record carrying only the stated interval is reported by the planning check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:121-124
+- Anchor: studies/sdv/LANDSCAPE.md:121-124
 
 #### ZRS-UPD-205 — Secure Element Evidence Scope
 
@@ -7198,20 +7205,20 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Review and Test · Prof
 **Acceptance.** The record links the assessment scope text to the image digest; an image citing a scope naming another component is refused.
 
 - Applicability: `SELECTED:VERIFIED_BOOT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:53
+- Anchor: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:53
 
 #### ZRS-UPD-206 — Boot Path Advisory Channel Record
 
 Gate `H0` · Scope `P` · Owner Security Owner · Method Test and Review · Profile P-SECURITY · Need `ZRN-019,ZRN-022` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** For each closed security component in the boot path, the update policy shall record the channel through which defect and patch notices reach us, or record that the supplier offers none publicly.
+**Requirement.** For each closed security component in the boot path, the update policy shall record the channel through which defect and patch notices reach the organisation, or record that the supplier offers none publicly.
 
 **Rationale.** D52 found no public advisory feed for either headline stack, unlike the open-source boot chain.
 
 **Acceptance.** The component inventory carries a channel field or NO_CHANNEL; a boot-path component with neither blocks the release checklist.
 
 - Applicability: `SELECTED:VERIFIED_BOOT / ALL`
-- Evidence: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:83
+- Anchor: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:83
 
 #### ZRS-UPD-207 — Secure Element Image Pairing
 
@@ -7224,7 +7231,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Test and Analysis · Prof
 **Acceptance.** The pair table is compared against the incoming manifest; an unlisted pair produces a refusal echoing both version fields.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:84
+- Anchor: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:84
 
 #### ZRS-UPD-208 — Dual Update Mechanism Inventory
 
@@ -7237,7 +7244,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** The inventory lists pairings explicitly; an activation request combining an unlisted stage image with a new application image is refused.
 
 - Applicability: `SELECTED:COORDINATED_UPDATE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:179
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:179
 
 #### ZRS-UPD-209 — Supplier Scope Operating System Pin
 
@@ -7250,7 +7257,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Review and Analysis · Pr
 **Acceptance.** The dependency record names the release inside the supplier scope; a plan changing the host release with no work item is blocked.
 
 - Applicability: `SELECTED:UPDATE / ASSESS_CHANGE`
-- Evidence: studies/sdv/dossiers/D27-tttech-motionwise-ttp.md:109 + studies/sdv/dossiers/D27-tttech-motionwise-ttp.md:178
+- Anchor: studies/sdv/dossiers/D27-tttech-motionwise-ttp.md:109 + studies/sdv/dossiers/D27-tttech-motionwise-ttp.md:178
 
 ## IV.5 SDK, binding, bridge and plugin surface
 
@@ -7275,7 +7282,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Cross-tabulate state, exercise kind and evidence basis over every row and fail on any combination the module cannot produce.
 
 - Applicability: `SELECTED:INTEROPERABILITY / ALL_PROFILES`
-- Evidence: census/interoperability.md:B.5 + OAIF/bindings/catalog.json
+- Anchor: census/interoperability.md:B.5 + OAIF/bindings/catalog.json
 
 #### ZRS-BND-202 — Planned Row Executability Refusal
 
@@ -7288,7 +7295,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Query the catalog for executable slices and require the returned count to exclude every planned-not-tested row.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:B.5 + OAIF/governance/baseline-4.0.0.json counts
+- Anchor: census/interoperability.md:B.5 + OAIF/governance/baseline-4.0.0.json counts
 
 #### ZRS-BND-203 — Catalog Informative Standing
 
@@ -7301,7 +7308,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Read the status row for the catalog and fail a build in which any consuming register derives an obligation from a catalog field.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:B.5, J.1 item 7 + OAIF/governance/normative-status.json
+- Anchor: census/interoperability.md:B.5, J.1 item 7 + OAIF/governance/normative-status.json
 
 #### ZRS-BND-204 — Admitted Binding Edition Licence
 
@@ -7314,7 +7321,7 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Enumerate admitted binding rows and require an edition value plus an expression the published licence token pattern accepts.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:G, J.1 item 5 + OAIF/oaif/contract.py:80, OAIF/specification/references.md:3,23
+- Anchor: census/interoperability.md:G, J.1 item 5 + OAIF/oaif/contract.py:80, OAIF/specification/references.md:3,23
 
 #### ZRS-BND-205 — Unassessed Qualification Default
 
@@ -7327,7 +7334,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Require the qualification field on every row and fail a build in which any row reports assessment without an evidence pointer.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:B.5 + OAIF/governance/baseline-4.0.0.json
+- Anchor: census/interoperability.md:B.5 + OAIF/governance/baseline-4.0.0.json
 
 #### ZRS-BND-206 — Generated Binding Declaration Digest
 
@@ -7340,7 +7347,7 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Run the peer check against a declaration whose digest differs from the recorded value and require refusal.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:I.3 + OAIF-verification/candidate/campaign.mjs:60-76
+- Anchor: census/interoperability.md:I.3 + OAIF-verification/candidate/campaign.mjs:60-76
 
 #### ZRS-BND-207 — Generated Result Row Shape
 
@@ -7353,7 +7360,7 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Emit a result row carrying an undeclared key and require refusal; compare emitted keys against the declared set.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:I.3 + OAIF-verification/candidate/campaign.mjs:76
+- Anchor: census/interoperability.md:I.3 + OAIF-verification/candidate/campaign.mjs:76
 
 #### ZRS-BND-208 — Generator Byte Determinism
 
@@ -7366,7 +7373,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Run the generator twice with differing seed environments and compare the emitted bytes; any difference fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:H.1 + OAIF/tests/test_profile_vocabulary.py:49
+- Anchor: census/interoperability.md:H.1 + OAIF/tests/test_profile_vocabulary.py:49
 
 #### ZRS-BND-209 — Matching Input Count Ceiling
 
@@ -7379,7 +7386,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Submit one more offer than the declared ceiling and require a named refusal before any match verdict is emitted.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:D.3 + OAIF/oaif/interop.py:46-47
+- Anchor: census/interoperability.md:D.3 + OAIF/oaif/interop.py:46-47
 
 #### ZRS-BND-210 — Cross Repository Check Admission Statement
 
@@ -7392,7 +7399,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Open a generated report and require the admission field to read unapproved; a report omitting the field fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:D.3 + ZARC-Studio/tools/xrepo-sdk-bindings.mjs:6-33
+- Anchor: census/studio.md:D.3 + ZARC-Studio/tools/xrepo-sdk-bindings.mjs:6-33
 
 #### ZRS-BND-211 — Catalog Region Scope Statement
 
@@ -7405,7 +7412,7 @@ Gate `D` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · Pr
 **Acceptance.** Search every binding row for certification or approval vocabulary and require zero matches while the scope sentence stays unchanged.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: legacy register has 17 rows naming binding, none naming a scope ceiling; census/interoperability.md:B.5 + OAIF/bindings/catalog.json
+- Anchor: GAP: legacy register has 17 rows naming binding, none naming a scope ceiling; census/interoperability.md:B.5 + OAIF/bindings/catalog.json
 
 ### IV.5.BRG — Host to target bridge
 
@@ -7420,7 +7427,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent client confirms discovery, records and availability semantics.
 
 - Applicability: `Explicit selection required / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-018
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-018
 - Notes: title:derived; domain-reason:ASAM SOVD appears as a concrete mapping target, not a standardisation process.
 
 #### ZRS-BRG-002 — Use versioned COVESA VSS mappings with stable
@@ -7432,7 +7439,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Golden mappings preserve units, quality and authority; old/new schema fixtures explicitly report unsupported fields and refuse incompatible mappings without silent reinterpretation.
 
 - Applicability: `Explicit selection required / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-019
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-019
 - Notes: title:derived; domain-reason:VSS appears as a mapping binding with stable identifiers, not a standards-body act.
 
 #### ZRS-BRG-003 — Report versioned service instances, availability, subscription lifetime
@@ -7444,7 +7451,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent peer tests service appearance, withdrawal, expiry, version mismatch and recovery without stale availability.
 
 - Applicability: `SELECTED:SOME_IP / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-021
+- Anchor: annexes/lineage.csv#ZARC-CON-021
 - Notes: title:derived; domain-reason:SOME-IP service instance availability mapping
 
 #### ZRS-BRG-004 — Use generated, versioned mappings with explicit policies
@@ -7456,7 +7463,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Golden multi-network fixtures cover mapping mismatch, unavailable signals, overload and independent endpoint restart.
 
 - Applicability: `SELECTED:ROUTING / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-022
+- Anchor: annexes/lineage.csv#ZARC-CON-022
 - Notes: title:derived; domain-reason:generated signal routing mapping policies
 
 #### ZRS-BRG-005 — Use an independently versioned integration boundary
@@ -7468,7 +7475,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** For each advertised adapter (for example an allocated CANopen, industrial data or ROS 2/micro-ROS integration), record pinned protocol/version, native versus host placement and declared operations. An independent compatible peer passes normal, unavailable and version-mismatch fixtures with no mandatory core change. No unselected sector protocol is implied.
 
 - Applicability: `SELECTED:INDUSTRIAL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-027
+- Anchor: annexes/lineage.csv#ZARC-CON-027
 - Notes: title:derived; domain-reason:non-automotive binding integration boundary
 
 #### ZRS-BRG-006 — Assign exclusive physical host-link ownership
@@ -7480,7 +7487,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Approved guest clients mediate through broker; no competing direct host link.
 
 - Applicability: `SELECTED:BROKER / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-001
+- Anchor: annexes/lineage.csv#ZARC-HOST-001
 - Notes: title:derived; domain-reason:physical host link broker ownership
 
 #### ZRS-BRG-007 — Invalidate host-side validity and outstanding assumptions after
@@ -7492,7 +7499,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** New session and fresh snapshot required.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-002
+- Anchor: annexes/lineage.csv#ZARC-HOST-002
 - Notes: title:derived; domain-reason:host session validity after restart
 
 #### ZRS-BRG-008 — Enforce its quotas and protect reserved capacity
@@ -7504,7 +7511,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Agreed benign client load preserves core admission.
 
 - Applicability: `SELECTED:BROKER / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-003
+- Anchor: annexes/lineage.csv#ZARC-HOST-003
 - Notes: title:derived; domain-reason:broker quota reserved capacity protection
 
 #### ZRS-BRG-009 — Preserve approved property and power semantics
@@ -7516,7 +7523,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Pinned AAOS property fixtures cover readiness and unavailable status. Record the pinned AAOS release or source revision, VHAL backend and interface revision, property IDs, access modes and availability states used by the fixtures. Exercise declared unavailable behavior and reject unsupported properties explicitly.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-004
+- Anchor: annexes/lineage.csv#ZARC-HOST-004
 - Notes: title:derived; domain-reason:VHAL property power semantics mapping
 
 #### ZRS-BRG-010 — Distinguish service readiness from physical readiness
@@ -7528,7 +7535,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Service startup/outage fixtures report correct status.
 
 - Applicability: `SELECTED:SDV / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-005
+- Anchor: annexes/lineage.csv#ZARC-HOST-005
 - Notes: title:derived; domain-reason:SDV service physical readiness distinction
 
 #### ZRS-BRG-011 — Use approved service, method, event, instance
@@ -7540,7 +7547,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** An independent peer verifies the pinned method, event and version fixtures; CommonAPI conformance is tested when selected. Discovery/subscription behavior is separately verified under ZARC-CON-021. No CommonAPI dependency is mandatory on a resource-constrained controller.
 
 - Applicability: `SELECTED:SOME_IP_HOST / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-006
+- Anchor: annexes/lineage.csv#ZARC-HOST-006
 - Notes: title:derived; domain-reason:SOME/IP host binding identifier selection
 
 #### ZRS-BRG-012 — Match VHAL power request/report direction and state-dependent
@@ -7552,7 +7559,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Property direction, state values, cancel and postpone fixtures pass. For the selected VHAL release and power property set, record the request and report direction, permitted states, and allowed parameters. Retain the expected and observed verdict for each direction, state, cancel and postponement case.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-009
+- Anchor: annexes/lineage.csv#ZARC-HOST-009
 - Notes: title:derived; domain-reason:VHAL power direction AOSP branch match
 
 #### ZRS-BRG-013 — Enforce reviewed identity delegation from authenticated principals
@@ -7564,7 +7571,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent review and contract tests verify principal-to-capability mapping.
 
 - Applicability: `SELECTED:BROKER / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-010
+- Anchor: annexes/lineage.csv#ZARC-HOST-010
 - Notes: title:derived; domain-reason:broker identity delegation authority enforcement
 
 #### ZRS-BRG-014 — Be independently replaceable without modifying the generic
@@ -7576,7 +7583,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Integrate two selected host reference configurations with the same controller binary and semantic fixtures; document adapter differences.
 
 - Applicability: `SELECTED:SDV / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-HOST-012
+- Anchor: annexes/lineage.csv#ZARC-HOST-012
 - Notes: title:derived; domain-reason:replaceable host integration boundaries
 
 #### ZRS-BRG-015 — Invalidate stale integrated IPC sessions
@@ -7588,7 +7595,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Old intent rejected after peer reset.
 
 - Applicability: `I:IPC / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-002
+- Anchor: annexes/lineage.csv#ZARC-NET-002
 - Notes: title:derived; domain-reason:IPC session invalidation on peer restart
 
 #### ZRS-BRG-016 — Use versioned native/vendor accelerator provider contracts defining
@@ -7600,7 +7607,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Provider capability tests compare supported CPU and accelerator results within approved tolerances; unsupported operations fail clearly.
 
 - Applicability: `SELECTED:ACCELERATOR / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-018
+- Anchor: annexes/lineage.csv#ZARC-PL-018
 - Notes: title:derived; domain-reason:accelerator provider contract capabilities
 
 #### ZRS-BRG-017 — Maintain native application-facing contracts for virtual device
@@ -7612,7 +7619,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Simulation · Profi
 **Acceptance.** Same benign application builds against physical-provider and virtual-provider configurations without generic source changes; virtual reports carry simulation provenance and production build excludes unapproved virtual providers.
 
 - Applicability: `SELECTED:VIRTUAL_ECU / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-PL-023
+- Anchor: annexes/lineage.csv#ZARC-PL-023
 - Notes: title:derived; domain-reason:virtual device provider application contract
 
 #### ZRS-BRG-018 — Reuse a pinned upstream specification and declare
@@ -7624,7 +7631,7 @@ Gate `P` · Scope `P` · Owner Platform Owner · Method Independent review and t
 **Acceptance.** A lawful independent client verifies selected SOVD, VSS or VHAL behavior including unsupported and version-mismatch cases.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-023
+- Anchor: annexes/lineage.csv#ZARC-STD-023
 - Notes: title:derived; domain-reason:SOVD VSS VHAL upstream binding subset
 
 #### ZRS-BRG-019 — Document timing, overload, loss, fault isolation
@@ -7636,7 +7643,7 @@ Gate `P` · Scope `P` · Owner Platform Owner · Method Independent review and t
 **Acceptance.** Calibrated benign fixtures demonstrate nominal and degraded behavior; output distinguishes physical, simulated and untested claims.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-024
+- Anchor: annexes/lineage.csv#ZARC-STD-024
 - Notes: title:derived; split_candidate; domain-reason:Network versus host binding behaviour scope
 
 #### ZRS-BRG-020 — Limit selected measurement/calibration interfaces, including XCP/A2L
@@ -7648,7 +7655,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Approved independent engineering client passes scoped read and calibration fixtures; configuration policy preserved.
 
 - Applicability: `SELECTED:CALIBRATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SVC-014
+- Anchor: annexes/lineage.csv#ZARC-SVC-014
 - Notes: title:derived; domain-reason:XCP calibration host interface scoping
 
 #### ZRS-BRG-201 — Bridge control method inventory
@@ -7662,7 +7669,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A contract file under interfaces/schemas/studio-bridge/ lists each method name and an automated check refuses a call naming an unlisted method.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: ZARC/interfaces/schemas/studio-bridge/provider-protocol.json 0 lines match method|response|endpoint + census/interfaces.md:224-228, :359 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json
+- Anchor: GAP: ZARC/interfaces/schemas/studio-bridge/provider-protocol.json 0 lines match method|response|endpoint + census/interfaces.md:224-228, :359 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json
 
 #### ZRS-BRG-202 — Bridge message shape declaration
 
@@ -7675,7 +7682,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Every listed method resolves to a request and a response definition; a method without either is refused by the package check.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: census/interfaces.md:216, :226 + ZARC/src/engineering/local_exchange/studio_protocol.py:111-115
+- Anchor: census/interfaces.md:216, :226 + ZARC/src/engineering/local_exchange/studio_protocol.py:111-115
 
 #### ZRS-BRG-203 — Bridge structured error shape
 
@@ -7688,7 +7695,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** A forced refusal returns the declared code field; the published contract names each code and the truncation bound.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 0 lines match error|fault|code in ZARC/interfaces/schemas/studio-bridge/provider-protocol.json + census/interfaces.md:218 + ZARC-Studio/runtime/bridge.mjs:18
+- Anchor: GAP: 0 lines match error|fault|code in ZARC/interfaces/schemas/studio-bridge/provider-protocol.json + census/interfaces.md:218 + ZARC-Studio/runtime/bridge.mjs:18
 
 #### ZRS-BRG-204 — Bridge project identity echo
 
@@ -7701,7 +7708,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** A handshake fixture returns both the protocol version and the project identity; a record omitting identity is refused by the negotiation check.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: census/interfaces.md:221 + ZARC/docs/governance/prog-e/e04-project-identity.md:69
+- Anchor: census/interfaces.md:221 + ZARC/docs/governance/prog-e/e04-project-identity.md:69
 
 #### ZRS-BRG-205 — Negotiation outcome totality
 
@@ -7714,7 +7721,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** A test matrix supplies one input per state and asserts the matching outcome plus a non-empty reason, with no path defaulting to compatible.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:209, :217, :360 + ZARC/src/engineering/local_exchange/studio_protocol.py:32,118-154
+- Anchor: census/interfaces.md:209, :217, :360 + ZARC/src/engineering/local_exchange/studio_protocol.py:32,118-154
 
 #### ZRS-BRG-206 — Advertisement byte ceiling publication
 
@@ -7727,7 +7734,7 @@ Gate `G1` · Scope `H0` · Owner Platform Owner · Method Test and Inspection ·
 **Acceptance.** A generated advertisement of 4097 bytes is refused at load and the ceiling value is readable from the published contract.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: MAX_BYTES 4096 code-only + census/interfaces.md:206, :361 + ZARC/src/engineering/local_exchange/studio_protocol.py:25
+- Anchor: GAP: MAX_BYTES 4096 code-only + census/interfaces.md:206, :361 + ZARC/src/engineering/local_exchange/studio_protocol.py:25
 
 #### ZRS-BRG-207 — Advertisement UTF-8 encoding rule
 
@@ -7740,7 +7747,7 @@ Gate `G1` · Scope `H0` · Owner Platform Owner · Method Test · Profile Core /
 **Acceptance.** A non-UTF-8 advertisement yields that refusal text and an unmodified copy; no repair of the damaged file is attempted.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:215, :361 + ZARC/src/engineering/local_exchange/studio_protocol.py:70-73
+- Anchor: census/interfaces.md:215, :361 + ZARC/src/engineering/local_exchange/studio_protocol.py:70-73
 
 #### ZRS-BRG-208 — Duplicate advertisement key refusal
 
@@ -7753,7 +7760,7 @@ Gate `G1` · Scope `H0` · Owner Platform Owner · Method Test and Inspection ·
 **Acceptance.** A fixture repeating protocol_version is refused with the repeated field named in the refusal; a duplicate-free copy loads.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:214, :362 + ZARC/src/engineering/local_exchange/studio_protocol.py:39-52,79-80
+- Anchor: census/interfaces.md:214, :362 + ZARC/src/engineering/local_exchange/studio_protocol.py:39-52,79-80
 
 #### ZRS-BRG-209 — Exact major protocol window
 
@@ -7766,7 +7773,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** An inverted range, a range spanning two majors and a version outside its own range are each refused by name.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: census/interfaces.md:190, :213 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json:8
+- Anchor: census/interfaces.md:190, :213 + ZARC/interfaces/schemas/studio-bridge/provider-protocol.json:8
 
 #### ZRS-BRG-210 — Protocol version syntax strictness
 
@@ -7779,7 +7786,7 @@ Gate `G1` · Scope `H0` · Owner Platform Owner · Method Test · Profile Core /
 **Acceptance.** The loader refuses 1.0, 1.0.0.0, 01.0.0 and v1.0.0, each recorded as the invalid outcome with no version value.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:210 + ZARC/src/engineering/local_exchange/studio_protocol.py:28
+- Anchor: census/interfaces.md:210 + ZARC/src/engineering/local_exchange/studio_protocol.py:28
 
 #### ZRS-BRG-211 — Control method window refusal
 
@@ -7792,7 +7799,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Each of the ten methods is probed outside the window and returns the published refusal, with no method executing partially.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: census/studio.md:105, :319 + ZARC-Studio/runtime/bridge.mjs:350-354
+- Anchor: census/studio.md:105, :319 + ZARC-Studio/runtime/bridge.mjs:350-354
 
 #### ZRS-BRG-212 — Advertisement acceptance non-claim
 
@@ -7805,7 +7812,7 @@ Gate `G1` · Scope `H0` · Owner Platform Owner · Method Test and Inspection ·
 **Acceptance.** An advertisement stamped ACCEPTED or PASS is refused at load with the acceptance field named; the shipped file continues to state NOT RUN.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interfaces.md:211, :368 + ZARC/src/engineering/local_exchange/studio_protocol.py:92-93
+- Anchor: census/interfaces.md:211, :368 + ZARC/src/engineering/local_exchange/studio_protocol.py:92-93
 
 #### ZRS-BRG-213 — Transport semantic field declaration
 
@@ -7818,7 +7825,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The published contract resolves for every declared transport and a declaration missing any one of the five fields is refused.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: GAP: 0 files for zarc.host-transport-contracts/1 + census/interfaces.md:320, :349, :374 + ZARC/src/engineering/simulation/transport_contracts.py:12-21
+- Anchor: GAP: 0 files for zarc.host-transport-contracts/1 + census/interfaces.md:320, :349, :374 + ZARC/src/engineering/simulation/transport_contracts.py:12-21
 
 #### ZRS-BRG-214 — Transport operation vocabulary closure
 
@@ -7831,7 +7838,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** An operation outside the published set is refused as unsupported and the published set is byte-compared against the declared inventory.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: census/interfaces.md:322 + ZARC/src/engineering/simulation/protocol_runtime.py:30-31
+- Anchor: census/interfaces.md:322 + ZARC/src/engineering/simulation/protocol_runtime.py:30-31
 
 #### ZRS-BRG-215 — Transport frame ceiling reconciliation
 
@@ -7844,7 +7851,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** The published ceiling equals the value each endpoint enforces, and a request above it is refused by both.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: GAP: MAX_FRAME 8192 vs LIMIT 8*1024*1024+4096 + census/interfaces.md:327 + census/studio.md:102
+- Anchor: GAP: MAX_FRAME 8192 vs LIMIT 8*1024*1024+4096 + census/interfaces.md:327 + census/studio.md:102
 
 #### ZRS-BRG-216 — Fixture scope on conformance claim
 
@@ -7857,7 +7864,7 @@ Gate `G1` · Scope `LAB` · Owner Verification Owner · Method Test and Inspecti
 **Acceptance.** The published declaration carries its fixture scope and a pass is reported as declared-conformant for that scope only.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: census/interfaces.md:320, :330 + ZARC/src/engineering/simulation/transport_contracts.py:45-50,96
+- Anchor: census/interfaces.md:320, :330 + ZARC/src/engineering/simulation/transport_contracts.py:45-50,96
 
 #### ZRS-BRG-217 — Broker host link ownership record
 
@@ -7870,7 +7877,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The published record names one owner and a fixture with two claimants shows the second claim refused.
 
 - Applicability: `SELECTED:BROKER / CONFIGURATION`
-- Evidence: GAP: ZARC-HOST-001 has no published contract artifact + annexes/lineage.csv + census/interfaces.md:29
+- Anchor: GAP: ZARC-HOST-001 has no published contract artifact + annexes/lineage.csv + census/interfaces.md:29
 
 #### ZRS-BRG-218 — Broker quota contract fields
 
@@ -7883,7 +7890,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** A client load exceeding a published quota is refused while core admission is preserved; the bound read from the contract matches the enforced one.
 
 - Applicability: `SELECTED:BROKER / CONFIGURATION`
-- Evidence: GAP: 0 interface files for broker quota + annexes/lineage.csv#ZARC-HOST-003 + census/interfaces.md:329
+- Anchor: GAP: 0 interface files for broker quota + annexes/lineage.csv#ZARC-HOST-003 + census/interfaces.md:329
 
 #### ZRS-BRG-219 — VHAL mapping pin record
 
@@ -7896,7 +7903,7 @@ Gate `G3` · Scope `PORT` · Owner Platform Owner · Method Independent review a
 **Acceptance.** The declaration carries all three values and a run whose revision differs from the pinned one is refused before any property is mapped.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: GAP: no VHAL mapping artifact under interfaces/ + annexes/lineage.csv#ZARC-HOST-004,009 + census/interfaces.md:29
+- Anchor: GAP: no VHAL mapping artifact under interfaces/ + annexes/lineage.csv#ZARC-HOST-004,009 + census/interfaces.md:29
 
 #### ZRS-BRG-220 — Service and physical readiness split
 
@@ -7909,7 +7916,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test · Profile P-INTER
 **Acceptance.** A fixture with the service started and the physical signal unavailable reports two distinct values and refuses one merged value.
 
 - Applicability: `SELECTED:SDV / CONFIGURATION`
-- Evidence: GAP: ZARC/interfaces/schemas/studio-bridge/provider-protocol.json carries no readiness field + annexes/lineage.csv#ZARC-HOST-005 + census/interfaces.md:228
+- Anchor: GAP: ZARC/interfaces/schemas/studio-bridge/provider-protocol.json carries no readiness field + annexes/lineage.csv#ZARC-HOST-005 + census/interfaces.md:228
 
 #### ZRS-BRG-221 — Telemetry export field enumeration
 
@@ -7922,7 +7929,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture requesting a field absent from the published enumeration is refused and the accepted set is byte-compared to the declaration.
 
 - Applicability: `SELECTED:FLEET / CONFIGURATION`
-- Evidence: GAP: no telemetry export schema under interfaces/ + annexes/lineage.csv#ZARC-HOST-014 + census/interfaces.md:29
+- Anchor: GAP: no telemetry export schema under interfaces/ + annexes/lineage.csv#ZARC-HOST-014 + census/interfaces.md:29
 
 #### ZRS-BRG-222 — Guest action state dependency
 
@@ -7935,7 +7942,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A guest restart fixture records the physical state before and after with no unapproved transition, and a record omitting the field is refused.
 
 - Applicability: `SELECTED:VIRTUALIZATION / CONFIGURATION`
-- Evidence: GAP: no physical-state field in any bridge artifact + annexes/lineage.csv#ZARC-HOST-007 + census/studio.md:104
+- Anchor: GAP: no physical-state field in any bridge artifact + annexes/lineage.csv#ZARC-HOST-007 + census/studio.md:104
 
 #### ZRS-BRG-223 — Carrier index row key set
 
@@ -7948,7 +7955,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** A row carrying an extra or missing key is rejected as an invalid index before any digest comparison occurs.
 
 - Applicability: `SELECTED:PARTNER / CONFIGURATION`
-- Evidence: census/studio.md:226, :317 + ZARC-Studio/core/oaif200-pins.mjs:23
+- Anchor: census/studio.md:226, :317 + ZARC-Studio/core/oaif200-pins.mjs:23
 
 #### ZRS-BRG-224 — Carrier outcome non-collapse
 
@@ -7961,7 +7968,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Seven fixtures, one per condition, each produce a different outcome token and no condition yields MATCHED.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:227, :317 + ZARC-Studio/core/oaif200-pins.mjs:25
+- Anchor: census/studio.md:227, :317 + ZARC-Studio/core/oaif200-pins.mjs:25
 
 #### ZRS-BRG-225 — Carrier per-file pinning only
 
@@ -7974,7 +7981,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Altering one vendored byte names that file in the reported outcome and the index holds no set-level digest field.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:229 + ZARC-Studio/core/oaif200-pins.mjs:13-15
+- Anchor: census/studio.md:229 + ZARC-Studio/core/oaif200-pins.mjs:13-15
 
 ### IV.5.PLG — Extension and plugin model
 
@@ -7989,7 +7996,7 @@ Gate `G2` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis �
 **Acceptance.** An independent integrator runs pinned fixtures against benign compatible and incompatible packages, obtains reproducible scope-limited outcomes and can inspect the test inputs without mandatory private core tools. The report identifies the fixture version, profile and unsupported cases.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-019
+- Anchor: annexes/lineage.csv#ZARC-ENG-019
 - Notes: title:derived; domain-reason:component exchange conformance fixture publication
 
 #### ZRS-PLG-201 — Extension Point Register
@@ -8003,7 +8010,7 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Attempt to load an extension naming an unregistered point and require refusal; require each registered point to resolve in code.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: GAP: plugin 0 hits across 382 rows; census/interoperability.md:J.1 + ZARC/docs/governance/cr-012-independent-interoperability-direction.json (annexes/lineage.csv row for ZARC-ENG-019)
+- Anchor: GAP: plugin 0 hits across 382 rows; census/interoperability.md:J.1 + ZARC/docs/governance/cr-012-independent-interoperability-direction.json (annexes/lineage.csv row for ZARC-ENG-019)
 
 #### ZRS-PLG-202 — Extension Identifier Grammar
 
@@ -8016,7 +8023,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / S
 **Acceptance.** Run each registered identifier through that grammar's pattern and fail on any identifier the pattern rejects.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: census/interoperability.md:F.2, F.4 + OAIF/extensions/register.json:144,154
+- Anchor: census/interoperability.md:F.2, F.4 + OAIF/extensions/register.json:144,154
 
 #### ZRS-PLG-203 — Extension Artifact Byte Ceiling
 
@@ -8029,7 +8036,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Register an artifact one byte above the declared ceiling and require refusal naming that ceiling.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: census/interoperability.md:D.3 + OAIF/oaif/extensions.py:104-110
+- Anchor: census/interoperability.md:D.3 + OAIF/oaif/extensions.py:104-110
 
 #### ZRS-PLG-204 — Extension Statement Count Ceiling
 
@@ -8042,7 +8049,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Add one statement beyond the declared ceiling and require refusal; repeat for a dependency beyond its ceiling.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: census/interoperability.md:D.3 + OAIF/oaif/extensions.py:106,108
+- Anchor: census/interoperability.md:D.3 + OAIF/oaif/extensions.py:106,108
 
 #### ZRS-PLG-205 — Extension Artifact Addressing Scheme
 
@@ -8055,7 +8062,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Resolve every registered artifact address and fail on any address that is not expressed in the published scheme.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: census/interoperability.md:F.4 + OAIF/extensions/register.json:149
+- Anchor: census/interoperability.md:F.4 + OAIF/extensions/register.json:149
 
 #### ZRS-PLG-206 — Extension Isolation Posture Record
 
@@ -8068,7 +8075,7 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Load a registration record whose isolation field is removed and require refusal at load time.
 
 - Applicability: `SELECTED:ISOLATION / CONFIGURATION`
-- Evidence: GAP: no legacy row states a plugin surface; census/studio.md:B.3 + ZARC-Studio/desktop/main.mjs:131-136
+- Anchor: GAP: no legacy row states a plugin surface; census/studio.md:B.3 + ZARC-Studio/desktop/main.mjs:131-136
 
 #### ZRS-PLG-207 — Extension Version Interval Refusal
 
@@ -8081,7 +8088,7 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Register an extension whose interval excludes the surface version and require the loader to refuse it by name.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: census/studio.md:G item 14 + ZARC-Studio/runtime/bridge.mjs:350-351
+- Anchor: census/studio.md:G item 14 + ZARC-Studio/runtime/bridge.mjs:350-351
 
 #### ZRS-PLG-208 — Extension Surface Membership
 
@@ -8094,7 +8101,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Diff the extension register against the public module list and fail when a point resolves to an internal path.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json publicModules, internalFiles
+- Anchor: census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json publicModules, internalFiles
 
 #### ZRS-PLG-209 — Run Time Extension Registration
 
@@ -8107,7 +8114,7 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Test · Profile P-TOOLIN
 **Acceptance.** A fixture extension present only as a registration entry is discovered and listed; the check fails when host source enumerates extension names.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D40-sim-standards-coupling.md:25 + studies/sdv/LANDSCAPE.md:1578-1583
+- Anchor: studies/sdv/dossiers/D40-sim-standards-coupling.md:25 + studies/sdv/LANDSCAPE.md:1578-1583
 
 #### ZRS-PLG-210 — Published Extension Conformance Kit
 
@@ -8120,7 +8127,7 @@ Gate `G3` · Scope `P` · Owner Tooling Owner · Method Test and Review · Profi
 **Acceptance.** A fixture extension built only from published artifacts passes the kit command; an extension needing an internal header fails and prints the missing artifact.
 
 - Applicability: `SELECTED:TEST_TOOL_EXCHANGE / VALIDATE`
-- Evidence: studies/sdv/dossiers/D18-eclipse-uprotocol.md:61 + studies/sdv/LANDSCAPE.md:1431-1433
+- Anchor: studies/sdv/dossiers/D18-eclipse-uprotocol.md:61 + studies/sdv/LANDSCAPE.md:1431-1433
 
 #### ZRS-PLG-211 — Mediating Extension Removal Proof
 
@@ -8133,7 +8140,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test · Profile P-PLATF
 **Acceptance.** Removing a fixture mediation extension fails the check if any translation path or module remains without a recorded owner; the ownership list is printed.
 
 - Applicability: `SELECTED:BROKER / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D18-eclipse-uprotocol.md:97-100 + studies/sdv/LANDSCAPE.md:1005-1009
+- Anchor: studies/sdv/dossiers/D18-eclipse-uprotocol.md:97-100 + studies/sdv/LANDSCAPE.md:1005-1009
 
 #### ZRS-PLG-212 — Extension Obligation Retention Statement
 
@@ -8146,7 +8153,7 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Review and Test · Profi
 **Acceptance.** An extension point record with an empty retention field fails the register check; a fixture naming each obligation on either side resolves.
 
 - Applicability: `SELECTED:COMPONENTS / ASSESS_CHANGE`
-- Evidence: studies/sdv/dossiers/D19-dds-family.md:66 + studies/sdv/LANDSCAPE.md:1011-1017
+- Anchor: studies/sdv/dossiers/D19-dds-family.md:66 + studies/sdv/LANDSCAPE.md:1011-1017
 
 ### IV.5.SDK — SDK surface and offline workflow
 
@@ -8161,7 +8168,7 @@ Gate `G3` · Scope `LAB` · Owner Developer Experience Owner · Method Test and 
 **Acceptance.** Independent clean environments build and run sample with pinned inputs; reproduce declared artifacts or documented exceptions. Missing dependencies fail with actionable diagnostics; offline-cache scope and licenses recorded.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-035
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-035
 - Notes: title:derived; domain-reason:pinned reproducible SDK workflow
 
 #### ZRS-SDK-002 — Provide independently usable provider and service templates
@@ -8173,7 +8180,7 @@ Gate `G3` · Scope `LAB` · Owner Developer Experience Owner · Method Test and 
 **Acceptance.** Independent developer adds benign service without modifying generic runtime.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-037
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-037
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:SDK provider and service templates
 
 #### ZRS-SDK-003 — Provide an independently reproducible SDK reference
@@ -8185,7 +8192,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** An independent integrator uses lawful conventional ECU/peer fixtures, imports representative DBC and LDF descriptions and, where legally available, an authorized ARXML interface fixture under ZARC-SUP-006. Incrementally replace a benign application and demonstrate equivalent allocated behavior, unchanged existing peer behavior, isolated application/configuration and an approved fallback to original reference deployment. Report manual steps, engineering effort, missing format evidence and limitations; protocol fidelity follows ZARC-ADOPT-021.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-044
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-044
 - Notes: title:derived; domain-reason:Object is an SDK reference; migration is its purpose, not its artifact.
 
 #### ZRS-SDK-004 — Provide a supported reference engineering workflow
@@ -8197,7 +8204,7 @@ Gate `G2` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis �
 **Acceptance.** Independent clean local environment completes reference workflow with pinned legally available inputs; document network, license and offline-cache prerequisites, and explicitly separate optional hosted tools.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-017
+- Anchor: annexes/lineage.csv#ZARC-ENG-017
 - Notes: title:derived; domain-reason:offline hosted-independent engineering workflow
 
 #### ZRS-SDK-005 — Use pinned native west and CMake workflows
@@ -8209,7 +8216,7 @@ Gate `G0` · Scope `LAB` · Owner Platform Owner · Method Review and Analysis �
 **Acceptance.** An independent clean environment builds and runs the reference using pinned native tools, validates the offline-cache scope and license, and records unavailable dependencies. The environment manifest reproduces the build; the general supported-profile SDK remains required by ZARC-DX-001.
 
 - Applicability: `REFERENCE:NATIVE_ZEPHYR / REFERENCE`
-- Evidence: annexes/lineage.csv#ZARC-TEC-011
+- Anchor: annexes/lineage.csv#ZARC-TEC-011
 - Notes: title:derived; multi-obligation:2; domain-reason:pinned SDK workflow offline environment manifest
 
 #### ZRS-SDK-201 — Manifest Digest Derivation
@@ -8223,7 +8230,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Recompute the digests from the packaged tree and require the set to equal the manifest in paths, count and values.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: sdk appears in 8 legacy rows, none about manifest derivation; census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json
+- Anchor: GAP: sdk appears in 8 legacy rows, none about manifest derivation; census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json
 
 #### ZRS-SDK-202 — Reproducible Manifest Provenance
 
@@ -8236,7 +8243,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Regenerate the manifest twice from the same revision and require the metadata fields to compare byte-identical.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json generated, generatedFrom, revision
+- Anchor: census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json generated, generatedFrom, revision
 
 #### ZRS-SDK-203 — Public Internal Surface Disjointness
 
@@ -8249,7 +8256,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test and In
 **Acceptance.** Assert no path appears in both lists and fail the build on any packaged module that resolves in neither.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: plugin 0 rows in the legacy register; census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json publicModules, internalFiles
+- Anchor: GAP: plugin 0 rows in the legacy register; census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json publicModules, internalFiles
 
 #### ZRS-SDK-204 — Bare Specifier Closure
 
@@ -8262,7 +8269,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Scan every packaged module for bare specifiers and fail on any name absent from the declared set.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json bareSpecifiers
+- Anchor: census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json bareSpecifiers
 
 #### ZRS-SDK-205 — Mirror Byte Fidelity
 
@@ -8275,7 +8282,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Compare each mirrored path against its source at the recorded revision and require zero differing bytes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:E.5 + ZARC-Studio/sdk/core/oaif-revision.mjs:20-21, ZARC-Studio/core/oaif-revision.mjs:20-21
+- Anchor: census/interoperability.md:E.5 + ZARC-Studio/sdk/core/oaif-revision.mjs:20-21, ZARC-Studio/core/oaif-revision.mjs:20-21
 
 #### ZRS-SDK-206 — Package Non-Qualification Statement
 
@@ -8288,7 +8295,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test and In
 **Acceptance.** Require the note field to enumerate the three recorded absences and fail packaging when the field is absent or shortened.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json honestNote
+- Anchor: census/studio.md:D.3 + ZARC-Studio/sdk/sdk-manifest.json honestNote
 
 #### ZRS-SDK-207 — Packaged Version Reconciliation
 
@@ -8301,7 +8308,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test and In
 **Acceptance.** Collect each version string at one revision and require every divergence to appear in a reconciliation record.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: version space disagreement; census/studio.md:Release / versioning identity + ZARC-Studio/sdk/sdk-manifest.json, ZARC-Studio/architecture/platform-stack.json
+- Anchor: GAP: version space disagreement; census/studio.md:Release / versioning identity + ZARC-Studio/sdk/sdk-manifest.json, ZARC-Studio/architecture/platform-stack.json
 
 #### ZRS-SDK-208 — Sibling-Free Contract Inspection
 
@@ -8314,7 +8321,7 @@ Gate `G2` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Run the inspection in an isolated clone holding only the SDK tree and require it to complete without resolving a sibling path.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:E.5 + ZARC-Studio/docs/governance/ci-force-open-gates-2026-12-24.json:35-43
+- Anchor: census/interoperability.md:E.5 + ZARC-Studio/docs/governance/ci-force-open-gates-2026-12-24.json:35-43
 
 #### ZRS-SDK-209 — Record Field Count Ceiling
 
@@ -8327,7 +8334,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Build a record with one field beyond the declared ceiling and require a refusal naming that ceiling.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:D.3 + OAIF/oaif/sdk.py:696
+- Anchor: census/interoperability.md:D.3 + OAIF/oaif/sdk.py:696
 
 ## IV.6 Interoperability and external standards
 
@@ -8350,7 +8357,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and HIL · Profile
 **Acceptance.** A mixed legacy and zonal fixture passes authority-conflict, timing and graceful-degradation cases; the record identifies the exact topology, peer versions and unresolved boundaries.
 
 - Applicability: `SELECTED:INTEROPERABILITY`
-- Evidence: annexes/lineage.csv#ZARC-INT-003
+- Anchor: annexes/lineage.csv#ZARC-INT-003
 - Notes: title:derived; domain-reason:Legacy ECU CAN LIN coexistence profile
 
 #### ZRS-LEG-002 — Translate legally authorized existing signal, component-interface or
@@ -8362,7 +8369,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Use pinned synthetic or licensed fixtures, e.g. DBC, LDF, authorized ARXML or diagnostic descriptions for the selected format. Compare supported identifiers, types, units, scaling, directions, initial/invalid values and versions to expected output; ambiguous or unsupported mappings are explicitly reported and block unattended admission. Rights and version limitations recorded.
 
 - Applicability: `SELECTED:EXISTING_SYSTEM_IMPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SUP-006
+- Anchor: annexes/lineage.csv#ZARC-SUP-006
 - Notes: title:derived; domain-reason:Legacy description migration tooling
 
 #### ZRS-LEG-201 — Admissible Generation Declaration
@@ -8376,7 +8383,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Require every token observed across the estate to appear in the admissibility list with a state; an unlisted token fails.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:E.2, E.5 + ZARC/docs/governance/oaif-200-compatibility-matrix-2026-12-19.json:285
+- Anchor: census/interoperability.md:E.2, E.5 + ZARC/docs/governance/oaif-200-compatibility-matrix-2026-12-19.json:285
 
 #### ZRS-LEG-202 — Superseded Pin Record Stability
 
@@ -8389,7 +8396,7 @@ Gate `G1` · Scope `D` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Diff a superseded record against its recorded form and require identical bytes plus a populated superseding reference.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:E.4 + ZARC/docs/oaif-review-pin.json:2
+- Anchor: census/interoperability.md:E.4 + ZARC/docs/oaif-review-pin.json:2
 
 #### ZRS-LEG-203 — Legacy Token Disposition Coverage
 
@@ -8402,7 +8409,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Run the adjudication check over both trees and require it to fail when any token lacks a disposition row.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: GAP: oaif 0 hits in the legacy register; census/interoperability.md:E.4 + ZARC/docs/governance/oaif-200-legacy-format-tokens-2026-12-19.json
+- Anchor: GAP: oaif 0 hits in the legacy register; census/interoperability.md:E.4 + ZARC/docs/governance/oaif-200-legacy-format-tokens-2026-12-19.json
 
 #### ZRS-LEG-204 — Retirement Authorization Precondition
 
@@ -8415,7 +8422,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Load a retired-but-unauthorised token and require acceptance with its disposition reported; require refusal only after authorization exists.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:E.4 + ZARC/docs/governance/oaif-200-legacy-format-tokens-2026-12-19.json
+- Anchor: census/interoperability.md:E.4 + ZARC/docs/governance/oaif-200-legacy-format-tokens-2026-12-19.json
 
 #### ZRS-LEG-205 — Negative Control Expectation
 
@@ -8428,33 +8435,33 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test · Profile Core 
 **Acceptance.** Run the fixture and require a refusal verdict; a negative-control fixture that reports acceptance fails the suite.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:E.4 + ZARC/docs/governance/oaif-200-legacy-format-tokens-2026-12-19.json
+- Anchor: census/interoperability.md:E.4 + ZARC/docs/governance/oaif-200-legacy-format-tokens-2026-12-19.json
 
 #### ZRS-LEG-206 — Renamed Path Pointer Census
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / P-MIGRATION · Need `ZRN-013` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** A rename touching a published directory shall leave a counted census of dependent pointers that closes in the same wave.
+**Requirement.** A rename touching a published directory shall leave a counted census of dependent pointers that closes in the same change.
 
 **Rationale.** OAIF/governance/relocation/release-acceptance-matrix-4.0.0.md:43 records 123 surviving pointers naming the path that owner decision G-2 renamed.
 
 **Acceptance.** Count pointers naming the retired path after the rename and require the count to reach zero or to appear in a registered exception list.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 123 stale pointers; census/interoperability.md:A.4 + OAIF/governance/relocation/release-acceptance-matrix-4.0.0.md:43
+- Anchor: GAP: 123 stale pointers; census/interoperability.md:A.4 + OAIF/governance/relocation/release-acceptance-matrix-4.0.0.md:43
 
 #### ZRS-LEG-207 — Superseded Corpus Byte Preservation
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / P-LEGACY / P-MIGRATION · Need `ZRN-013` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** A migration wave shall leave the bytes of a superseded contract corpus unchanged while altering only its recorded standing.
+**Requirement.** A migration release shall leave the bytes of a superseded contract corpus unchanged while altering only its recorded standing.
 
 **Rationale.** Owner decision G-1 states the demotion is of standing and never of bytes, and 98 of 102 relocated blobs were byte-identical.
 
-**Acceptance.** Compare corpus digests before and after the wave and require byte equality; any changed blob fails the wave.
+**Acceptance.** Compare corpus digests before and after the migration and require byte equality; any changed blob fails the migration.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:D.1, D.4 + OAIF/governance/relocation/collection-relocation-2026-12-23.md:9-16
+- Anchor: census/interoperability.md:D.1, D.4 + OAIF/governance/relocation/collection-relocation-2026-12-23.md:9-16
 
 #### ZRS-LEG-208 — Unreviewed Ledger Honesty
 
@@ -8467,7 +8474,7 @@ Gate `G1` · Scope `D` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read the review column and fail a row that is blank or promoted to reviewed without a recorded human entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 201 unreviewed rows; census/interoperability.md:D.4 + OAIF/governance/relocation/relocation-register.csv
+- Anchor: GAP: 201 unreviewed rows; census/interoperability.md:D.4 + OAIF/governance/relocation/relocation-register.csv
 
 ### IV.6.OAIF — OAIF contract and conformance
 
@@ -8482,7 +8489,7 @@ Gate `H1` · Scope `H1` · Owner Platform Owner · Method Test and Inspection ·
 **Acceptance.** For every selected peer and binding version, run the declared normal, version mismatch, link loss and recovery cases appropriate to the admitted transport. Declared limits and losses must be explicit, untested capabilities remain unclaimed, and unsupported mandatory behavior is refused. The local-file handoff proves only the selected evidence exchange. A network protocol claim additionally requires an admitted network fixture.
 
 - Applicability: `SELECTED:INTEROPERABILITY`
-- Evidence: annexes/lineage.csv#ZARC-INT-001
+- Anchor: annexes/lineage.csv#ZARC-INT-001
 - Notes: title:derived; domain-reason:Versioned peer interoperability binding contract
 
 #### ZRS-OAIF-201 — Contract Generation Binding Declaration
@@ -8496,7 +8503,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Parse every consumer pin and require exactly one bare format token and no namespace-derived generation; a pin naming an unlisted generation fails.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:A.2, A.5 + OAIF/tests/test_artifact_classes.py:49, OAIF/schemas/interface.schema.json:5
+- Anchor: census/interoperability.md:A.2, A.5 + OAIF/tests/test_artifact_classes.py:49, OAIF/schemas/interface.schema.json:5
 
 #### ZRS-OAIF-202 — Grammar Authority Exclusivity
 
@@ -8509,7 +8516,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Assert the authority table row count equals the declared dialect count and that no format constant appears in two schema files.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:A.5, B.2 + OAIF/tests/test_artifact_classes.py:162-165, :525
+- Anchor: census/interoperability.md:A.5, B.2 + OAIF/tests/test_artifact_classes.py:162-165, :525
 
 #### ZRS-OAIF-203 — Schema Index Token Agreement
 
@@ -8522,7 +8529,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Extract the format constant from every published schema and diff it against the index sentence for that file; any mismatch fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: index text contradicts indexed file; census/interoperability.md:A.2 + OAIF/schemas/README.md:3, OAIF/schemas/interface.schema.json:7,1459
+- Anchor: GAP: index text contradicts indexed file; census/interoperability.md:A.2 + OAIF/schemas/README.md:3, OAIF/schemas/interface.schema.json:7,1459
 
 #### ZRS-OAIF-204 — Dialect Count Derivation
 
@@ -8535,7 +8542,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read every dialect count in the documentation set and require it to equal the table length measured at the same revision.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: prose count drift; census/interoperability.md:B.2 + OAIF/tests/test_artifact_classes.py:525, OAIF/grammar/identity-token-model.md:40
+- Anchor: GAP: prose count drift; census/interoperability.md:B.2 + OAIF/tests/test_artifact_classes.py:525, OAIF/grammar/identity-token-model.md:40
 
 #### ZRS-OAIF-205 — Vendored Schema Set Delta
 
@@ -8548,7 +8555,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Diff the two path lists at the pinned revision and require the result to equal the registered delta with the file names named.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 4 upstream-only schemas; census/interoperability.md:A.6 + ZARC/docs/upstream/oaif-2.0.0/schemas/, OAIF/schemas/
+- Anchor: GAP: 4 upstream-only schemas; census/interoperability.md:A.6 + ZARC/docs/upstream/oaif-2.0.0/schemas/, OAIF/schemas/
 
 #### ZRS-OAIF-206 — Vendored Copy Self-Verification
 
@@ -8561,7 +8568,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Run the pin verifier against the vendored tree alone and require every file to resolve to one of the seven declared outcomes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:D.2 + ZARC-Studio/core/oaif200-pins.mjs:23,25, ZARC-Studio/examples/oaif-2.0.0/index.json
+- Anchor: census/studio.md:D.2 + ZARC-Studio/core/oaif200-pins.mjs:23,25, ZARC-Studio/examples/oaif-2.0.0/index.json
 
 #### ZRS-OAIF-207 — Vendored Non-Authorisation Flag
 
@@ -8574,7 +8581,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Alter each flag in a copy of the index and require the verifier to refuse it while naming the altered key.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:G item 13 + ZARC-Studio/core/oaif200-pins.mjs:36-38
+- Anchor: census/studio.md:G item 13 + ZARC-Studio/core/oaif200-pins.mjs:36-38
 
 #### ZRS-OAIF-208 — Per-File Digest Attribution
 
@@ -8587,7 +8594,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Mutate one vendored byte and require the outcome to report that path as a digest or byte-count mismatch.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:D.2 + ZARC-Studio/core/oaif200-pins.mjs:13-15
+- Anchor: census/studio.md:D.2 + ZARC-Studio/core/oaif200-pins.mjs:13-15
 
 #### ZRS-OAIF-209 — Derived Consumer Pin Identifier
 
@@ -8600,7 +8607,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Search consumer modules for the pinned revision literal and fail on any occurrence outside the authoritative module.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:G item 10 + ZARC-Studio/core/oaif2-pin.mjs:72, ZARC-Studio/core/oaif-revision.mjs:20-21
+- Anchor: census/studio.md:G item 10 + ZARC-Studio/core/oaif2-pin.mjs:72, ZARC-Studio/core/oaif-revision.mjs:20-21
 
 #### ZRS-OAIF-210 — Pin Staleness Publication
 
@@ -8613,7 +8620,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read each consumer pin and require a commits-behind value together with a measurement time; absence of either fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: single pin self-reports staleness; census/interoperability.md:E.1 + ZARC/docs/oaif-2.0.0-candidate-pin.json
+- Anchor: GAP: single pin self-reports staleness; census/interoperability.md:E.1 + ZARC/docs/oaif-2.0.0-candidate-pin.json
 
 #### ZRS-OAIF-211 — Requirement Identity Namespace Compatibility
 
@@ -8626,7 +8633,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Feed every estate requirement identifier through both published identity patterns and require zero acceptances or one mapping row per identifier.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: legacy register carries 0 rows naming oaif; census/interoperability.md:F.2, F.3 + OAIF/collection/dialect4/schema.json:11
+- Anchor: GAP: legacy register carries 0 rows naming oaif; census/interoperability.md:F.2, F.3 + OAIF/collection/dialect4/schema.json:11
 
 #### ZRS-OAIF-212 — Identity Grammar Asymmetry Publication
 
@@ -8639,7 +8646,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Probe two-segment and three-segment names against both patterns and require the published table to record the segment-count difference.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:F.2 + OAIF/schemas/interface.schema.json:1463-1465
+- Anchor: census/interoperability.md:F.2 + OAIF/schemas/interface.schema.json:1463-1465
 
 #### ZRS-OAIF-213 — Cross-Generation Projection Refusal
 
@@ -8652,7 +8659,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Submit a record carrying an unmapped key and require a named refusal; a record that projects without error fails the check.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:B.3 + OAIF/collection/dialect4/project.py:9-59, OAIF/grammar/identity-token-model.md:103-114
+- Anchor: census/interoperability.md:B.3 + OAIF/collection/dialect4/project.py:9-59, OAIF/grammar/identity-token-model.md:103-114
 
 #### ZRS-OAIF-214 — Interface-Breaking Change Classification
 
@@ -8665,7 +8672,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Diff the admitted schemas across a release and require any required-set, token or vocabulary change to carry the class and a new major.
 
 - Applicability: `SELECTED:INTEROPERABILITY / RELEASE`
-- Evidence: census/interoperability.md:D.5 + OAIF/governance/change-control.md:91-101
+- Anchor: census/interoperability.md:D.5 + OAIF/governance/change-control.md:91-101
 
 #### ZRS-OAIF-215 — Published Path Retention On Relocation
 
@@ -8678,7 +8685,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare the published identifier set before and after a relocation wave and fail on any identifier that was retired or re-addressed.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/interoperability.md:D.1, D.4 + OAIF/governance/owner-decisions-2026-12-23.md:39
+- Anchor: census/interoperability.md:D.1, D.4 + OAIF/governance/owner-decisions-2026-12-23.md:39
 
 #### ZRS-OAIF-216 — Type Layer Disposition Consistency
 
@@ -8691,7 +8698,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Join the status rows to the ledger rows by path and fail on any path where the two records disagree.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:C.2 + OAIF/governance/normative-status.json, OAIF/governance/relocation/relocation-register.csv
+- Anchor: census/interoperability.md:C.2 + OAIF/governance/normative-status.json, OAIF/governance/relocation/relocation-register.csv
 
 #### ZRS-OAIF-217 — Publication Ceiling Ordering
 
@@ -8704,7 +8711,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read both constants from the built artifact and require the publication limit to be strictly smaller than the parser limit.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:D.3 + OAIF/oaif/register.py:1641,1756-1759, OAIF/oaif/contract.py:38
+- Anchor: census/interoperability.md:D.3 + OAIF/oaif/register.py:1641,1756-1759, OAIF/oaif/contract.py:38
 
 #### ZRS-OAIF-218 — Conformance Vector Byte Pinning
 
@@ -8717,7 +8724,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Recompute every vector digest from the shipped bytes and require the manifest totals to equal the counted vector names.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:I.4 + OAIF/conformance/manifest.json
+- Anchor: census/interoperability.md:I.4 + OAIF/conformance/manifest.json
 
 #### ZRS-OAIF-219 — Revision-Locked Conformance Result
 
@@ -8730,7 +8737,7 @@ Gate `G2` · Scope `PORT` · Owner Platform Owner · Method Independent review a
 **Acceptance.** Require each result record to carry a 40-character revision and fail a result whose revision differs from the revision checked out for its run.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/interoperability.md:I.1, I.3 + OAIF-verification/stage.py:24-29, OAIF-verification/README.md:9-13
+- Anchor: census/interoperability.md:I.1, I.3 + OAIF-verification/stage.py:24-29, OAIF-verification/README.md:9-13
 
 #### ZRS-OAIF-220 — Consumer Projection Fail-Closed Bound
 
@@ -8743,7 +8750,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Feed a reading above the declared bound and require refusal; require refusal when the reported clock quality reads lost.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: census/studio.md:D.3 + ZARC-Studio/studio/oaif-consumer.mjs:186,212
+- Anchor: census/studio.md:D.3 + ZARC-Studio/studio/oaif-consumer.mjs:186,212
 
 ### IV.6.STD — External standards alignment
 
@@ -8758,7 +8765,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent integration fixture passes selected service contract.
 
 - Applicability: `Explicit selection required / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-020
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-020
 - Notes: title:derived; domain-reason:service boundary to Eclipse S-CORE release
 
 #### ZRS-STD-002 — Preserve approved semantics and authority in selected
@@ -8770,7 +8777,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Independent existing peer or gateway passes predeclared signal, event, diagnostic and authority mappings for each advertised profile, including CAN/CAN FD or LIN where allocated. J1939/ISOBUS claims require selected version, addressing and network role fixtures. Migration tooling follows ZARC-SUP-006; no unlicensed specification reproduction.
 
 - Applicability: `Explicit selection required / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-021
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-021
 - Notes: title:derived; domain-reason:AUTOSAR J1939 ISOBUS gateway semantics
 
 #### ZRS-STD-003 — Be assessed with explicit responsibility allocation among
@@ -8782,7 +8789,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Qualified reviewer approves jurisdiction and sector applicability record including non-applicability rationales, AI/data obligations, safety and software lifecycle references, accountable owners, required evidence and open findings. No inherited platform type approval; ZARC-ADOPT-027 governs vehicle-specific update evidence. For selected markets and products, identify repair/data-access, retrofit and multistage vehicle obligations and responsible parties; verify scoped rights or document inapplicability.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-030
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-030
 - Notes: title:derived; domain-reason:Regulatory/standards applicability assessment belongs with the standards ledger.
 
 #### ZRS-STD-004 — Run public comment review and publish
@@ -8794,7 +8801,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Independent review and te
 **Acceptance.** Audit a review cycle from draft to ballot, including at least one escalated objection or a test of the appeals procedure.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-003
+- Anchor: annexes/lineage.csv#ZARC-STD-003
 - Notes: title:derived; domain-reason:Public comment review disposition record
 
 #### ZRS-STD-005 — Maintain an evidence-backed submission package
@@ -8806,7 +8813,7 @@ Gate `R` · Scope `R` · Owner Program Owner · Method Independent review and te
 **Acceptance.** The package identifies the eligible route, sponsor, scope overlap, governance and IP records, test results and support. Register submission and acceptance separately.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-008
+- Anchor: annexes/lineage.csv#ZARC-STD-008
 - Notes: title:derived; domain-reason:Standards body submission package
 
 #### ZRS-STD-006 — Govern use of any conformance mark
@@ -8818,7 +8825,7 @@ Gate `R` · Scope `R` · Owner Program Owner · Method Independent review and te
 **Acceptance.** An external audit identifies legitimate and out-of-scope mark use and sees a withdrawn or expired case removed from current claims.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-039
+- Anchor: annexes/lineage.csv#ZARC-STD-039
 - Notes: title:derived; domain-reason:Conformance mark registry governance
 
 #### ZRS-STD-007 — Establish a recognized maintenance, appeal and withdrawal
@@ -8830,7 +8837,7 @@ Gate `R` · Scope `R` · Owner Program Owner · Method Independent review and te
 **Acceptance.** Confirm written route eligibility and jurisdiction of the maintenance authority. Track applicant, reviewed, accepted, published and withdrawn states separately.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-063
+- Anchor: annexes/lineage.csv#ZARC-STD-063
 - Notes: title:derived; domain-reason:External maintenance and withdrawal arrangement
 
 #### ZRS-STD-201 — Alignment Claim Authorisation
@@ -8844,7 +8851,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Search every alignment sentence and require a recorded decision identifier in the same artifact; an uncited claim fails.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: census/interoperability.md:G.2 + OAIF/governance/change-control.md:169-171
+- Anchor: census/interoperability.md:G.2 + OAIF/governance/change-control.md:169-171
 
 #### ZRS-STD-202 — Standard Edition Or Acquisition Marker
 
@@ -8857,7 +8864,7 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Enumerate the reference rows and require each to hold an edition or the marker with a named role; a bare citation fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:G.1, J.1 item 22 + OAIF/specification/references.md:19-50
+- Anchor: census/interoperability.md:G.1, J.1 item 22 + OAIF/specification/references.md:19-50
 
 #### ZRS-STD-203 — Derived Mapping Clause Restraint
 
@@ -8870,7 +8877,7 @@ Gate `G1` · Scope `D` · Owner Program Owner · Method Review and Analysis · P
 **Acceptance.** Search derived mapping rows for clause designators and require the not-obtained marker in place of any designator.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/interoperability.md:G.2 + OAIF/governance/change-control.md:162-165
+- Anchor: census/interoperability.md:G.2 + OAIF/governance/change-control.md:162-165
 
 #### ZRS-STD-204 — Shared Designator Validation
 
@@ -8883,7 +8890,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test · Profile Core / P
 **Acceptance.** Run every register designator through the shared pattern and fail on any string it rejects or any module defining its own.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: one guard for twelve unverified rows; census/interoperability.md:G.2, H.1 + OAIF/tests/test_interop_matching_semantics.py:96
+- Anchor: GAP: one guard for twelve unverified rows; census/interoperability.md:G.2, H.1 + OAIF/tests/test_interop_matching_semantics.py:96
 
 #### ZRS-STD-205 — Standards Tracking Disposition Window
 
@@ -8896,7 +8903,7 @@ Gate `G2` · Scope `R` · Owner Program Owner · Method Test · Profile Core / G
 **Acceptance.** Compute each open request age and fail a build whose gate passes a request past the declared window without a disposition.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: planned-but-unbuilt check; census/interoperability.md:G.2 + OAIF/governance/change-control.md:101,179-183
+- Anchor: GAP: planned-but-unbuilt check; census/interoperability.md:G.2 + OAIF/governance/change-control.md:101,179-183
 
 #### ZRS-STD-206 — Licensed Text Reproduction Restraint
 
@@ -8909,7 +8916,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Scan register files against the licensed-text inventory and fail on any verbatim span exceeding the quotation allowance recorded in policy.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: census/interoperability.md:G + OAIF/specification/references.md:3
+- Anchor: census/interoperability.md:G + OAIF/specification/references.md:3
 
 #### ZRS-STD-207 — Conformance Mark Withholding
 
@@ -8922,7 +8929,7 @@ Gate `D` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Read the mark registry field and fail any published artifact displaying a mark while the field names no receiving body.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: OAIF/conformance/README.md:3-5 is PROPOSED and unadopted; census/interoperability.md:G, I.4 + OAIF/specification/references.md:5
+- Anchor: GAP: OAIF/conformance/README.md:3-5 is PROPOSED and unadopted; census/interoperability.md:G, I.4 + OAIF/specification/references.md:5
 
 #### ZRS-STD-208 — Conformity Verb Discipline
 
@@ -8935,7 +8942,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** A record whose verb disagrees with its cited instrument is refused by the vocabulary check, naming the record and the verb.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D12-apex-os-rust-safety.md:95-125 + studies/sdv/dossiers/D56-diagnostics-toolchain.md:65-77
+- Anchor: studies/sdv/dossiers/D12-apex-os-rust-safety.md:95-125 + studies/sdv/dossiers/D56-diagnostics-toolchain.md:65-77
 
 #### ZRS-STD-209 — Presumption Route Names Its Instrument
 
@@ -8948,7 +8955,7 @@ Gate `G3` · Scope `R` · Owner Safety Owner · Method Test and Inspection · Pr
 **Acceptance.** Each mapping row names the annex, part number and edition year; a row citing only a format name is reported by the mapping check.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D56-diagnostics-toolchain.md:22 + studies/sdv/dossiers/D56-diagnostics-toolchain.md:72
+- Anchor: studies/sdv/dossiers/D56-diagnostics-toolchain.md:22 + studies/sdv/dossiers/D56-diagnostics-toolchain.md:72
 
 #### ZRS-STD-210 — Standard Citation Currency Check
 
@@ -8961,7 +8968,7 @@ Gate `G2` · Scope `R` · Owner Quality Owner · Method Analysis and Test · Pro
 **Acceptance.** The citation inventory reports each standard with publisher-current and cited editions; an unmatched pair is listed with its delta or fails the build.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:346-348
+- Anchor: studies/sdv/LANDSCAPE.md:346-348
 
 #### ZRS-STD-211 — Instrument Count Derived Not Declared
 
@@ -8974,7 +8981,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Registering one fixture instrument changes the derived inventory output by one with no source edit; a literal instrument count found inside a validator fails the gate.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1419-1421 + studies/sdv/LANDSCAPE.md:1601-1604
+- Anchor: studies/sdv/LANDSCAPE.md:1419-1421 + studies/sdv/LANDSCAPE.md:1601-1604
 
 #### ZRS-STD-212 — Missing Profile Admission Marker
 
@@ -8987,7 +8994,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A fixture instrument carrying the gap marker registers; a fixture citing a profile identifier absent from the profile register is refused by name.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1150-1159 + studies/sdv/LANDSCAPE.md:1208-1210
+- Anchor: studies/sdv/LANDSCAPE.md:1150-1159 + studies/sdv/LANDSCAPE.md:1208-1210
 
 #### ZRS-STD-213 — National Instrument Analogue Pairing
 
@@ -9000,7 +9007,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A fixture pairing resolves and attaches its obligations; the check fails where the resolver branches on a jurisdiction name written in source.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:961-966 + studies/sdv/dossiers/D45-un-r185-gtr26.md:63-67
+- Anchor: studies/sdv/LANDSCAPE.md:961-966 + studies/sdv/dossiers/D45-un-r185-gtr26.md:63-67
 
 #### ZRS-STD-214 — Parallel Contract Family Registration
 
@@ -9013,7 +9020,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test · Profile Standard
 **Acceptance.** A fixture registering a second contract for an already covered scope resolves and both identifiers appear; a uniqueness constraint keyed on functional scope fails that fixture.
 
 - Applicability: `SELECTED:INTEROPERABILITY / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:945-950 + studies/sdv/dossiers/D22-vss-viss-ifex.md:177-180
+- Anchor: studies/sdv/LANDSCAPE.md:945-950 + studies/sdv/dossiers/D22-vss-viss-ifex.md:177-180
 
 #### ZRS-STD-215 — Instrument Status Date Separation
 
@@ -9026,7 +9033,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A fixture whose status date differs from its citation date is retained and reported separately; a fixture collapsing both onto one record-level date fails the schema check.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1590-1592 + studies/sdv/dossiers/D45-un-r185-gtr26.md:320-326
+- Anchor: studies/sdv/LANDSCAPE.md:1590-1592 + studies/sdv/dossiers/D45-un-r185-gtr26.md:320-326
 
 #### ZRS-STD-216 — Edition Designator Lineage Reference
 
@@ -9039,7 +9046,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test and Review · Profi
 **Acceptance.** An alignment fixture naming only a designator fails and requests the lineage entry; the fixture carrying that reference resolves to one record.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1246-1251 + studies/sdv/dossiers/D40-sim-standards-coupling.md:21
+- Anchor: studies/sdv/LANDSCAPE.md:1246-1251 + studies/sdv/dossiers/D40-sim-standards-coupling.md:21
 
 ## IV.7 Product surfaces and developer experience
 
@@ -9062,7 +9069,7 @@ Gate `G3` · Scope `LAB` · Owner Developer Experience Owner · Method Test and 
 **Acceptance.** A timed clean-machine test completes the tutorial and produces a verified build within the declared target; the environment is pinned; every step is reproducible without private credentials.
 
 - Applicability: `SELECTED:TOOL_INTEROP`
-- Evidence: annexes/lineage.csv#ZARC-DX-001
+- Anchor: annexes/lineage.csv#ZARC-DX-001
 - Notes: title:derived; split_candidate; domain-reason:Zero to verified build onboarding time
 
 #### ZRS-DXP-002 — Provide an independently executable first-use path
@@ -9074,7 +9081,7 @@ Gate `H1` · Scope `H1` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** A small-supplier representative completes the declared task without author intervention. Compare labor, elapsed time, support requests and acquisition cost with pre-agreed budgets.
 
 - Applicability: `SELECTED:INSPECT / INSPECT`
-- Evidence: annexes/lineage.csv#ZARC-R3-AD-04
+- Anchor: annexes/lineage.csv#ZARC-R3-AD-04
 - Notes: title:derived; domain-reason:Small-supplier first-use executability
 
 #### ZRS-DXP-201 — Machine Readable Runtime Floor Declaration
@@ -9088,7 +9095,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test and In
 **Acceptance.** Read the declared runtime floors and compare them against the documented prerequisites; a missing floor or a lower value fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: zero engines declarations against three conflicting runtime floors - census/studio.md:157 + package.json, ZARC-Studio/sdk/sdk-manifest.json:8, README.md:20
+- Anchor: GAP: zero engines declarations against three conflicting runtime floors - census/studio.md:157 + package.json, ZARC-Studio/sdk/sdk-manifest.json:8, README.md:20
 
 #### ZRS-DXP-202 — Second Interpreter Prerequisite Declaration
 
@@ -9101,7 +9108,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Run the test entry with that interpreter unreachable; the failure names the missing prerequisite and the affected suite count instead of a raw error.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:484 + ZARC-Studio/tools/run-tests.mjs:4-17, package.json
+- Anchor: census/studio.md:484 + ZARC-Studio/tools/run-tests.mjs:4-17, package.json
 
 #### ZRS-DXP-203 — Clean Clone Reaches Served Workspace
 
@@ -9114,7 +9121,7 @@ Gate `G2` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** From a fresh clone run npm ci --ignore-scripts then the documented start command; either a response carrying the workspace document or a named refusal is recorded.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: GAP: launchableFromCleanClone false on the declared main module - census/studio.md:163,336 + package.json, ZARC-Studio/desktop/README.md:9
+- Anchor: GAP: launchableFromCleanClone false on the declared main module - census/studio.md:163,336 + package.json, ZARC-Studio/desktop/README.md:9
 
 #### ZRS-DXP-204 — Missing Checkout Refusal Names Revision
 
@@ -9127,7 +9134,7 @@ Gate `G2` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Start the trusted host without the sibling checkout and request a native profile; the refusal text contains that revision string read from the pin file.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: census/studio.md:96,336 + ZARC-Studio/runtime/native-host-revision.txt, ZARC-Studio/desktop/README.md:9-13
+- Anchor: census/studio.md:96,336 + ZARC-Studio/runtime/native-host-revision.txt, ZARC-Studio/desktop/README.md:9-13
 
 #### ZRS-DXP-205 — Onboarding Sequence Checked Script
 
@@ -9140,7 +9147,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Run the script on a clean clone; a non-zero exit prints step name, command and captured error text, and a zero exit serves the workspace document.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: GAP: quick start exists only as prose commands - census/studio.md:161-162 + package.json scripts, README.md:22-27
+- Anchor: GAP: quick start exists only as prose commands - census/studio.md:161-162 + package.json scripts, README.md:22-27
 
 #### ZRS-DXP-206 — Compressed Workspace Without New Dependency
 
@@ -9153,7 +9160,7 @@ Gate `G2` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** From a clean clone after npm ci --ignore-scripts, start the compressed host; the response carries an encoding header and the lockfile gains no entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:162,184 + ZARC-Studio/tools/serve.mjs, README.md:26, ZARC-Studio/package-lock.json
+- Anchor: census/studio.md:162,184 + ZARC-Studio/tools/serve.mjs, ZARC-Studio/README.md:26, ZARC-Studio/package-lock.json
 
 #### ZRS-DXP-207 — Dependency Access Step Inventory
 
@@ -9166,7 +9173,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test and In
 **Acceptance.** The dry-run log lists each step with the grant it needs; an undocumented wall that stops the run fails the onboarding check.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: studies/sdv/dossiers/D13-eclipse-s-core.md:101 + studies/sdv/dossiers/D16-eclipse-tsf.md:118
+- Anchor: studies/sdv/dossiers/D13-eclipse-s-core.md:101 + studies/sdv/dossiers/D16-eclipse-tsf.md:118
 
 ### IV.7.STU — ZARC-Studio
 
@@ -9183,7 +9190,7 @@ Gate `R` · Scope `R` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** Print the status histogram of requirements/ZARC-Studio/requirements/tasks.json; a release declaration is refused while the ACCEPTED count printed is zero.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: zero VERIFIED and zero ACCEPTED tasks - census/studio.md:74 + ZARC-Studio/requirements/tasks.json, ZARC-Studio/tests/requirements.test.mjs:12
+- Anchor: GAP: zero VERIFIED and zero ACCEPTED tasks - census/studio.md:74 + ZARC-Studio/requirements/tasks.json, ZARC-Studio/tests/requirements.test.mjs:12
 
 #### ZRS-STU-202 — Planned And Recorded Artifact Distinction
 
@@ -9196,7 +9203,7 @@ Gate `G1` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** The register summary prints distinct planned and recorded counts; a row whose recorded field names no file reports PLANNED_NOT_RECORDED and never PASS.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 147 of 1207 expected_evidence paths absent - census/studio.md:264-274 + ZARC-Studio/requirements/tasks.json, evidence/tasks/
+- Anchor: GAP: 147 of 1207 expected_evidence paths absent - census/studio.md:264-274 + ZARC-Studio/requirements/tasks.json, evidence/tasks/
 
 #### ZRS-STU-203 — Trace Record Per-Row Verdict Field
 
@@ -9209,7 +9216,7 @@ Gate `G1` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Parse requirements/ZARC-Studio/requirements/trace.json and assert a verdict key on each record; the check exits non-zero naming every record whose verdict is absent.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: ZARC-Studio/requirements/trace.json verdict histogram {undefined:71} - census/studio.md:80 + ZARC-Studio/requirements/trace.json
+- Anchor: GAP: ZARC-Studio/requirements/trace.json verdict histogram {undefined:71} - census/studio.md:80 + ZARC-Studio/requirements/trace.json
 
 #### ZRS-STU-204 — Trace Matrix Upstream Allocation Rows
 
@@ -9222,7 +9229,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** The generated allocation table names each requirement_id with a ZARC identifier or the literal NOT ASSESSED; a blank field fails the build.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: census/studio.md:80,314 + ZARC-Studio/requirements/trace.json, ZARC-Studio/tools/de-assurance-graph.mjs:15
+- Anchor: census/studio.md:80,314 + ZARC-Studio/requirements/trace.json, ZARC-Studio/tools/de-assurance-graph.mjs:15
 
 #### ZRS-STU-205 — First Load Census Regression Guard
 
@@ -9235,7 +9242,7 @@ Gate `R` · Scope `R` · Owner Product Owner · Method Test and Analysis · Prof
 **Acceptance.** The census artifact exists for the release revision and lists every served asset with its response byte length; a missing or stale artifact stops the release.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: 112 requests / 10,202,721 bytes / zero Content-Encoding - census/studio.md:181 + ZARC-Studio/tools/first-load-census.mjs:5-9
+- Anchor: GAP: 112 requests / 10,202,721 bytes / zero Content-Encoding - census/studio.md:181 + ZARC-Studio/tools/first-load-census.mjs:5-9
 
 #### ZRS-STU-206 — Content Encoding Policy Per Entrypoint
 
@@ -9248,7 +9255,7 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** Compare the policy record against a live response header from each entrypoint; a header differing from the record, or an unlisted entrypoint, fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:162,181,339 + package.json, ZARC-Studio/desktop/main.mjs:44, README.md:31
+- Anchor: census/studio.md:162,181,339 + package.json, ZARC-Studio/desktop/main.mjs:44, README.md:31
 
 #### ZRS-STU-207 — Runtime Engine Delivered Artifact Identity
 
@@ -9261,7 +9268,7 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** Inspect the served module graph: no route resolves inside node_modules and the engine digest appears in the delivered inventory.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: 6.8 MB babylonjs package file served raw from node_modules - census/studio.md:182 + ZARC-Studio/studio/app.mjs, ZARC-Studio/tools/first-load-census.mjs:22-25
+- Anchor: GAP: 6.8 MB babylonjs package file served raw from node_modules - census/studio.md:182 + ZARC-Studio/studio/app.mjs, ZARC-Studio/tools/first-load-census.mjs:22-25
 
 #### ZRS-STU-208 — Served Route Allowlist Recorded Reasons
 
@@ -9274,7 +9281,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test · Profile Core · 
 **Acceptance.** Run tests/ZARC-Studio/tests/desktop-static-allowlist.test.mjs; it fails on a served route with no reason, a reason for an unserved route, or a placeholder reason.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:340,488 + ZARC-Studio/tests/desktop-static-allowlist.test.mjs:111-118, ZARC-Studio/desktop/main.mjs:131
+- Anchor: census/studio.md:340,488 + ZARC-Studio/tests/desktop-static-allowlist.test.mjs:111-118, ZARC-Studio/desktop/main.mjs:131
 
 #### ZRS-STU-209 — Locale Loader Closed Set Refusal
 
@@ -9287,7 +9294,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test · Profile Core · 
 **Acceptance.** Write an unlisted code and a traversal string into the stored preference, then load; the loader throws and the request log records no fetch.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:145-150,324 + ZARC-Studio/studio/i18n-locales.mjs:41, ZARC-Studio/tests/desktop-static-allowlist.test.mjs:80
+- Anchor: census/studio.md:145-150,324 + ZARC-Studio/studio/i18n-locales.mjs:41, ZARC-Studio/tests/desktop-static-allowlist.test.mjs:80
 
 #### ZRS-STU-210 — Catalog Parity Gate Coverage
 
@@ -9300,7 +9307,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Run tests/ZARC-Studio/tests/i18n-split-parity.test.mjs; it fails when any locale module is absent, unserved, or differs from its recorded digest.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: static walkers account for 1 of 13 locales - census/studio.md:152,324 + ZARC-Studio/studio/i18n-locales.mjs:12-14, ZARC-Studio/tests/i18n-split-parity.test.mjs
+- Anchor: GAP: static walkers account for 1 of 13 locales - census/studio.md:152,324 + ZARC-Studio/studio/i18n-locales.mjs:12-14, ZARC-Studio/tests/i18n-split-parity.test.mjs
 
 #### ZRS-STU-211 — Translation Normativity Declaration Field
 
@@ -9313,7 +9320,7 @@ Gate `G1` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Read the status field from each catalog module; the check fails on a missing field or on a value outside the declared vocabulary.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: 13 catalogs self-declare non-normative with no decided status - census/studio.md:146-148,325 + ZARC-Studio/studio/i18n-en.mjs:4, ZARC-Studio/studio/i18n-catalogs.mjs:16
+- Anchor: GAP: 13 catalogs self-declare non-normative with no decided status - census/studio.md:146-148,325 + ZARC-Studio/studio/i18n-en.mjs:4, ZARC-Studio/studio/i18n-catalogs.mjs:16
 
 #### ZRS-STU-212 — Accessibility Violation Gate Fails Closed
 
@@ -9326,7 +9333,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test · Profile Cor
 **Acceptance.** Inject a known violation into a served page; the job exits non-zero, and an empty artifact directory also exits non-zero.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: violations recorded without failing the run - census/studio.md:198,299,326 + ZARC-Studio/tools/accessibility-browser.mjs:73, ZARC-Studio/.github/workflows/wp06-accessibility.yml
+- Anchor: GAP: violations recorded without failing the run - census/studio.md:198,299,326 + ZARC-Studio/tools/accessibility-browser.mjs:73, ZARC-Studio/.github/workflows/wp06-accessibility.yml
 
 #### ZRS-STU-213 — Accessibility Engine Coverage Disclosure
 
@@ -9334,12 +9341,12 @@ Gate `G2` · Scope `PORT` · Owner Product Owner · Method Test and Inspection �
 
 **Requirement.** A published Studio accessibility claim shall name the browser engines actually executed, with a claim naming more engines than were run refused.
 
-**Rationale.** The axe lane installs chromium only, while the published support material describes Linux, Windows and macOS hosts.
+**Rationale.** The wp06-accessibility workflow installs chromium only, while the published support material describes Linux, Windows and macOS hosts.
 
 **Acceptance.** Compare the engine list in the accessibility artifact against the engines named in the published claim; an unmatched engine fails.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: census/studio.md:198-199,208 + ZARC-Studio/.github/workflows/wp06-accessibility.yml, ZARC-Studio/docs/host-support-matrix.md
+- Anchor: census/studio.md:198-199,208 + ZARC-Studio/.github/workflows/wp06-accessibility.yml, ZARC-Studio/docs/host-support-matrix.md
 
 #### ZRS-STU-214 — Keyboard Workflow Measurement Record
 
@@ -9352,7 +9359,7 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** The record names each workflow identifier with either a dated run reference or NOT MEASURED; a blank field or an undated run fails the check.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: GAP: T4 keyboard workflows not measured - census/studio.md:291-293,326 + ZARC-Studio/requirements/benchmark.json, ZARC-Studio/tools/accessibility-browser.mjs:72
+- Anchor: GAP: T4 keyboard workflows not measured - census/studio.md:291-293,326 + ZARC-Studio/requirements/benchmark.json, ZARC-Studio/tools/accessibility-browser.mjs:72
 
 #### ZRS-STU-215 — Served Document Honesty Marker
 
@@ -9365,7 +9372,7 @@ Gate `R` · Scope `R` · Owner Product Owner · Method Test · Profile Core · N
 **Acceptance.** Fetch the served document and assert the marker node and its declared text are present; absence fails the release check.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/studio.md:133,328 + ZARC-Studio/index.html:11, ZARC-Studio/tools/qa-release-gate.mjs
+- Anchor: census/studio.md:133,328 + ZARC-Studio/index.html:11, ZARC-Studio/tools/qa-release-gate.mjs
 
 #### ZRS-STU-216 — Single Authoritative Version Declaration
 
@@ -9378,7 +9385,7 @@ Gate `R` · Scope `R` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** Run version reconciliation over a release tree; it prints each file's version and exits non-zero when any value differs from the authoritative declaration.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: four version spaces against one published release - census/studio.md:165-171,329 + package.json, ZARC-Studio/requirements/register.json, ZARC/docs/requirements/manifest.json, ZARC-Studio/architecture/platform-stack.json
+- Anchor: GAP: four version spaces against one published release - census/studio.md:165-171,329 + package.json, ZARC-Studio/requirements/register.json, ZARC/docs/requirements/manifest.json, ZARC-Studio/architecture/platform-stack.json
 
 #### ZRS-STU-217 — Manifest Entrypoint Launchability Consistency
 
@@ -9391,7 +9398,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** Compare the main field target against its declaration record; a candidate-only or NOT_QUALIFIED target named as main fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: main points at an unlaunchable declared shell - census/studio.md:156,163 + package.json, desktopCandidate
+- Anchor: GAP: main points at an unlaunchable declared shell - census/studio.md:156,163 + package.json, desktopCandidate
 
 #### ZRS-STU-218 — Aggregate Licence Declaration Coverage
 
@@ -9404,7 +9411,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A licence verification run over the tree returns zero uncovered files and names, per file, whether a header or an aggregate declaration covered it.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: no REUSE.toml and no LICENSES directory in Studio - census/studio.md:160,173 + census/governance.md:239,271-275
+- Anchor: GAP: no REUSE.toml and no LICENSES directory in Studio - census/studio.md:160,173 + census/governance.md:239,271-275
 
 #### ZRS-STU-219 — Controlled Copy Source Resolveability
 
@@ -9417,7 +9424,7 @@ Gate `G1` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Resolve each controlled-copy source path from the repository root; an unresolvable path without a supersession statement fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: mission baseline lives outside the repository - census/studio.md:283,331 + ZARC-Studio/requirements/mission-inventory.json, ZARC-Studio/tools/make-mission-inventory.py
+- Anchor: GAP: mission baseline lives outside the repository - census/studio.md:283,331 + ZARC-Studio/requirements/mission-inventory.json, ZARC-Studio/tools/make-mission-inventory.py
 
 #### ZRS-STU-220 — Numeric Ceiling Inventory Artifact
 
@@ -9430,7 +9437,7 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Run the inventory generator in check mode against the tree; an undeclared or stale ceiling exits non-zero and names its module and line.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:254-262,322 + ZARC-Studio/lab/project.mjs:15, ZARC-Studio/tools/assessment-ledger.mjs:26, ZARC-Studio/runtime/bridge.mjs:16
+- Anchor: census/studio.md:254-262,322 + ZARC-Studio/lab/project.mjs:15, ZARC-Studio/tools/assessment-ledger.mjs:26, ZARC-Studio/runtime/bridge.mjs:16
 
 #### ZRS-STU-221 — Render Claim Rasterization Disclosure
 
@@ -9443,7 +9450,7 @@ Gate `R` · Scope `R` · Owner Product Owner · Method Test and Analysis · Prof
 **Acceptance.** Inspect each published frame-rate claim for a rasterization field and a run reference; a claim with either missing fails the check.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: GAP: T5 qualified frame rate not measured against a software-rasterized run - census/studio.md:292,295 + ZARC-Studio/evidence/README.md, ZARC-Studio/requirements/benchmark.json
+- Anchor: GAP: T5 qualified frame rate not measured against a software-rasterized run - census/studio.md:292,295 + ZARC-Studio/evidence/README.md, ZARC-Studio/requirements/benchmark.json
 
 #### ZRS-STU-222 — Tested Row Digest Reverification
 
@@ -9456,7 +9463,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Alter one pinned source file; the chain report stops calling that row TESTED and names the digest that failed the comparison.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: TESTED rows carry integrity NOT CHECKED - census/studio.md:478,495 + ZARC-Studio/tests/requirement-evidence-chain.test.mjs:24, ZARC-Studio/tools/register.py:4-14
+- Anchor: GAP: TESTED rows carry integrity NOT CHECKED - census/studio.md:478,495 + ZARC-Studio/tests/requirement-evidence-chain.test.mjs:24, ZARC-Studio/tools/register.py:4-14
 
 ### IV.7.WEB — Public information surfaces
 
@@ -9471,7 +9478,7 @@ Gate `G3` · Scope `LAB` · Owner Developer Experience Owner · Method Test and 
 **Acceptance.** For two configurations, generated/validated topology, component inventory and interface map agree with ZARC-SYS-018; introduce conflicting edge and verify failure. Human-readable explanations informative; the canonical requirements register governs this scope.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-024
+- Anchor: annexes/lineage.csv#ZARC-VER-024
 - Notes: title:derived; domain-reason:Generated documentation and architecture visualisation
 
 #### ZRS-WEB-201 — Publication Register Surface Enumeration
@@ -9485,7 +9492,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Add one page to the published set and run tests/ZARC-Studio/tests/release-publication-narrative.test.mjs; the check fails until that page is enumerated.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: published-surface set undeclared - census/studio.md:124-126 + ZARC-Studio/evidence/release-publication-register-2026-12-24.json, ZARC-Studio/tests/release-publication-narrative.test.mjs
+- Anchor: GAP: published-surface set undeclared - census/studio.md:124-126 + ZARC-Studio/evidence/release-publication-register-2026-12-24.json, ZARC-Studio/tests/release-publication-narrative.test.mjs
 
 #### ZRS-WEB-202 — Revision Pinned Publication Citations
 
@@ -9498,7 +9505,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test and In
 **Acceptance.** Scan the published markup for branch-path citations; each unlabelled mutable link is reported by file and line and fails the check.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: published surface cites mutable branch paths - census/studio.md:124,171 + ZARC-Studio/public-site/index.html, ZARC-Studio/evidence/release-publication-register-2026-12-24.json
+- Anchor: GAP: published surface cites mutable branch paths - census/studio.md:124,171 + ZARC-Studio/public-site/index.html, ZARC-Studio/evidence/release-publication-register-2026-12-24.json
 
 #### ZRS-WEB-203 — Documentation Overclaim Scan
 
@@ -9511,7 +9518,7 @@ Gate `G1` · Scope `P` · Owner Quality Owner · Method Test · Profile Core / P
 **Acceptance.** Run the claim scan over the documentation set; any hit names the file and line and exits non-zero, with an empty report as the passing case.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:328 + ZARC-Studio/docs/getting-started.md:3, docs/ (350 files measured at census/studio.md:126)
+- Anchor: census/studio.md:328 + ZARC-Studio/docs/getting-started.md:3, docs/ (350 files measured at census/studio.md:126)
 
 #### ZRS-WEB-204 — Published Honesty Marker Verbatim Rendering
 
@@ -9524,7 +9531,7 @@ Gate `R` · Scope `R` · Owner Developer Experience Owner · Method Test and Ins
 **Acceptance.** Compare marker strings between each source record and every publication citing it; a dropped or softened marker fails the check.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/studio.md:170-171,205,328 + CHANGELOG.md, ZARC-Studio/architecture/platform-stack.json, ZARC-Studio/public-site/index.html
+- Anchor: census/studio.md:170-171,205,328 + CHANGELOG.md, ZARC-Studio/architecture/platform-stack.json, ZARC-Studio/public-site/index.html
 
 #### ZRS-WEB-205 — Published Asset Byte Census
 
@@ -9537,7 +9544,7 @@ Gate `G2` · Scope `P` · Owner Developer Experience Owner · Method Test and An
 **Acceptance.** Run the census over the published directory; the artifact lists each file with a byte count equal to its served length and identifies the largest entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: published site never censused - census/studio.md:124,186 + public-site/, ZARC-Studio/tools/first-load-census.mjs
+- Anchor: GAP: published site never censused - census/studio.md:124,186 + public-site/, ZARC-Studio/tools/first-load-census.mjs
 
 #### ZRS-WEB-206 — Generated Publication Byte Equality Pin
 
@@ -9550,7 +9557,7 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Run each generator in check mode over a clean tree; a stale file is reported by name together with a non-zero exit.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:279,478,481 + ZARC-Studio/tools/register.py, ZARC-Studio/tools/completion-dashboard.py, ZARC-Studio/tools/licence.mjs, ZARC-Studio/tests/tasks.test.mjs:71
+- Anchor: census/studio.md:279,478,481 + ZARC-Studio/tools/register.py, ZARC-Studio/tools/completion-dashboard.py, ZARC-Studio/tools/licence.mjs, ZARC-Studio/tests/tasks.test.mjs:71
 
 #### ZRS-WEB-207 — Platform Support Declaration Qualification States
 
@@ -9563,7 +9570,7 @@ Gate `R` · Scope `PORT` · Owner Product Owner · Method Test and Inspection ·
 **Acceptance.** Parse the declaration; a row with an empty state, a state outside the vocabulary, or an unsupported claim of support fails the check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: census/studio.md:171,205-208 + ZARC-Studio/architecture/platform-stack.json, ZARC-Studio/docs/platform-support-declaration.json, ZARC-Studio/tools/w3-delivery-platform-support.mjs
+- Anchor: census/studio.md:171,205-208 + ZARC-Studio/architecture/platform-stack.json, ZARC-Studio/docs/platform-support-declaration.json, ZARC-Studio/tools/w3-delivery-platform-support.mjs
 
 ## IV.8 Trust: safety, security, privacy and AI governance
 
@@ -9586,7 +9593,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Benign predictive-maintenance or sensor-anomaly fixtures exercise local and/or external AI paths as admitted. Verify advisory-only interface, invalid/expired output, timeout, unavailable provider, overload and reset; independently allocated deterministic function remains within its timing and resource allocation. AI-disabled exclusion follows ZARC-SYS-010; external advice provenance follows ZARC-ADOPT-059; safety-related use requires ZARC-ADOPT-069.
 
 - Applicability: `SELECTED:EDGE_AI_OR_EXTERNAL_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-054
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-054
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:advisory AI authority and degraded operation
 
 #### ZRS-AIG-002 — Carry immutable identity, input/output schema, preprocessing version
@@ -9598,7 +9605,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Model admission fixtures accept matched artifact and reject wrong shape, version, digest and unsupported operation.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-056
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-056
 - Notes: title:derived; domain-reason:model artifact identity provenance schema
 
 #### ZRS-AIG-003 — Attach provenance, quality, units, age and preprocessing
@@ -9610,7 +9617,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Inject benign missing, stale, out-of-range and mismatched-preprocessing fixtures; output quality matches policy.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-058
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-058
 - Notes: title:derived; domain-reason:AI input provenance quality reporting
 
 #### ZRS-AIG-004 — Carry provider/model identity, timestamp, validity, confidence or
@@ -9622,7 +9629,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Golden fixtures cover missing identity, low confidence, expired output, version mismatch and provider restart. Consumer marks unusable output per approved policy and never represents an advisory as confirmed physical state. Local runtime and external host allocation are recorded separately.
 
 - Applicability: `SELECTED:EDGE_AI_OR_EXTERNAL_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-059
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-059
 - Notes: title:derived; domain-reason:AI output identity validity confidence
 
 #### ZRS-AIG-005 — Verify model authenticity, runtime/schema compatibility and resource
@@ -9634,7 +9641,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** An approved signed test model is admitted only with matching runtime, schema, identity and resource allocation. Invalid authenticity, incompatible schema or budget overflow fails admission without making the proposed artifact active. Interruption and recovery are assessed under ZARC-ADOPT-062.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-061
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-061
 - Notes: title:derived; domain-reason:model authenticity and admission checks
 
 #### ZRS-AIG-006 — Specify representative datasets, separate evaluation data, acceptance
@@ -9646,7 +9653,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Independent run reproduces held-out metric results, reports subgroup or operating-condition limitations as applicable and blocks failed criteria.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-063
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-063
 - Notes: title:derived; domain-reason:AI dataset and acceptance metric governance
 
 #### ZRS-AIG-007 — Evaluate selected models at approved operating-domain boundaries
@@ -9658,7 +9665,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Versioned benign scenarios quantify model performance and fallback activation; unknown domain cases reported rather than assumed valid.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-064
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-064
 - Notes: title:derived; domain-reason:model operating domain boundary evaluation
 
 #### ZRS-AIG-008 — Demonstrate numerical and task-level equivalence within approved
@@ -9670,7 +9677,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Compare reference, quantized and accelerated outputs on pinned dataset; document accuracy and performance tradeoffs and reject outside tolerance.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-065
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-065
 - Notes: title:derived; domain-reason:quantization equivalence across providers
 
 #### ZRS-AIG-009 — Produce bounded model quality and drift summaries
@@ -9682,7 +9689,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Replay benign distribution change; configured deviation is reported within allocated delay and approved retention/processing bounds. Model modification is governed by ZARC-ADOPT-068.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-067
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-067
 - Notes: title:derived; domain-reason:model drift monitoring summaries
 
 #### ZRS-AIG-010 — Require versioned evaluation and approved change impact
@@ -9694,7 +9701,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** An unevaluated model revision fails approval; an approved revision traces evaluation and accountable review. Deployment admission follows ZARC-ADOPT-061 and recovery ZARC-ADOPT-062.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-068
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-068
 - Notes: title:derived; domain-reason:model revision evaluation and change approval
 
 #### ZRS-AIG-011 — Report accuracy, latency, peak memory and energy
@@ -9706,7 +9713,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Independent reproduction records workload, provider, hardware, model and variance; do not claim formal benchmark result unless submission rules met.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-070
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-070
 - Notes: title:derived; domain-reason:AI benchmark metric reporting rules
 
 #### ZRS-AIG-012 — Allocate permissible data, processing location and confidentiality
@@ -9718,7 +9725,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Review selected tool policy and synthetic permitted and restricted inputs; demonstrate blocked or excluded restricted data and retained accountable approval, without requiring external AI tooling.
 
 - Applicability: `SELECTED:AI_ASSISTED_DEV / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ENG-023
+- Anchor: annexes/lineage.csv#ZARC-ENG-023
 - Notes: title:derived; domain-reason:AI tool data confidentiality allocation
 
 #### ZRS-AIG-013 — Prohibit AI-generated assessment from independently granting
@@ -9730,7 +9737,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Synthetic generated proposal with incomplete evidence remains OPEN until an accountable authorized reviewer and applicable tests accept it; preserve provenance and reviewer identity.
 
 - Applicability: `SELECTED:AI_ASSISTED_DEV / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ENG-024
+- Anchor: annexes/lineage.csv#ZARC-ENG-024
 - Notes: title:derived; domain-reason:AI assessment acceptance verdict limits
 
 #### ZRS-AIG-014 — Permit admitted AI capabilities only within explicit
@@ -9742,7 +9749,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** AI-enabled and disabled configurations, model/provider identity and evaluation, unavailable or degraded advice, human acceptance and data-handling review; no unsupported safety or automated acceptance claims.
 
 - Applicability: `SELECTED:AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-OUT-014
+- Anchor: annexes/lineage.csv#ZARC-OUT-014
 - Notes: title:derived; domain-reason:AI capability operational boundary enforcement
 
 #### ZRS-AIG-015 — Be disabled in production AI configurations
@@ -9754,7 +9761,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Inspect resolved production configuration and benign model revision fixture; unapproved online modification cannot become an admitted production revision; approved revisions follow ZARC-ADOPT-068 and ZARC-ADOPT-061.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-TEC-005
+- Anchor: annexes/lineage.csv#ZARC-TEC-005
 - Notes: title:derived; domain-reason:online learning production configuration disabled
 
 #### ZRS-AIG-016 — Apply the same traceability, provenance, accountable review
@@ -9766,7 +9773,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Sample changes show accountable reviewer, test identity and trace; automated evidence gate rejects an unrun test represented as passed.
 
 - Applicability: `SELECTED:AI_ASSISTED_DEV / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-VER-019
+- Anchor: annexes/lineage.csv#ZARC-VER-019
 - Notes: title:derived; split_candidate; domain-reason:AI artifact verification control parity
 
 #### ZRS-AIG-201 — Assistant Audit Event Retention
@@ -9780,7 +9787,7 @@ Gate `G1` · Scope `P` · Owner AI Owner · Method Test · Profile Core / P-AI �
 **Acceptance.** Force the sink to throw mid-session; the next request is refused and the sink retains every event recorded up to the failure.
 
 - Applicability: `SELECTED:AI / CONFIGURATION`
-- Evidence: GAP: audit ring evicts events and a failed sink continues serving - census/studio.md:B (services row) + ZARC-Studio/services/assistant-broker.mjs:82,85
+- Anchor: GAP: audit ring evicts events and a failed sink continues serving - census/studio.md:B (services row) + ZARC-Studio/services/assistant-broker.mjs:82,85
 
 #### ZRS-AIG-202 — AI Surface Closed Admit Set Refusal
 
@@ -9793,7 +9800,7 @@ Gate `G1` · Scope `P` · Owner AI Owner · Method Test · Profile Core / P-AI �
 **Acceptance.** Start the assistant with an unlisted provider identifier; the load path throws, the request log records no outbound call and the view shows refusal.
 
 - Applicability: `SELECTED:AI / CONFIGURATION`
-- Evidence: GAP: zero agent hits across 382 rows - census/studio.md:B (services row) + ZARC-Studio/services/assistant-broker.mjs:123, ZARC-Studio/core/assistant-model-admission.mjs
+- Anchor: GAP: zero agent hits across 382 rows - census/studio.md:B (services row) + ZARC-Studio/services/assistant-broker.mjs:123, ZARC-Studio/core/assistant-model-admission.mjs
 
 #### ZRS-AIG-203 — Release Model Admission Record
 
@@ -9806,7 +9813,7 @@ Gate `R` · Scope `R` · Owner AI Owner · Method Test and Inspection · Profile
 **Acceptance.** Compare the record against a broker started with a different model; the unlisted start fails and the record names the origin actually admitted.
 
 - Applicability: `SELECTED:AI / RELEASE`
-- Evidence: census/studio.md:B (services row),171 + ZARC-Studio/services/assistant-broker.mjs:79-84, ZARC-Studio/core/assistant-model-admission.mjs
+- Anchor: census/studio.md:B (services row),171 + ZARC-Studio/services/assistant-broker.mjs:79-84, ZARC-Studio/core/assistant-model-admission.mjs
 
 #### ZRS-AIG-204 — Admitted Model Inventory Artifact
 
@@ -9819,7 +9826,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Inspection · Profil
 **Acceptance.** Recompute each inventory digest from the stored artifact; a mismatch, a missing field or an inference attempt against an unlisted entry is rejected.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: GAP: model identity fields have no host artifact - census/governance.md:606-611
+- Anchor: GAP: model identity fields have no host artifact - census/governance.md:606-611
 
 #### ZRS-AIG-205 — Generated Artifact Provenance Row Fields
 
@@ -9832,7 +9839,7 @@ Gate `G1` · Scope `P` · Owner Quality Owner · Method Test · Profile Core / P
 **Acceptance.** The register validator rejects a generated row missing either field and admits an otherwise identical human-authored row unchanged.
 
 - Applicability: `SELECTED:AI_ASSISTED_DEV / CONFIGURATION`
-- Evidence: census/studio.md:B (services row)
+- Anchor: census/studio.md:B (services row)
 
 #### ZRS-AIG-206 — Generated Code Qualification Instrument State
 
@@ -9845,7 +9852,7 @@ Gate `G2` · Scope `P` · Owner AI Owner · Method Review and Analysis · Profil
 **Acceptance.** The argument entry stores a certification date or the no-certification token plus the standard state; a tool cited with neither field fails the evidence check.
 
 - Applicability: `SELECTED:AI_ASSISTED_DEV / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1565-1567
+- Anchor: studies/sdv/LANDSCAPE.md:1565-1567
 - Notes: ISO/TS 8800 in-development status is stated at line 1567.
 
 ### IV.8.PRV — Privacy and data governance
@@ -9861,7 +9868,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Approved data inventory identifies purpose and accountable owner; out-of-scope samples excluded and expired records handled per reviewed jurisdictional policy. Host export follows ZARC-HOST-014.
 
 - Applicability: `SELECTED:PERSONAL_DATA_OR_PRIVACY / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-029
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-029
 - Notes: title:derived; domain-reason:personal data purpose retention deletion
 
 #### ZRS-PRV-002 — Enforce approved disposition of retained product data
@@ -9873,7 +9880,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Benign replacement and retirement fixtures verify revoked identity or authorized transfer, policy-defined data retention/deletion, and traceable disposition; unavailable hardware methods are recorded open.
 
 - Applicability: `SELECTED:DECOMMISSION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-027
+- Anchor: annexes/lineage.csv#ZARC-ASR-027
 - Notes: title:derived; domain-reason:retained data credential disposal governance
 
 #### ZRS-PRV-003 — Construct a versioned reproduction package from authorized
@@ -9885,7 +9892,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Use synthetic incident containing relevant and out-of-scope data; export only approved stimulus, identities, validity, time relationships and model limitations; record missing information.
 
 - Applicability: `SELECTED:FIELD_REPRODUCTION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-015
+- Anchor: annexes/lineage.csv#ZARC-ENG-015
 - Notes: title:derived; domain-reason:incident reproduction package data minimization
 
 #### ZRS-PRV-004 — Enforce declared organization-level access boundaries for shared
@@ -9897,7 +9904,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Use two authorized synthetic organizations and a shared benign package; verify permitted metadata exchange, refusal of cross-organization proprietary content and recorded responsibility.
 
 - Applicability: `SELECTED:COLLABORATIVE_ENGINEERING / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ENG-018
+- Anchor: annexes/lineage.csv#ZARC-ENG-018
 - Notes: title:derived; domain-reason:shared package organization access boundaries
 
 #### ZRS-PRV-201 — Client Side Storage Key Inventory
@@ -9911,7 +9918,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Test and Inspection · 
 **Acceptance.** Drive a session covering each surface, enumerate the storage keys observed, and compare them with the inventory; any mismatch fails the check.
 
 - Applicability: `SELECTED:PERSISTENCE / CONFIGURATION`
-- Evidence: GAP: four privacy rows against unregistered client state - census/studio.md:137-142 + ZARC-Studio/studio/app.mjs:606, ZARC-Studio/studio/project-services.mjs:230, ZARC-Studio/studio/requirements.mjs:226
+- Anchor: GAP: four privacy rows against unregistered client state - census/studio.md:137-142 + ZARC-Studio/studio/app.mjs:606, ZARC-Studio/studio/project-services.mjs:230, ZARC-Studio/studio/requirements.mjs:226
 
 #### ZRS-PRV-202 — Evidence Export Classification Record
 
@@ -9924,7 +9931,7 @@ Gate `G2` · Scope `P` · Owner Security Owner · Method Test · Profile Core / 
 **Acceptance.** Run the leak detector over a fixture package; the record lists each finding by file and line, and an omitted class fails the export.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / CONFIGURATION`
-- Evidence: census/studio.md:261,279 + ZARC-Studio/tools/de-leak-detect.mjs:20, ZARC-Studio/evidence/reports/run-log.jsonl
+- Anchor: census/studio.md:261,279 + ZARC-Studio/tools/de-leak-detect.mjs:20, ZARC-Studio/evidence/reports/run-log.jsonl
 
 #### ZRS-PRV-203 — Operator Token Memory Only Handling
 
@@ -9937,7 +9944,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Test · Profile Core / 
 **Acceptance.** Complete a signed session, then enumerate every storage key and dump the draft store; any occurrence of the token fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:337 + ZARC-Studio/desktop/README.md:15, ZARC-Studio/desktop/main.mjs:249, ZARC-Studio/tests/assistant-credential-placement.test.mjs
+- Anchor: census/studio.md:337 + ZARC-Studio/desktop/README.md:15, ZARC-Studio/desktop/main.mjs:249, ZARC-Studio/tests/assistant-credential-placement.test.mjs
 
 #### ZRS-PRV-204 — Served Page Origin Census
 
@@ -9950,7 +9957,7 @@ Gate `G2` · Scope `P` · Owner Security Owner · Method Test and Analysis · Pr
 **Acceptance.** The census lists contacted origins per view; a local-first release record shows loopback only, and an unlisted origin fails the run.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: GAP: T1 external-origin acceptance not measured - census/studio.md:292-293 + ZARC-Studio/requirements/benchmark.json, ZARC-Studio/tools/first-load-census.mjs
+- Anchor: GAP: T1 external-origin acceptance not measured - census/studio.md:292-293 + ZARC-Studio/requirements/benchmark.json, ZARC-Studio/tools/first-load-census.mjs
 
 #### ZRS-PRV-205 — Retained Record Class Ceiling
 
@@ -9963,7 +9970,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Test and Inspection · 
 **Acceptance.** Inspect the retention declaration for each record class named by the evidence census; an undeclared class fails and is excluded from retention.
 
 - Applicability: `SELECTED:PERSONAL_DATA_OR_PRIVACY / CONFIGURATION`
-- Evidence: census/studio.md:279 + ZARC-Studio/evidence/reports/run-log.jsonl, ZARC-Studio/tools/de-leak-detect.mjs:20, ZARC-Studio/evidence/README.md
+- Anchor: census/studio.md:279 + ZARC-Studio/evidence/reports/run-log.jsonl, ZARC-Studio/tools/de-leak-detect.mjs:20, ZARC-Studio/evidence/README.md
 
 ### IV.8.SAF — Functional safety
 
@@ -9978,7 +9985,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Product-specific process audit accepts allocated work products; a controlled change exercise identifies affected software, hardware, timing and independence assumptions and blocks release pending required re-verification.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-025
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-025
 - Notes: title:derived; domain-reason:ISO 26262 work products and independence
 
 #### ZRS-SAF-002 — Assess tool confidence and qualification needs
@@ -9990,7 +9997,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Tool assessment and selected validation evidence approved.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-033
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-033
 - Notes: title:derived; domain-reason:safety tool confidence qualification
 
 #### ZRS-SAF-003 — Agree safety-item assumptions and allocations before making
@@ -10002,7 +10009,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** DIA, item scope, hazard and FTTI allocations approved as applicable.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ASR-001
+- Anchor: annexes/lineage.csv#ZARC-ASR-001
 - Notes: title:derived; domain-reason:safety assumption allocation agreement
 
 #### ZRS-SAF-004 — Demonstrate allocated freedom from interference and independence
@@ -10014,7 +10021,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Independent analysis accepts evidence or excludes configuration.
 
 - Applicability: `SELECTED:MIXED_CRITICALITY / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-002
+- Anchor: annexes/lineage.csv#ZARC-ASR-002
 - Notes: title:derived; domain-reason:freedom from interference mixed-criticality
 
 #### ZRS-SAF-005 — Include reset, startup, updates and shutdown
@@ -10026,7 +10033,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Allocated hazards and fault response across lifecycle covered.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-009
+- Anchor: annexes/lineage.csv#ZARC-ASR-009
 - Notes: title:derived; domain-reason:lifecycle events safety analysis coverage
 
 #### ZRS-SAF-006 — Allocate the safety communication fault model
@@ -10038,7 +10045,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Independent safety analysis and accepted assumptions recorded.
 
 - Applicability: `SELECTED:SAFETY_COMMUNICATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-010
+- Anchor: annexes/lineage.csv#ZARC-ASR-010
 - Notes: title:derived; domain-reason:safety communication fault model residual error
 
 #### ZRS-SAF-007 — Satisfy its product-defined detection-to-response time budget derived
@@ -10050,7 +10057,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Approved benign representative fault fixtures measure detection and reaction against allocated timing, including reset and degraded modes; independent reviewer accepts analysis and physical evidence or excludes scope.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-028
+- Anchor: annexes/lineage.csv#ZARC-ASR-028
 - Notes: title:derived; domain-reason:fault reaction FTTI response time budget
 
 #### ZRS-SAF-008 — Implement the allocated end-to-end data protection behavior
@@ -10062,7 +10069,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Approved independent benign fixtures verify expected integrity, sequence and freshness outcomes; safety residual-error analysis and accepted assumptions remain ZARC-ASR-010. No safety claim from software test alone.
 
 - Applicability: `SELECTED:SAFETY_COMMUNICATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-029
+- Anchor: annexes/lineage.csv#ZARC-CON-029
 - Notes: title:derived; domain-reason:end-to-end protection safety communication paths
 
 #### ZRS-SAF-009 — Trace its allocated contribution to applicable intended-functionality
@@ -10074,7 +10081,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Responsible product owner records applicable operating-domain and insufficiency assumptions, reasonably foreseeable misuse where applicable, allocated interface/diagnostic evidence and unresolved risks; use qualified review of selected standard scope. ZARC does not own driving algorithm, vehicle safety decision or type approval.
 
 - Applicability: `SELECTED:INTENDED_FUNCTIONALITY_SAFETY / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ENG-036
+- Anchor: annexes/lineage.csv#ZARC-ENG-036
 - Notes: title:derived; domain-reason:intended-function safety analysis tracing
 
 #### ZRS-SAF-010 — Provide an ASIL-ready safety profile with ASIL
@@ -10086,7 +10093,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** An independent safety assessment accepts the declared scope; freedom-from-interference evidence exists for each shared resource; the safety manual is reviewed and its assumptions are traceable to the allocated requirements.
 
 - Applicability: `SELECTED:SAFETY_SCOPE`
-- Evidence: annexes/lineage.csv#ZARC-SAF-001
+- Anchor: annexes/lineage.csv#ZARC-SAF-001
 - Notes: title:derived; domain-reason:ASIL-ready safety profile deliverables
 
 #### ZRS-SAF-011 — Record the product owner's reviewed intended-functionality safety
@@ -10098,7 +10105,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Review the exact configuration, function inventory, selected standard scope and edition, and documented applicability rationale. Exercise applicable, justified non-applicable and unresolved review cases; unresolved scope shall remain open. For applicable functions, review allocated operating-domain limits, triggering conditions, foreseeable misuse where applicable, uncertainty, mitigation, scenario coverage and unresolved risk. Verify retained scenario evidence against approved limits, applicable tool-confidence and physical-correlation requirements; obtain qualified independent review of the declared contribution. No vehicle-level approval follows from the platform record.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-SAF-002
+- Anchor: annexes/lineage.csv#ZARC-SAF-002
 - Notes: title:derived; multi-obligation:3; split_candidate; domain-reason:Intended-functionality applicability decision record
 
 #### ZRS-SAF-201 — Host Capability Limit Record
@@ -10112,7 +10119,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Pr
 **Acceptance.** The record exists for each declared entrypoint and lists each excluded function; an entrypoint with no record fails the check.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: GAP: host capability limit stated only in prose - census/studio.md:337 + ZARC-Studio/desktop/README.md:15, package.json productEntrypoint
+- Anchor: GAP: host capability limit stated only in prose - census/studio.md:337 + ZARC-Studio/desktop/README.md:15, package.json productEntrypoint
 
 #### ZRS-SAF-202 — Checkpoint Digest Mismatch Refusal
 
@@ -10125,7 +10132,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Test · Profile Core / P-
 **Acceptance.** Alter a stored checkpoint between reads; the write attempt is refused with the recorded message and no history row changes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:140 + ZARC-Studio/studio/app.mjs:820, ZARC-Studio/studio/app.mjs:841
+- Anchor: census/studio.md:140 + ZARC-Studio/studio/app.mjs:820, ZARC-Studio/studio/app.mjs:841
 
 #### ZRS-SAF-203 — Synthetic Result Substitution Prohibition
 
@@ -10138,7 +10145,7 @@ Gate `G2` · Scope `LAB` · Owner Safety Owner · Method Test and Inspection · 
 **Acceptance.** Force the adapter to fail; the result names the failure, real_interop stays false, and no fixture path appears in the record.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:238,338 + ZARC-Studio/desktop/README.md:17, ZARC-Studio/tools/zarc-peer-interop-report.mjs:18-28
+- Anchor: census/studio.md:238,338 + ZARC-Studio/desktop/README.md:17, ZARC-Studio/tools/zarc-peer-interop-report.mjs:18-28
 
 #### ZRS-SAF-204 — Runtime Control Availability Disclosure
 
@@ -10151,7 +10158,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Test · Profile Core / P-
 **Acceptance.** Drive each refused control from a served view; the affordance renders the refused state and no control reports a live result for it.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: census/studio.md:105,338 + ZARC-Studio/runtime/bridge.mjs:351, ZARC-Studio/desktop/README.md:17
+- Anchor: census/studio.md:105,338 + ZARC-Studio/runtime/bridge.mjs:351, ZARC-Studio/desktop/README.md:17
 
 #### ZRS-SAF-205 — Evidence Generator Output Determinism
 
@@ -10164,7 +10171,7 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Analysis �
 **Acceptance.** Run the generator twice on one checkout and digest both outputs; a differing digest fails and names the diverging file.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:166,489 + ZARC-Studio/sdk/sdk-manifest.json, ZARC-Studio/tools/de-generated-surface-drift.mjs:27, ZARC-Studio/tests/generated-surface-drift.test.mjs:93
+- Anchor: census/studio.md:166,489 + ZARC-Studio/sdk/sdk-manifest.json, ZARC-Studio/tools/de-generated-surface-drift.mjs:27, ZARC-Studio/tests/generated-surface-drift.test.mjs:93
 
 #### ZRS-SAF-206 — Claimed Standard Coverage Reconciliation
 
@@ -10177,7 +10184,7 @@ Gate `G2` · Scope `PORT` · Owner Safety Owner · Method Review and Analysis ·
 **Acceptance.** The coverage record lists each named standard with the file and line referencing it, or the unreferenced token; a standard with no such row fails the admission check.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1323-1326
+- Anchor: studies/sdv/LANDSCAPE.md:1323-1326
 
 ### IV.8.SEC — Cybersecurity
 
@@ -10192,7 +10199,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Responsible integrator reviews lifecycle process and work products.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-026
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-026
 - Notes: title:derived; multi-obligation:2; domain-reason:ISO SAE 21434 lifecycle work products
 
 #### ZRS-SEC-002 — Maintain a published vulnerability disclosure and incident-response
@@ -10204,7 +10211,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Maintenance drill with synthetic advisories traces intake, affected releases, triage, notification and remediation decisions; required unresolved findings block the allocated gate.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-031
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-031
 - Notes: title:derived; domain-reason:vulnerability disclosure and incident response
 
 #### ZRS-SEC-003 — Trace cybersecurity risks to their control allocations
@@ -10216,7 +10223,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** TARA and control/residual-risk records approved by responsible integrator.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ASR-003
+- Anchor: annexes/lineage.csv#ZARC-ASR-003
 - Notes: title:derived; domain-reason:cybersecurity risk control traceability
 
 #### ZRS-SEC-004 — Admit only approved, authorized intents
@@ -10228,7 +10235,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Denied roles and invalid domain requests do not change state.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-004
+- Anchor: annexes/lineage.csv#ZARC-ASR-004
 - Notes: title:derived; domain-reason:authorized intent admission enforcement
 
 #### ZRS-SEC-005 — Use approved security providers, including hardware-backed storage
@@ -10240,7 +10247,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Provisioning, authorized replacement, rotation, revocation and duplicate-identity refusal fixtures pass; review audit records and provider compatibility. Factory serial/test records are governed by ZARC-ADOPT-009.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-005
+- Anchor: annexes/lineage.csv#ZARC-ASR-005
 - Notes: title:derived; domain-reason:device identity credential lifecycle providers
 
 #### ZRS-SEC-006 — Resolve debug lifecycle and safety/security recovery conflicts
@@ -10252,7 +10259,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Debug and recovery policy plus joint risk acceptance documented; provenance traced to ZARC-VER-003.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-011
+- Anchor: annexes/lineage.csv#ZARC-ASR-011
 - Notes: title:derived; split_candidate; domain-reason:debug recovery safety security conflict review
 
 #### ZRS-SEC-007 — Support controlled algorithm and key-format migration without
@@ -10264,7 +10271,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Two approved provider configurations demonstrate compatible migration and refusal of unsupported or policy-disallowed algorithms. For selected long-lived/PQC scopes, review threat horizon, approved algorithms and measured target resource costs; unsupported providers stay open.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-014
+- Anchor: annexes/lineage.csv#ZARC-ASR-014
 - Notes: title:derived; domain-reason:cryptographic provider migration policy
 
 #### ZRS-SEC-008 — Admit executable images only according
@@ -10276,7 +10283,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Approved physical target and signed test artifacts demonstrate admitted image boot and refusal of unapproved image; recovery state and hardware trust assumptions are documented. Update admission remains ZARC-ASR-006.
 
 - Applicability: `SELECTED:VERIFIED_BOOT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-026
+- Anchor: annexes/lineage.csv#ZARC-ASR-026
 - Notes: title:derived; domain-reason:verified boot trust-chain image admission
 
 #### ZRS-SEC-009 — Enforce product-defined access classification for every exposed
@@ -10288,7 +10295,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Role matrix and benign fixtures verify own-scope observation and refusal of unauthorized/cross-customer data; protected secrets and direct device authority excluded. Report denied or unavailable fields without disclosing contents.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ASR-029
+- Anchor: annexes/lineage.csv#ZARC-ASR-029
 - Notes: title:derived; domain-reason:engineering object access classification enforcement
 
 #### ZRS-SEC-010 — Use approved standards/providers for selected in-vehicle network
@@ -10300,7 +10307,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Independent conformance peer and timing assessment validate approved protected communication and defined unavailable-state behavior.
 
 - Applicability: `SELECTED:NETWORK_SECURITY / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-NET-011
+- Anchor: annexes/lineage.csv#ZARC-NET-011
 - Notes: title:derived; domain-reason:In-vehicle network protection key lifecycle
 
 #### ZRS-SEC-011 — Provide a security lifecycle for supported releases
@@ -10312,7 +10319,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** A simulated CVE response meets the declared service level; the SBOM completeness check passes; key rotation and revocation are exercised; the incident record identifies affected configurations and residual risk.
 
 - Applicability: `RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-SEC-001
+- Anchor: annexes/lineage.csv#ZARC-SEC-001
 - Notes: title:derived; domain-reason:Release security lifecycle services
 
 #### ZRS-SEC-012 — For each configuration with monitoring allocated
@@ -10324,7 +10331,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Review the risk/control allocation and selected provider, event contract, retention and resource budgets. Execute benign normal, overload, unavailable-provider, and unauthorized-disclosure/response fixtures in an isolated environment. Reconcile generated, retained, dropped and refused event counts against the fixture, verify allocated timing and resource limits, and demonstrate that required evidence remains protected. Accountable security review records unresolved findings and selected response responsibilities.
 
 - Applicability: `SELECTED:SECURITY_MONITORING / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-SEC-002
+- Anchor: annexes/lineage.csv#ZARC-SEC-002
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:Bounded security-event interface and review path
 
 #### ZRS-SEC-201 — Release Dependency Inventory Completeness
@@ -10338,7 +10345,7 @@ Gate `R` · Scope `R` · Owner Security Owner · Method Test and Inspection · P
 **Acceptance.** Run the inventory generator and diff its component list against ZARC-Studio/package-lock.json; a missing or extra component stops the publication.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / RELEASE`
-- Evidence: GAP: one sbom hit across 382 rows - census/studio.md:158,171 + ZARC-Studio/tools/w3-delivery-sbom.mjs, ZARC-Studio/package-lock.json
+- Anchor: GAP: one sbom hit across 382 rows - census/studio.md:158,171 + ZARC-Studio/tools/w3-delivery-sbom.mjs, ZARC-Studio/package-lock.json
 
 #### ZRS-SEC-202 — Serving Entrypoint Threat Boundary Record
 
@@ -10351,7 +10358,7 @@ Gate `G2` · Scope `P` · Owner Security Owner · Method Test and Inspection · 
 **Acceptance.** Probe each entrypoint with a forged Origin and with the token omitted; the observed verdicts match the record exactly, row by row.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:162,337 + ZARC-Studio/desktop/README.md:15, ZARC-Studio/desktop/main.mjs:187-189, README.md:31-33
+- Anchor: census/studio.md:162,337 + ZARC-Studio/desktop/README.md:15, ZARC-Studio/desktop/main.mjs:187-189, README.md:31-33
 
 #### ZRS-SEC-203 — Dependency Install Script Disposition Record
 
@@ -10364,7 +10371,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Test and Inspection · 
 **Acceptance.** Compare lockfile install-script flags against the approval records; a flagged dependency without a recorded disposition returns APPROVAL_RECORD_MISSING.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: install-script posture undecided - census/studio.md:158,330 + ZARC-Studio/package-lock.json, evidence/dependency-approvals/, ZARC-Studio/tools/dependency-change-gate.mjs
+- Anchor: GAP: install-script posture undecided - census/studio.md:158,330 + ZARC-Studio/package-lock.json, evidence/dependency-approvals/, ZARC-Studio/tools/dependency-change-gate.mjs
 
 #### ZRS-SEC-204 — Advisory Scan Status Per Install Record
 
@@ -10377,7 +10384,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Test and Inspection · 
 **Acceptance.** The run record carries a scan field for each install; a blank field fails while an explicit NOT RUN passes without failing.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:158,191 + ZARC-Studio/.github/workflows/verify.yml, package.json scripts, census/governance.md:613-618
+- Anchor: census/studio.md:158,191 + ZARC-Studio/.github/workflows/verify.yml, package.json scripts, census/governance.md:613-618
 
 #### ZRS-SEC-205 — Out Of Lock Install Surface Register
 
@@ -10390,7 +10397,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Test and Inspection · 
 **Acceptance.** Compare ad-hoc install lines across workflows against the inventory; a package absent from the inventory fails the gate and names its workflow.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: unpinned ad-hoc installs outside ZARC-Studio/package-lock.json - census/studio.md:158,198 + ZARC-Studio/.github/workflows/wp06-accessibility.yml, ZARC-Studio/package-lock.json
+- Anchor: GAP: unpinned ad-hoc installs outside ZARC-Studio/package-lock.json - census/studio.md:158,198 + ZARC-Studio/.github/workflows/wp06-accessibility.yml, ZARC-Studio/package-lock.json
 
 #### ZRS-SEC-206 — Credential File Mode Platform Guarantee
 
@@ -10403,7 +10410,7 @@ Gate `G2` · Scope `PORT` · Owner Security Owner · Method Test and Inspection 
 **Acceptance.** Read the observed mode on the host and compare it with the published guarantee; a wider observed mode stops the run and names the path.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:210,337 + ZARC-Studio/docs/credential-file-mode-platform-limitation.md, ZARC-Studio/desktop/README.md:15
+- Anchor: census/studio.md:210,337 + ZARC-Studio/docs/credential-file-mode-platform-limitation.md, ZARC-Studio/desktop/README.md:15
 
 #### ZRS-SEC-207 — Signed Manifest Absent Pin Refusal
 
@@ -10416,7 +10423,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Test · Profile Core / 
 **Acceptance.** Delete one pinned file from a fixture tree; the verifier exits non-zero and names that path instead of passing the remaining pins.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: three manifest pins name absent files - census/studio.md:83,498 + ZARC/docs/requirements/manifest.json, ZARC-Studio/tools/manifest_pins.py, ZARC-Studio/tests/historical-manifest.test.mjs
+- Anchor: GAP: three manifest pins name absent files - census/studio.md:83,498 + ZARC/docs/requirements/manifest.json, ZARC-Studio/tools/manifest_pins.py, ZARC-Studio/tests/historical-manifest.test.mjs
 
 #### ZRS-SEC-208 — Inherited Operation Authority Model Record
 
@@ -10429,7 +10436,7 @@ Gate `G1` · Scope `P` · Owner Security Owner · Method Review and Test · Prof
 **Acceptance.** The interface record holds an authority-model reference or the no-model token and a generation identifier; a state-changing verb with a blank authority field is refused.
 
 - Applicability: `SELECTED:DIAGNOSTICS / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1554-1556 + studies/sdv/dossiers/D14-eclipse-opensovd.md:124
+- Anchor: studies/sdv/LANDSCAPE.md:1554-1556 + studies/sdv/dossiers/D14-eclipse-opensovd.md:124
 - Notes: ZRS-MID-204 covers transport confidentiality; this row covers authority over a state-changing verb.
 
 ## IV.9 Portfolio: performance, organisation and adoption
@@ -10453,7 +10460,7 @@ Gate `G3` · Scope `LAB` · Owner Developer Experience Owner · Method Test and 
 **Acceptance.** Independent integrator reproduces selected reference deployment.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-040
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-040
 - Notes: title:derived; domain-reason:supplier integration checklists and templates
 
 #### ZRS-ADO-002 — Publish comparable integration-effort and lifecycle-cost evidence
@@ -10465,7 +10472,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** For equivalent workload, production horizon and volume, record licenses, loaded engineering effort, hardware/BOM, integration, validation and qualification, migration, manufacturing, maintenance/support and field cost assumptions where available. Evaluate proposed 30% platform effort and 25% net lifecycle-cost savings under ZARC-VER-017; include sensitivity and missing/negative results. These are portfolio competitive targets, not achieved savings or universal ECU admission thresholds. Include selected defect-isolation and repeat-verification costs, manual operations and impact-selection results without double counting.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-042
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-042
 - Notes: title:derived; domain-reason:integration effort and lifecycle cost evidence
 
 #### ZRS-ADO-003 — Have an agreed acceptance scope, supplier responsibility
@@ -10477,7 +10484,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Before each selected external pilot, partner-approved plan records intended use, allocated requirements, responsible parties, baseline, benchmark conditions, IP and evidence sharing constraints. At close, report measured outcomes, defects and open dependencies. Missing partner or approval remains open; no endorsement inferred.
 
 - Applicability: `SELECTED:INDUSTRY_PILOT / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-080
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-080
 - Notes: title:derived; domain-reason:external pilot scope and IP handling
 
 #### ZRS-ADO-004 — Measure elapsed time to first successful build
@@ -10489,7 +10496,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** For each selected comparative pilot, record independent participant environment, staffing, elapsed time to first successful build, application-porting hours and manual steps, failures and exact configuration. Evaluate the proposed 30-minute first-build target and compare porting effort against the approved equivalent baseline using ZARC-VER-017; report misses or unavailable baseline. Report manual actions and selected diagnosis/reverification tasks separately from first-build and porting time.
 
 - Applicability: `SELECTED:COMMERCIAL_PILOT / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-081
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-081
 - Notes: title:derived; domain-reason:supplier pilot first-build time measurement
 
 #### ZRS-ADO-005 — Conduct a portfolio-level adoption-readiness review across intended
@@ -10501,7 +10508,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Review objective evidence from representative OEM, Tier 1, Tier 2, semiconductor and intelligent embedded developer evaluations or record each missing evaluation as OPEN. Trace topology demonstration, supplier reuse, interoperability, cost, hardware portability and required assurance to the requirements register; no leadership claim without independently substantiated comparison and actual adoption evidence. Individual configuration release scope remains governed by the applicable release evidence and claims under ZARC-ASR-008. Record region, sector, stakeholder role, source, documented/inferred/confirmed/unknown need, external owner, trace and gaps; evaluate representative commercial/off-highway, manufacturing, repair/service and tool/assurance roles or leave them OPEN.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-082
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-082
 - Notes: title:derived; domain-reason:portfolio adoption readiness stakeholder review
 
 #### ZRS-ADO-006 — Run at least three paid pilots across
@@ -10513,7 +10520,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Each pilot has a signed scope, an approved budget, a named accountable owner, a baseline, measured outcomes and a published report; independent acceptance of the reported outcomes is recorded; negative or inconclusive results are retained; the report identifies the configuration and the evidence used.
 
 - Applicability: `SELECTED:INDUSTRY_PILOT`
-- Evidence: annexes/lineage.csv#ZARC-ADP-001
+- Anchor: annexes/lineage.csv#ZARC-ADP-001
 - Notes: title:derived; domain-reason:Paid adoption pilot programme outcomes
 
 #### ZRS-ADO-007 — Separately attribute measured engineering work to platform
@@ -10525,7 +10532,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** For matched workflow record roles, task boundaries, manual and automated effort, reused external capabilities and uncertainty; avoid double counting or attributing provider benefits solely to ZARC.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-027
+- Anchor: annexes/lineage.csv#ZARC-ENG-027
 - Notes: title:derived; domain-reason:competitive effort attribution evidence
 
 #### ZRS-ADO-008 — Measure allocated diagnostic and maintenance turnaround
@@ -10537,7 +10544,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Predefine benign maintenance scenario, responsible roles, target identity, scoped availability and timing budgets; independently measure diagnosis, authorized replacement/recovery, unavailable states and elapsed restoration time; no whole-vehicle uptime guarantee.
 
 - Applicability: `SELECTED:COMMERCIAL_SERVICE_PILOT / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ENG-035
+- Anchor: annexes/lineage.csv#ZARC-ENG-035
 - Notes: title:derived; domain-reason:service workflow turnaround measurement
 
 #### ZRS-ADO-009 — Reduce duplicated non-differentiating engineering by owning only
@@ -10549,7 +10556,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Independent review of selected embedded, host, tooling and integration work packages finds a traced need, evaluated alternatives, legal and technical constraints, ownership, measurable benefit or a documented OPEN disposition, and a maintenance owner. No unexplained parallel OS, scheduler, standard or tool is admitted. The review records the exact configuration, evidence IDs and reviewer independence.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-001
+- Anchor: annexes/lineage.csv#ZARC-OUT-001
 - Notes: title:derived; multi-obligation:2; domain-reason:ownership alternatives exit path justification
 
 #### ZRS-ADO-010 — Enable independent organizations to integrate and replace
@@ -10561,7 +10568,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Two independent suppliers build and exchange benign packages, verify conformance and variant isolation, measure setup and port effort, and document lawful dependency limits. Each substitution records changed semantics, required reverification and residual dependencies.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-012
+- Anchor: annexes/lineage.csv#ZARC-OUT-012
 - Notes: title:derived; domain-reason:third-party integration replacement enablement
 
 #### ZRS-ADO-011 — Enable traceable integration of factory, field service
@@ -10573,7 +10580,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Selected unit provisioning through authorized inventory and replacement with exact identities, required tests, audit history and product-specific access constraints; independent factory/service pilot gaps explicitly open.
 
 - Applicability: `SELECTED:PRODUCT_LIFECYCLE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-OUT-013
+- Anchor: annexes/lineage.csv#ZARC-OUT-013
 - Notes: title:derived; domain-reason:factory service workflow traceable integration
 
 #### ZRS-ADO-012 — Substantiate engineering-value claims by comparing equivalent supported
@@ -10585,7 +10592,7 @@ Gate `D` · Scope `D` · Owner Product Owner · Method Review and Analysis · Pr
 **Acceptance.** An independent matched evaluation compares agreed function and assurance burden. Record integration, debug and repeat-verification effort, lifecycle cost and schedule, resource and energy overhead where allocated, sensitivity assumptions and uncertainty. Publish the approved method, sample, and negative or inconclusive results. An unavailable or unfavourable comparison cannot support a savings claim. The first handoff completes a bounded measurement under ZARC-R3-EC-01.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-015
+- Anchor: annexes/lineage.csv#ZARC-OUT-015
 - Notes: title:derived; domain-reason:engineering-value claim comparison evidence
 
 #### ZRS-ADO-013 — Maintain transparent, evidence-based admission, evolution and stakeholder
@@ -10597,7 +10604,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Review the region, sector, role and source register; open gaps; change decisions; maintained providers; and external pilots. Every coverage claim resolves to an evidence identifier. No leadership or market-acceptance claim is published without independent adoption evidence.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-016
+- Anchor: annexes/lineage.csv#ZARC-OUT-016
 - Notes: title:derived; multi-obligation:2; domain-reason:adoption coverage claim evidence transparency
 
 #### ZRS-ADO-014 — Demonstrate a common benign application running
@@ -10609,7 +10616,7 @@ Gate `G2` · Scope `PORT` · Owner Platform Owner · Method Test and Inspection 
 **Acceptance.** Independent physical conformance reports use a common versioned application and core source, with source differences confined to admitted target configuration, native BSP or provider integration. Record engineering hours, measured behavior, limitations and ISA coverage; an additional ISA is evaluated when an eligible physical port exists, otherwise its evidence remains OPEN. Simulation cannot satisfy the two-vendor physical criterion.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-PL-006
+- Anchor: annexes/lineage.csv#ZARC-PL-006
 - Notes: title:derived; domain-reason:multi-vendor reference demonstration evidence
 
 #### ZRS-ADO-015 — Provide a documented removal and exit path
@@ -10621,7 +10628,7 @@ Gate `H1` · Scope `H1` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** An independent engineer removes the integration, runs the original workflow and reads prior exports through a second tool. Record residual dependencies, if any, as a failure of the profile.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: annexes/lineage.csv#ZARC-R3-AD-03
+- Anchor: annexes/lineage.csv#ZARC-R3-AD-03
 - Notes: title:derived; domain-reason:Removal and exit path preservation
 
 #### ZRS-ADO-016 — Measure first-use, recurring and exit costs against
@@ -10633,7 +10640,7 @@ Gate `H1` · Scope `H1` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** Publish labor, setup, training, licenses, hardware, compute, support, maintenance, verification, rework and exit figures or reasoned exclusions for each participant.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: annexes/lineage.csv#ZARC-R3-EC-01
+- Anchor: annexes/lineage.csv#ZARC-R3-EC-01
 - Notes: title:derived; domain-reason:Matched incumbent cost measurement
 
 #### ZRS-ADO-017 — Agree cost and resource limits
@@ -10645,7 +10652,7 @@ Gate `H1` · Scope `H1` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** Compare each participant's measured costs with the agreed limits. Report an unapproved transfer as unresolved even when system-wide costs fall.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: annexes/lineage.csv#ZARC-R3-EC-02
+- Anchor: annexes/lineage.csv#ZARC-R3-EC-02
 - Notes: title:derived; domain-reason:Participant cost limit agreement record
 
 #### ZRS-ADO-018 — Require repeatable improvement against a matched incumbent
@@ -10657,7 +10664,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Run multiple matched trials against pre-agreed thresholds. Report parity, defects, effort variability and failed or inconclusive results. Withhold benefit claims where criteria are unmet.
 
 - Applicability: `SELECTED:VERIFY / VERIFY`
-- Evidence: annexes/lineage.csv#ZARC-R3-EC-03
+- Anchor: annexes/lineage.csv#ZARC-R3-EC-03
 - Notes: title:derived; domain-reason:Cost benefit claim substantiation
 
 #### ZRS-ADO-019 — Demonstrate substitution of one supported engineering tool
@@ -10669,7 +10676,7 @@ Gate `H1` · Scope `H1` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** An independent integrator compares behaviour, changes, cost and required reverification. The record identifies unsupported semantics and residual dependencies; substitution is not accepted if the published contract changes or the evidence scope is not preserved.
 
 - Applicability: `SELECTED:VERIFY / VERIFY`
-- Evidence: annexes/lineage.csv#ZARC-R3-SU-02
+- Anchor: annexes/lineage.csv#ZARC-R3-SU-02
 - Notes: title:derived; domain-reason:Tool substitution under unchanged contract
 
 #### ZRS-ADO-020 — Maintain a versioned industry and competitor capability
@@ -10681,7 +10688,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** Quarterly review public direction; annually and before major roadmap changes review capability equivalence and standards applicability. Record source, date, version, equivalent, partial, not applicable or open status, owner, requirements trace, evidence, migration limits and disposition. Confidential roadmaps unavailable are explicitly marked; no unsupported endorsement or equivalence. Include a versioned needs coverage assessment and significant-change triggers for emerging compute, energy, networking, engineering methods and assurance obligations. Record reuse, defer or develop decisions and mandatory-core impact. Keep independently repeated results, public plans and vendor-reported results separate.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-SUP-015
+- Anchor: annexes/lineage.csv#ZARC-SUP-015
 - Notes: title:derived; split_candidate; domain-reason:Competitor capability comparison record
 
 #### ZRS-ADO-021 — Justify each capability it intends to own
@@ -10693,7 +10700,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** Review one real alternative per evaluated work package or substantiate absence. An independent reviewer can reproduce the comparison, identify an accountable owner and explain the adoption, adaptation or replacement decision.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-TEC-002
+- Anchor: annexes/lineage.csv#ZARC-TEC-002
 - Notes: title:derived; multi-obligation:2; domain-reason:alternatives comparison before ownership authorization
 
 #### ZRS-ADO-022 — Measure integration, defect-isolation and repeat-verification effort, manual
@@ -10705,7 +10712,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Under ZARC-VER-017, predefine benign defect and change cases, participant roles and workload; report manual steps, effort, missed affected tests, false exclusions, uncertainty, negative or unavailable results. Reuse ZARC-ENG-008 selection evidence without double counting.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-TEC-006
+- Anchor: annexes/lineage.csv#ZARC-TEC-006
 - Notes: title:derived; domain-reason:cross-supplier workflow effort measurement
 
 #### ZRS-ADO-023 — Allocate authorized repair and data-access, retrofit
@@ -10717,7 +10724,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Qualified responsible-party review verifies scoped rights and obligations or approved non-applicability; no inherited vehicle type approval, unrestricted remote physical authority or automatic access grant.
 
 - Applicability: `SELECTED:PRODUCT_LIFECYCLE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-TEC-007
+- Anchor: annexes/lineage.csv#ZARC-TEC-007
 - Notes: title:derived; domain-reason:repair data-access rights allocation
 
 #### ZRS-ADO-024 — Conform to product-allocated rights and safety boundaries
@@ -10729,7 +10736,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Independent authorized repair/bodybuilder fixture verifies permitted access, refusal outside scope and auditable maintenance actions; retain external legal responsibility and no implied general access.
 
 - Applicability: `SELECTED:SERVICE / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-TEC-008
+- Anchor: annexes/lineage.csv#ZARC-TEC-008
 - Notes: title:derived; domain-reason:third-party repair access boundaries
 
 #### ZRS-ADO-025 — Measure application-porting effort under a predefined task
@@ -10741,7 +10748,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Record independent participant environment, staffing, application-porting hours, manual steps, failures and exact configuration; compare to the equivalent approved baseline; report misses and unavailable inputs.
 
 - Applicability: `SELECTED:COMMERCIAL_PILOT / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-TEC-009
+- Anchor: annexes/lineage.csv#ZARC-TEC-009
 - Notes: title:derived; domain-reason:supplier pilot porting effort measurement
 
 #### ZRS-ADO-026 — Require independent admission against the allocated application
@@ -10753,7 +10760,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Use a selected lawful candidate provider if available; evaluate versioned contracts, representative application, resource/authority allocation and failure behavior; missing provider or physical evidence remains OPEN; no new OS or supported runtime inferred.
 
 - Applicability: `SELECTED:OTHER_EXECUTION_PROVIDER / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-TEC-010
+- Anchor: annexes/lineage.csv#ZARC-TEC-010
 - Notes: title:derived; domain-reason:foreign execution provider admission evidence
 
 #### ZRS-ADO-027 — Compare equivalent functionality, workload, operating conditions
@@ -10765,7 +10772,7 @@ Gate `H1` · Scope `H1` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** For software-only metrics use matched hardware, compiler and instrumentation or disclose justified differences. For system/BOM metrics compare equivalent allocated functionality on explicitly identified complete architectures, including migration and qualification costs. Publish scope, test inputs, uncertainty, failures and unavailable baseline data; no unsupported superiority claim. For the declared reference workload, use a pinned native Zephyr workflow to isolate the integration and repeat-verification effort attributable to ZARC. Separately compare the selected automotive workflow against a pinned, legally accessible AUTOSAR Classic reference at equivalent functionality, workload, and assurance scope. Record exact versions, configuration, participant roles, manual steps, effort, uncertainty, and unavailable or negative results. Where equivalence or lawful access cannot be established, leave that comparison open and identify the missing inputs. For a selected cross-supplier workflow, compare defect-isolation time, manual operations and repeat-verification effort using predefined benign defects and change cases; assess missed affected tests and false exclusions, report uncertainty and negative outcomes.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-VER-017
+- Anchor: annexes/lineage.csv#ZARC-VER-017
 - Notes: title:derived; split_candidate; domain-reason:Competitive benchmark comparability protocol
 
 #### ZRS-ADO-201 — Competitive Family Evaluation Gate
@@ -10779,7 +10786,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Test and Review · Pr
 **Acceptance.** Each cited family is checked against its state field and a claim naming a NOT_EVALUATED or PARTIAL family is rejected.
 
 - Applicability: `SELECTED:INDUSTRY_PILOT / PORTFOLIO`
-- Evidence: GAP: 81 percent families unexamined - census/studio.md:294 + ZARC-Studio/requirements/benchmark.json families
+- Anchor: GAP: 81 percent families unexamined - census/studio.md:294 + ZARC-Studio/requirements/benchmark.json families
 
 #### ZRS-ADO-202 — Cited Target Measured State
 
@@ -10792,7 +10799,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Test · Pr
 **Acceptance.** The claim output shows each cited target with its status and current value or the not measured token; a blank state fails it.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: census/studio.md:291 + ZARC-Studio/requirements/benchmark.json targets
+- Anchor: census/studio.md:291 + ZARC-Studio/requirements/benchmark.json targets
 
 #### ZRS-ADO-203 — Open Item Evidence Admissibility
 
@@ -10805,7 +10812,7 @@ Gate `D` · Scope `P` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Each citation is checked against the open-item table and a citation whose status is not closed rejects the claim.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: ZARC/docs/architecture/30-deployment-profiles.md:183-192
+- Anchor: ZARC/docs/architecture/30-deployment-profiles.md:183-192
 
 #### ZRS-ADO-204 — Manual Gate Run Citation
 
@@ -10818,7 +10825,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Test and Review · Pr
 **Acceptance.** The claim cites a workflow file and a run identifier with a date; a claim with no run identifier is rejected.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: six dispatch-only workflows - census/governance.md:322-325 + ZARC/.github/workflows/verify-free-quota-gate.yml:16
+- Anchor: GAP: six dispatch-only workflows - census/governance.md:322-325 + ZARC/.github/workflows/verify-free-quota-gate.yml:16
 
 #### ZRS-ADO-205 — First Build Claim Host Record
 
@@ -10831,7 +10838,7 @@ Gate `G5` · Scope `P` · Owner Program Owner · Method Test and Review · Profi
 **Acceptance.** Each claim names a host record and prints its qualification state, with NOT_QUALIFIED shown verbatim where no qualification run exists.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: census/studio.md:204-209 + ZARC-Studio/architecture/platform-stack.json
+- Anchor: census/studio.md:204-209 + ZARC-Studio/architecture/platform-stack.json
 
 #### ZRS-ADO-206 — Manufacturing Obligation Label Route
 
@@ -10844,7 +10851,7 @@ Gate `D` · Scope `P` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** The obligation row shows the label and not the code; a row selecting the inadmissible code fails validation.
 
 - Applicability: `SELECTED:MANUFACTURING / CONFIGURATION`
-- Evidence: census/requirement-model.md:311 + ZARC/docs/verify_requirements.py:83-89
+- Anchor: census/requirement-model.md:311 + ZARC/docs/verify_requirements.py:83-89
 
 #### ZRS-ADO-207 — Pilot Withdrawal Record
 
@@ -10857,7 +10864,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The withdrawal entry names the pilot, the unmet obligations and the retained artifact list; deleting the entry fails the build.
 
 - Applicability: `SELECTED:COMMERCIAL_PILOT / PORTFOLIO`
-- Evidence: census/governance.md:422-425
+- Anchor: census/governance.md:422-425
 
 #### ZRS-ADO-208 — Unserved Class Readiness Record
 
@@ -10870,7 +10877,7 @@ Gate `G1` · Scope `PORT` · Owner Program Owner · Method Review and Test · Pr
 **Acceptance.** A fixture class opened without a missing-evidence list fails the readiness check; one naming its absent sources resolves and reports the deficit.
 
 - Applicability: `SELECTED:INDUSTRY_PILOT / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:877-879 + studies/sdv/LANDSCAPE.md:1444-1452
+- Anchor: studies/sdv/LANDSCAPE.md:877-879 + studies/sdv/LANDSCAPE.md:1444-1452
 
 #### ZRS-ADO-209 — Offer Form Registered As Data
 
@@ -10883,7 +10890,7 @@ Gate `G1` · Scope `PORT` · Owner Program Owner · Method Test and Inspection �
 **Acceptance.** Registering a fixture offer form with an evidence obligation resolves and appears in the derived list; a literal list of permitted forms in source fails the check.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1011-1017 + studies/sdv/LANDSCAPE.md:893-894
+- Anchor: studies/sdv/LANDSCAPE.md:1011-1017 + studies/sdv/LANDSCAPE.md:893-894
 
 #### ZRS-ADO-210 — Production Presence Claim Source Class
 
@@ -10896,7 +10903,7 @@ Gate `G1` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Each presence record carries model, model year and source class; a record whose only source is a standards body is dropped from the comparison output.
 
 - Applicability: `SELECTED:INDUSTRY_PILOT / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1305-1310 + studies/sdv/LANDSCAPE.md:1539-1541
+- Anchor: studies/sdv/LANDSCAPE.md:1305-1310 + studies/sdv/LANDSCAPE.md:1539-1541
 - Notes: Seven named Adaptive implementations with zero certificates are counted at line 1540.
 
 #### ZRS-ADO-211 — In-Licensed Architecture Element Disposition
@@ -10910,7 +10917,7 @@ Gate `G2` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The evaluation lists one row per element holding a licence-scope value and a disposition value; an element row left blank blocks the decision record.
 
 - Applicability: `SELECTED:PARTNER / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1557-1561
+- Anchor: studies/sdv/LANDSCAPE.md:1557-1561
 - Notes: Line 1560 adds the bundled supplier route as the same open question.
 
 #### ZRS-ADO-212 — Adoption Indicator Behaviour Named
@@ -10924,7 +10931,7 @@ Gate `G1` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The indicator definition names the counted behaviour and the counted population; an indicator cited as adoption whose definition names governance fails the claim check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1322-1323
+- Anchor: studies/sdv/LANDSCAPE.md:1322-1323
 
 ### IV.9.ORG — Organisation ownership and licensing
 
@@ -10939,7 +10946,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Independent contribution and one exercised change decision follow documented workflow; single-maintainer dependencies explicitly identified and mitigation recorded.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-039
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-039
 - Notes: title:derived; domain-reason:contribution rules and ownership governance
 
 #### ZRS-ORG-002 — Generate the public support matrix from authoritative
@@ -10951,7 +10958,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Generate public target records from approved ZARC-PL-010 data for the exact scope. Compare every published record and capability verdict against its authoritative input, including unsupported, unknown, simulated and physically validated states. A missing record or evidence must not promote maturity; no unsupported entries or unreviewed qualification claims.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-043
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-043
 - Notes: title:derived; domain-reason:public support matrix from maturity records
 
 #### ZRS-ORG-003 — Publish and operate neutral multi-vendor governance covering
@@ -10963,7 +10970,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review · Profile Program
 **Acceptance.** A published charter is active; maintainers from more than one organization participate; decisions are logged; a conflict-of-interest declaration exists for each decision-maker.
 
 - Applicability: `PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-GOV-001
+- Anchor: annexes/lineage.csv#ZARC-GOV-001
 - Notes: title:derived; domain-reason:Neutral multi-vendor governance charter
 
 #### ZRS-ORG-004 — Provide regional compliance kits for the European
@@ -10975,7 +10982,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Each region has a reviewed kit mapping applicable clauses to requirements and evidence; gaps have an owner; the kit identifies the exact release and scope; no legal compliance claim is made beyond the reviewed scope.
 
 - Applicability: `PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-GOV-003
+- Anchor: annexes/lineage.csv#ZARC-GOV-003
 - Notes: title:derived; split_candidate; domain-reason:Regional compliance kit publication
 
 #### ZRS-ORG-005 — Apply organization-level voting, affiliation disclosure, recusals
@@ -10987,7 +10994,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Independent review and te
 **Acceptance.** Simulate one sponsor holding multiple seats and show that the voting and quorum rules prevent unilateral approval.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-002
+- Anchor: annexes/lineage.csv#ZARC-STD-002
 - Notes: title:derived; domain-reason:Committee voting and recusal rules
 
 #### ZRS-ORG-006 — Publish a contributor and essential-patent policy compatible
@@ -10999,7 +11006,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Independent review and te
 **Acceptance.** The host or qualified reviewer approves the disclosure and grant process. Review an actual contribution and a license or patent conflict scenario.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-004
+- Anchor: annexes/lineage.csv#ZARC-STD-004
 - Notes: title:derived; domain-reason:Contributor and essential-patent policy
 
 #### ZRS-ORG-007 — Define separate rights for the specification, schemas
@@ -11011,7 +11018,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Independent review and te
 **Acceptance.** A clean external team can identify the applicable grants and exclusions for each artifact and reproduce the public kit within those terms.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-005
+- Anchor: annexes/lineage.csv#ZARC-STD-005
 - Notes: title:derived; domain-reason:Artifact-level rights allocation
 
 #### ZRS-ORG-008 — Identify accessibility, contributor cost and geographical participation
@@ -11023,7 +11030,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Independent review and te
 **Acceptance.** Review public materials, asynchronous participation, working hours and small-supplier access with actual participants.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-059
+- Anchor: annexes/lineage.csv#ZARC-STD-059
 - Notes: title:derived; domain-reason:Participation accessibility and cost barriers
 
 #### ZRS-ORG-009 — Demonstrate neutral ownership and public commitments
@@ -11035,7 +11042,7 @@ Gate `R` · Scope `R` · Owner Program Owner · Method Independent review and te
 **Acceptance.** Publish consented commitments or verifiable deployments and identify coverage gaps. A roadmap mention or company logo is insufficient.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-062
+- Anchor: annexes/lineage.csv#ZARC-STD-062
 - Notes: title:derived; domain-reason:Neutral ownership and participant commitments
 
 #### ZRS-ORG-010 — Identify its owner, interface, limitations and evidence
@@ -11047,7 +11054,7 @@ Gate `G5` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis �
 **Acceptance.** Onboarding submission passes published checklist.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-SUP-001
+- Anchor: annexes/lineage.csv#ZARC-SUP-001
 - Notes: title:derived; domain-reason:Supplier contribution ownership identification
 
 #### ZRS-ORG-011 — Publish maintenance ownership, support duration, patch/response policy
@@ -11059,7 +11066,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Publish support dates, supported configurations, owners, response/backport policy, dependency EOL, migration route, archived build inputs and funding assumptions. Independently rebuild an admitted historical release and exercise a supported transition under ZARC-ADOPT-038; longer commitments require agreement.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-SUP-003
+- Anchor: annexes/lineage.csv#ZARC-SUP-003
 - Notes: title:derived; split_candidate; domain-reason:Maintenance ownership and support commitments
 
 #### ZRS-ORG-012 — Allocate upstream maintenance and change-impact responsibilities during
@@ -11071,7 +11078,7 @@ Gate `H1` · Scope `H1` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** Approved dependency and upstream maintenance responsibility record.
 
 - Applicability: `ALL / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-SUP-004
+- Anchor: annexes/lineage.csv#ZARC-SUP-004
 - Notes: title:derived; domain-reason:Supplier maintenance responsibility allocation
 
 #### ZRS-ORG-013 — Support explicit licensing boundaries, isolation of proprietary
@@ -11083,7 +11090,7 @@ Gate `H1` · Scope `H1` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** For H1 demonstrate one authorized supplier evidence exchange, named IP and license boundaries, no disclosure outside approved scope, and trace to recipient decision. For a multi-customer deployment claim, separately build two controlled variants from common core without cross-customer data. Customer contractual acceptance uses the selected ZARC-SUP-017 allocation.
 
 - Applicability: `SELECTED:PARTNER / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-SUP-011
+- Anchor: annexes/lineage.csv#ZARC-SUP-011
 - Notes: title:derived; split_candidate; domain-reason:Licensing boundaries and no core fork
 
 #### ZRS-ORG-014 — Make its common core available as source
@@ -11095,7 +11102,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** Review core license and resolved dependencies; independent developer builds a supported reference from published source with documented accessible tooling. Any selected restricted vendor SDK, proprietary application or commercial support dependency has an explicit license and replacement/availability limitation. No blanket third-party royalty-free claim.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-SUP-016
+- Anchor: annexes/lineage.csv#ZARC-SUP-016
 - Notes: title:derived; split_candidate; domain-reason:Open-source core licence availability
 
 #### ZRS-ORG-015 — Allocate customer-specific requirements, quality obligations and acceptance
@@ -11107,7 +11114,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Two representative partner packages map clauses to the requirements register or product allocations, owners, acceptance and confidentiality. Assess IATF customer-specific requirements, APQP/PPAP or VDA 2, FMEA, 8D and field change processes where contracted; missing inputs open. No platform certification claim.
 
 - Applicability: `SELECTED:PARTNER / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-SUP-017
+- Anchor: annexes/lineage.csv#ZARC-SUP-017
 - Notes: title:derived; domain-reason:Customer obligation allocation records
 
 #### ZRS-ORG-201 — Gate Ladder Definition Table
@@ -11121,7 +11128,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** A check collects the gate values used in the register and rejects any value absent from the definition table.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: Gate is an uninterpreted 11-value enum - census/requirement-model.md:267-280 + ZARC/docs/verify_requirements.py:70
+- Anchor: GAP: Gate is an uninterpreted 11-value enum - census/requirement-model.md:267-280 + ZARC/docs/verify_requirements.py:70
 
 #### ZRS-ORG-202 — Shared Gate Scope Meaning
 
@@ -11134,7 +11141,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** The definition table holds two labelled meaning fields per shared token and a token missing either field fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: overloaded gate tokens - census/requirement-model.md:278-287 + ZARC/docs/verify_requirements.py:70-75
+- Anchor: GAP: overloaded gate tokens - census/requirement-model.md:278-287 + ZARC/docs/verify_requirements.py:70-75
 
 #### ZRS-ORG-203 — Code Owner Rule Fallback Coverage
 
@@ -11147,7 +11154,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A check pairs every tracked path to an owner rule and prints any path that resolves only to the repository default.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: census/governance.md:279-294 + CODEOWNERS:44-55
+- Anchor: census/governance.md:279-294 + CODEOWNERS:44-55
 
 #### ZRS-ORG-204 — Repository Owner File Presence
 
@@ -11160,7 +11167,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** The citation inventory lists an owner file per cited repository and reports a repository without one as unrouted.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: owner file absent - census/governance.md:295-297 + zarc-labs/.github ZARC/SECURITY.md:3 HTTP 404
+- Anchor: GAP: owner file absent - census/governance.md:295-297 + zarc-labs/.github ZARC/SECURITY.md:3 HTTP 404
 
 #### ZRS-ORG-205 — Owner Role Duty Record
 
@@ -11173,7 +11180,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Every owner value in the register resolves to a duty record and a role without one fails the build naming that role.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: no role definition tied to Owner - census/requirement-model.md:292-293 + ZARC/docs/verify_requirements.py:71-75
+- Anchor: GAP: no role definition tied to Owner - census/requirement-model.md:292-293 + ZARC/docs/verify_requirements.py:71-75
 
 #### ZRS-ORG-206 — Charter Role Owner Mapping
 
@@ -11181,12 +11188,12 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 
 **Requirement.** The eleven register owner values shall each map to a role defined by the governance charter or to a recorded charter amendment.
 
-**Rationale.** Measured: GOVERNANCE.md:5-31 defines exactly four roles while the register carries eleven owner values, so seven have no charter definition (census/governance.md:298-301).
+**Rationale.** Measured: GOVERNANCE.md:6-33 defines exactly four roles while the register carries eleven owner values, so seven have no charter definition (census/governance.md:298-301).
 
 **Acceptance.** A published mapping resolves every owner value to a charter role or to an amendment reference; unmapped values fail the check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: four charter roles against eleven owners - census/governance.md:298-301 + GOVERNANCE.md:5-31
+- Anchor: GAP: four charter roles against eleven owners - census/governance.md:298-301 + GOVERNANCE.md:6-33
 
 #### ZRS-ORG-207 — Combined Owner Authority Statement
 
@@ -11199,7 +11206,7 @@ Gate `D` · Scope `D` · Owner Safety and Security Owner · Method Review and An
 **Acceptance.** Each row using the combined label resolves to an authority statement and a row without one is reported as unassigned authority.
 
 - Applicability: `Any one of the selected safety, safety-communication or cybersecurity scopes / CONFIGURATION`
-- Evidence: GAP: hybrid owner label - census/requirement-model.md:294-295 + ZARC/docs/verify_requirements.py:73-74
+- Anchor: GAP: hybrid owner label - census/requirement-model.md:294-295 + ZARC/docs/verify_requirements.py:73-74
 
 #### ZRS-ORG-208 — Primary Alternate Custodian Record
 
@@ -11212,7 +11219,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** The ownership registry lists two custodians or the explicit no-alternate state for each of the eleven roles.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: census/governance.md:302-311 + GOVERNANCE.md:76 + ZARC/docs/governance/component-ownership-registry.json
+- Anchor: census/governance.md:302-311 + GOVERNANCE.md:76 + ZARC/docs/governance/component-ownership-registry.json
 
 #### ZRS-ORG-209 — Enforced Control Disclosure
 
@@ -11225,7 +11232,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A published table lists each control with its enforced or documented state and a control cited as a gate without a row fails.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: single platform-enforced check - census/governance.md:334-335,633 + CONTRIBUTING.md:14,22
+- Anchor: GAP: single platform-enforced check - census/governance.md:334-335,633 + CONTRIBUTING.md:14,22
 
 #### ZRS-ORG-210 — Advisory Branch Protection Obligation
 
@@ -11238,7 +11245,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Each such row names the protection obligation and its owner, and no row claims a merge was blocked by an absent check.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/governance.md:199-206 + CONTRIBUTING.md:12,14,22
+- Anchor: census/governance.md:199-206 + CONTRIBUTING.md:136-143
 
 #### ZRS-ORG-211 — Governing Document Copy Ownership
 
@@ -11251,7 +11258,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Each community document exists in this repository and its blob differs from the organisation copy; an absent document is reported as inherited.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: GAP: inherited dormant defaults - census/governance.md:524-527
+- Anchor: GAP: inherited dormant defaults - census/governance.md:524-527
 
 #### ZRS-ORG-212 — Licence Obligation Claim Basis
 
@@ -11264,7 +11271,7 @@ Gate `D` · Scope `R` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** The claim names the clearance entry and its file range; a claim citing a passing workflow instead is rejected.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: no licence gate - census/governance.md:272-275 + ZARC/.github/workflows/verify-architecture.yml:76
+- Anchor: GAP: no licence gate - census/governance.md:272-275 + ZARC/.github/workflows/verify-architecture.yml:76
 
 ### IV.9.PRF — Profiles performance and conformance
 
@@ -11279,7 +11286,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Reproduce measurements per profile and allocated component or shared domain for boot, latency distribution, worst observed latency, misses, jitter, RAM, flash, CPU and power with instrument overhead and uncertainty. Calibrated energy bench records energy/task and state residence; observed maximum is not WCET.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-048
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-048
 - Notes: title:derived; domain-reason:per-profile boot latency memory power measurements
 
 #### ZRS-PRF-002 — Measure sustained workload against approved endurance
@@ -11291,7 +11298,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Approved-duration run and analysis meet documented bounds; storage-specific endurance governed by ZARC-SVC-010.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-049
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-049
 - Notes: title:derived; domain-reason:sustained workload endurance budget measurement
 
 #### ZRS-PRF-003 — Allocate measurable startup, RAM, flash, CPU, latency
@@ -11303,7 +11310,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Budget manifest contains value, units, measurement method, workload, owner and approval for each applicable metric; CI flags size regression, physical evidence meets approved timing/power bounds, and unapproved or missing budgets block admission.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-053
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-053
 - Notes: title:derived; domain-reason:profile resource and timing budget allocation
 
 #### ZRS-PRF-004 — Declare model peak working memory, persistent storage
@@ -11315,7 +11322,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Measure approved workloads and worst observed behavior on target; reject allocation beyond profile budget and report uncertainty.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-057
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-057
 - Notes: title:derived; domain-reason:Resource declaration is a measured envelope; AIG governs the model it describes.
 
 #### ZRS-PRF-005 — Budget line capacity, processing and queue overhead
@@ -11327,7 +11334,7 @@ Gate `G3` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Measured latency and utilization documented against budget.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-CON-013
+- Anchor: annexes/lineage.csv#ZARC-CON-013
 - Notes: title:derived; domain-reason:transport capacity and queue overhead budget
 
 #### ZRS-PRF-006 — Disclose incremental resource and energy costs
@@ -11339,7 +11346,7 @@ Gate `G5` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Measure selected feature-on/off configurations with matched operating modes, timing, RAM, flash, CPU and energy where allocated; report uncertainty and non-comparable data.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-028
+- Anchor: annexes/lineage.csv#ZARC-ENG-028
 - Notes: title:derived; domain-reason:incremental resource energy cost disclosure
 
 #### ZRS-PRF-007 — Publish and maintain a versioned profile catalog
@@ -11351,7 +11358,7 @@ Gate `D` · Scope `D` · Owner Product Owner · Method Review and Analysis · Pr
 **Acceptance.** The catalog validates against its schema; an automated assignment check reports zero unassigned and zero multiply-assigned requirements; a release is rejected when an unknown or unassigned profile is declared.
 
 - Applicability: `ALL`
-- Evidence: annexes/lineage.csv#ZARC-PRF-001
+- Anchor: annexes/lineage.csv#ZARC-PRF-001
 - Notes: title:derived; multi-obligation:3; split_candidate; domain-reason:Versioned profile catalog publication
 
 #### ZRS-PRF-008 — Be buildable, bootable and verifiable
@@ -11363,7 +11370,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** A core bill of materials and resource audit show no optional profile code, data or model; a feature-leak test finds no non-core symbol in the core image; the core build and its regression suite pass on the declared MCU configuration.
 
 - Applicability: `ALL`
-- Evidence: annexes/lineage.csv#ZARC-PRF-002
+- Anchor: annexes/lineage.csv#ZARC-PRF-002
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:Core image minimalism and budget
 
 #### ZRS-PRF-009 — Publish a machine-readable conformance declaration identifying supported
@@ -11375,7 +11382,7 @@ Gate `H0` · Scope `H0` · Owner Product Owner · Method Review and Test · Prof
 **Acceptance.** The declaration validates against its schema. A C1-C3 claim resolves to an evidence record and verdict; a sampled claim without evidence is rejected. A C0 declaration contains no evidence identifier and no verdict, and is rejected if either appears. Deviations have an approved disposition and an owner.
 
 - Applicability: `ALL`
-- Evidence: annexes/lineage.csv#ZARC-PRF-003
+- Anchor: annexes/lineage.csv#ZARC-PRF-003
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:Machine-readable conformance declaration
 
 #### ZRS-PRF-010 — Use static allocation or demonstrate a finite
@@ -11387,7 +11394,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Inspect allocation sites and configured bounds; exercise exactly-at-limit and one-over-limit requests. Exhaustion returns the defined result without corrupting state.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-005
+- Anchor: annexes/lineage.csv#ZARC-RT-005
 - Notes: title:derived; domain-reason:Critical-path allocation bound
 
 #### ZRS-PRF-011 — Meet the approved profile deadline, initially 10
@@ -11399,7 +11406,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** On the approved G1-C-LAB physical workload, independently timestamp every release and completion for 24 h. Zero observed misses of the approved deadline; publish sample count, maximum and timing uncertainty, and separately accept response-time analysis. This is not a WCET proof; the result is valid only for the recorded configuration.
 
 - Applicability: `G1-C-LAB / REFERENCE`
-- Evidence: annexes/lineage.csv#ZARC-RT-010
+- Anchor: annexes/lineage.csv#ZARC-RT-010
 - Notes: title:derived; multi-obligation:2; split_candidate; domain-reason:Profile deadline plus re-approval on change
 
 #### ZRS-PRF-012 — Meet its allocated request-admission or refusal deadline
@@ -11411,7 +11418,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Use §5.4. Pin framing, capacities, offered rate, and acknowledgement mode and return path. Use the first start bit at instrumented receiver ingress as the start, and either a committed acknowledgement at the instrumented internal boundary or the final bit of the declared wire response as the stop. Classify every offered request, including incomplete, refused, lost, duplicate or reordered requests. Report the ring high-water mark, maximum delay, agreed percentile and uncertainty. Any unclassified request or allocated deadline miss fails the selected scope.
 
 - Applicability: `G1-C-LAB / REFERENCE`
-- Evidence: annexes/lineage.csv#ZARC-RT-011
+- Anchor: annexes/lineage.csv#ZARC-RT-011
 - Notes: title:derived; multi-obligation:2; domain-reason:UART admission deadline measurement bound
 
 #### ZRS-PRF-013 — Maintain at least 20 percent flash
@@ -11423,7 +11430,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** For the approved G1-C-LAB target, separately compute (available budget minus used bytes) / available budget for flash and RAM; both are at least 20%. Include reserved sections, maximum allocated stack and pool use; record linker map, runtime high-water observations and analysis assumptions.
 
 - Applicability: `G1-C-LAB / REFERENCE`
-- Evidence: annexes/lineage.csv#ZARC-RT-012
+- Anchor: annexes/lineage.csv#ZARC-RT-012
 - Notes: title:derived; domain-reason:Flash and RAM headroom budget
 
 #### ZRS-PRF-014 — Keep nominal queue occupancy below 80 percent
@@ -11435,7 +11442,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** For each allocated nominal queue in the approved G1-C-LAB workload, record high-water occupancy divided by configured usable capacity. Each ratio is strictly below 0.80; test saturation separately under ZARC-RT-005 and report its specified disposition.
 
 - Applicability: `G1-C-LAB / REFERENCE`
-- Evidence: annexes/lineage.csv#ZARC-RT-013
+- Anchor: annexes/lineage.csv#ZARC-RT-013
 - Notes: title:derived; domain-reason:Queue occupancy budget
 
 #### ZRS-PRF-015 — Enforce CPU, stack, heap, static-memory, queue
@@ -11447,7 +11454,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Analysis · 
 **Acceptance.** Map and runtime watermarks attribute enforceable CPU, stack, heap, static-memory, queue and I/O budgets to each application or explicitly shared isolation domain. Exercise each allocated limit and one-over-limit case; other functions meet deadlines; unsupported enforcement fails admission.
 
 - Applicability: `SELECTED:MULTI_APP / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-026
+- Anchor: annexes/lineage.csv#ZARC-RT-026
 - Notes: title:derived; domain-reason:Consolidated application resource budgets
 
 #### ZRS-PRF-016 — Bound accelerator admission and execution by specified
@@ -11459,7 +11466,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Queue-limit, timeout, unavailable-provider and reset fixtures report the defined job outcome; independent deterministic tasks stay within allocation. Authority allocation follows ZARC-SYS-009 and AI fallback follows ZARC-ADOPT-054.
 
 - Applicability: `SELECTED:ACCELERATOR / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-RT-029
+- Anchor: annexes/lineage.csv#ZARC-RT-029
 - Notes: title:derived; domain-reason:Accelerator admission and concurrency limits
 
 #### ZRS-PRF-017 — Document timing source, uncertainty, conditions and sample
@@ -11471,7 +11478,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** Acceptance procedure and actual traces are reproducible; no measured maximum claimed as WCET.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-VER-009
+- Anchor: annexes/lineage.csv#ZARC-VER-009
 - Notes: title:derived; domain-reason:Measurement provenance documentation
 
 #### ZRS-PRF-201 — Non-Functional Allocation Requirement Link
@@ -11485,7 +11492,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** The build resolves each Source citation against the requirement register and exits non-zero naming every citation that resolves to no row.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: unresolved NFR Source citations - census/requirement-model.md:248-265 + ZARC/docs/architecture/20-nfr-allocation.md:16-44
+- Anchor: GAP: unresolved NFR Source citations - census/requirement-model.md:248-265 + ZARC/docs/architecture/20-nfr-allocation.md:16-44
 
 #### ZRS-PRF-202 — Quantitative Value Source Rule
 
@@ -11498,7 +11505,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** A scan rejects any allocation cell containing a digit whose derivation field is empty and whose cited requirement text omits that value.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/requirement-model.md:254-265 + ZARC/docs/architecture/20-nfr-allocation.md:5-7
+- Anchor: census/requirement-model.md:254-265 + ZARC/docs/architecture/20-nfr-allocation.md:5-7
 
 #### ZRS-PRF-203 — Measurement Method Environment Owner
 
@@ -11511,20 +11518,20 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** The build fails on a row with an empty method, environment or allocating-owner field, and each owner value resolves to the eleven-role list.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: no environment or allocating owner per NFR - ZARC/docs/architecture/20-nfr-allocation.md:16-44,62 + ZARC/docs/governance/cr-002-performance-budget-direction.json remaining
+- Anchor: GAP: no environment or allocating owner per NFR - ZARC/docs/architecture/20-nfr-allocation.md:16-44,62 + ZARC/docs/governance/cr-002-performance-budget-direction.json remaining
 
 #### ZRS-PRF-204 — Allocation Verification Activity Trace
 
 Gate `D` · Scope `D` · Owner Platform Owner · Method Test and Inspection · Profile Core · Need `ZRN-009,ZRN-011` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** Each non-functional allocation row shall trace to at least one verification activity record that identifies the campaign deciding it.
+**Requirement.** Each non-functional allocation row shall trace to at least one verification activity record that identifies the decision that set it.
 
 **Rationale.** The identifier table gives NFR-### its own class with no ZARC/docs/requirements/trace.csv entry, so an allocation cannot be reached from any verification activity (census/requirement-model.md:250-253).
 
 **Acceptance.** The trace export lists at least one verification activity per allocation identifier and reports an identifier without one as an open link.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: NFR namespace has no trace entry - census/requirement-model.md:250-253 + ZARC/docs/architecture/conventions.md identifier table
+- Anchor: GAP: NFR namespace has no trace entry - census/requirement-model.md:250-253 + ZARC/docs/architecture/conventions.md identifier table
 
 #### ZRS-PRF-205 — Allocation Status Vocabulary Ceiling
 
@@ -11537,7 +11544,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** A status scan over the table rejects any value outside the two tokens and prints each rejected allocation identifier.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: third status token - census/requirement-model.md:256-257 + ZARC/docs/architecture/20-nfr-allocation.md:9-12,41
+- Anchor: GAP: third status token - census/requirement-model.md:256-257 + ZARC/docs/architecture/20-nfr-allocation.md:9-12,41
 
 #### ZRS-PRF-206 — Fixed Allocation Value Citation
 
@@ -11550,7 +11557,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** For every Fixed row the cited requirement text contains the same number and unit, and a mismatch is printed as a rejected row.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:18-21,40,44 + census/requirement-model.md:256
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:18-21,40,44 + census/requirement-model.md:256
 
 #### ZRS-PRF-207 — Parameter Row Value Restraint
 
@@ -11563,7 +11570,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** A scan rejects any Parameter row whose allocation cell holds a digit with no reference to an allocation record.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:7-12 + census/requirement-model.md:256
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:7-12 + census/requirement-model.md:256
 
 #### ZRS-PRF-208 — Allocation Budget Carrier Declaration
 
@@ -11576,7 +11583,7 @@ Gate `G1` · Scope `D` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The carrier field holds one of the five named artifact classes and resolves to a real schema or document path in the estate.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:46-52
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:46-52
 
 #### ZRS-PRF-209 — Competing Budget Trade-off Record
 
@@ -11589,7 +11596,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** The trade-off record names both allocation identifiers, the selected configuration and the manifest entry carrying the chosen priority.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:54-56 + ZARC-PL-003
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:54-56 + ZARC-PL-003
 
 #### ZRS-PRF-210 — Parameter Allocation Profile Binding
 
@@ -11602,7 +11609,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** The row profile field resolves to a catalogue code or programme label and an empty field fails the register build.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: allocating profile unnamed - census/requirement-model.md:277 + ZARC/docs/architecture/20-nfr-allocation.md:18,22-44
+- Anchor: GAP: allocating profile unnamed - census/requirement-model.md:277 + ZARC/docs/architecture/20-nfr-allocation.md:18,22-44
 
 #### ZRS-PRF-211 — Profile Code Single Authority Set
 
@@ -11615,7 +11622,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** A set-difference command over the catalogue table and the checker list prints an empty difference in both directions.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: validator 26 codes vs catalogue 21 - census/requirement-model.md:306-312 + ZARC/docs/verify_requirements.py:83-89
+- Anchor: GAP: validator 26 codes vs catalogue 21 - census/requirement-model.md:306-312 + ZARC/docs/verify_requirements.py:83-89
 
 #### ZRS-PRF-212 — Inadmissible Catalogue Profile Marker
 
@@ -11628,7 +11635,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** The catalogue row prints the unusable marker and a register row selecting that code fails validation citing the marker reason.
 
 - Applicability: `SELECTED:MANUFACTURING / CONFIGURATION`
-- Evidence: GAP: documented but inadmissible profile - ZARC/docs/architecture/30-deployment-profiles.md:33 + ZARC/docs/verify_requirements.py:83-89
+- Anchor: GAP: documented but inadmissible profile - ZARC/docs/architecture/30-deployment-profiles.md:33 + ZARC/docs/verify_requirements.py:83-89
 
 #### ZRS-PRF-213 — Catalogue Definition Row Coverage
 
@@ -11641,7 +11648,7 @@ Gate `D` · Scope `D` · Owner Platform Owner · Method Review and Analysis · P
 **Acceptance.** A join of checker codes against catalogue rows prints zero codes without a definition and rejects a row selecting any such code.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: validator-only profile codes - census/requirement-model.md:306-312 + ZARC/docs/architecture/30-deployment-profiles.md:26-46
+- Anchor: GAP: validator-only profile codes - census/requirement-model.md:306-312 + ZARC/docs/architecture/30-deployment-profiles.md:26-46
 
 #### ZRS-PRF-214 — Profile Enum Copy Reconciliation
 
@@ -11654,7 +11661,7 @@ Gate `G1` · Scope `D` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** A build step compares both lists against the authority and exits non-zero on any difference, naming the differing code.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/requirement-model.md:316-318 + ZARC/src/engineering/services/configuration_applicability.py:55
+- Anchor: census/requirement-model.md:316-318 + ZARC/src/engineering/services/configuration_applicability.py:55
 
 #### ZRS-PRF-215 — Profile Envelope Measurement Status
 
@@ -11667,7 +11674,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Each envelope line prints status, dated measurement and environment reference; a line carrying a value with no status token is rejected.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: envelope values with no measured state - census/studio.md:291 + ZARC-Studio/requirements/benchmark.json targets
+- Anchor: GAP: envelope values with no measured state - census/studio.md:291 + ZARC-Studio/requirements/benchmark.json targets
 
 #### ZRS-PRF-216 — Proposed Limit Approval Ceiling
 
@@ -11680,7 +11687,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Test · Prof
 **Acceptance.** The published record prints the proposal label and the limit changes status only when an acceptance record citing it exists.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/studio.md:296 + ZARC-Studio/tools/startup-budgets.mjs:20-44
+- Anchor: census/studio.md:296 + ZARC-Studio/tools/startup-budgets.mjs:20-44
 
 #### ZRS-PRF-217 — Excluded Capability Binary Evidence
 
@@ -11693,7 +11700,7 @@ Gate `G1` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** The claim names the build configuration, the binary and the map; an image containing an excluded symbol fails the claim.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: ZARC/docs/architecture/30-deployment-profiles.md:206 + ZARC/docs/governance/minimal-core-profile-direction-2026-12-12.json
+- Anchor: ZARC/docs/architecture/30-deployment-profiles.md:206 + ZARC/docs/governance/minimal-core-profile-direction-2026-12-12.json
 
 #### ZRS-PRF-218 — Evaluator Reconciliation Before Admission
 
@@ -11706,7 +11713,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** A reconciliation report names each profile against the three sources and a disagreement blocks admission citing that profile.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: unreconciled catalog and evaluators - ZARC/docs/architecture/30-deployment-profiles.md:206 + census/requirement-model.md:313-318
+- Anchor: GAP: unreconciled catalog and evaluators - ZARC/docs/architecture/30-deployment-profiles.md:206 + census/requirement-model.md:313-318
 
 #### ZRS-PRF-219 — Admitted Profile Retirement Path
 
@@ -11719,7 +11726,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** The retirement entry lists the affected row identifiers and the build fails while any of them still selects the withdrawn code.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: GAP: no profile retirement route - census/requirement-model.md:296-305 + ZARC/docs/architecture/30-deployment-profiles.md:26-46
+- Anchor: GAP: no profile retirement route - census/requirement-model.md:296-305 + ZARC/docs/architecture/30-deployment-profiles.md:26-46
 
 #### ZRS-PRF-220 — Profile Registration Without Row Edits
 
@@ -11732,7 +11739,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Registering a fixture profile requires edits confined to the profile register; the gate fails and lists any row whose text contains a literal profile identifier.
 
 - Applicability: `SELECTED:SDV / ALL_PROFILES`
-- Evidence: studies/sdv/dossiers/D40-sim-standards-coupling.md:47 + studies/sdv/LANDSCAPE.md:1138-1142
+- Anchor: studies/sdv/dossiers/D40-sim-standards-coupling.md:47 + studies/sdv/LANDSCAPE.md:1138-1142
 
 #### ZRS-PRF-221 — Zero Rule Version Fails Closed
 
@@ -11745,7 +11752,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Test · Profile P-P
 **Acceptance.** Running the suite against a fixture version holding no rules exits non-zero and prints a zero-coverage count; the same run against a bound version exits zero.
 
 - Applicability: `SELECTED:VALIDATE / VALIDATE`
-- Evidence: studies/sdv/dossiers/D40-sim-standards-coupling.md:57 + studies/sdv/dossiers/D40-sim-standards-coupling.md:5
+- Anchor: studies/sdv/dossiers/D40-sim-standards-coupling.md:57 + studies/sdv/dossiers/D40-sim-standards-coupling.md:5
 
 #### ZRS-PRF-222 — Layered Specification Claim Set
 
@@ -11758,7 +11765,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Test and Review · 
 **Acceptance.** A fixture claim naming only the family fails and lists the unexercised parts; a claim enumerating its part set resolves against the register.
 
 - Applicability: `SELECTED:CO_SIMULATION / VALIDATE`
-- Evidence: studies/sdv/dossiers/D40-sim-standards-coupling.md:25 + studies/sdv/dossiers/D40-sim-standards-coupling.md:127
+- Anchor: studies/sdv/dossiers/D40-sim-standards-coupling.md:25 + studies/sdv/dossiers/D40-sim-standards-coupling.md:127
 
 #### ZRS-PRF-223 — Vehicle Class Profile Binding
 
@@ -11771,7 +11778,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A fixture profile bound to a non-passenger class resolves without editing any existing profile; the check fails where a profile record carries a class literal in source.
 
 - Applicability: `SELECTED:INDUSTRIAL / ALL_PROFILES`
-- Evidence: studies/sdv/LANDSCAPE.md:877-884 + studies/sdv/dossiers/D22-vss-viss-ifex.md:230-232
+- Anchor: studies/sdv/LANDSCAPE.md:877-884 + studies/sdv/dossiers/D22-vss-viss-ifex.md:230-232
 
 #### ZRS-PRF-224 — Per Cell Measurement Basis Entry
 
@@ -11784,7 +11791,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Test and Analysis �
 **Acceptance.** A fixture table holding a figure without a basis cell fails and names the cell; adding the basis entry makes the identical table pass.
 
 - Applicability: `SELECTED:INTEROPERABILITY / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1138-1142 + studies/sdv/dossiers/D40-sim-standards-coupling.md:29
+- Anchor: studies/sdv/LANDSCAPE.md:1138-1142 + studies/sdv/dossiers/D40-sim-standards-coupling.md:29
 
 ## IV.10 Evidence and assurance
 
@@ -11807,7 +11814,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** Independent reviewer accepts exact-scope evidence and assumptions or excludes scope; unresolved findings prevent unsupported safety claims.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-024
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-024
 - Notes: title:derived; domain-reason:Assurance argument is an evidence record; SAF carries the safety obligation it argues.
 
 #### ZRS-EVI-002 — Provide configuration and update evidence supporting applicable
@@ -11819,7 +11826,7 @@ Gate `G4` · Scope `P` · Owner Security Owner · Method Analysis and Test · Pr
 **Acceptance.** Responsible vehicle program reviews compliance evidence mapping; no platform type approval claimed.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-027
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-027
 - Notes: title:derived; domain-reason:Object is the evidence supporting an obligation, not the update mechanism.
 
 #### ZRS-EVI-003 — Publish requirement trace, failed tests, evidence gaps
@@ -11831,7 +11838,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare published trace, test failures, missing evidence and supported configuration status against authoritative requirements register and approved configuration-specific verification records. Check an unrun, failed, blocked and accepted fixture; each remains distinguishable and missing evidence cannot be represented as accepted. Apply approved confidentiality and disclosure policies.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-051
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-051
 - Notes: title:derived; domain-reason:published trace test failures evidence gaps
 
 #### ZRS-EVI-004 — Allocate a system-level assurance argument for safety-related
@@ -11843,7 +11850,7 @@ Gate `G3` · Scope `P` · Owner AI Owner · Method Test and Simulation · Profil
 **Acceptance.** Independent assessment reviews data/model evidence, operating-domain assumptions, failure containment and residual risk against applicable references (ISO/PAS 8800 and related standards for automotive scope). No direct physical authority is granted and no qualification follows from advisory benchmark or software-only results.
 
 - Applicability: `SELECTED:AI_SAFETY / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ADOPT-069
+- Anchor: annexes/lineage.csv#ZARC-ADOPT-069
 - Notes: title:derived; domain-reason:System-level assurance argument is evidence, per rule that process-of-justifying is EVI.
 
 #### ZRS-EVI-005 — State exact supported configurations, scope and limitations
@@ -11855,7 +11862,7 @@ Gate `G4` · Scope `P` · Owner Safety and Security Owner · Method Review · Pr
 **Acceptance.** Reviewed statement reconciles ZARC-PL-010 evidence, dependency limitations and accepted scope. Candidate, simulation, physical and independently qualified results are distinguishable; no unaccepted configuration or unsupported conformity claim is published. The consolidated evidence record ZARC-EVD-002 confirms that published partner claims agree with authoritative target maturity data.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-ASR-008
+- Anchor: annexes/lineage.csv#ZARC-ASR-008
 - Notes: title:derived; multi-obligation:3; domain-reason:release claim configuration scope statement
 
 #### ZRS-EVI-006 — Declare the configuration, workload, assumptions, method version
@@ -11867,7 +11874,7 @@ Gate `G2` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis �
 **Acceptance.** Inspect an evidence package for complete scope; reject reuse when one required boundary, assumption or invalidation trigger is missing or incompatible. The rejection is recorded with the missing field and the responsible owner.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-005
+- Anchor: annexes/lineage.csv#ZARC-ENG-005
 - Notes: title:derived; domain-reason:evidence item validity boundary declaration
 
 #### ZRS-EVI-007 — Enable an independent evidence recipient to verify
@@ -11879,7 +11886,7 @@ Gate `H1` · Scope `H1` · Owner Quality Owner · Method Review and Analysis · 
 **Acceptance.** An independent recipient verifies a known benign package, rejects altered identity or unsupported scope, and records unavailable proprietary material without inferring compliance. The recipient's decision identifies the evidence identifier, scope and unresolved gaps.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: annexes/lineage.csv#ZARC-ENG-006
+- Anchor: annexes/lineage.csv#ZARC-ENG-006
 - Notes: title:derived; domain-reason:supplier evidence package verification claims
 
 #### ZRS-EVI-008 — Treat unknown evidence applicability as unresolved rather
@@ -11891,7 +11898,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Analysis · 
 **Acceptance.** Use changes with known affected, unaffected and unknown evidence; verify unresolved items block the corresponding acceptance gate while unchanged identity remains traceable.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-007
+- Anchor: annexes/lineage.csv#ZARC-ENG-007
 - Notes: title:derived; domain-reason:evidence applicability acceptance state
 
 #### ZRS-EVI-009 — Distinguish a reusable source evidence record
@@ -11903,7 +11910,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Analysis · 
 **Acceptance.** The recipient accepts, rejects or defers a versioned evidence item within allocated authority; the source verdict remains unchanged and both decisions trace to the exact scope. A recipient acceptance cannot rewrite the source verdict or broaden its scope.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-009
+- Anchor: annexes/lineage.csv#ZARC-ENG-009
 - Notes: title:derived; multi-obligation:2; domain-reason:source evidence record versus recipient decision
 
 #### ZRS-EVI-010 — Separate component conformance outcomes from project endorsement
@@ -11915,7 +11922,7 @@ Gate `G2` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis �
 **Acceptance.** Review admitted, failed, withdrawn and unreviewed synthetic records; verify exact versions, scope, limitations and no implied certification or commercial endorsement.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-020
+- Anchor: annexes/lineage.csv#ZARC-ENG-020
 - Notes: title:derived; domain-reason:conformance versus endorsement record separation
 
 #### ZRS-EVI-011 — Maintain a versioned stakeholder evidence register distinguishing
@@ -11927,7 +11934,7 @@ Gate `D` · Scope `D` · Owner Program Owner · Method Review and Analysis · Pr
 **Acceptance.** Review selected region, sector and role entries with source dates, need traces, confidence limitations, external responsibility and explicit gaps; no fabricated confirmation. Retain the source type and whether findings are attributable to a specific stakeholder, a survey population, or a program-level observation. Record a named owner and next evidence step for material coverage gaps.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-ENG-029
+- Anchor: annexes/lineage.csv#ZARC-ENG-029
 - Notes: title:derived; domain-reason:stakeholder evidence register provenance classes
 
 #### ZRS-EVI-012 — Disclose admitted interoperability functionality by selected protocol
@@ -11939,7 +11946,7 @@ Gate `H1` · Scope `H1` · Owner Quality Owner · Method Review and Analysis · 
 **Acceptance.** For the selected engineering contract, compare the pinned native reference peer and the independent external peer over their documented common subset. Publish per-peer supported, untested and incompatible behavior. Two test fixtures maintained by one implementation may support a test plan but cannot establish independent implementation.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-ENG-034
+- Anchor: annexes/lineage.csv#ZARC-ENG-034
 - Notes: title:derived; domain-reason:interop capability claim disclosure per peer
 
 #### ZRS-EVI-013 — Ship an executable, versioned conformance kit usable
@@ -11951,7 +11958,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Review · Profil
 **Acceptance.** At the public specification gate an independent organization runs the pinned suite, resolves requirement-to-fixture coverage, reproduces required expected verdicts and reports unsupported cases. Where a later claim explicitly requires a competent independent laboratory, retain its separate result for the exact scheme and configuration.
 
 - Applicability: `ALL`
-- Evidence: annexes/lineage.csv#ZARC-EVD-001
+- Anchor: annexes/lineage.csv#ZARC-EVD-001
 - Notes: title:derived; domain-reason:Executable versioned conformance kit
 
 #### ZRS-EVI-014 — Make evidence reuse subject to an explicit
@@ -11963,7 +11970,7 @@ Gate `H1` · Scope `H1` · Owner Quality Owner · Method Review and Analysis · 
 **Acceptance.** For H1, two organizations exchange one authorized package. The recipient independently verifies identity and applicability, records acceptance, rejection or deferral separate from the source result, and rejects one invalidated package. A limited internal H0 dry run carries no independent verdict. Reuse without rerunning is justified against exact scope.
 
 - Applicability: `ALL`
-- Evidence: annexes/lineage.csv#ZARC-EVD-002
+- Anchor: annexes/lineage.csv#ZARC-EVD-002
 - Notes: title:derived; domain-reason:Evidence reuse contract terms
 
 #### ZRS-EVI-015 — Provide a certification evidence pack
@@ -11975,7 +11982,7 @@ Gate `G4` · Scope `P` · Owner Safety and Security Owner · Method Review and T
 **Acceptance.** For each selected domain, the assessor completes its scope checklist, resolves evidence to the exact configuration, and assigns an owner and due gate to every open item. Test safety-only, security-only and combined configurations when claimed. A shared record carries separately reviewable domain conclusions. No verdict may exceed accepted scope.
 
 - Applicability: `Any one of the selected safety, safety-communication or cybersecurity scopes`
-- Evidence: annexes/lineage.csv#ZARC-EVD-003
+- Anchor: annexes/lineage.csv#ZARC-EVD-003
 - Notes: title:derived; split_candidate; domain-reason:Certification evidence pack per profile
 
 #### ZRS-EVI-016 — Enable controlled reuse of engineering evidence across
@@ -11987,7 +11994,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** An independent recipient checks scope, assumptions, provenance, validity and invalidation triggers; known benign changes invalidate affected evidence while preserving valid unchanged records; unknown impact is reported as OPEN. No reuse is accepted without a recorded recipient decision and an evidence identifier.
 
 - Applicability: `PORTFOLIO / PORTFOLIO`
-- Evidence: annexes/lineage.csv#ZARC-OUT-008
+- Anchor: annexes/lineage.csv#ZARC-OUT-008
 - Notes: title:derived; multi-obligation:2; domain-reason:evidence reuse contract controlled sharing
 
 #### ZRS-EVI-017 — Enforce allocated safety, security, privacy and assurance
@@ -11999,7 +12006,7 @@ Gate `G5` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** Review exact product assumptions and obligations, allocated evidence, authorization and independent assurance where required; missing evidence remains open and claims are constrained.
 
 - Applicability: `CONFIGURATION / CONFIGURATION`
-- Evidence: annexes/lineage.csv#ZARC-OUT-011
+- Anchor: annexes/lineage.csv#ZARC-OUT-011
 - Notes: title:derived; domain-reason:assurance boundary claim constraint enforcement
 
 #### ZRS-EVI-018 — Report separate applicability and verdicts for data
@@ -12011,7 +12018,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Test · Profil
 **Acceptance.** Report correct, distinct verdicts for fixtures including compatible data with an incompatible runtime, unsupported fields and an unverified target. The report identifies the dimension, configuration, evidence identifier and verdict; no aggregate PASS is allowed where a dimension is FAIL, BLOCKED or NOT RUN.
 
 - Applicability: `SELECTED:VALIDATE / VALIDATE`
-- Evidence: annexes/lineage.csv#ZARC-R3-CO-05
+- Anchor: annexes/lineage.csv#ZARC-R3-CO-05
 - Notes: title:derived; multi-obligation:2; domain-reason:Per-dimension compatibility verdict reporting
 
 #### ZRS-EVI-019 — Corroborate the priority task, lawful interface access
@@ -12023,7 +12030,7 @@ Gate `H1` · Scope `H1` · Owner Program Owner · Method Review and Analysis · 
 **Acceptance.** The reviewer can identify the participating role, the confirmed task, the permitted interface and version, entry and exit conditions, and any market evidence still unavailable.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: annexes/lineage.csv#ZARC-R3-GV-04
+- Anchor: annexes/lineage.csv#ZARC-R3-GV-04
 - Notes: title:derived; domain-reason:Independent stakeholder corroboration of evidence
 
 #### ZRS-EVI-020 — Preserve skipped, failed, unavailable, partial and passed
@@ -12035,7 +12042,7 @@ Gate `G3` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** Round-trip one fixture for each state and demonstrate that missing or partial execution does not produce acceptance. The round trip records the state, evidence identifier, importer version and any loss.
 
 - Applicability: `SELECTED:VERIFY / VERIFY`
-- Evidence: annexes/lineage.csv#ZARC-R3-VE-04
+- Anchor: annexes/lineage.csv#ZARC-R3-VE-04
 - Notes: title:derived; multi-obligation:2; domain-reason:Evidence execution state preservation
 
 #### ZRS-EVI-021 — Version the harness, oracle, qualification of assessors
@@ -12047,7 +12054,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Independent review and te
 **Acceptance.** Seed a faulty test or disputed verdict and demonstrate transparent re-evaluation without modifying original results.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-038
+- Anchor: annexes/lineage.csv#ZARC-STD-038
 - Notes: title:derived; domain-reason:Conformance harness and assessor qualification
 
 #### ZRS-EVI-022 — Record system allocation, model or tool assumptions
@@ -12059,7 +12066,7 @@ Gate `P` · Scope `P` · Owner Platform Owner · Method Independent review and t
 **Acceptance.** An independent reviewer reproduces the scoped assessment and rejects a proposed automated acceptance or control authority outside that allocation.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-048
+- Anchor: annexes/lineage.csv#ZARC-STD-048
 - Notes: title:derived; domain-reason:Assessment accountability and influence boundary
 
 #### ZRS-EVI-023 — Cite the exact source, edition, scope
@@ -12071,7 +12078,7 @@ Gate `R` · Scope `R` · Owner Program Owner · Method Independent review and te
 **Acceptance.** An independent reviewer can trace every public standards, procurement or compliance claim to the issuing body or actual deployment within the stated scope.
 
 - Applicability: `When the assigned scope is selected`
-- Evidence: annexes/lineage.csv#ZARC-STD-064
+- Anchor: annexes/lineage.csv#ZARC-STD-064
 - Notes: title:derived; domain-reason:Standards claim citation traceability
 
 #### ZRS-EVI-024 — Identify each artifact verifiably and include applicable
@@ -12083,7 +12090,7 @@ Gate `H0` · Scope `H0` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** Validate artifact identity and manifest correspondence and refuse a mismatch. For a build claim, reconcile the dependency inventory with licensing and provenance approvals. State validation scope and evidence class. An H0 fixture never satisfies independent or physical evidence obligations.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-VER-003
+- Anchor: annexes/lineage.csv#ZARC-VER-003
 - Notes: title:derived; split_candidate; domain-reason:Release evidence package contents and handoff
 
 #### ZRS-EVI-025 — Reject acceptance at an evidence gate
@@ -12095,7 +12102,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Review and Test · Pro
 **Acceptance.** Missing or failed required evidence blocks release.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-VER-006
+- Anchor: annexes/lineage.csv#ZARC-VER-006
 - Notes: title:derived; domain-reason:Evidence gate admission rejection rule
 
 #### ZRS-EVI-026 — Identify the accountable reviewer and required independence
@@ -12107,7 +12114,7 @@ Gate `H1` · Scope `H1` · Owner Quality Owner · Method Review and Test · Prof
 **Acceptance.** Sample verdicts reconcile reviewer, evidence identity, scope and required independence. Missing or conflicted review cannot satisfy the affected gate; the verdict records the reviewer, organization, date and independence level.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: annexes/lineage.csv#ZARC-VER-022
+- Anchor: annexes/lineage.csv#ZARC-VER-022
 - Notes: title:derived; domain-reason:Acceptance verdict reviewer independence
 
 #### ZRS-EVI-201 — Verdict Scope Limit Statement
@@ -12121,7 +12128,7 @@ Gate `G4` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** The verdict artifact contains the scope-limit sentence and the text product acceptance NOT RUN; absence fails the aggregation.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/governance.md:341-347 + ZARC/.github/workflows/main-verification.yml:208-214
+- Anchor: census/governance.md:341-347 + ZARC/.github/workflows/main-verification.yml:208-214
 
 #### ZRS-EVI-202 — Absence Fails Closed State
 
@@ -12134,7 +12141,7 @@ Gate `G4` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Injecting a skipped leg makes the verdict fail and the report names that leg with its non-success state.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: census/governance.md:348-356,380-381 + ZARC/.github/workflows/main-verification.yml:120,200-207
+- Anchor: census/governance.md:348-356,380-381 + ZARC/.github/workflows/main-verification.yml:120,200-207
 
 #### ZRS-EVI-203 — Gate Inventory Derivation Rule
 
@@ -12147,7 +12154,7 @@ Gate `G1` · Scope `D` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** A check recomputes the inventory from the file and fails any aggregate that compares results against a literal number.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: census/governance.md:341-343 + ZARC/.github/workflows/main-verification.yml:174-177
+- Anchor: census/governance.md:341-343 + ZARC/.github/workflows/main-verification.yml:174-177
 
 #### ZRS-EVI-204 — Allocation Not Run Evidence State
 
@@ -12160,7 +12167,7 @@ Gate `G4` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** The row evidence state reads NOT RUN until a run artifact is registered, and a verified state with no artifact fails the build.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:58-60 + census/requirement-model.md:259-260
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:58-60 + census/requirement-model.md:259-260
 
 #### ZRS-EVI-205 — Simulated Verification Label Retention
 
@@ -12173,7 +12180,7 @@ Gate `G2` · Scope `LAB` · Owner Verification Owner · Method Test and Simulati
 **Acceptance.** The verification record for that row reads simulated and flips only when a run artifact from a qualifying environment is attached.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:58-60
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:58-60
 
 #### ZRS-EVI-206 — Derived Safety Budget Trace
 
@@ -12186,7 +12193,7 @@ Gate `G4` · Scope `P` · Owner Safety Owner · Method Analysis, Test and HIL ·
 **Acceptance.** The derivation record names the FTTI source, its value and the arithmetic, and a derived row without it is rejected.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:25 + ZARC-ASR-028
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:25 + ZARC-ASR-028
 
 #### ZRS-EVI-207 — Controlled Copy Source Binding
 
@@ -12199,7 +12206,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** The provenance block holds path, revision and digest values; a controlled copy missing any one of them fails the register build.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: GAP: out-of-repo authority - census/studio.md:282-283 + ZARC-Studio/requirements/mission-inventory.json provenance
+- Anchor: GAP: out-of-repo authority - census/studio.md:282-283 + ZARC-Studio/requirements/mission-inventory.json provenance
 
 #### ZRS-EVI-208 — Declared Evidence Artifact Resolution
 
@@ -12212,7 +12219,7 @@ Gate `G3` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** A scan prints the unresolved artifact count and each unresolved path with NOT RECORDED; an unresolved path lacking the token fails.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: GAP: 147 declared artifacts absent - census/studio.md:264-274 + evidence/tasks
+- Anchor: GAP: 147 declared artifacts absent - census/studio.md:264-274 + evidence/tasks
 
 #### ZRS-EVI-209 — Conformance Coverage Set Identity
 
@@ -12225,7 +12232,7 @@ Gate `G3` · Scope `P` · Owner Verification Owner · Method Test and Review · 
 **Acceptance.** The row references a kit result matrix and the admitted binding list; a coverage row naming neither is rejected at build.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:41 + census/requirement-model.md:257
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:41 + census/requirement-model.md:257
 
 #### ZRS-EVI-210 — Allocation Interval Binding
 
@@ -12238,7 +12245,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** The cited requirement text defines the interval numerically; a row whose bound appears in no cited text is rejected.
 
 - Applicability: `ALL / RELEASE`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:39 + census/requirement-model.md:258
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:39 + census/requirement-model.md:258
 
 #### ZRS-EVI-211 — Profile Claim Audit Artifact
 
@@ -12251,7 +12258,7 @@ Gate `G4` · Scope `R` · Owner Quality Owner · Method Test and Review · Profi
 **Acceptance.** The audit output pairs every claim with its catalogue row and kit result and lists an unpaired claim as unsupported.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: ZARC/docs/architecture/20-nfr-allocation.md:44 + ZARC/docs/architecture/30-deployment-profiles.md conformance claim section
+- Anchor: ZARC/docs/architecture/20-nfr-allocation.md:44 + ZARC/docs/architecture/30-deployment-profiles.md conformance claim section
 
 #### ZRS-EVI-212 — Withdrawn Claim Replacement Pattern
 
@@ -12264,7 +12271,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Review and Analysis · Pr
 **Acceptance.** The change record shows the withdrawn sentence removed and a withdrawal note added; a reworded equivalent fails the review step.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: census/governance.md:531-534 + zarc-labs/.github ZARC/SECURITY.md:5
+- Anchor: census/governance.md:531-534 + zarc-labs/.github ZARC/SECURITY.md:5
 
 #### ZRS-EVI-213 — Supersession Requires Retrieval Dates
 
@@ -12277,7 +12284,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** The adjudication entry names both retrieval dates; an entry claiming replacement without a later date fails the conflict check.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: studies/sdv/dossiers/D12-apex-os-rust-safety.md:131-135 + studies/sdv/dossiers/D12-apex-os-rust-safety.md:339
+- Anchor: studies/sdv/dossiers/D12-apex-os-rust-safety.md:131-135 + studies/sdv/dossiers/D12-apex-os-rust-safety.md:339
 
 #### ZRS-EVI-214 — Disclosed Figures Cross-Footed Before Citation
 
@@ -12290,7 +12297,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Analysis and Test · P
 **Acceptance.** The record stores the component list, the computed sum and the stated total; a figure with no cross-foot entry is refused by the ingest check.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: studies/sdv/dossiers/D56-diagnostics-toolchain.md:104-130
+- Anchor: studies/sdv/dossiers/D56-diagnostics-toolchain.md:104-130
 
 #### ZRS-EVI-215 — Assessed Object Class Recorded
 
@@ -12303,7 +12310,7 @@ Gate `G3` · Scope `PORT` · Owner Safety Owner · Method Review and Test · Pro
 **Acceptance.** The evidence record stores the object class and the reference or its absence; a claim citing a grade with no class is rejected at admission.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:507-510
+- Anchor: studies/sdv/LANDSCAPE.md:507-510
 
 #### ZRS-EVI-216 — Effort Estimate Source Class
 
@@ -12316,7 +12323,7 @@ Gate `G2` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Each planning figure carries a source class and method reference; a methodless deck figure standing alone is listed by the planning review.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:515-518
+- Anchor: studies/sdv/LANDSCAPE.md:515-518
 
 #### ZRS-EVI-217 — Count Without Denominator Marked
 
@@ -12329,7 +12336,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Each count record holds a denominator or the marker; a rate derived from a marked count is refused by the analysis check.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: studies/sdv/LANDSCAPE.md:559-561
+- Anchor: studies/sdv/LANDSCAPE.md:559-561
 
 #### ZRS-EVI-218 — Certification Scope Class Label
 
@@ -12342,7 +12349,7 @@ Gate `G2` · Scope `P` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** Intake refuses an assurance record with no scope class token, and a record naming another product than the dependency is flagged.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:58 + studies/sdv/dossiers/D16-eclipse-tsf.md:79
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:58 + studies/sdv/dossiers/D16-eclipse-tsf.md:79
 
 #### ZRS-EVI-219 — Assurance Artefact Type Enumeration
 
@@ -12355,7 +12362,7 @@ Gate `G2` · Scope `P` · Owner Quality Owner · Method Review and Analysis · P
 **Acceptance.** An evidence record without a listed type is refused; reclassifying a type raises a change record naming the evidence that justified it.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D58-eb-corbos.md:58 + studies/sdv/dossiers/D58-eb-corbos.md:66
+- Anchor: studies/sdv/dossiers/D58-eb-corbos.md:58 + studies/sdv/dossiers/D58-eb-corbos.md:66
 
 #### ZRS-EVI-220 — Out Of Scope Is Not Pass
 
@@ -12368,7 +12375,7 @@ Gate `G2` · Scope `P` · Owner Quality Owner · Method Review and Analysis · P
 **Acceptance.** The clause table holds one of three states per clause; a blank state or a pass without an assessed state fails the intake check.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D13-eclipse-s-core.md:48 + studies/sdv/dossiers/D13-eclipse-s-core.md:73
+- Anchor: studies/sdv/dossiers/D13-eclipse-s-core.md:48 + studies/sdv/dossiers/D13-eclipse-s-core.md:73
 
 #### ZRS-EVI-221 — Evidence Capture Without Network
 
@@ -12381,7 +12388,7 @@ Gate `G2` · Scope `LAB` · Owner Quality Owner · Method Test and Inspection ·
 **Acceptance.** Re-running the check with no network reads the stored capture and prints the same digest; a live-fetch-only evidence row fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D16-eclipse-tsf.md:111 + studies/sdv/dossiers/D13-eclipse-s-core.md:101
+- Anchor: studies/sdv/dossiers/D16-eclipse-tsf.md:111 + studies/sdv/dossiers/D13-eclipse-s-core.md:101
 
 ## IV.11 Vehicle stack ecosystems and integration targets
 
@@ -12406,7 +12413,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Pr
 **Acceptance.** A validation run citing an asset with no recorded hash is excluded from the evidence set by the reproducibility check.
 
 - Applicability: `SELECTED:VIRTUAL_ECU / ALL`
-- Evidence: studies/sdv/dossiers/D39-carla-open-sim.md:32
+- Anchor: studies/sdv/dossiers/D39-carla-open-sim.md:32
 
 #### ZRS-ADP-202 — Simulator Artefact Licence Classes
 
@@ -12414,12 +12421,12 @@ Gate `G3` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Pr
 
 **Requirement.** Before an external simulator output enters a deliverable, the platform shall record each constituent licence class separately: code, content assets, engine terms and any copyleft-linked variant.
 
-**Rationale.** D39:79 answers the campaign question: MIT covers the code, not the CC-BY assets, the engine terms or the copyleft variant.
+**Rationale.** D39:79 answers the licence question: MIT covers the code, not the CC-BY assets, the engine terms or the copyleft variant.
 
 **Acceptance.** A deliverable whose record omits any named licence class is blocked from the release manifest by the licence check.
 
 - Applicability: `SELECTED:TOOL_INTEROP / ALL`
-- Evidence: studies/sdv/dossiers/D39-carla-open-sim.md:79
+- Anchor: studies/sdv/dossiers/D39-carla-open-sim.md:79
 
 #### ZRS-ADP-203 — Cross-Simulator Equivalence Run Record
 
@@ -12432,7 +12439,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Test and Analysis · Prof
 **Acceptance.** A reuse claim citing only a format version is rejected by the evidence check until its pair-wise run record is present.
 
 - Applicability: `SELECTED:VIRTUAL_PROVIDER / ALL`
-- Evidence: studies/sdv/dossiers/D40-sim-standards-coupling.md:5 + studies/sdv/dossiers/D39-carla-open-sim.md:50
+- Anchor: studies/sdv/dossiers/D40-sim-standards-coupling.md:5 + studies/sdv/dossiers/D39-carla-open-sim.md:50
 
 #### ZRS-ADP-204 — Conformance Checker Output Deliverable
 
@@ -12445,7 +12452,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Test and Review · Profil
 **Acceptance.** A supplier claim lacking retained checker output is marked unevidenced and excluded from any coverage count.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / ALL`
-- Evidence: studies/sdv/dossiers/D40-sim-standards-coupling.md:106
+- Anchor: studies/sdv/dossiers/D40-sim-standards-coupling.md:106
 
 #### ZRS-ADP-205 — Conformance Tool Version Ceiling
 
@@ -12458,7 +12465,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Pr
 **Acceptance.** Asserting conformance for a version above the recorded ceiling is refused by the register and emits a ceiling diagnostic.
 
 - Applicability: `SELECTED:TOOL_INTEROP / ALL`
-- Evidence: studies/sdv/dossiers/D40-sim-standards-coupling.md:57
+- Anchor: studies/sdv/dossiers/D40-sim-standards-coupling.md:57
 
 #### ZRS-ADP-206 — Sensor Interface Boundary Availability Record
 
@@ -12471,7 +12478,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Review and Test · Profil
 **Acceptance.** A boundary-dependent claim whose record is absent or names no implemented version is refused by the claim gate.
 
 - Applicability: `SELECTED:PERCEPTION / ALL`
-- Evidence: studies/sdv/dossiers/D39-carla-open-sim.md:50
+- Anchor: studies/sdv/dossiers/D39-carla-open-sim.md:50
 
 #### ZRS-ADP-207 — Third-Party Safety Claim Reference Capture
 
@@ -12484,7 +12491,7 @@ Gate `G1` · Scope `PORT` · Owner Safety Owner · Method Test and Inspection ·
 **Acceptance.** A claim entered with neither a reference nor an explicit absence statement fails the register validation with a non-zero exit.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1082 + studies/sdv/dossiers/D25-nvidia-drive-halos.md:41
+- Anchor: studies/sdv/LANDSCAPE.md:1082 + studies/sdv/dossiers/D25-nvidia-drive-halos.md:41
 
 #### ZRS-ADP-208 — Certified Artefact Class Distinction
 
@@ -12497,7 +12504,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Review · Profile P-PLATF
 **Acceptance.** Restating a process or configuration claim as a product claim fails the wording comparison against the source sentence.
 
 - Applicability: `SELECTED:ACCELERATOR / ALL`
-- Evidence: studies/sdv/dossiers/D25-nvidia-drive-halos.md:41
+- Anchor: studies/sdv/dossiers/D25-nvidia-drive-halos.md:41
 
 #### ZRS-ADP-209 — Compute Figure Measurement Basis
 
@@ -12510,7 +12517,7 @@ Gate `G1` · Scope `PORT` · Owner Safety Owner · Method Test and Inspection ·
 **Acceptance.** A comparison cell with no recorded basis renders as unavailable instead of as a number in the published table.
 
 - Applicability: `SELECTED:ACCELERATOR / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D60-china-ad-silicon-software.md:135 + studies/sdv/LANDSCAPE.md:1142
+- Anchor: studies/sdv/dossiers/D60-china-ad-silicon-software.md:135 + studies/sdv/LANDSCAPE.md:1142
 
 #### ZRS-ADP-210 — Admission By Part Number Identifier
 
@@ -12523,7 +12530,7 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Test and Review · Profil
 **Acceptance.** An admission whose identifier fields hold a marketing name is rejected by the admission check with a naming diagnostic.
 
 - Applicability: `SELECTED:ACCELERATOR / Explicit selection required`
-- Evidence: studies/sdv/dossiers/D26-qualcomm-ride.md:146
+- Anchor: studies/sdv/dossiers/D26-qualcomm-ride.md:146
 
 #### ZRS-ADP-211 — Gated Evidence Admission List
 
@@ -12536,7 +12543,7 @@ Gate `G1` · Scope `PORT` · Owner Safety Owner · Method Review · Profile Prog
 **Acceptance.** An admission filed without the gated-evidence list is held, and the held record names each gated item.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D60-china-ad-silicon-software.md:134
+- Anchor: studies/sdv/dossiers/D60-china-ad-silicon-software.md:134
 
 #### ZRS-ADP-212 — Shared-Die Change Revalidation Link
 
@@ -12549,7 +12556,7 @@ Gate `H1` · Scope `P` · Owner Safety Owner · Method Test and Review · Profil
 **Acceptance.** A shared-die change carrying no linked revalidation record is blocked by the change gate with a missing-link report.
 
 - Applicability: `SELECTED:MIXED_CRITICALITY / ASSESS_CHANGE`
-- Evidence: studies/sdv/dossiers/D26-qualcomm-ride.md:148
+- Anchor: studies/sdv/dossiers/D26-qualcomm-ride.md:148
 - Notes: UPD owns the ECU update execution; this row owns only the external-asset dependence record.
 
 #### ZRS-ADP-213 — Provider Training Loop Data Record
@@ -12563,7 +12570,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Review · Profile P-AI ·
 **Acceptance.** An admission lacking the outbound-data and inbound-artefact record is refused entry to the autonomy asset register.
 
 - Applicability: `SELECTED:AI_SAFETY / ALL`
-- Evidence: studies/sdv/dossiers/D29-huawei-qiankun-ads.md:126
+- Anchor: studies/sdv/dossiers/D29-huawei-qiankun-ads.md:126
 
 ### IV.11.DAT — Vehicle data platform and digital twin
 
@@ -12580,7 +12587,7 @@ Gate `G4` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A product definition whose storage-region or erase-path metadata field is empty is rejected by the catalogue admission check.
 
 - Applicability: `SELECTED:PERSONAL_DATA_OR_PRIVACY / ALL`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:402 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:402 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-202 — Machine-Readable Signal Inventory
 
@@ -12593,7 +12600,7 @@ Gate `D` · Scope `P` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** Comparing two admitted variant inventories reports every added and removed signal with its metadata; an undocumented signal fails the comparison.
 
 - Applicability: `SELECTED:DATA / ALL_PROFILES`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:389 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:389 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-203 — Raw-Signal Preservation Before Export Grant
 
@@ -12606,7 +12613,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** A granted export differing from the retained capture by an undeclared resampling step is withdrawn from the product record.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / ALL`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:441 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:441 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-204 — Third-Party Grant Log Retention Bound
 
@@ -12619,7 +12626,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test · Profile P-SECUR
 **Acceptance.** Issuing a grant whose scope or log-retention interval is absent returns a refusal from the grant service.
 
 - Applicability: `SELECTED:PERSONAL_DATA_OR_PRIVACY / ALL`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:397 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:397 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-205 — Derived-Data Boundary Declaration
 
@@ -12632,7 +12639,7 @@ Gate `D` · Scope `P` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** A derived output naming no signal present in the admitted inventory fails the product build with a non-zero exit.
 
 - Applicability: `SELECTED:DATA / ALL_PROFILES`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:407 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:407 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-206 — Region-Specific Data Catalogue Separation
 
@@ -12645,7 +12652,7 @@ Gate `G1` · Scope `PORT` · Owner Platform Owner · Method Test and Review · P
 **Acceptance.** Presenting one catalogue as the answer for both regions fails the portfolio compliance checklist recorded for that product.
 
 - Applicability: `SELECTED:PRODUCT_LIFECYCLE / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:426 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:426 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-207 — Managed Data Service Exit Record
 
@@ -12658,7 +12665,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review · Profile P-INT
 **Acceptance.** A hosted product whose record lacks the schema-and-history exit path is refused admission to the fleet data catalogue.
 
 - Applicability: `SELECTED:FLEET / ALL`
-- Evidence: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:157 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:157 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-208 — Provider Namespace Exclusion From Contracts
 
@@ -12671,7 +12678,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Searching the admitted interface contract for a provider-reserved topic prefix returns no match; a match fails the build.
 
 - Applicability: `SELECTED:TRANSPORT / ALL`
-- Evidence: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:204 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:204 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-209 — Schema Contract Version Pin
 
@@ -12684,7 +12691,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A build whose recorded pair is absent from the admitted inventory stops publishing artifacts to downstream consumers.
 
 - Applicability: `SELECTED:SERIALIZATION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:205 + studies/sdv/LANDSCAPE.md:1124
+- Anchor: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:205 + studies/sdv/LANDSCAPE.md:1124
 
 #### ZRS-DAT-210 — Transport Assumption In Interface Agreement
 
@@ -12697,7 +12704,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Review and Test · Prof
 **Acceptance.** Admitting a path with no matching assumption record is refused by the interface-agreement completeness check.
 
 - Applicability: `SELECTED:SAFETY_COMMUNICATION / ALL`
-- Evidence: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:230 + studies/sdv/LANDSCAPE.md:1079
+- Anchor: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:230 + studies/sdv/LANDSCAPE.md:1079
 
 #### ZRS-DAT-211 — Provisioning Authority Custody Attribute
 
@@ -12710,7 +12717,7 @@ Gate `G4` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Querying a produced unit returns operator, scope and window; a unit outside its recorded window reports the lapse.
 
 - Applicability: `SELECTED:MANUFACTURING / ALL`
-- Evidence: studies/sdv/dossiers/D54-esim-provisioning-portfolios.md:284 + studies/sdv/dossiers/D53-gsma-sgp32.md:311
+- Anchor: studies/sdv/dossiers/D54-esim-provisioning-portfolios.md:284 + studies/sdv/dossiers/D53-gsma-sgp32.md:311
 
 #### ZRS-DAT-212 — Named Second Accredited eIM Entry
 
@@ -12723,7 +12730,7 @@ Gate `G1` · Scope `PORT` · Owner Platform Owner · Method Review · Profile Pr
 **Acceptance.** An award filed without a named second candidate is refused entry to the supplier dependency register.
 
 - Applicability: `SELECTED:TRANSPORT / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D54-esim-provisioning-portfolios.md:301
+- Anchor: studies/sdv/dossiers/D54-esim-provisioning-portfolios.md:301
 
 #### ZRS-DAT-213 — Ownership Transfer Provisioning Disposition
 
@@ -12736,7 +12743,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** A simulated ownership change completes through the recorded path; any step requiring vendor contact fails the run.
 
 - Applicability: `SELECTED:DECOMMISSION / ALL`
-- Evidence: studies/sdv/dossiers/D54-esim-provisioning-portfolios.md:306 + studies/sdv/dossiers/D53-gsma-sgp32.md:311
+- Anchor: studies/sdv/dossiers/D54-esim-provisioning-portfolios.md:306 + studies/sdv/dossiers/D53-gsma-sgp32.md:311
 
 #### ZRS-DAT-214 — Twin Fidelity Limit Statement
 
@@ -12749,7 +12756,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Analysis and Test · Pr
 **Acceptance.** A twin conclusion citing an attribute absent from the reproduced-observation list is excluded by the fidelity check.
 
 - Applicability: `SELECTED:VIRTUAL_PHYSICAL_CORRELATION / ALL`
-- Evidence: studies/sdv/LANDSCAPE.md:1079 + studies/sdv/dossiers/D14-eclipse-opensovd.md:114
+- Anchor: studies/sdv/LANDSCAPE.md:1079 + studies/sdv/dossiers/D14-eclipse-opensovd.md:114
 
 #### ZRS-DAT-215 — Description Artefact Licence Provenance
 
@@ -12762,7 +12769,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Exporting an artefact whose licence-basis field is empty fails with a non-zero exit and publishes nothing.
 
 - Applicability: `SELECTED:TOOL_INTEROP / ALL`
-- Evidence: studies/sdv/dossiers/D14-eclipse-opensovd.md:93 + studies/sdv/dossiers/D14-eclipse-opensovd.md:114
+- Anchor: studies/sdv/dossiers/D14-eclipse-opensovd.md:93 + studies/sdv/dossiers/D14-eclipse-opensovd.md:114
 
 ### IV.11.HMI — Cockpit and interaction surfaces
 
@@ -12779,7 +12786,7 @@ Gate `D` · Scope `P` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** A configuration where actuating any of the three functions requires reading the display is recorded as failing the interaction checklist.
 
 - Applicability: `SELECTED:ACTUATORS / ALL`
-- Evidence: studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:43
+- Anchor: studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:43
 
 #### ZRS-HMI-202 — Cockpit Capability Claim Scope Binding
 
@@ -12792,7 +12799,7 @@ Gate `P` · Scope `P` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** A claim carrying no configuration-and-market binding is withheld from the published surface by the release content check.
 
 - Applicability: `SELECTED:HOST / RELEASE`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:216
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:216
 
 #### ZRS-HMI-203 — Provider Release Cadence Dependency Record
 
@@ -12805,7 +12812,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Review · Profi
 **Acceptance.** Listing a dependent capability without its channel and precondition fields fails the platform dependency inventory comparison.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:204
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:204
 
 #### ZRS-HMI-204 — Wallet Platform Dependency Degradation Entry
 
@@ -12818,7 +12825,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Review · Profile P-PLAT
 **Acceptance.** A design entry naming a platform with no degraded mode is returned as incomplete by the interaction review.
 
 - Applicability: `SELECTED:HOST / ALL`
-- Evidence: studies/sdv/dossiers/D55-ccc-digital-key-3.md:406
+- Anchor: studies/sdv/dossiers/D55-ccc-digital-key-3.md:406
 
 #### ZRS-HMI-205 — Access Device Matrix Currency
 
@@ -12831,7 +12838,7 @@ Gate `P` · Scope `P` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** Publishing a claim naming a model absent from the current matrix is blocked by the configurator content check.
 
 - Applicability: `SELECTED:HOST / RELEASE`
-- Evidence: studies/sdv/dossiers/D55-ccc-digital-key-3.md:453
+- Anchor: studies/sdv/dossiers/D55-ccc-digital-key-3.md:453
 
 #### ZRS-HMI-206 — Proximity Fallback Fail-Closed Rule
 
@@ -12844,7 +12851,7 @@ Gate `H0` · Scope `P` · Owner Product Owner · Method Test and Analysis · Pro
 **Acceptance.** A fault-injection run disabling ranging yields the gesture request and produces no unlock from signal strength alone.
 
 - Applicability: `SELECTED:SECURITY_MONITORING / ALL`
-- Evidence: studies/sdv/dossiers/D55-ccc-digital-key-3.md:448
+- Anchor: studies/sdv/dossiers/D55-ccc-digital-key-3.md:448
 
 #### ZRS-HMI-207 — Secure Element Co-Resident Credential Record
 
@@ -12857,7 +12864,7 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Review · Profile P-PLAT
 **Acceptance.** A design submitted without the co-resident list and arbitration owner is returned incomplete and blocks personalisation release.
 
 - Applicability: `SELECTED:MANUFACTURING / ALL`
-- Evidence: studies/sdv/dossiers/D55-ccc-digital-key-3.md:463 + studies/sdv/dossiers/D54-esim-provisioning-portfolios.md:284
+- Anchor: studies/sdv/dossiers/D55-ccc-digital-key-3.md:463 + studies/sdv/dossiers/D54-esim-provisioning-portfolios.md:284
 
 #### ZRS-HMI-208 — Per-Market Radio Profile Record
 
@@ -12870,7 +12877,7 @@ Gate `G3` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** Building a target for a market whose radio profile record is missing fails with a missing-profile diagnostic.
 
 - Applicability: `SELECTED:PERIPHERALS / ALL`
-- Evidence: studies/sdv/dossiers/D55-ccc-digital-key-3.md:467
+- Anchor: studies/sdv/dossiers/D55-ccc-digital-key-3.md:467
 
 #### ZRS-HMI-209 — Ranging Hardware Freeze Trace
 
@@ -12883,7 +12890,7 @@ Gate `D` · Scope `P` · Owner Product Owner · Method Test and Review · Profil
 **Acceptance.** A passive-entry claim whose anchor configuration record is absent is removed from that derivative's capability list.
 
 - Applicability: `SELECTED:SENSORS / ALL`
-- Evidence: studies/sdv/dossiers/D55-ccc-digital-key-3.md:423
+- Anchor: studies/sdv/dossiers/D55-ccc-digital-key-3.md:423
 
 #### ZRS-HMI-210 — Cockpit Market Exclusion Register
 
@@ -12896,7 +12903,7 @@ Gate `P` · Scope `PORT` · Owner Product Owner · Method Test and Inspection ·
 **Acceptance.** A market page listing a service marked unavailable in that market's register entry fails the published-content comparison.
 
 - Applicability: `SELECTED:HOST / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:226
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:226
 
 #### ZRS-HMI-211 — Cluster Display API Generation Record
 
@@ -12909,7 +12916,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** A display surface whose record names no API generation fails the cockpit integration build with a missing-field diagnostic.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:81 + studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:226
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:81 + studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:226
 
 #### ZRS-HMI-212 — Cockpit Rendering Stack Pin Record
 
@@ -12922,7 +12929,7 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** A build linking a pre-release rendering component with no recorded exception fails the cockpit artifact comparison.
 
 - Applicability: `SELECTED:HOST / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D57-agl-ucb-sodev.md:114 + studies/sdv/dossiers/D57-agl-ucb-sodev.md:30
+- Anchor: studies/sdv/dossiers/D57-agl-ucb-sodev.md:114 + studies/sdv/dossiers/D57-agl-ucb-sodev.md:30
 
 ### IV.11.MID — Middleware and transport conformance
 
@@ -12939,7 +12946,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Test · Prof
 **Acceptance.** Each claim row carries a register identifier or the no-instrument marker; a bare compliance sentence is refused by the citation check.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:288-290
+- Anchor: studies/sdv/LANDSCAPE.md:288-290
 
 #### ZRS-MID-202 — SOME/IP Specification Revision Pinning
 
@@ -12952,7 +12959,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The build emits a machine-readable pin file naming both revisions; a binding with an absent or empty pin entry fails the dependency audit.
 
 - Applicability: `SELECTED:SOME_IP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D10-someip-vsomeip.md:76 + studies/sdv/dossiers/D10-someip-vsomeip.md:425
+- Anchor: studies/sdv/dossiers/D10-someip-vsomeip.md:76 + studies/sdv/dossiers/D10-someip-vsomeip.md:425
 
 #### ZRS-MID-203 — Non-Standard Middleware Behaviour Inventory
 
@@ -12965,7 +12972,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** An interop plan pairing two different stacks on an nPDU path is refused at review unless the inventory marks that path vendor-specific.
 
 - Applicability: `SELECTED:SOME_IP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D10-someip-vsomeip.md:335 + studies/sdv/dossiers/D10-someip-vsomeip.md:342
+- Anchor: studies/sdv/dossiers/D10-someip-vsomeip.md:335 + studies/sdv/dossiers/D10-someip-vsomeip.md:342
 
 #### ZRS-MID-204 — Declared Transport-Security Gap in Middleware
 
@@ -12978,7 +12985,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** The contract checker rejects an interface whose stack is bound while its security section names no confidentiality provider.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D10-someip-vsomeip.md:170
+- Anchor: studies/sdv/dossiers/D10-someip-vsomeip.md:170
 
 #### ZRS-MID-205 — Discovery Default and Watchdog Configuration Record
 
@@ -12991,7 +12998,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Diffing a variant's exported configuration against the recorded golden configuration reports no undocumented divergence in group, port, TTL or watchdog values.
 
 - Applicability: `SELECTED:SOME_IP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D10-someip-vsomeip.md:331 + studies/sdv/dossiers/D10-someip-vsomeip.md:346
+- Anchor: studies/sdv/dossiers/D10-someip-vsomeip.md:331 + studies/sdv/dossiers/D10-someip-vsomeip.md:346
 
 #### ZRS-MID-206 — Cross-Vendor DDS Interoperability Evidence
 
@@ -13004,7 +13011,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile P-INTER
 **Acceptance.** The integration build fails when a participant pair carries no matching fixture identifier in the interoperability ledger.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D19-dds-family.md:40
+- Anchor: studies/sdv/dossiers/D19-dds-family.md:40
 
 #### ZRS-MID-207 — Key-Expression Namespace Ownership
 
@@ -13017,7 +13024,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** A catalogue entry whose address pattern is absent from the published namespace artifact is rejected by the catalogue validator.
 
 - Applicability: `SELECTED:TRANSPORT / ALL`
-- Evidence: studies/sdv/dossiers/D17-zenoh-iceoryx.md:94
+- Anchor: studies/sdv/dossiers/D17-zenoh-iceoryx.md:94
 
 #### ZRS-MID-208 — Frozen Middleware Provenance And Advisory Intake
 
@@ -13030,7 +13037,7 @@ Gate `R` · Scope `P` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** The dependency report lists a revision identifier and an advisory feed per middleware; an entry with either blank blocks the release build.
 
 - Applicability: `SELECTED:TRANSPORT / ALL`
-- Evidence: studies/sdv/dossiers/D17-zenoh-iceoryx.md:102 + studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:206
+- Anchor: studies/sdv/dossiers/D17-zenoh-iceoryx.md:102 + studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:206
 
 #### ZRS-MID-209 — Cloud Transport Delivery-Semantics Boundary
 
@@ -13043,7 +13050,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Analysis and Test · Pr
 **Acceptance.** Allocating a control function to a transport whose contract records per-hop semantics fails the allocation check with a named contract reference.
 
 - Applicability: `SELECTED:FLEET / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:225
+- Anchor: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:225
 
 #### ZRS-MID-210 — Per-Broker Protocol Capability Matrix
 
@@ -13056,7 +13063,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** The design record names each relied-upon capability with the broker profile exercised; an unexercised capability stops interface intake.
 
 - Applicability: `SELECTED:FLEET / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:173 + studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:228
+- Anchor: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:173 + studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:228
 
 #### ZRS-MID-211 — Licence Election Read From Artefact
 
@@ -13069,7 +13076,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** Comparing the recorded identifier against the pinned tree's licence and notice files reports an exact match including both branches of a dual grant.
 
 - Applicability: `SELECTED:TRANSPORT / ALL`
-- Evidence: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:276 + studies/sdv/dossiers/D17-zenoh-iceoryx.md:65
+- Anchor: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:276 + studies/sdv/dossiers/D17-zenoh-iceoryx.md:65
 
 #### ZRS-MID-212 — Pre-Release Specification Tag Binding
 
@@ -13082,7 +13089,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Regenerating the contract from a different tag produces a digest mismatch reported by the contract build.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D18-eclipse-uprotocol.md:26 + studies/sdv/dossiers/D18-eclipse-uprotocol.md:40
+- Anchor: studies/sdv/dossiers/D18-eclipse-uprotocol.md:26 + studies/sdv/dossiers/D18-eclipse-uprotocol.md:40
 
 #### ZRS-MID-213 — Pairwise Interoperability Evidence Without Conformance Kit
 
@@ -13095,7 +13102,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile P-INTER
 **Acceptance.** The variant manifest lists a fixture result per transport binding; a binding without one is excluded from the build.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D18-eclipse-uprotocol.md:61 + studies/sdv/dossiers/D18-eclipse-uprotocol.md:107
+- Anchor: studies/sdv/dossiers/D18-eclipse-uprotocol.md:61 + studies/sdv/dossiers/D18-eclipse-uprotocol.md:107
 
 #### ZRS-MID-214 — Licence File Presence At Ingest
 
@@ -13108,7 +13115,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** An ingest run against a licence-less repository exits non-zero and names the offending repository path.
 
 - Applicability: `SELECTED:TRANSPORT / ALL`
-- Evidence: studies/sdv/dossiers/D18-eclipse-uprotocol.md:80
+- Anchor: studies/sdv/dossiers/D18-eclipse-uprotocol.md:80
 
 #### ZRS-MID-215 — Vehicle Signal Catalogue Tag Pinning
 
@@ -13121,7 +13128,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** The generation log records tag and commit; regenerating from branch tip yields a differing digest and fails the check.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:365 + studies/sdv/dossiers/D22-vss-viss-ifex.md:53
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:365 + studies/sdv/dossiers/D22-vss-viss-ifex.md:53
 
 #### ZRS-MID-216 — Local Ownership Of Safety Signal Semantics
 
@@ -13134,7 +13141,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** A safety-related signal contract citing only an external catalogue identifier is rejected at interface review.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D22-vss-viss-ifex.md:198 + studies/sdv/dossiers/D22-vss-viss-ifex.md:207
+- Anchor: studies/sdv/dossiers/D22-vss-viss-ifex.md:198 + studies/sdv/dossiers/D22-vss-viss-ifex.md:207
 
 #### ZRS-MID-217 — Click-Through Specification Redistribution Control
 
@@ -13147,7 +13154,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Review · Profile P-INT
 **Acceptance.** A supplier-bound document package carrying register-level excerpts without a recorded permission reference is refused at export.
 
 - Applicability: `SELECTED:T1S / ALL`
-- Evidence: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:49
+- Anchor: studies/sdv/dossiers/D49-automotive-ethernet-t1s.md:49
 
 #### ZRS-MID-218 — Vendor Build Identity For Advisory Mapping
 
@@ -13160,7 +13167,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** A binding record lacking a build identifier is refused by the third-party intake step of the release pipeline.
 
 - Applicability: `SELECTED:TRANSPORT / RELEASE`
-- Evidence: studies/sdv/dossiers/D19-dds-family.md:211
+- Anchor: studies/sdv/dossiers/D19-dds-family.md:211
 
 #### ZRS-MID-219 — Qualified Variant Identity In Dependency Graph
 
@@ -13173,7 +13180,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A variant whose middleware SKU differs from the recorded SKU fails the dependency diff with a named SKU report.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D19-dds-family.md:67
+- Anchor: studies/sdv/dossiers/D19-dds-family.md:67
 
 #### ZRS-MID-220 — Quality-Of-Service Envelope Documented Per Binding
 
@@ -13186,7 +13193,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Analysis and Test · Pr
 **Acceptance.** Allocating a policy absent from the binding's recorded set fails the allocation check naming that policy.
 
 - Applicability: `SELECTED:ORDERED_SAMPLES / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D19-dds-family.md:212
+- Anchor: studies/sdv/dossiers/D19-dds-family.md:212
 
 #### ZRS-MID-221 — Discovery Topology Allocation Per Segment
 
@@ -13199,7 +13206,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile P-INTER
 **Acceptance.** A participant whose discovery mode is absent from the segment plan is refused at configuration load.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D19-dds-family.md:118 + studies/sdv/dossiers/D19-dds-family.md:123
+- Anchor: studies/sdv/dossiers/D19-dds-family.md:118 + studies/sdv/dossiers/D19-dds-family.md:123
 
 #### ZRS-MID-222 — Zero-Copy Claim Under Measurement
 
@@ -13212,7 +13219,7 @@ Gate `G2` · Scope `LAB` · Owner Platform Owner · Method Test and Inspection �
 **Acceptance.** Inspecting the shipped manifest for the enabled switch and re-running the recorded benchmark reproduces the stated figure.
 
 - Applicability: `SELECTED:DMA / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D17-zenoh-iceoryx.md:104 + studies/sdv/dossiers/D17-zenoh-iceoryx.md:106
+- Anchor: studies/sdv/dossiers/D17-zenoh-iceoryx.md:104 + studies/sdv/dossiers/D17-zenoh-iceoryx.md:106
 
 #### ZRS-MID-223 — Unratified In-Vehicle Bus Profile Exclusion
 
@@ -13225,20 +13232,20 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile Stand
 **Acceptance.** Selecting a transport profile that has no published standard document fails the baseline check and names the profile and its recorded status.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D31-autbus.md:41
+- Anchor: studies/sdv/dossiers/D31-autbus.md:41
 
 #### ZRS-MID-224 — Single-Source Bus Interoperability Evidence
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Profile Standard governance and interoperability · Need `ZRN-202,ZRN-047` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Where a transport has no public interoperability campaign, selecting it shall require an interoperability record produced with the supplier against our own reference node set.
+**Requirement.** Where a transport has no public interoperability campaign, selecting it shall require an interoperability record produced with the supplier against the organisation's own reference node set.
 
 **Rationale.** D31 section 4 finds no interop test campaign, plugfest, conformance specification, or certified-product list.
 
-**Acceptance.** A selection proposal lacking a supplier joint-test record naming our reference nodes is rejected at the transport decision review.
+**Acceptance.** A selection proposal lacking a supplier joint-test record naming the registered reference nodes is rejected at the transport decision review.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D31-autbus.md:48
+- Anchor: studies/sdv/dossiers/D31-autbus.md:48
 
 #### ZRS-MID-225 — Protocol Implementation Licence Grant Record
 
@@ -13251,7 +13258,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Review · Profile P-PLA
 **Acceptance.** Dependency ingestion for a stack without a stored grant document reference produces a named pipeline failure.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D31-autbus.md:77
+- Anchor: studies/sdv/dossiers/D31-autbus.md:77
 
 #### ZRS-MID-226 — Regional Cloud Interface Fragmentation Inventory
 
@@ -13264,7 +13271,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile P-INT
 **Acceptance.** A shared cloud client proposal naming one interface for multiple deployments fails unless the inventory lists an adapter per deployment.
 
 - Applicability: `SELECTED:FLEET / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D30-c-v2x-stack.md:104
+- Anchor: studies/sdv/dossiers/D30-c-v2x-stack.md:104
 
 #### ZRS-MID-227 — Regional Trust-Root Portability Constraint Record
 
@@ -13277,20 +13284,20 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** Reusing that branch in another market variant without a matching portability constraint entry fails the variant dependency check.
 
 - Applicability: `SELECTED:TRANSPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D30-c-v2x-stack.md:102
+- Anchor: studies/sdv/dossiers/D30-c-v2x-stack.md:102
 
 #### ZRS-MID-228 — Assessed Module List Against Integrated Modules
 
 Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile P-SAFETY · Need `ZRN-054,ZRN-048` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Where a supplier safety claim cites an assessed module list, our integration record shall enumerate the modules actually compiled and show each against that assessed list.
+**Requirement.** Where a supplier safety claim cites an assessed module list, the organisation's integration record shall enumerate the modules actually compiled and show each against that assessed list.
 
 **Rationale.** D06 section 10 warns that security-module claims postdate the assessed scope, leaving such a case incomplete.
 
 **Acceptance.** A build whose compiled module list contains a module absent from the cited assessment scope fails the release check by name.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D06-vector-microsar.md:318
+- Anchor: studies/sdv/dossiers/D06-vector-microsar.md:318
 
 #### ZRS-MID-229 — Derived Stack Baseline Identity Under Change
 
@@ -13303,7 +13310,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** A baseline whose record omits any one of the four recorded dimensions is rejected by the configuration audit.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D06-vector-microsar.md:306
+- Anchor: studies/sdv/dossiers/D06-vector-microsar.md:306
 
 ### IV.11.SOS — Safety operating system admission
 
@@ -13320,33 +13327,33 @@ Gate `G1` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Pr
 **Acceptance.** Importing a safety kernel record whose certificate_scope field is absent, or whose build string differs from the pinned OS version, is refused with the field named.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:73-94 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:164-167
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:73-94 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:164-167
 
 #### ZRS-SOS-202 — Assumptions Of Use Discharge Allocation
 
 Gate `G2` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Profile P-SAFETY · Need `ZRN-201,ZRN-020` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Every kernel admitted as a Safety Element out of Context shall have its safety-manual assumptions of use enumerated as individually owned obligations inside our own safety analysis.
+**Requirement.** Every kernel admitted as a Safety Element out of Context shall have its safety-manual assumptions of use enumerated as individually owned obligations inside the adopting organisation's safety analysis.
 
 **Rationale.** D01 §10 records assumption-of-use transfer as the leading SEooC failure mode and D02 §5 makes the safety manual mandatory with the certificate.
 
 **Acceptance.** Each assumption line names an owning work item; a kernel admission whose assumption list is empty or marked inherited is refused at the admission check.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:164-172 + studies/sdv/dossiers/D02-green-hills-integrity.md:77-90
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:164-172 + studies/sdv/dossiers/D02-green-hills-integrity.md:77-90
 
 #### ZRS-SOS-203 — Assessor Grade Phrase Reproduction
 
 Gate `G1` · Scope `P` · Owner Safety Owner · Method Review · Profile P-SAFETY · Need `ZRN-201,ZRN-205` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** A vendor safety grade repeated in our engineering material shall reproduce the assessor phrase exactly, including any capable qualifier, and not a marketing grade attached to a different product.
+**Requirement.** A vendor safety grade repeated in the adopting organisation's engineering material shall reproduce the assessor phrase exactly, including any capable qualifier, and not a marketing grade attached to a different product.
 
 **Rationale.** D02 §5 reads certificate GHS 1411049 C003 as ASIL C capable while the ASIL D wording belongs to a separate product line.
 
 **Acceptance.** Every grade sentence in a component record carries the assessor phrase and the product it names; a grade without both is rejected at publication check.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / ALL`
-- Evidence: studies/sdv/dossiers/D02-green-hills-integrity.md:151-153 + studies/sdv/LANDSCAPE.md:226-241
+- Anchor: studies/sdv/dossiers/D02-green-hills-integrity.md:151-153 + studies/sdv/LANDSCAPE.md:226-241
 
 #### ZRS-SOS-204 — Qualified Toolchain Version Pinning
 
@@ -13359,7 +13366,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Pr
 **Acceptance.** A build using a compiler version outside the pinned range fails the admission check with the version and the pinned range both printed.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / RELEASE`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:49-52 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:155-157
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:49-52 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:155-157
 
 #### ZRS-SOS-205 — Qualification Document Snapshot Hash
 
@@ -13372,7 +13379,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Pr
 **Acceptance.** Evidence entry names version and hash; a reference by release family alone is refused.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D33-ferrocene-rust.md:19
+- Anchor: studies/sdv/dossiers/D33-ferrocene-rust.md:19
 
 #### ZRS-SOS-206 — Signed Qualification Set Acquisition
 
@@ -13385,46 +13392,46 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Review · Profile P-SAFET
 **Acceptance.** Evidence index lists a signature reference per document; a submission using unsigned preview pages is rejected.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / RELEASE`
-- Evidence: studies/sdv/dossiers/D33-ferrocene-rust.md:127 + studies/sdv/dossiers/D33-ferrocene-rust.md:153
+- Anchor: studies/sdv/dossiers/D33-ferrocene-rust.md:127 + studies/sdv/dossiers/D33-ferrocene-rust.md:153
 
 #### ZRS-SOS-207 — Qualified Target Scope Check
 
 Gate `G1` · Scope `P` · Owner Safety Owner · Method Review · Profile P-SAFETY · Need `ZRN-002,ZRN-020` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** A toolchain proposed for a safety core shall be refused when our target processor appears in no published qualification scope table for that tool.
+**Requirement.** A toolchain proposed for a safety core shall be refused when the organisation's target processor appears in no published qualification scope table for that tool.
 
 **Rationale.** D33 lists Arm, x86-64, QNX and RHIVOS targets with no TriCore, RH850 or NXP S32 in any scope table.
 
 **Acceptance.** Scope comparison names the processor against the published table; an absent match stops the toolchain selection.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / Explicit selection required`
-- Evidence: studies/sdv/dossiers/D33-ferrocene-rust.md:106
+- Anchor: studies/sdv/dossiers/D33-ferrocene-rust.md:106
 
 #### ZRS-SOS-208 — Inherited Tool Constraint Register
 
 Gate `G2` · Scope `P` · Owner Safety Owner · Method Test and Review · Profile P-SAFETY · Need `ZRN-020` · Basis `sdv-study` · Anchor `measured` · **split candidate**
 
-**Requirement.** Each constraint the tool safety manual places on its user shall be entered as our own design rule, including the panic handling and linking restrictions.
+**Requirement.** Each constraint the tool safety manual places on its user shall be entered as the organisation's own design rule, including the panic handling and linking restrictions.
 
 **Rationale.** D33 lists abort plus static-only linking as the most consequential constraints and names the inherited standard clauses.
 
 **Acceptance.** Rule set cites each manual item; a build using unwinding or dynamic loading of qualified code is rejected.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D33-ferrocene-rust.md:84 + studies/sdv/dossiers/D33-ferrocene-rust.md:86
+- Anchor: studies/sdv/dossiers/D33-ferrocene-rust.md:84 + studies/sdv/dossiers/D33-ferrocene-rust.md:86
 
 #### ZRS-SOS-209 — Certificate Reference Source Pairing
 
 Gate `G1` · Scope `P` · Owner Safety Owner · Method Review · Profile P-SAFETY · Need `ZRN-036,ZRN-039` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Every external certificate reference carried into our records shall list the retrieval channel and, when that channel is unreachable, be marked as single-source.
+**Requirement.** Every external certificate reference carried into the organisation's records shall list the retrieval channel and, when that channel is unreachable, be marked as single-source.
 
 **Rationale.** D33 confirms one certificate number only from the vendor link because the assessor database refused automated fetch.
 
 **Acceptance.** Record shows reference, channel and fetch outcome; an unpaired reference is removed from the dossier summary.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / ALL`
-- Evidence: studies/sdv/dossiers/D33-ferrocene-rust.md:53 + studies/sdv/LANDSCAPE.md:1211-1213
+- Anchor: studies/sdv/dossiers/D33-ferrocene-rust.md:53 + studies/sdv/LANDSCAPE.md:1211-1213
 
 #### ZRS-SOS-210 — Language Normative Baseline Citation
 
@@ -13437,7 +13444,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Review · Profile P-SAFET
 **Acceptance.** Argument cites the specification identifier; an argument citing only the general language manual is returned.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / ALL`
-- Evidence: studies/sdv/dossiers/D33-ferrocene-rust.md:48
+- Anchor: studies/sdv/dossiers/D33-ferrocene-rust.md:48
 
 #### ZRS-SOS-211 — Kernel Swap Safety Argument Cost
 
@@ -13450,20 +13457,20 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Review and Analysis · Pr
 **Acceptance.** Change request lists each affected safety-manual obligation and test suite; a change without that list is rejected.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / ASSESS_CHANGE`
-- Evidence: studies/sdv/dossiers/D59-zonal-controller-software.md:92 + studies/sdv/dossiers/D04-wind-river-vxworks.md:74
+- Anchor: studies/sdv/dossiers/D59-zonal-controller-software.md:92 + studies/sdv/dossiers/D04-wind-river-vxworks.md:74
 
 #### ZRS-SOS-212 — Debugger Classification Decision Record
 
 Gate `G2` · Scope `P` · Owner Safety Owner · Method Review · Profile P-TOOLING · Need `ZRN-011,ZRN-020` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Where debug tool output is used as verification evidence, our own tool classification and its justification shall be recorded before that output enters the safety case.
+**Requirement.** Where debug tool output is used as verification evidence, the organisation's own tool classification and its justification shall be recorded before that output enters the safety case.
 
 **Rationale.** D28 finds no public tool-qualification artefact for the dominant debugger, leaving classification to the customer.
 
 **Acceptance.** Classification memo names the tool version and evidence role; coverage data without a memo is excluded from the case.
 
 - Applicability: `SELECTED:VERIFY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:84 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:59
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:84 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:59
 
 #### ZRS-SOS-213 — As Delivered Kernel Qualification Status
 
@@ -13476,7 +13483,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Review · Profile P-SAFET
 **Acceptance.** Component entry cites the dossier line for its status and an owner; an entry with neither is refused.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / REFERENCE`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:86 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:195
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:86 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:195
 
 #### ZRS-SOS-214 — Certified Library Subset Enumeration
 
@@ -13489,7 +13496,7 @@ Gate `G2` · Scope `P` · Owner Safety Owner · Method Test and Inspection · Pr
 **Acceptance.** Allowed-symbol list is diffed against the vendor artefact; a symbol outside it fails the static check.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / RELEASE`
-- Evidence: studies/sdv/dossiers/D33-ferrocene-rust.md:75 + studies/sdv/dossiers/D33-ferrocene-rust.md:196
+- Anchor: studies/sdv/dossiers/D33-ferrocene-rust.md:75 + studies/sdv/dossiers/D33-ferrocene-rust.md:196
 
 #### ZRS-SOS-215 — Qualification Scope Phrasing Preserved
 
@@ -13502,7 +13509,7 @@ Gate `G3` · Scope `P` · Owner Safety Owner · Method Review and Test · Profil
 **Acceptance.** A record that stores only a level, omitting scope wording or inherited assumptions, is refused with the missing field named.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D12-apex-os-rust-safety.md:147-152 + studies/sdv/dossiers/D05-eb-tresos.md:119-138
+- Anchor: studies/sdv/dossiers/D12-apex-os-rust-safety.md:147-152 + studies/sdv/dossiers/D05-eb-tresos.md:119-138
 
 ### IV.11.VAP — Vehicle application framework and lifecycle
 
@@ -13519,7 +13526,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Review and Analysis · P
 **Acceptance.** A component whose property-write path declares no timeout and no status assumption fails the interface review with the property named.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:19
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:19
 
 #### ZRS-VAP-202 — Production Baseline Release Role Selection
 
@@ -13532,7 +13539,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** A variant manifest whose recorded release carries an evaluation role fails the build gating check by release name.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:60
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:60
 
 #### ZRS-VAP-203 — Framework Interface Removal Detection
 
@@ -13545,7 +13552,7 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Test · Profile P-UPDATE
 **Acceptance.** An upgrade fixture referencing a removed named interface produces a blocked update listing that interface as cause.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:67
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:67
 
 #### ZRS-VAP-204 — Maintenance-Mode Interface Refusal
 
@@ -13558,7 +13565,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Review · Profi
 **Acceptance.** A feature patch adding a call into the maintenance-mode cluster surface is rejected by the interface usage scan with the symbol named.
 
 - Applicability: `SELECTED:MULTI_APP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:82
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:82
 
 #### ZRS-VAP-205 — Vendor Property Identifier Registration
 
@@ -13571,7 +13578,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Review · Profile P-INTE
 **Acceptance.** An application build referencing an unregistered property identifier fails the interface-consumption check naming that identifier.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:100
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:100
 
 #### ZRS-VAP-206 — Deadline Semantics Ownership Above Transport
 
@@ -13584,20 +13591,20 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Review and Analysis · P
 **Acceptance.** A feature requesting bounded staleness without a named supervising component fails the design review with the signal path listed.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:196
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:196
 
 #### ZRS-VAP-207 — Service Discovery String Central Catalogue
 
 Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Review · Profile P-INTEROP / P-AAOS · Need `ZRN-003,ZRN-013` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** An application binding to a vehicle service shall resolve that service through a catalogued discovery identifier owned by us, never an inline action string copied from a reference implementation.
+**Requirement.** An application binding to a vehicle service shall resolve that service through a catalogued discovery identifier owned by the organisation, never an inline action string copied from a reference implementation.
 
 **Rationale.** D23 section 3 records that reference services are located by hardcoded bind action strings the integrator must reproduce exactly.
 
 **Acceptance.** Introducing a bind action string absent from the catalogue fails the application build with the string reported.
 
 - Applicability: `SELECTED:MULTI_APP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:139
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:139
 
 #### ZRS-VAP-208 — Non-Standard Push Distribution Dependency
 
@@ -13610,7 +13617,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Review · Profile P-INTE
 **Acceptance.** A submission whose contract omits the distributor name or the absence behaviour is rejected at the entitlement review.
 
 - Applicability: `SELECTED:MULTI_APP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:150
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:150
 
 #### ZRS-VAP-209 — Unprotected Signal-Read Path Restriction
 
@@ -13623,7 +13630,7 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** Enabling that transport in a release configuration, or subscribing to a signal absent from the clearance list, fails the release check.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:168
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:168
 
 #### ZRS-VAP-210 — Deprecated Data-Api Generation Pinning
 
@@ -13636,7 +13643,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** An application profile with no declared generation, or a broker left with the deprecated generation enabled, fails the interface check.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:164
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:164
 
 #### ZRS-VAP-211 — Least-Privilege Token Scope Allocation
 
@@ -13649,7 +13656,7 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Test · Profile P-SECURI
 **Acceptance.** A token whose issued scope set exceeds the recorded declared set fails the entitlement comparison and is not issued.
 
 - Applicability: `SELECTED:ISOLATION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:170
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:170
 
 #### ZRS-VAP-212 — Signal Catalogue Version Support Check
 
@@ -13662,20 +13669,20 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** Importing a signal absent from the broker's recorded supported catalogue version fails the import with the signal path listed.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:176
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:176
 
 #### ZRS-VAP-213 — Competing Signal Surface Authority Record
 
 Gate `G1` · Scope `P` · Owner Product Owner · Method Review and Analysis · Profile P-INTEROP / P-AAOS · Need `ZRN-014,ZRN-003` · Basis `sdv-study` · Anchor `measured` · **split candidate**
 
-**Requirement.** Where two vehicle-signal surfaces describe the same function, our framework baseline shall record which surface is authoritative and how the other is derived or refused.
+**Requirement.** Where two vehicle-signal surfaces describe the same function, the organisation's framework baseline shall record which surface is authoritative and how the other is derived or refused.
 
 **Rationale.** D23 section 4 shows the application-level interface running alongside the platform property layer with no reconciliation between them.
 
 **Acceptance.** A feature consuming both surfaces for one signal without a recorded authority decision fails the framework review naming the signal.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:189
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:189
 
 #### ZRS-VAP-214 — Head-Built Framework Dependency Refusal
 
@@ -13688,7 +13695,7 @@ Gate `G3` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** A release manifest naming a head-built framework dependency fails the provenance gate with the dependency identifier recorded.
 
 - Applicability: `SELECTED:MULTI_APP / RELEASE`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:209
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:209
 
 #### ZRS-VAP-215 — Application Sdk Runtime Compatibility Matrix
 
@@ -13701,20 +13708,20 @@ Gate `G1` · Scope `LAB` · Owner Product Owner · Method Test · Profile P-INTE
 **Acceptance.** A test image pairing a framework version with an unrecorded broker version is refused by the image build.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D15-eclipse-velocitas-chariott.md:74
+- Anchor: studies/sdv/dossiers/D15-eclipse-velocitas-chariott.md:74
 
 #### ZRS-VAP-216 — Unassessed Dependency Qualification Ownership
 
 Gate `G0` · Scope `P` · Owner Product Owner · Method Review and Analysis · Profile P-SAFETY · Need `ZRN-054,ZRN-048` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Deploying an application framework onto a safety-relevant platform shall record each unassessed dependency and the qualification obligation our team assumes for it.
+**Requirement.** Deploying an application framework onto a safety-relevant platform shall record each unassessed dependency and the qualification obligation the receiving team assumes for it.
 
 **Rationale.** D15 section 5 states the framework, broker, and catalogue enter a safety argument as unassessed software without assumptions-of-use documents.
 
 **Acceptance.** A deployment whose dependency list contains an entry with no recorded qualification owner is rejected at the allocation review.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D15-eclipse-velocitas-chariott.md:96
+- Anchor: studies/sdv/dossiers/D15-eclipse-velocitas-chariott.md:96
 
 #### ZRS-VAP-217 — Upstream Activity Evidence For Framework Dependency
 
@@ -13727,7 +13734,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Review · Profile P-PLAT
 **Acceptance.** Registering a dependency on documentation status alone, with no recorded activity reading, fails the intake check by name.
 
 - Applicability: `SELECTED:MULTI_APP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D15-eclipse-velocitas-chariott.md:67
+- Anchor: studies/sdv/dossiers/D15-eclipse-velocitas-chariott.md:67
 
 ### IV.11.VOS — Vehicle operating system platform
 
@@ -13744,7 +13751,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile Progr
 **Acceptance.** Inspection of the selection record shows two entries with distinct identifiers; a single combined entry is rejected.
 
 - Applicability: `SELECTED:SDV / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:270-274 + studies/sdv/dossiers/D24-google-automotive-services.md:10-11
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:270-274 + studies/sdv/dossiers/D24-google-automotive-services.md:10-11
 - Notes: D24:99 forbids any GAS safety statement, so the record carries no safety attribute.
 
 #### ZRS-VOS-202 — GAS Artifact Identity Pinning
@@ -13758,7 +13765,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Inventory query returns a digest and channel for every GAS component; any component without both blocks the build.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:52 + studies/sdv/dossiers/D24-google-automotive-services.md:62
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:52 + studies/sdv/dossiers/D24-google-automotive-services.md:62
 
 #### ZRS-VOS-203 — Android Production Baseline Selection
 
@@ -13771,7 +13778,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review · Profile P-PLA
 **Acceptance.** Baseline manifest release string matches a Q2 production release; a QPR or Q4 identifier fails the release gate check.
 
 - Applicability: `SELECTED:SDV / RELEASE`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:59-66
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:59-66
 
 #### ZRS-VOS-204 — VHAL Vendor Property Layout Documentation
 
@@ -13784,7 +13791,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile P-PLA
 **Acceptance.** Register lookup for each vendor property returns identifier, area list and configArray layout; a missing field blocks integration.
 
 - Applicability: `SELECTED:VHAL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:99-105
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:99-105
 
 #### ZRS-VOS-205 — VHAL Write Confirmation Compensation
 
@@ -13797,7 +13804,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test · Profile P-INTER
 **Acceptance.** Test on each actuator property returns success, failure or timeout; a property returning only the request is rejected.
 
 - Applicability: `SELECTED:ACTUATORS / VERIFY`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:18-22
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:18-22
 
 #### ZRS-VOS-206 — AGL Release Codename Provenance Record
 
@@ -13810,7 +13817,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Record compares codename, version and Yocto base against the release directory listing; a mismatch or omission is refused.
 
 - Applicability: `SELECTED:PRODUCT_LIFECYCLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D57-agl-ucb-sodev.md:22-34
+- Anchor: studies/sdv/dossiers/D57-agl-ucb-sodev.md:22-34
 
 #### ZRS-VOS-207 — AGL Umbrella Conformance Absence Record
 
@@ -13823,33 +13830,33 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile Progr
 **Acceptance.** Decision record contains an explicit conformance-source field naming the release review; a record citing a certificate identifier is refused.
 
 - Applicability: `SELECTED:SDV / ALL`
-- Evidence: studies/sdv/dossiers/D57-agl-ucb-sodev.md:53-61
+- Anchor: studies/sdv/dossiers/D57-agl-ucb-sodev.md:53-61
 
 #### ZRS-VOS-208 — AFB Verb Portability Boundary
 
 Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Review · Profile P-INTEROP / P-BROKER · Need `ZRN-013,ZRN-037` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Applications calling AGL binder verbs shall reach them only through our own interface layer, so that a later platform change does not rewrite application code.
+**Requirement.** Applications calling AGL binder verbs shall reach them only through the adopting organisation's own interface layer, so that a later platform change does not rewrite application code.
 
 **Rationale.** D57 records the AGL binder as a private API surface portable to no other vehicle stack.
 
-**Acceptance.** Symbol scan of application sources finds our interface names only; a direct afb_bind or verb reference fails the check.
+**Acceptance.** Symbol scan of application sources finds the owned interface names only; a direct afb_bind or verb reference fails the check.
 
 - Applicability: `SELECTED:BROKER / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D57-agl-ucb-sodev.md:41 + studies/sdv/dossiers/D57-agl-ucb-sodev.md:106
+- Anchor: studies/sdv/dossiers/D57-agl-ucb-sodev.md:41 + studies/sdv/dossiers/D57-agl-ucb-sodev.md:106
 
 #### ZRS-VOS-209 — Umbrella Build SPDX Generation
 
 Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Programme / Supplier · Need `ZRN-036,ZRN-048` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Every inherited open-source umbrella build shall have a component inventory and license list generated from our build inputs instead of taken from a supplied aggregate identifier.
+**Requirement.** Every inherited open-source umbrella build shall have a component inventory and license list generated from the adopting organisation's build inputs instead of taken from a supplied aggregate identifier.
 
 **Rationale.** D57 finds no aggregate SPDX identifier published for an umbrella release, so the adopter generates one from the SBOM.
 
 **Acceptance.** Rebuild of the image reproduces the same component list by digest; a build without a generated list is rejected.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / RELEASE`
-- Evidence: studies/sdv/dossiers/D57-agl-ucb-sodev.md:75
+- Anchor: studies/sdv/dossiers/D57-agl-ucb-sodev.md:75
 
 #### ZRS-VOS-210 — HIDL Vehicle Interface Refusal
 
@@ -13862,7 +13869,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review · Profile P-INT
 **Acceptance.** Interface register lists only AIDL entries for new work; a HIDL entry without an exception reference blocks integration.
 
 - Applicability: `SELECTED:VHAL / ASSESS_CHANGE`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:47-58
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:47-58
 
 #### ZRS-VOS-211 — Display Safety Assumption Allocation
 
@@ -13875,7 +13882,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review · Profile P-SAF
 **Acceptance.** Allocation table covers every inherited component; a component with no assigned role blocks the design review.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / Explicit selection required`
-- Evidence: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:128-146
+- Anchor: studies/sdv/dossiers/D21-aaos-vhal-aidl-vsidl.md:128-146
 
 #### ZRS-VOS-212 — GAS Hardware Floor Decision Record
 
@@ -13888,20 +13895,20 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile Progr
 **Acceptance.** Decision record names the silicon, the floor condition and the freeze point; an incomplete record is returned for completion.
 
 - Applicability: `SELECTED:SDV / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:206-209 + studies/sdv/dossiers/D24-google-automotive-services.md:111
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:206-209 + studies/sdv/dossiers/D24-google-automotive-services.md:111
 
 #### ZRS-VOS-213 — GAS Certification Burden Record
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile Programme / Governance · Need `ZRN-036,ZRN-039` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** A plan to ship Google-certified device builds shall record our own evidence for each compatibility requirement because the vendor publishes no scope, checklist or fee schedule.
+**Requirement.** A plan to ship Google-certified device builds shall record the adopting organisation's own evidence for each compatibility requirement because the vendor publishes no scope, checklist or fee schedule.
 
 **Rationale.** D24 searched 2026-12-26 and found no published GAS certification scope, checklist or fee schedule.
 
-**Acceptance.** Evidence plan lists each compatibility test suite we run ourselves; a suite assumed covered by the vendor is flagged.
+**Acceptance.** Evidence plan lists each compatibility test suite the organisation runs itself; a suite assumed covered by the vendor is flagged.
 
 - Applicability: `SELECTED:SDV / Explicit selection required`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:92-95
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:92-95
 
 #### ZRS-VOS-214 — GAS Market Availability Split
 
@@ -13914,7 +13921,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review · Profile Progr
 **Acceptance.** Feature list per target market marks each unavailable function; a market entry with no list blocks the release note.
 
 - Applicability: `SELECTED:SDV / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:113-115 + studies/sdv/dossiers/D24-google-automotive-services.md:227
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:113-115 + studies/sdv/dossiers/D24-google-automotive-services.md:227
 
 #### ZRS-VOS-215 — GAS Safety Attribute Omission
 
@@ -13927,7 +13934,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile P-SAF
 **Acceptance.** Text search of bundle documentation for ASIL, QM, ISO 26262 and certification terms returns no attributed claim.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / ALL`
-- Evidence: studies/sdv/dossiers/D24-google-automotive-services.md:96-99
+- Anchor: studies/sdv/dossiers/D24-google-automotive-services.md:96-99
 
 #### ZRS-VOS-216 — Signal Broker Conformance Wording Capture
 
@@ -13940,20 +13947,20 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review · Profile P-INT
 **Acceptance.** Claims register holds the quoted wording and a method table; a paraphrase presented as conformance is corrected.
 
 - Applicability: `SELECTED:BROKER / ALL`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:180-185
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:180-185
 
 #### ZRS-VOS-217 — Untagged Dependency Freeze
 
 Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Programme / Supplier · Need `ZRN-048` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** An open component consumed without release tags shall be frozen by our own recorded commit identifier and source digest before it enters a build.
+**Requirement.** An open component consumed without release tags shall be frozen by the organisation's own recorded commit identifier and source digest before it enters a build.
 
 **Rationale.** D23 reports the vehicle SDK repository carries no tags, release assets or checksums, so consumers build from HEAD.
 
 **Acceptance.** Build manifest resolves every such component to a commit and digest; a floating reference fails the dependency check.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:208-210
+- Anchor: studies/sdv/dossiers/D23-covesa-kuksa-aosp-sdk.md:208-210
 
 #### ZRS-VOS-218 — Boot Chain Provenance Verification
 
@@ -13966,7 +13973,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Record names upstream project, revision and licence per component; a component relying on metadata alone is rejected.
 
 - Applicability: `SELECTED:VERIFIED_BOOT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:45 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:177
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:45 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:177
 
 ### IV.11.VTZ — Virtualization and partitioning
 
@@ -13983,7 +13990,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Selecting a guest target outside the recorded architecture set raises a refusal at configuration resolution naming the target and the recorded scope.
 
 - Applicability: `SELECTED:VIRTUALIZATION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D03-sysgo-pikeos.md:89-111 + studies/sdv/dossiers/D03-sysgo-pikeos.md:165-167
+- Anchor: studies/sdv/dossiers/D03-sysgo-pikeos.md:89-111 + studies/sdv/dossiers/D03-sysgo-pikeos.md:165-167
 
 #### ZRS-VTZ-202 — Per Partition Timing Admission Basis
 
@@ -13996,7 +14003,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Pr
 **Acceptance.** An allocation whose hypervisor evidence lacks a per-partition interference bound is refused with a named reason code before schedule synthesis runs.
 
 - Applicability: `SELECTED:MIXED_CRITICALITY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:169-171 + studies/sdv/dossiers/D03-sysgo-pikeos.md:33-33
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:169-171 + studies/sdv/dossiers/D03-sysgo-pikeos.md:33-33
 
 #### ZRS-VTZ-203 — Mixed Criticality Guest Interference Register
 
@@ -14009,7 +14016,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Analysis and Test · Pr
 **Acceptance.** Register pairs each guest with named shared resources and an argument reference; an unpaired guest blocks the configuration.
 
 - Applicability: `SELECTED:MIXED_CRITICALITY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:99 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:18
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:99 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:18
 
 #### ZRS-VTZ-204 — Partition Configuration Change Control
 
@@ -14022,7 +14029,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review · Profile P-VIR
 **Acceptance.** Diff of the configuration file against the recorded baseline accompanies each change request; an undocumented diff blocks the build.
 
 - Applicability: `SELECTED:VIRTUALIZATION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D03-sysgo-pikeos.md:54 + studies/sdv/dossiers/D03-sysgo-pikeos.md:153
+- Anchor: studies/sdv/dossiers/D03-sysgo-pikeos.md:54 + studies/sdv/dossiers/D03-sysgo-pikeos.md:153
 
 #### ZRS-VTZ-205 — General Purpose Guest Evidence Boundary
 
@@ -14035,7 +14042,7 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** Evidence map shows the guest outside the kernel certificate scope; a claim folding the guest inside is corrected.
 
 - Applicability: `SELECTED:MIXED_CRITICALITY / ALL`
-- Evidence: studies/sdv/dossiers/D03-sysgo-pikeos.md:199 + studies/sdv/dossiers/D03-sysgo-pikeos.md:155
+- Anchor: studies/sdv/dossiers/D03-sysgo-pikeos.md:199 + studies/sdv/dossiers/D03-sysgo-pikeos.md:155
 
 #### ZRS-VTZ-206 — Inter-Guest Shared Memory Test
 
@@ -14048,20 +14055,20 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and HIL · Profile
 **Acceptance.** Test report per channel records fault injection results and worst observed latency; an untested channel is removed from the design.
 
 - Applicability: `SELECTED:SHARED_RESOURCE / VERIFY`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:50
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:50
 
 #### ZRS-VTZ-207 — Core Isolation Mechanism Measurement
 
 Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Analysis · Profile P-VIRTUAL · Need `ZRN-004,ZRN-016` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Claimed core isolation mechanisms of a candidate hypervisor shall be measured on our memory map and device set before they are credited in the interference argument.
+**Requirement.** Claimed core isolation mechanisms of a candidate hypervisor shall be measured on the organisation's memory map and device set before they are credited in the interference argument.
 
 **Rationale.** D03 names cache coloring and fine-grained locking as the mechanisms behind its temporal isolation claim.
 
 **Acceptance.** Measurement sheet lists worst-case shared-cache and lock contention per core assignment; a mechanism without data is excluded.
 
 - Applicability: `SELECTED:MEMORY / VERIFY`
-- Evidence: studies/sdv/dossiers/D03-sysgo-pikeos.md:33
+- Anchor: studies/sdv/dossiers/D03-sysgo-pikeos.md:33
 
 #### ZRS-VTZ-208 — Hypervisor Fork Train Identification Pin
 
@@ -14074,20 +14081,20 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Dependency list shows repository, branch and upstream tag per component; a branch recorded without its pin is rejected.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:31-44
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:31-44
 
 #### ZRS-VTZ-209 — Sealed Silicon Debug Path Admission
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Review and Test · Profile P-VIRTUAL · Need `ZRN-007,ZRN-018` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** A hypervisor or guest combination offered without a documented trace and post-mortem path on our silicon shall be excluded from admission.
+**Requirement.** A hypervisor or guest combination offered without a documented trace and post-mortem path on the organisation's silicon shall be excluded from admission.
 
 **Rationale.** D28 records sealed-chassis platforms where probing is forbidden, moving debug onto virtual targets.
 
 **Acceptance.** Admission sheet names the trace mechanism and the tool that reads it; a blank field rejects the candidate.
 
 - Applicability: `SELECTED:VIRTUALIZATION / REFERENCE`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:95 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:173
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:95 + studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:173
 
 #### ZRS-VTZ-210 — Multicore Interference Analysis Basis
 
@@ -14100,7 +14107,7 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Analysis and Test · Pr
 **Acceptance.** Analysis lists cache, bus, interrupt and peripheral sharing per core pair; an unanalysed pair blocks integration.
 
 - Applicability: `SELECTED:SMP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D02-green-hills-integrity.md:154 + studies/sdv/dossiers/D02-green-hills-integrity.md:22
+- Anchor: studies/sdv/dossiers/D02-green-hills-integrity.md:154 + studies/sdv/dossiers/D02-green-hills-integrity.md:22
 
 #### ZRS-VTZ-211 — Static Partition Architecture Exit
 
@@ -14113,7 +14120,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Review and Analysis · 
 **Acceptance.** Exit assessment names the migration path and the costed re-qualification events; an adoption without it is refused.
 
 - Applicability: `SELECTED:VIRTUALIZATION / Explicit selection required`
-- Evidence: studies/sdv/dossiers/D02-green-hills-integrity.md:131 + studies/sdv/dossiers/D02-green-hills-integrity.md:142
+- Anchor: studies/sdv/dossiers/D02-green-hills-integrity.md:131 + studies/sdv/dossiers/D02-green-hills-integrity.md:142
 
 #### ZRS-VTZ-212 — Hypervisor Licence Unit Basis
 
@@ -14126,7 +14133,7 @@ Gate `D` · Scope `P` · Owner Platform Owner · Method Review · Profile Progra
 **Acceptance.** Record names the charge unit and volume basis; a candidate priced per seat is recorded as a different option.
 
 - Applicability: `SELECTED:VIRTUALIZATION / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:106-109 + studies/sdv/LANDSCAPE.md:258-265
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:106-109 + studies/sdv/LANDSCAPE.md:258-265
 
 #### ZRS-VTZ-213 — Zone Tier Hypervisor Support Check
 
@@ -14139,7 +14146,7 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Review · Prof
 **Acceptance.** Support statement is matched against the certificate architecture list; a mismatch blocks the virtualisation decision.
 
 - Applicability: `SELECTED:ZONE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D59-zonal-controller-software.md:9 + studies/sdv/dossiers/D03-sysgo-pikeos.md:43
+- Anchor: studies/sdv/dossiers/D59-zonal-controller-software.md:9 + studies/sdv/dossiers/D03-sysgo-pikeos.md:43
 
 ## IV.12 Market, supply and commercial envelope
 
@@ -14164,7 +14171,7 @@ Gate `P` · Scope `PORT` · Owner Product Owner · Method Review and Test · Pro
 **Acceptance.** The route record lists assessment label, identity mechanism and fee basis; a record claiming brand-neutral access without those fields is rejected.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D56-diagnostics-toolchain.md:188 + studies/sdv/dossiers/D56-diagnostics-toolchain.md:202
+- Anchor: studies/sdv/dossiers/D56-diagnostics-toolchain.md:188 + studies/sdv/dossiers/D56-diagnostics-toolchain.md:202
 
 #### ZRS-COM-202 — Entitlement class per monetised capability
 
@@ -14177,7 +14184,7 @@ Gate `D` · Scope `D` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** A capability record whose entitlement-class field is empty fails the register check, and a token outside the controlled set also fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1161 + registers/needs.csv:61
+- Anchor: studies/sdv/LANDSCAPE.md:1161 + registers/needs.csv (ZRN-206)
 
 #### ZRS-COM-203 — Queryable activation state per entitled capability
 
@@ -14190,7 +14197,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** Reading the activation surface of a built image reports one state token per entitled capability in that configuration, and no token is present for an unnamed capability.
 
 - Applicability: `SELECTED:EXTERNAL_OPERATIONS / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D08-hirain-intework.md:296 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:106
+- Anchor: studies/sdv/dossiers/D08-hirain-intework.md:296 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:106
 
 #### ZRS-COM-204 — Activation event record on delivered units
 
@@ -14203,7 +14210,7 @@ Gate `P` · Scope `P` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** The record writer refuses an activation event missing a capability token or a unit identity and accepts a fully populated event.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / RELEASE`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:106 + registers/needs.csv:61
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:106 + registers/needs.csv (ZRN-206)
 
 #### ZRS-COM-205 — Auditable royalty-bearing unit counting
 
@@ -14216,7 +14223,7 @@ Gate `R` · Scope `P` · Owner Product Owner · Method Test and Review · Profil
 **Acceptance.** Recounting units for a variant from release records reproduces the declared count, and a build identity outside the release set is excluded and named in the count report.
 
 - Applicability: `SELECTED:MANUFACTURING / RELEASE`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:127 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:106
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:127 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:106
 
 #### ZRS-COM-206 — Release-record fields for per-unit terms
 
@@ -14229,7 +14236,7 @@ Gate `D` · Scope `PORT` · Owner Product Owner · Method Review and Analysis ·
 **Acceptance.** A proposed per-unit term naming a field absent from the release schema fails the register check and returns to the accountable role.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:109
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:109
 
 #### ZRS-COM-207 — Access tier recorded for gated sources
 
@@ -14242,7 +14249,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** The import check refuses a contract snapshot whose record names no access tier, and admits a snapshot carrying that label.
 
 - Applicability: `SELECTED:EXISTING_SYSTEM_IMPORT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D55-ccc-digital-key-3.md:288 + studies/sdv/dossiers/D53-gsma-sgp32.md:228
+- Anchor: studies/sdv/dossiers/D55-ccc-digital-key-3.md:288 + studies/sdv/dossiers/D53-gsma-sgp32.md:228
 
 #### ZRS-COM-208 — After-market access parity record
 
@@ -14250,12 +14257,12 @@ Gate `G2` · Scope `P` · Owner Product Owner · Method Test and Review · Profi
 
 **Requirement.** An independent-service access path shall be entitled from the same capability record as the owner-facing path, with every difference stated explicitly.
 
-**Rationale.** registers/needs.csv:61 names owner entitlement and after-market access parity; studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:196 shows a retained aftermarket route.
+**Rationale.** registers/needs.csv (ZRN-206) names owner entitlement and after-market access parity; studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:196 shows a retained aftermarket route.
 
 **Acceptance.** Comparing the two entitlement records yields identical capability tokens or an explicit difference entry, and an unstated difference fails the check.
 
 - Applicability: `SELECTED:SERVICE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:196 + registers/needs.csv:61
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:196 + registers/needs.csv (ZRN-206)
 
 #### ZRS-COM-209 — Unpublished supplier price handling
 
@@ -14268,7 +14275,7 @@ Gate `D` · Scope `PORT` · Owner Product Owner · Method Review and Analysis ·
 **Acceptance.** A cost line naming an unpublished supplier price fails the register check unless the same record lists the searched sources and the read date.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:100 + studies/sdv/dossiers/D42-ptc-codebeamer.md:73
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:100 + studies/sdv/dossiers/D42-ptc-codebeamer.md:73
 
 #### ZRS-COM-210 — Gated evidence licence recorded
 
@@ -14281,7 +14288,7 @@ Gate `D` · Scope `D` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** A requirement citing a gated artefact fails the register check when its entitlement-dependency field is empty; naming the gating licence makes the record pass.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:135
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:135
 
 #### ZRS-COM-211 — Redistribution trigger recorded per artefact
 
@@ -14294,7 +14301,7 @@ Gate `R` · Scope `P` · Owner Product Owner · Method Test and Inspection · Pr
 **Acceptance.** A redistributed artifact with no trigger flag fails the release check, and a flag absent from the artifact manifest is treated as unbound.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / RELEASE`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:81
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:81
 
 #### ZRS-COM-212 — Entitlement reconstruction without sales systems
 
@@ -14307,7 +14314,7 @@ Gate `G2` · Scope `D` · Owner Product Owner · Method Test and Review · Profi
 **Acceptance.** Given repository artifacts alone, the entitlement state of a reference image is reconstructed from files that exist here; a result needing an external sales query fails the check.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: studies/sdv/LANDSCAPE.md:1415 + registers/needs.csv:61
+- Anchor: studies/sdv/LANDSCAPE.md:1415 + registers/needs.csv (ZRN-206)
 
 #### ZRS-COM-213 — Term-driven behaviour difference enumeration
 
@@ -14320,7 +14327,7 @@ Gate `G1` · Scope `P` · Owner Product Owner · Method Test and Review · Profi
 **Acceptance.** Resolving the contract for both term classes returns identical interface definitions, and any divergence appears as an enumerated difference entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D42-ptc-codebeamer.md:73 + registers/needs.csv:61
+- Anchor: studies/sdv/dossiers/D42-ptc-codebeamer.md:73 + registers/needs.csv (ZRN-206)
 
 #### ZRS-COM-214 — Entitlement survival at service end
 
@@ -14333,7 +14340,7 @@ Gate `G5` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** A capability entitlement with an empty survivor field fails the register check, and the survivor value is present on every decommissioning transition record.
 
 - Applicability: `SELECTED:DECOMMISSION / PRODUCT_PROGRAM_OR_ENGINEERING_WORKFLOW`
-- Evidence: studies/sdv/LANDSCAPE.md:919 + registers/needs.csv:61
+- Anchor: studies/sdv/LANDSCAPE.md:919 + registers/needs.csv (ZRN-206)
 
 #### ZRS-COM-215 — Contracting entity per licensed component
 
@@ -14346,7 +14353,7 @@ Gate `G4` · Scope `P` · Owner Product Owner · Method Test and Inspection · P
 **Acceptance.** A contracting entity is present in the image manifest for each licensed component, and a component without one blocks the release check.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / RELEASE`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:82
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:82
 
 #### ZRS-COM-216 — Unpublished Cost Input Decision Hold
 
@@ -14359,7 +14366,7 @@ Gate `G1` · Scope `D` · Owner Product Owner · Method Review and Analysis · P
 **Acceptance.** The decision record lists each cost input with a figure reference or the no-public-figure token; closing the decision with an unmarked input is refused.
 
 - Applicability: `SELECTED:POWER / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1547-1548
+- Anchor: studies/sdv/LANDSCAPE.md:1547-1548
 - Notes: ZRS-COM-209 governs an unpublished supplier price list; this row governs a cost input no party publishes.
 
 #### ZRS-COM-217 — Market Figure Constituent Disclosure State
@@ -14373,7 +14380,7 @@ Gate `G1` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 **Acceptance.** The figure record lists each constituent with a published or not-published token; a total built from constituents all marked not-published is refused by the cost check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1416-1419
+- Anchor: studies/sdv/LANDSCAPE.md:1416-1419
 - Notes: ZRS-EVI-214 cross-foots a disclosed figure; this row covers a figure no constituent discloses.
 
 ### IV.12.ECW — Ecosystem surveillance and study control
@@ -14391,7 +14398,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** The absence record enumerates the standard body, certificate register and vendor surface searched; an unscoped absence fails the review step.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: studies/sdv/dossiers/D56-diagnostics-toolchain.md:70 + studies/sdv/dossiers/D56-diagnostics-toolchain.md:77
+- Anchor: studies/sdv/dossiers/D56-diagnostics-toolchain.md:70 + studies/sdv/dossiers/D56-diagnostics-toolchain.md:77
 
 #### ZRS-ECW-202 — Single-Source Records Disclosed
 
@@ -14404,7 +14411,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Review and Analysis ·
 **Acceptance.** Each entity record carries a source count; a record showing one source without the marker is refused by the completeness check.
 
 - Applicability: `ALL / REFERENCE`
-- Evidence: studies/sdv/LANDSCAPE.md:779-782
+- Anchor: studies/sdv/LANDSCAPE.md:779-782
 
 #### ZRS-ECW-203 — As-of date per external claim
 
@@ -14417,7 +14424,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** A row citing an external claim whose as-of value is empty, or whose anchored path is not present on disk, fails the register check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1591 + studies/sdv/registers/corrections.json
+- Anchor: studies/sdv/LANDSCAPE.md:1591 + studies/sdv/registers/corrections.json
 
 #### ZRS-ECW-204 — Re-measurement command with dated counts
 
@@ -14430,7 +14437,7 @@ Gate `D` · Scope `R` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** A row anchoring a dated count without a command string present at the cited line fails the register check; an anchored command passes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1379 + studies/sdv/LANDSCAPE.md:1484
+- Anchor: studies/sdv/LANDSCAPE.md:1379 + studies/sdv/LANDSCAPE.md:1496
 
 #### ZRS-ECW-205 — Staleness expiry for external claims
 
@@ -14438,12 +14445,12 @@ Gate `G1` · Scope `R` · Owner Quality Owner · Method Test and Inspection · P
 
 **Requirement.** An ecosystem claim shall move to a controlled stale state when its as-of date passes the refresh interval set for its source layer.
 
-**Rationale.** studies/sdv/LANDSCAPE.md:974 shows a stale version field surviving while another lane chased a different story.
+**Rationale.** studies/sdv/LANDSCAPE.md:974 shows a stale version field surviving while another layer chased a different story.
 
 **Acceptance.** Aging an as-of value past its interval marks the citing row stale, and a stale row is absent from any release claim.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:974 + studies/sdv/LANDSCAPE.md:976
+- Anchor: studies/sdv/LANDSCAPE.md:974 + studies/sdv/LANDSCAPE.md:976
 
 #### ZRS-ECW-206 — Sponsor counting for corroborated claims
 
@@ -14456,7 +14463,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Test and Review · Pro
 **Acceptance.** A claim record whose two cited sources resolve to one owning entity is scored as single-source by the register check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:755 + studies/sdv/LANDSCAPE.md:1172
+- Anchor: studies/sdv/LANDSCAPE.md:755 + studies/sdv/LANDSCAPE.md:1172
 
 #### ZRS-ECW-207 — Unpublished marker preserved on citation
 
@@ -14469,7 +14476,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** Restating a not-published marker as an available value fails the register check, and the marker string stays present in the cited dossier line.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D29-huawei-qiankun-ads.md:206 + studies/sdv/LANDSCAPE.md:1088
+- Anchor: studies/sdv/dossiers/D29-huawei-qiankun-ads.md:206 + studies/sdv/LANDSCAPE.md:1088
 
 #### ZRS-ECW-208 — Cited text present at anchor line
 
@@ -14477,12 +14484,12 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 
 **Requirement.** A row anchored to ecosystem prose shall repeat text that the cited file returns at that line when checked mechanically.
 
-**Rationale.** studies/sdv/LANDSCAPE.md:1660 states a citation is a claim about a file checked with grep, and :1034 shows an anchor naming a dossier without the claim.
+**Rationale.** studies/sdv/LANDSCAPE.md:1660 states a citation is a claim about a file, and that files are checked rather than remembered; :1034 shows an anchor naming a dossier without the claim.
 
 **Acceptance.** Each quoted phrase in a row is checked against the anchored file, and a phrase absent from that file does not pass the register check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1660 + studies/sdv/LANDSCAPE.md:1034
+- Anchor: studies/sdv/LANDSCAPE.md:1660 + studies/sdv/LANDSCAPE.md:1034
 
 #### ZRS-ECW-209 — Re-measurement before inherited claim restatement
 
@@ -14495,7 +14502,7 @@ Gate `G1` · Scope `R` · Owner Quality Owner · Method Test and Inspection · P
 **Acceptance.** A row whose rationale text is absent from its anchored line does not pass the register check until a dated re-measurement record is attached.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1076 + studies/sdv/LANDSCAPE.md:1315
+- Anchor: studies/sdv/LANDSCAPE.md:1076 + studies/sdv/LANDSCAPE.md:1315
 
 #### ZRS-ECW-210 — Evidence grade carried without inflation
 
@@ -14508,7 +14515,7 @@ Gate `D` · Scope `R` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** A record whose grade exceeds the grade at its cited dossier line fails the check unless a later dated source is named; equal grades pass.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D01-qnx-os-for-safety.md:5 + studies/sdv/LANDSCAPE.md:1581
+- Anchor: studies/sdv/dossiers/D01-qnx-os-for-safety.md:5 + studies/sdv/LANDSCAPE.md:1581
 
 #### ZRS-ECW-211 — Unit and period on external figures
 
@@ -14521,7 +14528,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Test and Inspection ·
 **Acceptance.** A figure record missing unit, currency or period fails the register check, and a quarterly figure beside an annual one is refused for lacking a period token.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1396 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:127
+- Anchor: studies/sdv/LANDSCAPE.md:1396 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:127
 
 #### ZRS-ECW-212 — Merged identifier resolution before citation
 
@@ -14534,7 +14541,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** An anchored id absent from software.csv, entities.csv and people.csv fails the register check until the merged_from trail resolves it.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1372 + studies/sdv/registers/software.csv
+- Anchor: studies/sdv/LANDSCAPE.md:1372 + studies/sdv/registers/software.csv
 
 #### ZRS-ECW-213 — Ingest from files not producer messages
 
@@ -14542,12 +14549,12 @@ Gate `D` · Scope `R` · Owner Quality Owner · Method Test and Inspection · Pr
 
 **Requirement.** A surveillance record shall be admitted only from content present on disk, never from the producing agent's completion message.
 
-**Rationale.** studies/sdv/LANDSCAPE.md:1489 records two lanes describing their own finished file as a stub while the bytes held a complete block.
+**Rationale.** studies/sdv/LANDSCAPE.md:1486 states that a completion note describes a belief about its output while the bytes on disk are the output.
 
 **Acceptance.** An ingest step reading a completion message instead of the file fails the check, and a record with no file on disk is not created.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1489 + studies/sdv/LANDSCAPE.md:1491
+- Anchor: studies/sdv/LANDSCAPE.md:1486 + studies/sdv/LANDSCAPE.md:1500
 
 #### ZRS-ECW-214 — Blocked source citation restriction
 
@@ -14560,7 +14567,7 @@ Gate `D` · Scope `D` · Owner Quality Owner · Method Test and Inspection · Pr
 **Acceptance.** A row asserting text from a source the study marks unreachable fails the check until a corroborating source is present in its anchor.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1211 + studies/sdv/LANDSCAPE.md:1435
+- Anchor: studies/sdv/LANDSCAPE.md:1211 + studies/sdv/LANDSCAPE.md:1435
 
 #### ZRS-ECW-215 — Unresolved dispute stays visible
 
@@ -14573,7 +14580,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Test and Review · Pro
 **Acceptance.** Presenting one side of an entry in the unresolved list as settled fails the register check until the corrections file records a closure.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1509 + studies/sdv/registers/corrections.json
+- Anchor: studies/sdv/LANDSCAPE.md:1509 + studies/sdv/registers/corrections.json
 
 #### ZRS-ECW-216 — Sponsor label on analyst-derived claims
 
@@ -14586,20 +14593,20 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Test and Inspection ·
 **Acceptance.** A claim record with no sponsor field, or with a secondary label dropped, fails the register check against the cited dossier line.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:774 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:141
+- Anchor: studies/sdv/LANDSCAPE.md:774 + studies/sdv/dossiers/D01-qnx-os-for-safety.md:141
 
 #### ZRS-ECW-217 — One adjudication ledger for study merges
 
 Gate `H0` · Scope `R` · Owner Quality Owner · Method Test and Review · Profile Standard governance and interoperability · Need `ZRN-207` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** A merge or rename decision over ecosystem records shall be recorded in the single adjudication ledger rather than in a lane's own note.
+**Requirement.** A merge or rename decision over ecosystem records shall be recorded in the single adjudication ledger rather than in a contributor's local note.
 
 **Rationale.** studies/sdv/LANDSCAPE.md:1640 holds that a duplicate decision needs the whole record set in one thread, and :1525 names the sole ledger.
 
 **Acceptance.** A change to a study record without a matching entry in the ledger or in the corrections data fails the register check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1640 + studies/sdv/adjudications.md + studies/sdv/registers/corrections.json
+- Anchor: studies/sdv/LANDSCAPE.md:1640 + studies/sdv/registers/corrections.json
 
 #### ZRS-ECW-218 — Disqualified citation source class
 
@@ -14612,7 +14619,7 @@ Gate `D` · Scope `PORT` · Owner Quality Owner · Method Test and Inspection ·
 **Acceptance.** Naming a source from that class as the only corroboration fails the register check, and the claim stays uncorroborated until a primary source is present in the anchor.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:770 + studies/sdv/LANDSCAPE.md:772
+- Anchor: studies/sdv/LANDSCAPE.md:770 + studies/sdv/LANDSCAPE.md:772
 
 #### ZRS-ECW-219 — Indeterminate Relationship Disposition
 
@@ -14625,7 +14632,7 @@ Gate `D` · Scope `R` · Owner Quality Owner · Method Review · Profile Standar
 **Acceptance.** The disposition field takes one of the named values; a record asserting absence while its cited line states indeterminacy fails the disposition check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1549-1553
+- Anchor: studies/sdv/LANDSCAPE.md:1549-1553
 - Notes: ZRS-ECW-201 governs how a scoped absence is recorded; this row governs the absence-versus-unknown distinction.
 
 #### ZRS-ECW-220 — Unresolvable Name Disposition Class
@@ -14634,12 +14641,12 @@ Gate `D` · Scope `R` · Owner Quality Owner · Method Review · Profile Standar
 
 **Requirement.** A study entry filed for a name that no publisher resolves shall be dispositioned as a naming error naming the intended artifact, and it stays outside every coverage-gap count.
 
-**Rationale.** LANDSCAPE line 1281 states the disposition for briefed seed names is a wrong seed rather than a gap in the literature.
+**Rationale.** LANDSCAPE line 1281 records that an unresolvable name is dispositioned as a naming error naming the intended artifact, not as a gap in the literature.
 
-**Acceptance.** The entry carries the wrong-seed disposition plus the resolved artifact name; a recomputed coverage-gap figure excludes entries holding that disposition.
+**Acceptance.** The entry carries the naming-error disposition plus the resolved artifact name; a recomputed coverage-gap figure excludes entries holding that disposition.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1276-1283
+- Anchor: studies/sdv/LANDSCAPE.md:1276-1283
 
 #### ZRS-ECW-221 — Survey Population And Respondent Count
 
@@ -14652,7 +14659,7 @@ Gate `D` · Scope `R` · Owner Quality Owner · Method Review · Profile Standar
 **Acceptance.** The record holds population and respondent-count fields read from the source; a citation naming another group than the stored population fails the citation check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1361-1364
+- Anchor: studies/sdv/LANDSCAPE.md:1361-1364
 - Notes: ZRS-EVI-217 governs a missing exposure denominator; this row governs the identity of the counted group.
 
 ### IV.12.OSL — Open-source and third-party licence obligations
@@ -14670,7 +14677,7 @@ Gate `G3` · Scope `P` · Owner Quality Owner · Method Review and Analysis · P
 **Acceptance.** Each licence record names its read scope; a condition attributed to a project without a scope is refused by the obligation check.
 
 - Applicability: `SELECTED:EXISTING_SYSTEM_IMPORT / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:340-346
+- Anchor: studies/sdv/LANDSCAPE.md:340-346
 
 #### ZRS-OSL-202 — Licence Term Cites Clause Text
 
@@ -14678,51 +14685,51 @@ Gate `G3` · Scope `PORT` · Owner Product Owner · Method Review and Analysis �
 
 **Requirement.** A characterisation of a licence or royalty obligation shall cite the clause read in full and keep any earlier characterisation as a superseded entry carrying its prior wording.
 
-**Rationale.** LANDSCAPE lines 582-584 reverse one commercial framing after reading a single policy clause end to end.
+**Rationale.** LANDSCAPE lines 582-584 correct a commercial framing by reading one policy clause end to end.
 
 **Acceptance.** The terms record stores the clause identifier and the prior characterisation as a sibling; a bare summary with no clause reference is refused.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:582-584
+- Anchor: studies/sdv/LANDSCAPE.md:582-584
 
 #### ZRS-OSL-203 — Published Artefact Rights Basis
 
 Gate `R` · Scope `P` · Owner Program Owner · Method Test · Profile P-INTEROP · Need `ZRN-208,ZRN-025` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Each artefact we publish from external standard content shall carry the instrument permitting that publication, with the publish step refusing an absent basis.
+**Requirement.** Each artefact published from external standard content shall carry the instrument permitting that publication, with the publish step refusing an absent basis.
 
 **Rationale.** D09 section 7.3 bars reproducing AUTOSAR work beyond informational use absent written permission.
 
 **Acceptance.** A publication request whose artefact record has no rights instrument reference is refused by the publish step before any file leaves.
 
 - Applicability: `SELECTED:COLLABORATIVE_ENGINEERING / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D09-autosar-capi-rights.md:173 + studies/sdv/dossiers/D09-autosar-capi-rights.md:436
+- Anchor: studies/sdv/dossiers/D09-autosar-capi-rights.md:173 + studies/sdv/dossiers/D09-autosar-capi-rights.md:436
 
 #### ZRS-OSL-204 — Fork And Self-Maintenance Right Record
 
 Gate `G2` · Scope `P` · Owner Program Owner · Method Review · Profile Programme / Supplier · Need `ZRN-208,ZRN-048` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Each dependency record shall state whether its licence permits us to fork and self-maintain the component without entering a further agreement.
+**Requirement.** Each dependency record shall state whether its licence permits the organisation to fork and self-maintain the component without entering a further agreement.
 
 **Rationale.** D09 section 9 finds the open-source hedge of forking unavailable for the AUTOSAR baseline.
 
 **Acceptance.** The continuity review refuses a plan that assumes forking for a component whose field records no fork right.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D09-autosar-capi-rights.md:277 + studies/sdv/dossiers/D09-autosar-capi-rights.md:350
+- Anchor: studies/sdv/dossiers/D09-autosar-capi-rights.md:277 + studies/sdv/dossiers/D09-autosar-capi-rights.md:350
 
 #### ZRS-OSL-205 — Upstream Contribution Instrument Binding
 
 Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · Profile Programme / Governance · Need `ZRN-208` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Each contribution we send upstream shall be bound to that project's contributor instrument, or to a record stating that none exists.
+**Requirement.** Each contribution sent upstream shall be bound to that project's contributor instrument, or to a record stating that none exists.
 
 **Rationale.** D09 finds no CLA or DCO file in the CAPI tree and D10 finds none in vsomeip.
 
 **Acceptance.** The contribution log rejects an entry whose instrument field is blank and accepts one recording none found with its evidence path.
 
 - Applicability: `SELECTED:COLLABORATIVE_ENGINEERING / ALL`
-- Evidence: studies/sdv/dossiers/D09-autosar-capi-rights.md:167 + studies/sdv/dossiers/D10-someip-vsomeip.md:217
+- Anchor: studies/sdv/dossiers/D09-autosar-capi-rights.md:167 + studies/sdv/dossiers/D10-someip-vsomeip.md:217
 
 #### ZRS-OSL-206 — Per-File Licence Identifier Coverage
 
@@ -14735,7 +14742,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test · Profile Engineeri
 **Acceptance.** The scan emits a per-component count of files lacking an identifier; a count rising between releases fails the gate.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ALL`
-- Evidence: studies/sdv/dossiers/D09-autosar-capi-rights.md:164 + studies/sdv/dossiers/D10-someip-vsomeip.md:214
+- Anchor: studies/sdv/dossiers/D09-autosar-capi-rights.md:164 + studies/sdv/dossiers/D10-someip-vsomeip.md:214
 
 #### ZRS-OSL-207 — Renamed Vendored Source Record
 
@@ -14748,7 +14755,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Analysis · Pro
 **Acceptance.** The gate refuses an imported third-party directory whose upstream name and altered local name are not both recorded.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D09-autosar-capi-rights.md:297 + studies/sdv/dossiers/D09-autosar-capi-rights.md:438
+- Anchor: studies/sdv/dossiers/D09-autosar-capi-rights.md:297 + studies/sdv/dossiers/D09-autosar-capi-rights.md:438
 
 #### ZRS-OSL-208 — Licence Basis And Class Per Dependency
 
@@ -14761,7 +14768,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Adding a dependency with an empty licence basis or class field makes the inventory gate exit non-zero.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ALL`
-- Evidence: studies/sdv/dossiers/D09-autosar-capi-rights.md:143 + studies/sdv/dossiers/D09-autosar-capi-rights.md:350
+- Anchor: studies/sdv/dossiers/D09-autosar-capi-rights.md:143 + studies/sdv/dossiers/D09-autosar-capi-rights.md:350
 
 #### ZRS-OSL-209 — Copyleft Determination Before Shipment
 
@@ -14774,7 +14781,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Review · Profil
 **Acceptance.** The image build refuses a copyleft-typed component whose record holds no determination entry naming the accountable role.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / RELEASE`
-- Evidence: studies/sdv/dossiers/D16-eclipse-tsf.md:95 + studies/sdv/dossiers/D16-eclipse-tsf.md:122
+- Anchor: studies/sdv/dossiers/D16-eclipse-tsf.md:95 + studies/sdv/dossiers/D16-eclipse-tsf.md:122
 
 #### ZRS-OSL-210 — Licence Scan Exclusion Register
 
@@ -14787,7 +14794,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The scan configuration is rejected when an exclusion is absent from the register; zero exclusions pass only when the scan reports none.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ALL`
-- Evidence: studies/sdv/dossiers/D16-eclipse-tsf.md:95 + studies/sdv/dossiers/D13-eclipse-s-core.md:98
+- Anchor: studies/sdv/dossiers/D16-eclipse-tsf.md:95 + studies/sdv/dossiers/D13-eclipse-s-core.md:98
 
 #### ZRS-OSL-211 — Third-Party Notice Artefact Pairing
 
@@ -14800,7 +14807,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test · Profile P-PLATFOR
 **Acceptance.** The packaging step refuses a component whose attribution path resolves to no file present in the shipped image.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / RELEASE`
-- Evidence: studies/sdv/dossiers/D10-someip-vsomeip.md:212 + studies/sdv/dossiers/D09-autosar-capi-rights.md:160
+- Anchor: studies/sdv/dossiers/D10-someip-vsomeip.md:212 + studies/sdv/dossiers/D09-autosar-capi-rights.md:160
 
 #### ZRS-OSL-212 — Obligation Origin Shipping Versus Contributing
 
@@ -14813,20 +14820,20 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The register rejects an obligation whose origin field is absent or holds a value other than ship or contribute.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D09-autosar-capi-rights.md:213 + studies/sdv/dossiers/D09-autosar-capi-rights.md:209
+- Anchor: studies/sdv/dossiers/D09-autosar-capi-rights.md:213 + studies/sdv/dossiers/D09-autosar-capi-rights.md:209
 
 #### ZRS-OSL-213 — Trademark Instrument Separate From Code Licence
 
 Gate `G1` · Scope `P` · Owner Program Owner · Method Review · Profile Standard governance and interoperability · Need `ZRN-208` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Each conformance or certification mark we plan to attach shall have its own instrument record distinct from the software licence record.
+**Requirement.** Each conformance or certification mark planned for attachment shall have its own instrument record distinct from the software licence record.
 
 **Rationale.** D13 section 7 separates Apache-2.0 code from an unpublished trademark licence agreement.
 
 **Acceptance.** The review fails a plan citing a mark with no trademark instrument reference even where a code licence is recorded.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: studies/sdv/dossiers/D13-eclipse-s-core.md:102 + studies/sdv/dossiers/D13-eclipse-s-core.md:138
+- Anchor: studies/sdv/dossiers/D13-eclipse-s-core.md:102 + studies/sdv/dossiers/D13-eclipse-s-core.md:138
 
 #### ZRS-OSL-214 — Undetermined Licence Terms Marker
 
@@ -14839,7 +14846,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Intake rejects any entry asserting terms for an instrument recorded as unreadable and accepts an explicit not-determined entry.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D13-eclipse-s-core.md:167 + studies/sdv/dossiers/D13-eclipse-s-core.md:102
+- Anchor: studies/sdv/dossiers/D13-eclipse-s-core.md:167 + studies/sdv/dossiers/D13-eclipse-s-core.md:102
 
 #### ZRS-OSL-215 — Royalty-Free Claim Clause Citation
 
@@ -14852,7 +14859,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Review and Test · Profi
 **Acceptance.** The check rejects a royalty-free entry whose citation resolves to a press page rather than a clause of the policy document.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D55-ccc-digital-key-3.md:534 + studies/sdv/dossiers/D55-ccc-digital-key-3.md:635
+- Anchor: studies/sdv/dossiers/D55-ccc-digital-key-3.md:534 + studies/sdv/dossiers/D55-ccc-digital-key-3.md:635
 
 #### ZRS-OSL-216 — Dual Licence Election Per Deliverable
 
@@ -14865,20 +14872,20 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The inventory refuses a dual-licensed component whose alternative is blank or recorded once globally instead of per deliverable.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D19-dds-family.md:85 + studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:141
+- Anchor: studies/sdv/dossiers/D19-dds-family.md:85 + studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:141
 
 #### ZRS-OSL-217 — Evaluation Grant Versus Production Grant
 
 Gate `G1` · Scope `P` · Owner Program Owner · Method Review · Profile Programme / Governance · Need `ZRN-208` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Each dependency record shall state whether a free evaluation or academic grant differs from the grant covering our own use.
+**Requirement.** Each dependency record shall state whether a free evaluation or academic grant differs from the grant covering the organisation's own use.
 
 **Rationale.** D36 describes CompCert under an academic grant and a separate paid commercial licence.
 
 **Acceptance.** A component whose two grants differ, recorded without that distinction, fails the review; a single-grant component records single.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ALL`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:159 + studies/sdv/dossiers/D58-eb-corbos.md:83
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:159 + studies/sdv/dossiers/D58-eb-corbos.md:83
 
 #### ZRS-OSL-218 — Signed Evidence Subscription Boundary
 
@@ -14891,7 +14898,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A build consuming a vendor-signed artefact with no recorded subscription entry is refused by the evidence check.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D33-ferrocene-rust.md:127 + studies/sdv/dossiers/D33-ferrocene-rust.md:253
+- Anchor: studies/sdv/dossiers/D33-ferrocene-rust.md:127 + studies/sdv/dossiers/D33-ferrocene-rust.md:253
 
 #### ZRS-OSL-219 — Standard Text Reproduction Basis
 
@@ -14904,7 +14911,7 @@ Gate `P` · Scope `P` · Owner Program Owner · Method Review · Profile Public 
 **Acceptance.** The document check refuses a deliverable quoting external specification text with no recorded terms-of-use reference.
 
 - Applicability: `ALL / ALL_PROFILES`
-- Evidence: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:108 + studies/sdv/dossiers/D09-autosar-capi-rights.md:146
+- Anchor: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:108 + studies/sdv/dossiers/D09-autosar-capi-rights.md:146
 
 #### ZRS-OSL-220 — Retrieved Marking Retention In Copies
 
@@ -14917,7 +14924,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A copy whose stored version strips a marking present in the source file, or that records no response code, fails the audit.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:109 + studies/sdv/LANDSCAPE.md:676
+- Anchor: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:109 + studies/sdv/LANDSCAPE.md:676
 
 #### ZRS-OSL-221 — Licence Name Resolved To Artefact
 
@@ -14930,7 +14937,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The register rejects a licence token absent from the cited upstream file, including one naming an unsupported version.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ALL`
-- Evidence: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:276 + studies/sdv/dossiers/D07-etas-rta.md:268
+- Anchor: studies/sdv/dossiers/D20-mqtt-grpc-cloud-plane.md:276 + studies/sdv/dossiers/D07-etas-rta.md:268
 
 ### IV.12.RLG — Regional type approval and regulatory conformance
 
@@ -14947,7 +14954,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A campaign fixture run exports the register; an export lacking the before-or-after version-and-integrity pair fails the artifact check, the complete pair passes.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:61 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:119
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:61 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:119
 
 #### ZRS-RLG-202 — RXSWIN register readout interface
 
@@ -14960,7 +14967,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Readout of a fixture image through the documented interface returns the register; bundles missing the readout procedure fail the release check.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:61
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:61
 
 #### ZRS-RLG-203 — Regulation series provenance stamp
 
@@ -14973,7 +14980,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Review and Test · Profi
 **Acceptance.** Schema validation rejects evidence records lacking an amendment-series field; re-stamping a fixture record leaves the prior series recoverable in the diff.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:30 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:132
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:30 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:132
 
 #### ZRS-RLG-204 — Ten-year evidence reconstructability
 
@@ -14986,7 +14993,7 @@ Gate `P` · Scope `P` · Owner Program Owner · Method Test and Analysis · Prof
 **Acceptance.** Reconstruction from archived media without network access succeeds; bundles listing any live supplier-resident dependency fail the check.
 
 - Applicability: `SELECTED:PRODUCT_LIFECYCLE / ALL`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:49
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:49
 
 #### ZRS-RLG-205 — Supplier evidence allocation pack
 
@@ -14999,7 +15006,7 @@ Gate `G3` · Scope `P` · Owner Program Owner · Method Test and Review · Profi
 **Acceptance.** Validation refuses a release whose index lacks one entry per delegated activity or lacks the agreement reference; complete bundles pass.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:82 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:122
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:82 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:122
 
 #### ZRS-RLG-206 — Backend path threat enumeration
 
@@ -15012,7 +15019,7 @@ Gate `G3` · Scope `P` · Owner Program Owner · Method Review and Analysis · P
 **Acceptance.** Bundle check fails when delivery-backend categories are absent from the enumeration record; coverage is compared against the annex category list.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:55 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:129
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:55 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:129
 
 #### ZRS-RLG-207 — Certificate reference evidentiary class
 
@@ -15020,12 +15027,12 @@ Gate `D` · Scope `PORT` · Owner Program Owner · Method Test and Inspection ·
 
 **Requirement.** Ecosystem records of a third-party certification claim shall carry the certificate or report reference, or an explicit dated statement that no reference is published.
 
-**Rationale.** LANDSCAPE finding 7 measures named assessors forwarded as evidence while certificate numbers stay unpublished across the wave.
+**Rationale.** LANDSCAPE finding 7 measures named assessors forwarded as evidence while certificate numbers stay unpublished across the certification cycle.
 
 **Acceptance.** The register check rejects a certification-claim entry with both reference and non-publication fields empty; entries with either field populated pass.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1082 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:86
+- Anchor: studies/sdv/LANDSCAPE.md:1082 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:86
 
 #### ZRS-RLG-208 — Certificate lapse campaign gating
 
@@ -15038,7 +15045,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Fixture planning with each lapse type: the cybersecurity lapse refuses the campaign and the update-system lapse refuses only submission; both outcomes are present per case.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / ALL`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:78 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:131
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:78 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:131
 
 #### ZRS-RLG-209 — Interrupted-update recovery states
 
@@ -15051,7 +15058,7 @@ Gate `H1` · Scope `P` · Owner Program Owner · Method Test and HIL · Profile 
 **Acceptance.** HIL fixtures injecting power loss and flash interruption reach the defined prior-version or safe state; an undefined outcome is absent from the state set.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:59 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:123
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:59 + studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:123
 
 #### ZRS-RLG-210 — Pre-update notification content record
 
@@ -15064,7 +15071,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Release packaging for a confirmation-requiring market refuses a campaign record missing any listed field or the confirmation outcome.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:59 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:90
+- Anchor: studies/sdv/dossiers/D46-r155-r156-iso24089-uptane.md:59 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:90
 
 #### ZRS-RLG-211 — Filing stage release enablement
 
@@ -15077,7 +15084,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Enablement attempts without any one identifier fail with a logged reason, as do fixtures presenting the filing stages out of order.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:63 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:62
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:63 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:62
 
 #### ZRS-RLG-212 — Pre-execution campaign identifier
 
@@ -15090,7 +15097,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Packaging refuses campaigns whose identifier postdates activation or is absent from the activity record; a bound campaign passes the comparison.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:90 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:102
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:90 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:102
 
 #### ZRS-RLG-213 — Endpoint and numbering declaration
 
@@ -15103,7 +15110,7 @@ Gate `G3` · Scope `P` · Owner Program Owner · Method Test and Review · Profi
 **Acceptance.** Bundle validation fails when numbering-rule or endpoint fields are missing from the China record; a fixture bundle carrying both passes.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:103 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:161
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:103 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:161
 
 #### ZRS-RLG-214 — Autonomy change approval gate
 
@@ -15116,7 +15123,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A fixture autonomy campaign without the identifier is refused; the same campaign with a present identifier proceeds to scheduling.
 
 - Applicability: `SELECTED:AI_SAFETY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:67 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:107
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:67 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:107
 
 #### ZRS-RLG-215 — Campaign closure reporting record
 
@@ -15129,7 +15136,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Fixture campaigns longer than the threshold generate the interim record and closure record; a missing expected record fails the reporting check.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:68 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:110
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:68 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:110
 
 #### ZRS-RLG-216 — Assistance naming compliance
 
@@ -15142,7 +15149,7 @@ Gate `P` · Scope `P` · Owner Program Owner · Method Test and Review · Profil
 **Acceptance.** Term-list comparison at content release refuses an automation-implying token attached to a Level-2 designation; conforming names pass.
 
 - Applicability: `SELECTED:PERCEPTION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:52 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:178
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:52 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:178
 
 #### ZRS-RLG-217 — Hands-off combination refusal
 
@@ -15155,7 +15162,7 @@ Gate `H1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Fixture configurations requesting hands-off operation under a Level-2 label fail generation with a named rule reference.
 
 - Applicability: `SELECTED:AI_SAFETY / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1122 + studies/sdv/LANDSCAPE.md:1119
+- Anchor: studies/sdv/LANDSCAPE.md:1122 + studies/sdv/LANDSCAPE.md:1119
 
 #### ZRS-RLG-218 — Standard text provenance labelling
 
@@ -15168,7 +15175,7 @@ Gate `D` · Scope `PORT` · Owner Program Owner · Method Test and Review · Pro
 **Acceptance.** Audit flags a clause citation lacking instrument provenance or the marker for unread normative text; labeled entries pass.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:26 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:169
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:26 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:169
 
 #### ZRS-RLG-219 — Catalogue wording for China
 
@@ -15181,7 +15188,7 @@ Gate `P` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Wording check refuses certification tokens for GB 44495-2024 or GB 44496-2024 unless a dated catalogue or scheme record is cited.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / ALL`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:141 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:173
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:141 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:173
 
 #### ZRS-RLG-220 — Parameter change release triage
 
@@ -15194,7 +15201,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Parameter-changing campaigns without the permit identifier fail the gate; unmarked campaigns pass after filing evidence.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:253 + studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:412
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:253 + studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:412
 
 #### ZRS-RLG-221 — Defect linkage disclosure record
 
@@ -15207,7 +15214,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Review · Profil
 **Acceptance.** A campaign linked to an open defect record but lacking the disclosure field fails validation; a disclosed campaign passes the field comparison.
 
 - Applicability: `SELECTED:UPDATE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:242 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:131
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:242 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:131
 
 #### ZRS-RLG-222 — Variant signal inventory
 
@@ -15220,7 +15227,7 @@ Gate `G2` · Scope `D` · Owner Program Owner · Method Test and Analysis · Pro
 **Acceptance.** Inventory comparison blocks a definition release when an externally exposed signal lacks metadata or flag state; fully flagged inventories pass.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:389 + studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:318
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:389 + studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:318
 
 #### ZRS-RLG-223 — Security refusal basis record
 
@@ -15233,7 +15240,7 @@ Gate `P` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** Refusal paths exercised on a fixture: every refusal emits a basis record; a refusal without one increments the blocking count.
 
 - Applicability: `SELECTED:DATA / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:160 + studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:400
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:160 + studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:400
 
 #### ZRS-RLG-224 — Two-regime evidence separation
 
@@ -15246,7 +15253,7 @@ Gate `D` · Scope `PORT` · Owner Program Owner · Method Test and Review · Pro
 **Acceptance.** Validation refuses a record asserting substitution between the two sets; both sets must resolve per market in a dual-market configuration.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:467 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:142
+- Anchor: studies/sdv/dossiers/D47-eu-data-act-vs-miit.md:467 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:142
 
 #### ZRS-RLG-225 — Pinned regulation revision records
 
@@ -15259,7 +15266,7 @@ Gate `G3` · Scope `P` · Owner Program Owner · Method Test and Review · Profi
 **Acceptance.** Artifacts without named document-and-revision fields fail assessment intake; a revision change in a cited document marks dependent artifacts stale.
 
 - Applicability: `SELECTED:AI_SAFETY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D45-un-r185-gtr26.md:81 + studies/sdv/dossiers/D45-un-r185-gtr26.md:82
+- Anchor: studies/sdv/dossiers/D45-un-r185-gtr26.md:81 + studies/sdv/dossiers/D45-un-r185-gtr26.md:82
 
 #### ZRS-RLG-226 — Approval scope tuple record
 
@@ -15272,7 +15279,7 @@ Gate `G4` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Tuple-completeness check blocks submissions missing any member; complete system-ODD-party tuples pass to packaging.
 
 - Applicability: `SELECTED:AI_SAFETY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D45-un-r185-gtr26.md:193
+- Anchor: studies/sdv/dossiers/D45-un-r185-gtr26.md:193
 
 #### ZRS-RLG-227 — In-service learning prohibition
 
@@ -15285,7 +15292,7 @@ Gate `H1` · Scope `P` · Owner Program Owner · Method Test and HIL · Profile 
 **Acceptance.** A fixture adaptation attempt writing to the driving stack outside campaign context is denied and logged; no other write path to that stack is present.
 
 - Applicability: `SELECTED:EDGE_AI / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D45-un-r185-gtr26.md:148 + studies/sdv/dossiers/D45-un-r185-gtr26.md:258
+- Anchor: studies/sdv/dossiers/D45-un-r185-gtr26.md:148 + studies/sdv/dossiers/D45-un-r185-gtr26.md:258
 
 #### ZRS-RLG-228 — DSSAD format market separation
 
@@ -15298,7 +15305,7 @@ Gate `P` · Scope `P` · Owner Program Owner · Method Test and Review · Profil
 **Acceptance.** Record validator refuses one artifact presented under both formats; per-format artifacts pass with their declared readout interface.
 
 - Applicability: `SELECTED:AI_SAFETY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:162 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:49
+- Anchor: studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:162 + studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md:49
 
 #### ZRS-RLG-229 — Protocol version pinning record
 
@@ -15311,7 +15318,7 @@ Gate `G3` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A record lacking any of the three fields fails the check; a changed revision date flags dependent suites for re-derivation.
 
 - Applicability: `SELECTED:PERCEPTION / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:35 + studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:120
+- Anchor: studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:35 + studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:120
 
 #### ZRS-RLG-230 — Attestation class distinction
 
@@ -15324,7 +15331,7 @@ Gate `D` · Scope `PORT` · Owner Program Owner · Method Test and Inspection ·
 **Acceptance.** Entries with product-certification wording against the PAS fail the register check; attestation entries carry populated class and reference-or-nonpublication fields.
 
 - Applicability: `SELECTED:AI / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:68 + studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:73
+- Anchor: studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:68 + studies/sdv/dossiers/D48-euroncap-iso-pas-8800.md:73
 
 #### ZRS-RLG-231 — Boot chain audit manifest
 
@@ -15337,7 +15344,7 @@ Gate `G3` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** Bundle check fails when the manifest is absent or contains raw key material; a redacted manifest passes.
 
 - Applicability: `SELECTED:VERIFIED_BOOT / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D51-boot-chain-update-agent.md:129
+- Anchor: studies/sdv/dossiers/D51-boot-chain-update-agent.md:129
 
 #### ZRS-RLG-232 — Cadence constraint source record
 
@@ -15350,7 +15357,7 @@ Gate `P` · Scope `P` · Owner Program Owner · Method Test and Review · Profil
 **Acceptance.** A schedule entry without a regulatory record reference fails the check; an entry citing a dated record passes.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / ALL`
-- Evidence: studies/sdv/LANDSCAPE.md:1150 + studies/sdv/LANDSCAPE.md:1119
+- Anchor: studies/sdv/LANDSCAPE.md:1150 + studies/sdv/LANDSCAPE.md:1119
 
 #### ZRS-RLG-233 — National Approval State Per Regulation
 
@@ -15363,7 +15370,7 @@ Gate `G2` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The market record holds a transposition token and date per state; a release note citing a state whose token reads unrecorded fails the compliance check.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1542-1543 + studies/sdv/dossiers/D45-un-r185-gtr26.md:188
+- Anchor: studies/sdv/LANDSCAPE.md:1542-1543 + studies/sdv/dossiers/D45-un-r185-gtr26.md:188
 - Notes: The 2027 first-approval expectation is carried as a projection at D45 line 237.
 
 #### ZRS-RLG-234 — Legal Instrument Clause Type Record
@@ -15377,7 +15384,7 @@ Gate `G2` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The record stores the article identifier and a clause-type token from the closed list; a review-clause token on an exemption claim blocks the market entry.
 
 - Applicability: `SELECTED:REGULATED_VEHICLE / RELEASE`
-- Evidence: studies/sdv/LANDSCAPE.md:1226-1228
+- Anchor: studies/sdv/LANDSCAPE.md:1226-1228
 
 ### IV.12.SCP — Supplier qualification and continuity
 
@@ -15394,7 +15401,7 @@ Gate `G2` · Scope `PORT` · Owner Program Owner · Method Analysis and Test · 
 **Acceptance.** Each platform row carries a granularity token and a lag figure; a row holding neither is reported by the field completeness check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D05-eb-tresos.md:50-60
+- Anchor: studies/sdv/dossiers/D05-eb-tresos.md:50-60
 
 #### ZRS-SCP-202 — Errata Feed Required Absent Public Tracker
 
@@ -15407,7 +15414,7 @@ Gate `P` · Scope `PORT` · Owner Program Owner · Method Review and Test · Pro
 **Acceptance.** The contract item list names the errata feed and latency clause; a component record without either carries the absent marker.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D05-eb-tresos.md:247-251
+- Anchor: studies/sdv/dossiers/D05-eb-tresos.md:247-251
 
 #### ZRS-SCP-203 — Transfer Scope Enumerated
 
@@ -15420,7 +15427,7 @@ Gate `G2` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The transfer record lists each scope item with a source; a record asserting a full acquisition with no scope list is refused by the supplier check.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / ASSESS_CHANGE`
-- Evidence: studies/sdv/LANDSCAPE.md:546-549
+- Anchor: studies/sdv/LANDSCAPE.md:546-549
 
 #### ZRS-SCP-204 — Third-Party Tool Qualification Evidence Reference
 
@@ -15433,7 +15440,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The intake check refuses a tool entry whose evidence field is blank and accepts an entry naming the vendor source searched as holding no certificate number.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:654 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:100
+- Anchor: studies/sdv/LANDSCAPE.md:654 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:100
 
 #### ZRS-SCP-205 — Authenticated Supplier Evidence Access Condition
 
@@ -15441,12 +15448,12 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 
 **Requirement.** Each supplier evidence citation shall state the access condition met when it was retrieved, including an authentication refusal.
 
-**Rationale.** D36 section 8 records vendor certification pages answering HTTP 401 to two separate lanes.
+**Rationale.** D36 section 8 records vendor certification pages answering HTTP 401 at two separate retrievals.
 
 **Acceptance.** The register check rejects a citation whose access condition field is empty and accepts one recording an authentication refusal with its returned status.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:207 + studies/sdv/LANDSCAPE.md:1049
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:207 + studies/sdv/LANDSCAPE.md:1049
 
 #### ZRS-SCP-206 — Separately Licensed Supplier Assessment Artefact
 
@@ -15459,7 +15466,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Review · Profile Progra
 **Acceptance.** The review fails a plan citing a gated report without naming the unlocking licence, and lists an ungated artefact as ungated.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:135 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:226
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:135 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:226
 
 #### ZRS-SCP-207 — Supplier End-Of-Support Notice Term
 
@@ -15472,7 +15479,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Review · Profile Progra
 **Acceptance.** The intake gate refuses an agreement record whose notice field is blank and accepts one whose field names the publishing vendor page.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D41-ibm-doors.md:194 + studies/sdv/dossiers/D43-perforce-helix-alm.md:103
+- Anchor: studies/sdv/dossiers/D41-ibm-doors.md:194 + studies/sdv/dossiers/D43-perforce-helix-alm.md:103
 
 #### ZRS-SCP-208 — Change-Of-Control Licence Continuity Term
 
@@ -15485,7 +15492,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Review · Profile Progra
 **Acceptance.** Intake refuses a vendor record flagged as under an announced acquisition when the continuity term field is empty.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:175 + studies/sdv/LANDSCAPE.md:612
+- Anchor: studies/sdv/dossiers/D28-debug-trace-boot-oligopoly.md:175 + studies/sdv/LANDSCAPE.md:612
 
 #### ZRS-SCP-209 — Vendor Ownership Transition Stage Record
 
@@ -15498,7 +15505,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** A record asserting closure without a filing reference, or carrying no stage token, is refused by the inventory check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:620 + studies/sdv/dossiers/D42-ptc-codebeamer.md:89
+- Anchor: studies/sdv/LANDSCAPE.md:620 + studies/sdv/dossiers/D42-ptc-codebeamer.md:89
 
 #### ZRS-SCP-210 — Licensor Identity Distinct From Seller
 
@@ -15511,7 +15518,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Review · Profile Progra
 **Acceptance.** The record is refused when the two entity fields hold one merged value or when only the invoicing entity is named.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:82 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:146
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:82 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:146
 
 #### ZRS-SCP-211 — Common Owner Concentration In Quotation
 
@@ -15524,7 +15531,7 @@ Gate `G2` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** A bid comparison that presents two same-owner products as two independent sources fails the concentration check.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:244 + studies/sdv/LANDSCAPE.md:643
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:244 + studies/sdv/LANDSCAPE.md:643
 
 #### ZRS-SCP-212 — Per-Target Compiler Supplier Count
 
@@ -15537,7 +15544,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Review and Analysis · P
 **Acceptance.** A target family admitted with a blank count, or with a count below two and no named mitigation, fails the review.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:653 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:80
+- Anchor: studies/sdv/LANDSCAPE.md:653 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:80
 
 #### ZRS-SCP-213 — Qualification Evidence Tool Version Binding
 
@@ -15550,7 +15557,7 @@ Gate `R` · Scope `P` · Owner Program Owner · Method Test and Inspection · Pr
 **Acceptance.** A safety-case citation naming a tool version differing from the recorded artefact version halts the release check.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / RELEASE`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:227 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:224
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:227 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:224
 
 #### ZRS-SCP-214 — Superseded Tool Version Supply Commitment
 
@@ -15563,7 +15570,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Review · Profile Progra
 **Acceptance.** Intake refuses the record when the named version carries no stated supply commitment and no citation of a vendor page stating one.
 
 - Applicability: `SELECTED:SAFETY_SCOPE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:122 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:254
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:122 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:254
 
 #### ZRS-SCP-215 — Hardware-Bound Debug Licence Replacement Path
 
@@ -15576,7 +15583,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Review · Profile Progra
 **Acceptance.** A licence entry recording no device dependency and no alternative path fails the continuity review.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:143 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:241
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:143 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:241
 
 #### ZRS-SCP-216 — Unpublished Supplier Price Retrieval Route
 
@@ -15584,12 +15591,12 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 
 **Requirement.** Where a supplier price is not published, the cost record shall state the retrieval route used rather than a figure.
 
-**Rationale.** D36 section 7 finds no vendor in the compiler lane publishes any price list.
+**Rationale.** D36 section 7 finds no vendor in the compiler layer publishes any price list.
 
 **Acceptance.** The record check rejects a cost cell holding a number with no retrieval route and accepts an empty cell naming one.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:100 + studies/sdv/LANDSCAPE.md:1415
+- Anchor: studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:100 + studies/sdv/LANDSCAPE.md:1415
 
 #### ZRS-SCP-217 — NDA-Gated Evidence Class Classification
 
@@ -15602,7 +15609,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Review · Profile Progra
 **Acceptance.** The evaluation stays incomplete while any claimed evidence class lacks an access classification token.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / CONFIGURATION`
-- Evidence: studies/sdv/LANDSCAPE.md:1415 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:138
+- Anchor: studies/sdv/LANDSCAPE.md:1415 + studies/sdv/dossiers/D36-autosar-compiler-oligopoly.md:138
 
 #### ZRS-SCP-218 — Sponsor Count In Supplier Comparison
 
@@ -15615,7 +15622,7 @@ Gate `G1` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** The comparison fails the sponsor count when two market reports of one house are listed as two independent sources.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1172 + studies/sdv/dossiers/D42-ptc-codebeamer.md:108
+- Anchor: studies/sdv/LANDSCAPE.md:1172 + studies/sdv/dossiers/D42-ptc-codebeamer.md:108
 
 #### ZRS-SCP-219 — Engineering Tool Export Capability Class List
 
@@ -15628,7 +15635,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Review · Profi
 **Acceptance.** Admission is refused when the export class list is silent, or omits a class a programme must hand over to a customer.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D43-perforce-helix-alm.md:100 + studies/sdv/LANDSCAPE.md:661
+- Anchor: studies/sdv/dossiers/D43-perforce-helix-alm.md:100 + studies/sdv/LANDSCAPE.md:661
 
 #### ZRS-SCP-220 — Vendor-Private Model State Manifest
 
@@ -15641,20 +15648,20 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The interchange check refuses a model naming a container no registered tool interprets, or carrying containers absent from its manifest.
 
 - Applicability: `SELECTED:TOOL_INTEROP / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:132 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:138
+- Anchor: studies/sdv/dossiers/D44-arxml-exchange-artefact.md:132 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:138
 
 #### ZRS-SCP-221 — Evaluation Access Gate Documentation
 
 Gate `G1` · Scope `P` · Owner Program Owner · Method Review · Profile Programme / Supplier · Need `ZRN-201` · Basis `sdv-study` · Anchor `measured`
 
-**Requirement.** Each supplier evaluation entry shall record the gate the vendor imposed before releasing artefacts to us, or that it imposed none.
+**Requirement.** Each supplier evaluation entry shall record the gate the vendor imposed before releasing artefacts to the organisation, or that it imposed none.
 
 **Rationale.** D58 section 7 reads the evaluation SDK as request-gated behind export review and an activation code.
 
 **Acceptance.** An entry claiming evaluation access with an empty gate field fails the check; an entry recording none passes.
 
 - Applicability: `SELECTED:SUPPLIER_EVIDENCE_EXCHANGE / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D58-eb-corbos.md:82 + studies/sdv/dossiers/D06-vector-microsar.md:234
+- Anchor: studies/sdv/dossiers/D58-eb-corbos.md:82 + studies/sdv/dossiers/D06-vector-microsar.md:234
 
 #### ZRS-SCP-222 — Vendor-Hosted Artefact Channel Retention
 
@@ -15667,7 +15674,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Review and Analysis · P
 **Acceptance.** A component delivered only through a vendor-authenticated server, with the retention field empty, is refused at intake.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D58-eb-corbos.md:82 + studies/sdv/dossiers/D58-eb-corbos.md:108
+- Anchor: studies/sdv/dossiers/D58-eb-corbos.md:82 + studies/sdv/dossiers/D58-eb-corbos.md:108
 
 #### ZRS-SCP-223 — Source Escrow And Argument Transfer Term
 
@@ -15680,7 +15687,7 @@ Gate `G2` · Scope `P` · Owner Program Owner · Method Review · Profile Progra
 **Acceptance.** Intake refuses a record whose escrow field and transfer field are both blank rather than recording that neither term is published.
 
 - Applicability: `ALL / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:62 + studies/sdv/dossiers/D08-hirain-intework.md:728
+- Anchor: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:62 + studies/sdv/dossiers/D08-hirain-intework.md:728
 
 #### ZRS-SCP-224 — Royalty Versus Seat Obligation Type
 
@@ -15693,7 +15700,7 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test and Inspection · P
 **Acceptance.** The inventory rejects a record whose obligation type is blank or free prose instead of one of the four typed tokens.
 
 - Applicability: `SELECTED:SOFTWARE_INVENTORY / CONFIGURATION`
-- Evidence: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:62 + studies/sdv/dossiers/D41-ibm-doors.md:196
+- Anchor: studies/sdv/dossiers/D52-hsm-secure-boot-stacks.md:62 + studies/sdv/dossiers/D41-ibm-doors.md:196
 
 #### ZRS-SCP-225 — Unverifiable Conformance Statement Lever
 
@@ -15706,7 +15713,7 @@ Gate `G2` · Scope `PORT` · Owner Program Owner · Method Review and Analysis �
 **Acceptance.** Each conformance record names a register identifier or a clause reference; a record carrying neither is refused at supplier intake and excluded from scoring.
 
 - Applicability: `ALL / PORTFOLIO`
-- Evidence: studies/sdv/LANDSCAPE.md:1355-1359 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:76
+- Anchor: studies/sdv/LANDSCAPE.md:1355-1359 + studies/sdv/dossiers/D44-arxml-exchange-artefact.md:76
 - Notes: ZRS-SCP-204 covers published safety qualification evidence; this row covers a standards-conformance statement.
 
 ---
@@ -15850,7 +15857,7 @@ the smallest remaining headroom before an authored overflow fails the build is *
 
 | Domain | Carried rows | Carried max | Authored rows | Authored range | Next free | Headroom |
 | --- | --- | --- | --- | --- | --- | --- |
-| `MET` | 1 | 001 | 14 | 201–214 | 215 | 785 |
+| `MET` | 1 | 001 | 14 | 201–215 | 216 | 784 |
 | `TER` | 1 | 001 | 11 | 201–211 | 212 | 788 |
 | `REG` | 3 | 003 | 22 | 201–222 | 223 | 777 |
 | `TRC` | 9 | 009 | 17 | 201–217 | 218 | 782 |
@@ -15918,8 +15925,8 @@ the smallest remaining headroom before an authored overflow fails the build is *
 | `rows_from_estate_census` | 407 | authored rows closing gaps measured in the estate repositories |
 | `rows_from_ecosystem_study` | 394 | authored rows derived from the SDV ecosystem study |
 | `domains_covered` | 57 of 57 | domains with at least one row |
-| `allocation_ledger_lines` | 801 | identifiers spent in the authored block, including retired ones that may never be reissued |
-| `allocations_tombstoned` | 0 | ledger lines whose row is gone or retitled; their identifiers are retired, not reused |
+| `allocation_ledger_lines` | 802 | identifiers spent in the authored block, including retired ones that may never be reissued |
+| `allocations_tombstoned` | 1 | ledger lines whose row is gone or retitled; their identifiers are retired, not reused |
 | `rows_owner_differs_from_domain_role` | 194 | rows whose Owner is a deliberate cross-role assignment rather than the domain's owning role |
 | `rows_claim_scope_absent` | 801 | rows that state no publication claim scope |
 | `rows_multi_obligation` | 45 | rows carrying more than one modal verb |
@@ -15942,9 +15949,11 @@ the smallest remaining headroom before an authored overflow fails the build is *
 ## V.6 Ecosystem study consumption
 
 `studies/sdv/` is not a bibliography. The register is required to have read it: 60
-subject dossiers and 23 study sections are enumerated, and a
-dossier cited by no requirement is a validation **error** rather than a warning — 1 remain
-uncited. 394 rows (33 % of the register) carry the study as their basis.
+subject dossiers and 23 study sections are enumerated below, each with
+the number of rows that cite it. A dossier cited by no requirement is a validation **error**, and 0
+stand uncited; an uncited section is reported rather than quietly excluded, and
+1 stands uncited (`LANDSCAPE 1. The layer model`).
+394 rows (33 % of the register) carry the study as their basis.
 
 ### V.6.1 Study sections
 
@@ -15954,7 +15963,7 @@ uncited. 394 rows (33 % of the register) carry the study as their basis.
 | LANDSCAPE 2. Cross-cutting findings | 35 |  |
 | LANDSCAPE 3. Where the industry's own narrative is wrong | 16 |  |
 | LANDSCAPE 4. What this study did not reach | 21 |  |
-| LANDSCAPE 5. Open questions worth a follow-up campaign | 8 |  |
+| LANDSCAPE 5. Open questions worth a follow-up study | 8 |  |
 | LANDSCAPE L01 — OEM in-house software programs & vehicle OS | 3 |  |
 | LANDSCAPE L02 — China SDV stack | 2 |  |
 | LANDSCAPE L03 — Tier-1 integrators, zonal and domain compute | 1 |  |
@@ -16048,7 +16057,7 @@ defect to be fixed by wording.
 
 | Kind | Token | Rows | Domains | Row ids |
 | --- | --- | --- | --- | --- |
-| vocabulary-gap | `` | 5 | IFC | ZRS-IFC-219 ZRS-IFC-220 ZRS-IFC-228 ZRS-IFC-231 ZRS-IFC-241 |
+| vocabulary-gap | `SELECTED:INTERFACE_CONFORMANCE` | 5 | IFC | ZRS-IFC-219 ZRS-IFC-220 ZRS-IFC-228 ZRS-IFC-231 ZRS-IFC-241 |
 
 ## V.7 Open owner inputs
 
@@ -16059,15 +16068,14 @@ Recorded as inputs, not decisions. Nothing below is resolved by this document an
 2. **Gate ladder semantics** — section II.1 is this document's reading, offered for correction by the owner
    who allocated the gates.
 3. **Applicability normalization** — 35 carried rows sit outside the two-token grammar.
-4. **Need assignment** — 0 rows carry no `ZRN` linkage and 0 needs serve no row.
-5. **Multi-obligation splits** — 45 rows hold more than one modal verb, of which 24 are declared split candidates.
-6. **Vocabulary amendments** — the 1 tokens in section V.6.3, plus any condition token
+4. **Multi-obligation splits** — 45 rows hold more than one modal verb, of which 24 are declared split candidates.
+5. **Vocabulary amendments** — the 1 tokens in section V.6.3, plus any condition token
    required by a stack family the inherited vocabulary does not name.
-7. **Baseline signature and acceptance state** — governed by the estate's §30 record: signing not
+6. **Baseline signature and acceptance state** — governed by the estate's §30 record: signing not
    recorded, approval unsigned, acceptance not run. This repository changes none of that and has no
    authority to.
-8. **Licensing coverage** — estate SPDX coverage is uneven; this repository's own declaration is in
-   `LICENSE`, `REUSE.toml` and `SECURITY.md`.
+7. **Licensing coverage** — estate SPDX coverage is uneven; this repository's own declaration is in
+   `LICENSE`, `REUSE.toml` and `NOTICE`, and `SECURITY.md` states how to report a vulnerability.
 
 ---
 
@@ -16080,9 +16088,9 @@ Recorded as inputs, not decisions. Nothing below is resolved by this document an
 | C | `annexes/study-coverage.csv` | 83 study objects with the number of rows citing each |
 | D | `annexes/vocabulary-gaps.csv` | Declared token gaps awaiting an owner amendment |
 | E | `census/` | 7 measured census files over the estate repositories — the evidence base for every `estate-census` row |
-| F | `studies/sdv/` | The layered ecosystem study: 60 subject dossiers, the cross-layer reference, adjudications and machine registers |
+| F | `studies/sdv/` | The layered ecosystem study: 60 subject dossiers, the cross-layer reference, and 4 machine registers under `studies/sdv/registers/` |
 | G | `registers/*.csv` | Machine form of every table in this document |
 | H | `TAXONOMY.md`, `GOVERNANCE.md` | Domain boundaries; which estate rules this register adopts and which it tightens |
 
-*(generated from `registers/master.csv` digest `ab1e71063369f499`; 1183 rows; 57 domains; 12 parts)*
+*(generated from `registers/master.csv` digest `3030383edbc31b22`; 1183 rows; 57 domains; 12 parts)*
 

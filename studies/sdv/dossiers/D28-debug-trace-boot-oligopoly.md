@@ -1,14 +1,14 @@
 # Debug/trace toolchain and boot-chain BSP oligopoly — Lauterbach (TRACE32) + PLS + TASKING/iSYSTEM; per-SoC U-Boot/TF-A forks
 
-**Layer** L06 · **Census records** SW-L06-011 (debug/trace tooling, primary), SW-L06-010 (boot chain / update agent) · **As of** 2026-12-26 · **Confidence** **high** — this is one of the few lanes in the study where the incumbent is a private company that was *just* bought by a listed acquirer, which forced hard numbers into the public record for the first time.
+**Layer** L06 · **Census records** SW-L06-011 (debug/trace tooling, primary), SW-L06-010 (boot chain / update agent) · **As of** 2026-12-26 · **Confidence** **high** — this is one of the few layers in the study where the incumbent is a private company that was *just* bought by a listed acquirer, which forced hard numbers into the public record for the first time.
 
-**Verdict on wave 1's claim, stated up front.** Wave 1 called this *"the strongest non-silicon lock-in in the lane."* It **survives the evidence, but not for the reason implied.** TRACE32 is not a lock-in on the *product* (no car ships with TRACE32 in it; nothing a customer can see depends on it). It is a lock-in on the *engineering organisation*: it is the only tool with public, dated, per-SoC enablement across >150 architectures and >10,000 parts, and its competence cannot be hired, substituted, or CI-automated cheaply. Combined with a second, harder mechanism that wave 1 under-weighted — **vendor BSP forks pinned per silicon product** (§6) — the layer behaves as a permanent cost centre with a single dominant supplier per function. `lock_in: high` is correct; the mechanism is **hiring and maintenance**, not runtime dependency.
+**Verdict on pass 1's claim, stated up front.** Pass 1 called this *"the strongest non-silicon lock-in in the layer."* It **survives the evidence, but not for the reason implied.** TRACE32 is not a lock-in on the *product* (no car ships with TRACE32 in it; nothing a customer can see depends on it). It is a lock-in on the *engineering organisation*: it is the only tool with public, dated, per-SoC enablement across >150 architectures and >10,000 parts, and its competence cannot be hired, substituted, or CI-automated cheaply. Combined with a second, harder mechanism that pass 1 under-weighted — **vendor BSP forks pinned per silicon product** (§6) — the layer behaves as a permanent cost centre with a single dominant supplier per function. `lock_in: high` is correct; the mechanism is **hiring and maintenance**, not runtime dependency.
 
 ---
 
 ## 1. What it actually is
 
-Two different problems are merged in this dossier because wave 1 merged the records. Keep them separate:
+Two different problems are merged in this dossier because pass 1 merged the records. Keep them separate:
 
 **(a) Debug and trace tooling (SW-L06-011)** — the hardware-plus-software stack that lets an engineer see inside a running SoC:
 
@@ -56,17 +56,17 @@ Ordered by how much of the working day they occupy:
 3. **OS/hypervisor-aware debug APIs and plug-ins** — TRACE32 advertises awareness of QNX, Linux, AUTOSAR-class OSes and hypervisors on dedicated pages, which means the debug tool is quietly a dependency of any multi-OS virtualised ECU bring-up (cross-ref D01, D02, D03, D25, D26).
 4. **Compiler/ELF coupling** — the site has a dedicated Compilers page and enumerates toolchain support; qualified-compiler diligence (TASKING / HighTec / GHS / Wind River) belongs to **D36**, and this dossier only records that a debug tool must be validated against each *qualified* compiler, which is a per-project verification task, not a free combination.
 5. **XCP / calibration and measurement paths** ("Debugging via XCP"), plus logic-analyser and power-measurement extensions — boundary with **D56 (diagnostics toolchain)** and **D38 (Vector CANoe/CANape)**.
-6. **Code-coverage and tool-qualification outputs** — TRACE32 is positioned for *"Code Coverage for Functional Safety"* and *"Tool Qualification"*, i.e. it is inside the ISO 26262 work-product chain (unit-coverage evidence, TI classification) even though it is never in the car. **I did not find a published third-party tool-qualification certificate (TCL/TIL) number for TRACE32 on the pages read**; the qualification case must be requested from the vendor. Flagged as open question 3.
+6. **Code-coverage and tool-qualification outputs** — TRACE32 is positioned for *"Code Coverage for Functional Safety"* and *"Tool Qualification"*, i.e. it is inside the ISO 26262 work-product chain (unit-coverage evidence, TI classification) even though it is never in the car. **No published third-party tool-qualification certificate (TCL/TIL) number for TRACE32 was found on the pages read**; the qualification case must be requested from the vendor. Flagged as open question 3.
 7. On the boot side: **device tree binaries, U-Boot environment/boards, TF-A BL2/BL31 platform ports, HSM firmware services, update-engine partition tables and signing keys** — interfaces where the tooling and the fork meet (a TRACE32 script is routinely the only way to recover a board after a bad DT or a broken OTA image).
 
 ---
 
 ## 4. Standards and conformance
 
-| Standard | Where it bites | Verified status in this pass |
+| Standard | Where it bites | Verified status at the study cut-off |
 |---|---|---|
 | **IEEE 1149.x / JTAG** | universal scan/debug baseline | assumed; no new diligence needed |
-| **NEXUS trace class** (IEEE 1149.6-related and the classical automotive trace standard) | real-time non-intrusive trace on MCU-class parts | vendor implementations differ; NXP AN4224 is the dated reference I located |
+| **NEXUS trace class** (IEEE 1149.6-related and the classical automotive trace standard) | real-time non-intrusive trace on MCU-class parts | vendor implementations differ; NXP AN4224 is the dated reference the study located |
 | **IEEE-ISTO 5001-2011 "Aurora" trace connector** | the mechanical/electrical trace connector on high-end SoCs | **primary citation found (NXP AN4224)**; Samtec ERF8 the recommended connector |
 | **Arm CoreSight / ETM / HTM and Arm "Aurora HSSTP"** | trace on Arm automotive SoCs (Cortex-R52/A-class) | PLS page confirms HSSTP support; Lauterbach covers Arm/Cortex as top architecture |
 | **MIPI I3C / proprietary trace** | some SoC trace exits | not verified here |
@@ -84,14 +84,14 @@ The important conformance nuance: **the debug/trace layer is the only layer in t
 - **Lauterbach**: markets **Tool Qualification** support and **Code Coverage for Functional Safety** as use cases. No tool-qualification certificate, TIL/TCL declaration, or safety manual is listed in the public navigation read on 2026-12-26. Because a debugger is normally a **TCL1/TCL2 tool (no or low impact on safety)** in ISO 26262 Part 8 terms, the practical burden is a customer-side classification memo rather than a vendor certificate — but a programme that uses TRACE32 coverage data as **verification evidence** raises the stakes, and the vendor's own wording stops short of claiming certification. **Do not carry an implication of certification from the site.** (Contrast D27, where TrustMotion publishes dated TÜV NORD certificates; contrast D25/D26, where NVIDIA and Qualcomm name processes but not artefacts.)
 - **Siemens angle, forward-looking:** Lauterbach's own release says TRACE32 joining Siemens hardware-assisted verification gives *"one consistent functional verification flow from pre-silicon to the final product, **including a path toward certifiable virtual validation for safety-critical applications**"* (Lauterbach PR, 2026-11-10). That phrase — *a path toward certifiable virtual validation* — is the most commercially significant sentence in this dossier: it is Siemens positioning Lauterbach's simulator/virtual-target line (there is a dedicated *"Debugger for Simulators, Emulators and Virtual Targets"* product page) as the vehicle for running safety-relevant validation **without silicon**, which is the SDV answer to the "no physical access" problem flagged in D26. Grade: **announced**, not shipping, not certified.
 - **Boot chain certification:** census SW-L06-010 records TF-A/OP-TEE as *"not safety-qualified as delivered"*, and this dossier found **no evidence contradicting that** — NXP ships `arm-trusted-firmware` as a BSP branch with no public qualification artefacts, and the licence/provenance metadata above is not a safety case. Any ASIL claim on a boot chain requires the OEM to qualify it or buy a qualified variant; cross-ref **D51/D52**.
-- **Post-quantum / secure boot**: no claim found in this pass; routed to D52 (HSM/secure-boot stacks) rather than asserted here.
+- **Post-quantum / secure boot**: no claim found at the study cut-off; routed to D52 (HSM/secure-boot stacks) rather than asserted here.
 
 ---
 
 ## 6. Hardware and OS reach
 
 - **Silicon breadth (vendor's own numbers, read 2026-12-26):** ">150 microprocessor architectures", ">10,000 microprocessors", with the automotive-relevant top list being **Arm/Cortex, TriCore/AURIX (Infineon), RH850 (Renesas), PowerPC (NXP), Hexagon (Qualcomm), RISC-V, Xtensa, ARC, TI C2000/C6000/C7000, x86**. Two observations that matter for the SoC dossiers: **Hexagon has its own architecture page** (the Qualcomm NPU DSP core of D26 is debuggable only through this class of tool — see D26 §9 on Hexagon compiler coupling), and **NXP's S32N55 got a dated enablement announcement** in 2024 (EPDT) — i.e. central-compute zonal silicon and its debug tooling arrive in sequence, not simultaneously.
-- **Host OS:** Lauterbach publishes a Host OS support page (Windows/Linux typically); exact matrix is portal/marketing-level, not a support statement I can cite. **Target OS** and **Hypervisor** pages exist, which is the public signal that OS-awareness is a support dimension per release.
+- **Host OS:** Lauterbach publishes a Host OS support page (Windows/Linux typically); exact matrix is portal/marketing-level, not a citable support statement. **Target OS** and **Hypervisor** pages exist, which is the public signal that OS-awareness is a support dimension per release.
 - **Vehicle-SoC debug constraints carried forward from the silicon dossiers:** D25 (NVIDIA) shows the developer is confined to a gated SDK and NvSci-mapped buffers; D26 (Qualcomm) quotes the Ride platform doc's *"No physical access to devices and PCB for probing or field modifications"* — the latter is the exact condition this dossier's tooling answers, and the answer is **pre-silicon/virtual targets and vendor-side labs**, not a probe on the board. That is a genuine market consequence: **when the SoC vendor seals the chassis, the debug vendor's product shifts from probe to simulator**, which is precisely where the Siemens release says the combination is going.
 - **Boot-chain reach:** the BSP table in §2 covers Armv8-A (S32N7/S32K3), plus an HSE cryptographic service (`pkcs11-hse`) and a shared-memory IPC driver (`ipc-shm`). Worth one line of synthesis: MotionWise Schedule's marketing claim of working over *"both Ethernet and shared memory architectures"* (D27 §1) sits directly on top of exactly such a vendor BSP IPC driver — the middleware abstracts a substrate whose quality is decided in the BSP fork. Same pattern on NVIDIA (NvSci) and Qualcomm (QCarCam/QNN): **the "neutral" middleware's portability ends where the vendor BSP's shared-memory transport begins.**
 - **Not vendor-agnostic in practice:** a debug/trace toolchain's support is granted per part, per package, per connector, per trace port; the ">150 architectures" headline is a claim about the *catalogue*, not about *your* new SoC on the day it arrives.
@@ -100,7 +100,7 @@ The important conformance nuance: **the debug/trace layer is the only layer in t
 
 ## 7. Licensing and commercial terms
 
-**Lauterbach's ownership and size — what is knowable as of 2026-12-26, and what is not.** This is the specific deliverable the brief asked for.
+**Lauterbach's ownership and size — what is knowable as of 2026-12-26, and what is not.** These are the specific facts a diligence reader asks for.
 
 Knowable, from a dated primary source read directly (Siemens press release, Munich, 10 November 2026, ref **HQCOPR202611097495EN**):
 - *"Lauterbach employs **around 170 people** and serves **more than 1,200 global customers**"*; *"In 2025, the company generated **roughly € 60 million in revenues**."*
@@ -111,17 +111,17 @@ Knowable, from a dated primary source read directly (Siemens press release, Muni
 - **Continuity commitment (a customer-relevant statement, not a contractual one):** *"Lauterbach's gold-standard, high-quality products, broad architectural support, and renowned technical expertise along with customer-centric support **will remain unchanged**."*
 - **Strategic logic as stated by the acquirer:** *"design for debug from the very first concept"*, *"one consistent functional verification flow from pre-silicon to the final product"*, *"significant revenue synergies"*, positioning Lauterbach inside Siemens' **EDA** portfolio ambition.
 
-Still **not knowable from public material**, and I am not going to infer it:
+Still **not knowable from public material**, and no inference is drawn:
 - purchase price (explicitly withheld);
 - profitability, margin, backlog, or the automotive share of the €60 M revenue;
 - licence count, installed-base composition, or renewal/term structure;
 - whether TRACE32 pricing, per-core/HSM licence rules, or support SLAs change at or after closing;
 - any customer-impact commitments beyond the "will remain unchanged" marketing sentence;
-- **pre-2026 financials at all** — Lauterbach is a private GmbH and, as wave 1 correctly noted, publishes no public accounts; the €60 M / 170-employee figures are knowable **only because an acquirer chose to disclose them in a transaction announcement**, which is a method finding worth carrying to wave 3.
+- **pre-2026 financials at all** — Lauterbach is a private GmbH and, as pass 1 correctly noted, publishes no public accounts; the €60 M / 170-employee figures are knowable **only because an acquirer chose to disclose them in a transaction announcement**, which is a generalisable method finding.
 
 Commercial terms of the product itself:
 - **No public price list.** Acquisition is "Request Information" / local representatives; there is a **reseller/representative network** (*Worldwide Representatives*) rather than pure direct sales.
-- **Licence model:** the site confirms the existence of **Floating Licenses** (`repo.lauterbach.com/software_only.html`) and a **Software Warranty Check** page, plus **Product Registration** and **RMA** — so licence entitlement is machine/key-bound and auditable by the vendor. Wave 1's specific finding of a **per-core and per-HSM licence dimension** is plausible and consistent with how multicore debug is sold, but **I did not independently verify the pricing structure in this pass**; carried as census-sourced, grade C, open question 1.
+- **Licence model:** the site confirms the existence of **Floating Licenses** (`repo.lauterbach.com/software_only.html`) and a **Software Warranty Check** page, plus **Product Registration** and **RMA** — so licence entitlement is machine/key-bound and auditable by the vendor. Pass 1's specific finding of a **per-core and per-HSM licence dimension** is plausible and consistent with how multicore debug is sold, but **the pricing structure was not independently verified at the study cut-off**; carried as census-sourced, grade C, open question 1.
 - **Free/low-barrier channels that do exist:** **Free Arduino Licenses**, **TRACE32 Open Source Projects**, **Community Projects**, evaluation software (portal account required), public manuals and training materials. This is a deliberate funnel: the vendor will teach you the tool for free on a hobby part and sell you the entitlement on the production part — and it is why PRACTICE competence is common in the market yet not substitutable for the product.
 - **Siemens effect on procurement:** after closing, TRACE32 can be bundled into Siemens EDA/Digital Industries deals (the release names *"numerous mutual customers"* as the basis for *"significant revenue synergies"*). For an OEM already buying Siemens EDA/TSM (or Vector/dSPACE-adjacent flows), bundling is a real commercial lever — and a real single-vendor-concentration risk. Recorded as an open question rather than a forecast.
 - **Boot chain:** U-Boot (GPL-2.0), TF-A (BSD-3-Clause), OP-TEE, Linux, Xen, Yocto — open-source licences with *no* per-unit fee, and **no public quality/conformance contract**. The cost is not the licence, it is §6's fork table.
@@ -130,13 +130,13 @@ Commercial terms of the product itself:
 
 ## 8. Adoption evidence
 
-Grading rule from the brief (announced / shipping / programme-confirmed by a named OEM), applied to *tool deployment* rather than vehicle programmes:
+Grading rule used (announced / shipping / programme-confirmed by a named OEM), applied to *tool deployment* rather than vehicle programmes:
 
 | Claim | Grade | Basis |
 |---|---|---|
 | Lauterbach serves **>1,200 global customers** incl. *"leaders and innovators in automotive, semiconductors and telecommunications"* | **in-production** (acquirer-disclosed, 2026-11-10) | Siemens PR text read directly — a hard, third-party-attested number for a company that has never published one |
 | TRACE32 supports **>150 architectures / >10,000 parts** | vendor claim, **grade B** (self-published, no independent count) | Lauterbach architectures page, read 2026-12-26 |
-| TRACE32 is **de facto standard in automotive ECU labs** (wave 1's framing; third-party sites say *"每个汽车Tier-1 ECU实验室台面上都有的调试器"* / "the debugger on every Tier-1 ECU lab bench") | **announced/lore — grade C** | Third-party review content (VersaUtils, LinkedIn explainer dated 2025-11-24) — **not** citable; treat as reputation, evidenced indirectly by the per-SoC app notes below |
+| TRACE32 is **de facto standard in automotive ECU labs** (pass 1's framing; third-party sites say *"每个汽车Tier-1 ECU实验室台面上都有的调试器"* / "the debugger on every Tier-1 ECU lab bench") | **announced/lore — grade C** | Third-party review content (VersaUtils, LinkedIn explainer dated 2025-11-24) — **not** citable; treat as reputation, evidenced indirectly by the per-SoC app notes below |
 | **Infineon AURIX TC4x** debug/trace support naming Lauterbach | **programme-confirmed at supplier level** | Infineon training material *"AURIX TC4x Debug and Trace Support"* (dated 2025-06-25) plus Lauterbach TriCore/AURIX architecture page — silicon vendor documents the tool |
 | **NXP S32N55** TRACE32 support | **programme-confirmed at supplier level**, dated 2024-05-19 | EPDT article with on-record quotes from **Norbert Weiss (Lauterbach MD)** and **Brian Carlson (NXP Global Marketing Director, Automotive Processors)** |
 | **NXP MPC57xx** Nexus/Aurora trace connector guidance naming third-party probes | supplier-confirmed | NXP AN4224 (primary NXP application note) |
@@ -146,24 +146,24 @@ Grading rule from the brief (announced / shipping / programme-confirmed by a nam
 | **"Siemens acquires Lauterbach"** | **announced**, not closed | Dated 2026-11-10; close expected H1 2027 subject to regulatory approval |
 | TRACE32 tool-qualification certificate / safety manual | **unknown** | not found in public navigation |
 
-**Adoption verdict:** for a *tool* record, `adoption_grade: in-production` is appropriate and unusually well supported — but note the asymmetry that belongs in the study's conclusions: **the debug layer's adoption evidence comes from silicon-vendor application notes and an acquirer's press release, never from an OEM.** No vehicle manufacturer will ever publish which debugger it used. That is why wave 1's design-win scepticism cuts differently here: absence of OEM citations is not absence of deployment.
+**Adoption verdict:** for a *tool* record, `adoption_grade: in-production` is appropriate and unusually well supported — but note the asymmetry that belongs in the study's conclusions: **the debug layer's adoption evidence comes from silicon-vendor application notes and an acquirer's press release, never from an OEM.** No vehicle manufacturer will ever publish which debugger it used. That is why pass 1's design-win scepticism cuts differently here: absence of OEM citations is not absence of deployment.
 
 ---
 
 ## 9. Lock-in mechanics
 
-Ranked, with the honest correction to wave 1's framing:
+Ranked, with the honest correction to pass 1's framing:
 
-1. **Scripted organisational IP in PRACTICE.** Decades of bring-up, flash and trace automation are written in one tool's language. The migration cost is not the licence, it is rewriting and re-validating every script — and re-qualifying them as verification evidence. *This is the strongest mechanism and wave 1 did not name it.*
+1. **Scripted organisational IP in PRACTICE.** Decades of bring-up, flash and trace automation are written in one tool's language. The migration cost is not the licence, it is rewriting and re-validating every script — and re-qualifying them as verification evidence. *This is the strongest mechanism and pass 1 did not name it.*
 2. **Per-SoC enablement dependency.** A new central-compute part (e.g. S32N55) is only as debuggable as the tool vendor's support release (announced 2024-05-19 for that part, versus NXP's own silicon availability). Program schedules silently absorb this: **you cannot bring up a board earlier than your debugger supports it.**
 3. **Talent scarcity, single-vendor by construction.** ~170 employees worldwide generating €60 M means a very high revenue/headcount ratio — a small, expensive, hard-to-replicate engineering organisation. A competitor cannot hire their way in quickly; an OEM cannot build an equivalent in-house.
 4. **Connector/probe proliferation per ECU.** 26-pin automotive debug cables, AUTO26→JTAG16-TriCore converters, Bosch MEDC17 converters, Samtec ERF8 Aurora connectors, Arm HSSTP trace ports: **the harness itself becomes per-programme legacy**, and re-platforming an ECU family means new probes plus new mechanical design.
 5. **Licence model opacity** (per-core / per-HSM entitlements, machine-bound keys, portal-gated releases). Budget lock-in is real but **not publicly verifiable in structure** — the opacity is itself the mechanism, since a buyer cannot price a migration.
 6. **Safety-evidence entanglement.** Where TRACE32 produces code-coverage data used as verification evidence, replacing the tool means re-running coverage on frozen baselines — an ISO 26262 verification-regression event, not a tooling swap. Same class of lock-in as D27's per-OS recertification, and much harder to see coming.
-7. **BSP fork maintenance as the boot-side lock-in** (wave 1's real insight, sharpened): you are not locked to U-Boot, you are locked to **`release/s32n7_bsp6.0-2026.04`** — eight-plus interlocking forks pinned to a vendor BSP train that only the silicon vendor moves. Every upstream CVE in U-Boot/TF-A/Linux must be cherry-picked into a branch whose test surface is one vendor's lab. There is no public bug tracker that fixes your board.
+7. **BSP fork maintenance as the boot-side lock-in** (pass 1's real insight, sharpened): you are not locked to U-Boot, you are locked to **`release/s32n7_bsp6.0-2026.04`** — eight-plus interlocking forks pinned to a vendor BSP train that only the silicon vendor moves. Every upstream CVE in U-Boot/TF-A/Linux must be cherry-picked into a branch whose test surface is one vendor's lab. There is no public bug tracker that fixes your board.
 8. **Post-closing portfolio risk.** Once inside Siemens EDA, TRACE32 becomes one SKU in a large portfolio: pricing/packaging changes, roadmap reprioritisation and cross-selling pressure are all plausible; none is evidenced today, and the vendor's "will remain unchanged" sentence is the only public commitment.
 
-**Where wave 1 over-reached:** calling this *"the strongest lock-in nobody talks about"* implies a hidden product dependency. It is not hidden from practitioners (every ECU lab has the box), and it does not affect the shipped vehicle. Corrected framing: **the strongest *organisational* lock-in in the stack, invisible to every market report because it never appears on a bill of materials.** `lock_in: high`.
+**Where pass 1 over-reached:** calling this *"the strongest lock-in nobody talks about"* implies a hidden product dependency. It is not hidden from practitioners (every ECU lab has the box), and it does not affect the shipped vehicle. Corrected framing: **the strongest *organisational* lock-in in the stack, invisible to every market report because it never appears on a bill of materials.** `lock_in: high`.
 
 ---
 
@@ -202,27 +202,27 @@ Ranked, with the honest correction to wave 1's framing:
 
 **Open questions:**
 
-1. **Exact TRACE32 licence model** — is entitlement per-seat, per-probe, per-core, per-HSM, floating node-locked? The site confirms floating licences exist; wave 1's per-core/HSM claim was **not verifiable** in this pass and needs a quote or a reseller document.
+1. **Exact TRACE32 licence model** — is entitlement per-seat, per-probe, per-core, per-HSM, floating node-locked? The site confirms floating licences exist; pass 1's per-core/HSM claim was **not verifiable** at the study cut-off and needs a quote or a reseller document.
 2. What price/term continuity commitments (if any) will exist after the **H1 2027** close, and will regulatory conditions be attached?
 3. Does Lauterbach hold or offer a **tool-qualification kit** (safety manual, TIL declaration, ISO 26262 Part 8 classification support)? None public.
 4. What fraction of the €60 M is automotive? Not disclosed; determines how much "automotive toolchain oligopoly" the number actually supports.
 5. Do the **Aurora/IEEE-ISTO 5001 trace connector** choices appear in current zonal-SoC designs at all, or has the industry moved to serial/Arm HSSTP and post-mortem trace only? Needs one datasheet-level survey (route to D49/D59 owners).
-6. Are there **other automotive BSP fork repos beyond NXP** that can be enumerated the same way (TI, Renesas R-Car, ST, Mobileye, Tesla in-house)? The method used here (GitHub API on the vendor org) is cheap and repeatable — recommend running it across all L06 SoC records in wave 3.
+6. Are there **other automotive BSP fork repos beyond NXP** that can be enumerated the same way (TI, Renesas R-Car, ST, Mobileye, Tesla in-house)? The method used here (GitHub API on the vendor org) is cheap, repeatable, and worth applying across all L06 SoC records.
 7. Do PLS/TASKING publish **customer-count or revenue figures** comparable to the Lauterbach disclosure? Without them, the "oligopoly" claim rests on product pages and app notes rather than on market data.
 
-**Conflicts / corrections to census records (lane files not edited, per brief):**
+**Conflicts / corrections to census records (reported here; register files not edited):**
 
 1. **SW-L06-011 has no entry for the Siemens acquisition — this is now the single most important omission in the record.** Add: agreement signed, announced **2026-11-10** (Siemens ref HQCOPR202611097495EN; Lauterbach PR same date, `dateModified` 2026-11-13); **expected close H1 2027**, subject to regulatory approval; **financial terms not disclosed**. As of 2026-12-26 the incumbent is still an independent private GmbH.
-2. **Lauterbach's size is now publicly knowable, and the record should say so with attribution:** *"around 170 people"*, *"more than 1,200 global customers"*, *"roughly € 60 million in revenues"* in 2025 — **acquirer-disclosed, 2026-11-10**. Wave 1's caution ("private, no public accounts") remains correct about *published accounts*, but is now incomplete as a statement of what is knowable. The disclosed figures come from a transaction press release, not from Lauterbach's own filings.
+2. **Lauterbach's size is now publicly knowable, and the record should say so with attribution:** *"around 170 people"*, *"more than 1,200 global customers"*, *"roughly € 60 million in revenues"* in 2025 — **acquirer-disclosed, 2026-11-10**. Pass 1's caution ("private, no public accounts") remains correct about *published accounts*, but is now incomplete as a statement of what is knowable. The disclosed figures come from a transaction press release, not from Lauterbach's own filings.
 3. **`owner_id: null` on SW-L06-011** while the owner is **Lauterbach GmbH** (Hoehenkirchen; founded 1979 by Lothar and Stephan Lauterbach; `publisher: Lauterbach GmbH` in the vendor's own schema.org block) — populate it, and add the Siemens org as a *pending* parent with the H1 2027 date rather than as current.
 4. **`distribution` field is missing** on SW-L06-011; the record's actual distribution model is readable and mixed: direct sales via local representatives (*Worldwide Representatives* reseller network), **node-locked and floating licences**, free Arduino/community/open-source licences, portal-gated binaries with public manuals. Recommend adding.
 5. **Architecture/part breadth should replace the vague "de facto standard" framing with the vendor's own dated numbers**: >150 architectures, >10,000 parts (page read 2026-12-26). Also record the **Hexagon architecture page** — it is concrete evidence for the D26 Hexagon-coupling argument and belongs in both records' source lists.
 6. **SW-L06-010 `lock_in` should be upgraded from prose to a verifiable formulation.** Current text: *"vendor BSP forks (cboot/ABL/QSEE, NXP SDK U-Boot) plus OEM key management"*. Recommend: *"vendor BSP fork trains pinned per silicon product — observed directly on GitHub: `nxp-auto-linux/u-boot` default branch `release/s32n7_bsp6.0-2026.04`, `linux` `release/s32n7_bsp6.0-6.12.117`, `arm-trusted-firmware` `release/s32n7_bsp6.0-2.10.36`, `xen` `release/s32n7_bsp6.0-4.21`, `meta-alb` `release/s32n7_bsp6.0-5.0`, all pushed 2026-11/12"*. That is a repeatable, dated, primary-source measurement instead of a judgement.
-7. **New data-quality conflict (not previously in the lane):** NXP's automotive BSP repos report `fork: false` and `license.spdx_id: NOASSERTION` for `u-boot`, `linux`, `arm-trusted-firmware`, `xen` — i.e. **the fork/provenance and licence metadata that compliance tooling depends on is wrong or indeterminate for the boot chain**. SW-L06-010's sources should carry this as an explicit caveat rather than letting a reader assume GitHub metadata is trustworthy.
-8. **"Aurora" needs disambiguation before reuse; wave 1's terminology risks a factual error.** The automotive trace **connector** standard is **IEEE-ISTO 5001-2011** (per NXP AN4224, Samtec ERF8 recommended); **"Arm Aurora HSSTP"** is a different (Arm trace-port) concept, supported by PLS on UAD2next/UAD3+. I found **no evidence that EMVA standardises the Aurora connector** — EMVA is the machine-vision association (GenICam); any census or dossier line attributing Aurora to EMVA should be corrected.
-9. **Competitor coverage is thin in SW-L06-011** (sources are Lauterbach/Infineon/Arduino-docs heavy, i.e. vendor-authored). Add **PLS** and **TASKING/iSYSTEM** product evidence, and note the structural fact visible on tasking.com: iSYSTEM's BlueBox/winIDEA line is presented under the **TASKING** brand. The record should not read as a single-vendor lane.
-10. **Qualification-artefact discipline:** the brief's rule (hunt for assessor + certificate/report reference + date) yields *"none public"* for Lauterbach TRACE32 — record that as a **verified negative**, not an absence of diligence. Same pattern as D25/D26; the contrast case is D27 (TÜV NORD certificates published, dated).
-11. **Method note for wave 3:** a private tool vendor's economics became public **only through an acquisition announcement**. The generalisable rule: for private incumbents in tooling lanes, the highest-yield sources are (i) acquirer press releases, (ii) silicon-vendor application notes naming the tool, (iii) GitHub org metadata for BSP forks. Vendor marketing pages answer capability but not market share.
+7. **New data-quality conflict (not previously recorded):** NXP's automotive BSP repos report `fork: false` and `license.spdx_id: NOASSERTION` for `u-boot`, `linux`, `arm-trusted-firmware`, `xen` — i.e. **the fork/provenance and licence metadata that compliance tooling depends on is wrong or indeterminate for the boot chain**. SW-L06-010's sources should carry this as an explicit caveat rather than letting a reader assume GitHub metadata is trustworthy.
+8. **"Aurora" needs disambiguation before reuse; pass 1's terminology risks a factual error.** The automotive trace **connector** standard is **IEEE-ISTO 5001-2011** (per NXP AN4224, Samtec ERF8 recommended); **"Arm Aurora HSSTP"** is a different (Arm trace-port) concept, supported by PLS on UAD2next/UAD3+. the study found **no evidence that EMVA standardises the Aurora connector** — EMVA is the machine-vision association (GenICam); any census or dossier line attributing Aurora to EMVA should be corrected.
+9. **Competitor coverage is thin in SW-L06-011** (sources are Lauterbach/Infineon/Arduino-docs heavy, i.e. vendor-authored). Add **PLS** and **TASKING/iSYSTEM** product evidence, and note the structural fact visible on tasking.com: iSYSTEM's BlueBox/winIDEA line is presented under the **TASKING** brand. The record should not read as a single-vendor layer.
+10. **Qualification-artefact discipline:** the study's rule (hunt for assessor + certificate/report reference + date) yields *"none public"* for Lauterbach TRACE32 — record that as a **verified negative**, not an absence of diligence. Same pattern as D25/D26; the contrast case is D27 (TÜV NORD certificates published, dated).
+11. **Method note:** a private tool vendor's economics became public **only through an acquisition announcement**. The generalisable rule: for private incumbents in tooling layers, the highest-yield sources are (i) acquirer press releases, (ii) silicon-vendor application notes naming the tool, (iii) GitHub org metadata for BSP forks. Vendor marketing pages answer capability but not market share.
 
 ---
 
@@ -263,7 +263,7 @@ owner: "Lauterbach GmbH (Hoehekirchen, founded 1979, private) - agreement announ
 buildable: "conditional"
 buildable_note: "TRACE32 binaries require a portal account and a paid licence (evaluation software portal-gated); free Arduino/community/open-source licence channels exist; BSP forks are open source and buildable, but only usable with the vendor's release-train branch set"
 evidence_grade: A
-evidence_grade_note: "A for corporate status, size and boot-fork mechanics (dated primary sources read directly: Siemens ref HQCOPR202611097495EN 2026-11-10, Lauterbach PR 2026-11-10, GitHub API 2026-12-26, NXP AN4224, EPDT 2024-05-19); C for per-core/HSM licence structure and for 'de facto standard in every ECU lab' (unsourced lore in this pass)"
+evidence_grade_note: "A for corporate status, size and boot-fork mechanics (dated primary sources read directly: Siemens ref HQCOPR202611097495EN 2026-11-10, Lauterbach PR 2026-11-10, GitHub API 2026-12-26, NXP AN4224, EPDT 2024-05-19); C for per-core/HSM licence structure and for 'de facto standard in every ECU lab' (unsourced lore at the study cut-off)"
 cert_refs_found:
   - "none public - no TRACE32 tool-qualification certificate, TIL/TCL declaration, or safety manual found (verified negative)"
   - "vendor marketing only: 'Code Coverage for Functional Safety', 'Tool Qualification' use-case pages"
@@ -283,11 +283,11 @@ lock_in_mechanisms:
   - "coverage data used as verification evidence turns a tool swap into an ISO 26262 verification regression"
   - "boot-side: fork trains pinned per silicon product (release/s32n7_bsp6.0-2026.04 across u-boot/linux/atf/xen/yocto)"
   - "post-close bundling risk inside Siemens EDA (announced intent, unverified effect)"
-wave1_claim_adjudication: "'the strongest non-silicon lock-in in the lane' survives but must be reframed: it is the strongest ORGANISATIONAL lock-in in the stack (never on a bill of materials), not a runtime dependency; nothing in the shipped vehicle depends on TRACE32'"
+pass1_claim_reframing: "'the strongest non-silicon lock-in in the layer' survives but must be reframed: it is the strongest ORGANISATIONAL lock-in in the stack (never on a bill of materials), not a runtime dependency; nothing in the shipped vehicle depends on TRACE32'"
 standards: [JTAG, NEXUS, IEEE-ISTO 5001-2011, Arm CoreSight/Aurora HSSTP, ISO 26262-8 tool qualification, ISO/SAE 21434, U-Boot, TF-A, OP-TEE, Xen, Yocto]
 cross_refs: [D01-qnx-os-for-safety, D02-green-hills-integrity, D03-sysgo-pikeos, D25-nvidia-drive-halos, D26-qualcomm-ride, D27-tttech-motionwise-ttp, D34-mathworks-certified-codegen, D36-autosar-compiler-oligopoly, D37-dspace, D38-vector-canoe-canape, D46-r155-r156-iso24089-uptane, D49-automotive-ethernet-t1s, D51-boot-chain-update-agent, D52-hsm-secure-boot-stacks, D56-diagnostics-toolchain, D57-agl-ucb-sodev, D59-zonal-controller-software]
 open_questions:
-  - "verify TRACE32 licence structure (per-seat / per-probe / per-core / per-HSM / floating) - wave 1 claim not reproducible from public material"
+  - "verify TRACE32 licence structure (per-seat / per-probe / per-core / per-HSM / floating) - pass 1 claim not reproducible from public material"
   - "price/term continuity after the H1 2027 Siemens close; any regulatory conditions"
   - "does Lauterbach offer a tool-qualification kit (safety manual, TIL declaration) on request?"
   - "automotive share of the disclosed ~EUR 60M revenue"
@@ -296,7 +296,7 @@ open_questions:
   - "do PLS or TASKING-iSYSTEM disclose comparable customer or revenue figures?"
 census_conflicts:
   - "SW-L06-011 has no Siemens acquisition entry - add agreement 2026-11-10, expected close H1 2027, terms not disclosed (Siemens HQCOPR202611097495EN; Lauterbach PR)"
-  - "Lauterbach size now knowable via acquirer disclosure: ~170 employees, >1,200 customers, ~EUR 60M revenue 2025 - wave 1's 'no public accounts' is incomplete, not wrong"
+  - "Lauterbach size now knowable via acquirer disclosure: ~170 employees, >1,200 customers, ~EUR 60M revenue 2025 - pass 1's 'no public accounts' is incomplete, not wrong"
   - "SW-L06-011 owner_id null despite documented owner Lauterbach GmbH (pending Siemens parent)"
   - "SW-L06-011 missing distribution field: direct + worldwide representatives, node-locked and floating licences, free Arduino/open-source channels, portal-gated binaries"
   - "SW-L06-011 sources are vendor-heavy; add PLS (UAD2next/UAD3+, Arm Aurora HSSTP) and TASKING/iSYSTEM (BlueBox/winIDEA) - note iSYSTEM line is presented under TASKING"

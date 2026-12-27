@@ -29,7 +29,7 @@ copies this layout must either keep the closed set or relax `verify_requirements
 
 ## A. Column semantics — requirements.csv (14 columns)
 
-Observed distributions from the L6 survey probes (one-shot scripts are not shipped with the register) (full dump in `## Counts`).
+Observed distributions from the survey probes (the probe scripts are not shipped with the register) (full dump in `## Counts`).
 
 | # | column | distinct | blank | authoritative definition / validator rule |
 |---|---|---|---|---|
@@ -236,7 +236,7 @@ onto the current 382-row register - not "old prose", a real old ID space.
   IDENTICAL 168 / REVISED 99. `Review` = PENDING 267/267 (`MAPPING_REVIEW_STATES = {"PENDING"}` `:105`,
   reason `:103-104`: "The mapping schema carries no reviewer identity or date, so any state other than
   pending would be unsubstantiated by the record itself.").
-- FINDING (identity split): **382 - 267 = 115 rows are new** and 19 of the 30 namespaces (ENG 35, STD 18,
+- FINDING (identity split): **382 - 267 = 115 rows sit outside the mapping table** by mapping-entry count; 265 of the 267 Old_IDs still resolve, so the surviving-ID count gives 117 (§ I, below), and 19 of the 30 namespaces (ENG 35, STD 18,
   OUT 16, R3-* 13, PRF 3, INT 3, EVD 3, GOV 3, DX 2, SAF 2, SEC 2, ADP 1, TEC* partly) have **no Old_ID
   at all** - TEC appears only as a successor, never as an old ID. The v1.0.0 register was 267 rows in 11
   namespaces; 3.0.0 grew namespaces, not clauses. Consequence for the new repo: any namespace you add is
@@ -458,7 +458,7 @@ master SRS needs the same two-domain vocabulary or it reintroduces the defect.
 Match predicates (they change the answers, so state them):
 - **hard** = term present in the `Requirement` cell (the normative sentence itself);
   **soft** = present in any of `Requirement | Acceptance | Applicability | Profile`.
-  Collected by three one-shot probes, which are not shipped with the register; the counts in this file are the record.
+  Collected by three read-only probe scripts, which are not shipped with the register; the counts in this file are the record.
 - **Every one of the 382 rows is a real requirement, not a prose fragment**: rule 17
   (`verify_requirements.py:541-542`) forces `"shall" in row["Requirement"].casefold()` for all 382, so a
   hard hit is always a normative sentence. Only soft-only hits are weak signal.
@@ -591,14 +591,14 @@ Hard constraints any new row inherits (must be satisfied or deliberately relaxed
   register's zero-null rule (`verify_requirements.py:319`). FINDING: the new SRS repo must pick one.
 - `parent_requirement_id` in that schema is documented as "Reserved for hierarchical requirement nesting;
   '-' while the baseline register has no requirement-level parents" - the register model has **no
-  requirement tree by design**, confirmed by my measurement (0/382).
+  requirement tree by design**, confirmed by measurement (0/382).
 
 ## Counts
 
 Scripts (read-only, held outside this repository; every count below records the output they produced):
-`L6-survey.py` (per-column distribution + namespaces), `L6-survey2.py` (parent chains, clauses,
-vocabulary dump), `L6-survey3.py` (applicability arity, vocabulary use, trace, mapping),
-`L6-survey4.py` + `L6-gap.py` + `L6-gap2.py` (gap terms).
+`survey.py` (per-column distribution + namespaces), `survey2.py` (parent chains, clauses,
+vocabulary dump), `survey3.py` (applicability arity, vocabulary use, trace, mapping),
+`survey4.py` + `gap.py` + `gap2.py` (gap terms).
 
 ```text
 $ wc -l docs/requirements/*.csv
@@ -611,7 +611,7 @@ $ wc -l docs/requirements/*.csv
 ```
 
 ```text
-$ python L6-survey.py | sed -n '/NAMESPACES/,$p'
+$ python survey.py | sed -n '/NAMESPACES/,$p'
      72 ADOPT   35 ENG   30 CON   29 RT   25 SVC   21 ASR   19 VER   19 PL   18 STD   16 OUT
      16 SYS     15 HOST  12 TEC   10 SUP    9 NET    4 R3-AD  4 R3-GV  3 PRF   3 INT    3 R3-CO
       3 R3-EC    3 EVD    3 GOV    2 DX     2 SAF    2 SEC    1 R3-CH  1 R3-SU 1 R3-VE 1 ADP
@@ -620,7 +620,7 @@ REQ_ID regex fullmatch counts Counter({True: 382})
 ```
 
 ```text
-$ python L6-survey.py   (column nulls, first 8 columns)
+$ python survey.py   (column nulls, first 8 columns)
 ### ID: distinct=382 blank=0 unpadded=0        ### Parent: distinct=51 blank=0 unpadded=0
 ### Scope: distinct=7  blank=0 unpadded=0      ### Gate: distinct=11 blank=0 unpadded=0
 ### Owner: distinct=11 blank=0 unpadded=0      ### Profile: distinct=36 blank=0 unpadded=0
@@ -635,7 +635,7 @@ $ python L6-survey.py   (column nulls, first 8 columns)
 ```
 
 ```text
-$ python L6-survey2.py | head -20
+$ python survey2.py | head -20
 rows whose Parent is itself a requirement ID: 0
 rows whose Parent is a need id: 382
 needs total 54 used as Parent: 51
@@ -652,7 +652,7 @@ conditions NOT starting SELECTED: but Kind=activation: []
 ```
 
 ```text
-$ python L6-survey3.py
+$ python survey3.py
 tokens per Applicability: {2: 347, 1: 35}
 rows where token2 is NOT a qualifier: 0
 rows where token1 IS a qualifier: 166

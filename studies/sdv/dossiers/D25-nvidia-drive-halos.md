@@ -24,7 +24,7 @@ Naming, precisely: **"NVIDIA DriveOS has been renamed to NVIDIA Halos Core"** (s
 | Forum thread "Drive AGX Thor Product Compability Notice refers to DriveOS 7.0.5.1 required for latest kit HW" (2026-08-25) | SDK version is bound to board/HW revision via Product Compatibility Notices — a *hard* constraint on programme timing |
 | Docs index still lists both DriveOS and Halos Core titles; the rename is announced in a "Note:" line, not in the version tree | Branding moved faster than the artefacts; the SDK you download is still versioned as DriveOS |
 
-Cadence is roughly 2-4 SDK releases per year per SoC train, i.e. **faster than an automotive V-cycle but gated behind early access**, so programmes sit on one version for 18-36 months and then take a 6.0 → 7.2 migration as a programme milestone (wave 1 said the same; nothing found that contradicts it). The deprecation actually in flight is not DriveWorks but the **older NvStreams transport** (NvSciStream is its successor) — see §12 for the conflict with wave 1's wording.
+Cadence is roughly 2-4 SDK releases per year per SoC train, i.e. **faster than an automotive V-cycle but gated behind early access**, so programmes sit on one version for 18-36 months and then take a 6.0 → 7.2 migration as a programme milestone (pass 1 said the same; nothing found that contradicts it). The deprecation actually in flight is not DriveWorks but the **older NvStreams transport** (NvSciStream is its successor) — see §12 for the conflict with pass 1's wording.
 
 ## 3. Interfaces a developer touches
 
@@ -33,7 +33,7 @@ Standard-conformant surface (portable in principle): POSIX/Linux userspace, Vulk
 Proprietary surface (this is where the code goes):
 `NvSciCore / NvSciBuf / NvSciSync / NvSciIpc / NvSciStream` (zero-copy buffer + sync + IPC semantics), `NvMedia` (NvMediaIEP/2D/3D, sensor driver model, host/camera processor split), `PVA` runtime, `CUDA` / `cuDNN` / `TensorRT` engine build against the specific GPU generation, `dw*` DriveWorks functions (`dwCameraModel`, `dwVehicleModel`, `dwSFA`, `dwPathPlanner`, `dwCortex` …), the SEP / Error Propagation Layer / **Edge Safety Link** safety-IPC protocol, FSI + SMCU reference firmware hooks, hypervisor and PCT configuration files, IVC queue config, DRIVE Update V3 client. [S1][S2][S3]
 
-There is **no `ara::com`, no SOME/IP, no DDS-native service layer** in this enumeration — wave 1's finding that NVIDIA supplies the middleware as a silicon accessory is confirmed by the interface list itself: the only in-vehicle data plane NVIDIA documents is NvSci plus its own safety protocol.
+There is **no `ara::com`, no SOME/IP, no DDS-native service layer** in this enumeration — pass 1's finding that NVIDIA supplies the middleware as a silicon accessory is confirmed by the interface list itself: the only in-vehicle data plane NVIDIA documents is NvSci plus its own safety protocol.
 
 ## 4. Standards and conformance
 
@@ -43,7 +43,7 @@ There is **no `ara::com`, no SOME/IP, no DDS-native service layer** in this enum
 - The robotics blog generalises further: "Third-party assessments by **TÜV SÜD and TÜV Rheinland** confirm compliance across both domains", and cites "**30+ certificates and assessment reports issued**" without listing any of them [S3].
 - Hardware-side claim for the Thor/IGX generation: "IEC 61508 **SIL 3 capable** Safety Island (FSI)", "IEC 61508 **SC 3** systematics", ">22,000 safety mechanisms", "over 21 billion safety transistors assessed", "over 7 million lines of safety-assessed code" — all vendor-reported aggregates with no external register [S3].
 
-**Verdict on the campaign's #1 gap:** assessor names are public (TÜV SÜD, TÜV Rheinland); **certificate/report numbers and issue dates are not public, and none was found.** NVIDIA claims *certified process* + *ASIL-D conformant QNX safety configuration*; it does not publish, and this pass could not locate, a certificate reference for the artefact a buyer would inherit. Treat "Halos Core is ASIL-D certified" as **unsupported**; "the DriveOS QNX safety configuration was certified ASIL-D conformant by TÜV SÜD per NVIDIA" is what the evidence supports.
+**Verdict on the study's #1 gap:** assessor names are public (TÜV SÜD, TÜV Rheinland); **certificate/report numbers and issue dates are not public, and none was found.** NVIDIA claims *certified process* + *ASIL-D conformant QNX safety configuration*; it does not publish, and this pass could not locate, a certificate reference for the artefact a buyer would inherit. Treat "Halos Core is ASIL-D certified" as **unsupported**; "the DriveOS QNX safety configuration was certified ASIL-D conformant by TÜV SÜD per NVIDIA" is what the evidence supports.
 
 ## 5. Certification and safety posture
 
@@ -64,7 +64,7 @@ Two structural points a buyer must plan around: (1) the safety documentation is 
 - **Silicon**: DRIVE AGX Orin (production train, 6.0.x), DRIVE AGX Thor / Thor-X / Developer Kits (7.x train), and the same Halos Core on **IGX Thor** for robotics/edge [S1][S3]. aarch64 only; the *safety* configuration has no x86 target, host-side work runs in x86 containers.
 - **Guests**: Linux (Ubuntu-based rootfs built with the SDK's filesystem tools), QNX, FreeRTOS on the FSI/SMCU; NVIDIA lists the safety-OS ecosystem partners as **BlackBerry/QNX, Acontis (EtherCAT/FOE) and AWS FreeRTOS (safety certification bundle as part of Halos OS)** [S3].
 - **Board bring-up is a real cost item**: PCT files, device tree, "Custom Board Cloner Tool", validated memory (UFS/DDR) lists, GPIO/I2C indexing pages and "Asymmetric Boot Chain for Linux" appear in the public TOC, but the production detail sits behind the developer-programme login [S1].
-- **Moving off NVIDIA silicon** means re-porting: sensor pipeline (NvMedia→vendor ISP), IPC (NvSci→ara::com/iceoryx/DDS+SHM), inference deployment (TensorRT→other runtime), and the entire safety argument (FSI/SEP → a different lockstep island). Nothing in the SDK is hardware-portable by design: "portability: zero outside NVIDIA silicon" (wave 1, SW-L06-001) is confirmed by the interface list rather than by vendor statement.
+- **Moving off NVIDIA silicon** means re-porting: sensor pipeline (NvMedia→vendor ISP), IPC (NvSci→ara::com/iceoryx/DDS+SHM), inference deployment (TensorRT→other runtime), and the entire safety argument (FSI/SEP → a different lockstep island). Nothing in the SDK is hardware-portable by design: "portability: zero outside NVIDIA silicon" (pass 1, SW-L06-001) is confirmed by the interface list rather than by vendor statement.
 
 ## 7. Licensing and commercial terms
 
@@ -76,9 +76,9 @@ Access, in NVIDIA's own words:
 
 Source availability: **no source is published for the safety stack, NvSci, NvMedia, DriveWorks or the FSI/SMCU firmware.** Linux kernel/BSP sources and rootfs build inputs are shipped *inside* the gated SDK (so GPL obligations are met by delivery, not by a public repo). Public GitHub exists only for the periphery — e.g. `NVIDIA/halos-outside-in-safety` (blueprint), `NVIDIA/DL4AGX` (deep-learning-for-AV samples) — which is a useful signal: **the community surface is samples, the platform is behind agreements.**
 
-Redistribution: not permitted outside the licence; the SDK is delivered as prebuilt images plus signed filesystems. Pricing: entirely NDA-gated (expected per SHARED-2 §"measured access facts"); dev-kit availability is itself partner/sales-gated rather than cart-checkout.
+Redistribution: not permitted outside the licence; the SDK is delivered as prebuilt images plus signed filesystems. Pricing: entirely NDA-gated (no public list or checkout path was found); dev-kit availability is itself partner/sales-gated rather than cart-checkout.
 
-**What the Halos rebrand actually changes for a developer: as far as public material shows, nothing.** The programme is still "DRIVE AGX SDK Developer Program", the licence is still the Automotive Software Licence Agreement for Development, the docs still version as DriveOS 6.0.x/7.2.5, and the only functional deltas announced are (a) a Halos OS umbrella that adds the inspection/ecosystem layer (Halos AI Systems Inspection Lab, "ANAB-accredited inspection pathway with 43 ecosystem members: 16 AV, 23 robotics, 4 spanning both" [S3]) and (b) extension of the same stack to IGX Thor robotics. The rebrand is a **safety-brand and cross-domain move, not a licensing liberalisation** — that is the finding wave 2 should record against the "Halos changes access" hypothesis.
+**What the Halos rebrand actually changes for a developer: as far as public material shows, nothing.** The programme is still "DRIVE AGX SDK Developer Program", the licence is still the Automotive Software Licence Agreement for Development, the docs still version as DriveOS 6.0.x/7.2.5, and the only functional deltas announced are (a) a Halos OS umbrella that adds the inspection/ecosystem layer (Halos AI Systems Inspection Lab, "ANAB-accredited inspection pathway with 43 ecosystem members: 16 AV, 23 robotics, 4 spanning both" [S3]) and (b) extension of the same stack to IGX Thor robotics. The rebrand is a **safety-brand and cross-domain move, not a licensing liberalisation** — that is the finding pass 2 should record against the "Halos changes access" hypothesis.
 
 ## 8. Adoption evidence (each claim graded)
 
@@ -87,12 +87,12 @@ Redistribution: not permitted outside the licence; the SDK is delivered as prebu
 | **Mercedes-Benz CLA** | "NVIDIA DRIVE AV Software Debuts in All-New Mercedes-Benz CLA. Production launch of enhanced level 2 driver-assistance system in the US this year" (NVIDIA blog, 2026-01-05) | **Programme-confirmed by a named OEM; in production ramp 2026.** Strongest Halos/DRIVE-stack adoption datapoint found — and it is the full AV software stack, not just silicon |
 | Mercedes-Benz (robotaxi/Hyperion extension) | "Mercedes-Benz and Nvidia extend strategic technology partnership … will utilize Nvidia's Hyperion compute and sensor architecture" (2026-10-20) | **Announced** (both principals, no SOP given) |
 | **Bosch** | "Bosch To Integrate NVIDIA DRIVE AGX Thor Into Next …" (Bosch press portal, 2025-09-30) | **Announced Tier-1 design win** — no named vehicle/SOP |
-| **General Motors** | GM release "GM unveils centralized vehicle computing platform for electric and gas-powered vehicles" (2025-10-22); the NVIDIA basis is carried in wave 1 via press (SW-L01-020, source = InsideEVs) | **Announced, ~2028 vehicles; NVIDIA attribution is press-sourced, not verified in GM's own release text** — see §12 |
+| **General Motors** | GM release "GM unveils centralized vehicle computing platform for electric and gas-powered vehicles" (2025-10-22); the NVIDIA basis is carried in pass 1 via press (SW-L01-020, source = InsideEVs) | **Announced, ~2028 vehicles; NVIDIA attribution is press-sourced, not verified in GM's own release text** — see §12 |
 | **Jaguar Land Rover** | "Starting in 2025, all new Jaguar and Land Rover vehicles will be built on the NVIDIA DRIVE software-defined platform" (NVIDIA + JLR joint release, 2022-02-16) | **Announced — and now a 4-year-old forward-looking claim with no public production confirmation found; treat the 2025 target as missed/undefined** |
 | **Valeo** | "Together with NVIDIA we have just announced at NVIDIA GTC Berlin a strategic initiative to integrate the NVIDIA DRIVE AGX Thor SoC" (Valeo post; NVIDIA GTC Berlin = Nov 2025) | **Announced** |
-| **BYD / Geely / XPeng / GAC Aion Hyper** | BYD "will use Nvidia's Drive Thor chips" + expanded collabs (SCMP 2024-03-19; ChinaDaily 2026-03-18) | **Announced by OEM/vendor; wave 1's L06 records carry ZEEKR 7X with Thor-U and Geely Galaxy dual Thor-U as the nearer-to-production subset** |
+| **BYD / Geely / XPeng / GAC Aion Hyper** | BYD "will use Nvidia's Drive Thor chips" + expanded collabs (SCMP 2024-03-19; ChinaDaily 2026-03-18) | **Announced by OEM/vendor; pass 1's L06 records carry ZEEKR 7X with Thor-U and Geely Galaxy dual Thor-U as the nearer-to-production subset** |
 | Robotaxi (Uber, WeRide, Nuro, Bolt, Lycra; Halos inspection lab members) | NVIDIA CES/GTC releases; "43 ecosystem members" in the Halos AI Systems Inspection Lab [S3] | **Announced / ecosystem-level, not vehicle design wins** |
-| Wave 1's list (JLR, Xpeng, Nio, Li Auto, BYD, Lucid, Mercedes) on the product page | SW-L05-036 `adoption` | **Vendor-announcement grade only** — the census did not attach dates/SOPs; none of them is a *Halos Core SDK* adoption signal specifically |
+| Pass 1's list (JLR, Xpeng, Nio, Li Auto, BYD, Lucid, Mercedes) on the product page | SW-L05-036 `adoption` | **Vendor-announcement grade only** — the census did not attach dates/SOPs; none of them is a *Halos Core SDK* adoption signal specifically |
 
 Rule of thumb that survived research: **NVIDIA names "programmes" at three different depths** — chip (Thor on a vehicle), platform (DRIVE AGX + Hyperion), and stack (DRIVE AV software). Only the Mercedes CLA entry evidences the stack, and only ZEEKR/Geely entries evidence a production vehicle with a named trim. Nothing found implies OEM-published SDK adoption.
 
@@ -135,12 +135,12 @@ Open questions (not determinable from public material):
 4. Which named OEM has adopted **Halos OS** as such (vs DRIVE AGX silicon) — none found.
 5. FMEDA / diagnostic-coverage reports for Thor FSI — asserted by aggregate; report not public.
 
-Census conflicts to record against wave 1 (no lane file was edited):
-- **SW-L05-036 `apis`**: lists "NvStreams (deprecated predecessor)". The 2026 Halos architecture figure lists **NVStreams as a component of Halos Core** [S3], and the DRIVE OS page still promotes "Supports NvStreams for efficient data transport" [S2]. "Deprecated" is not supported by current NVIDIA pages; Wave 1's own L06 note ("DriveWorks was not the successor and is not deprecated in the 2026 pages") generalises to NvStreams too.
+Census conflicts to record against pass 1 (no layer file was edited):
+- **SW-L05-036 `apis`**: lists "NvStreams (deprecated predecessor)". The 2026 Halos architecture figure lists **NVStreams as a component of Halos Core** [S3], and the DRIVE OS page still promotes "Supports NvStreams for efficient data transport" [S2]. "Deprecated" is not supported by current NVIDIA pages; Pass 1's own L06 note ("DriveWorks was not the successor and is not deprecated in the 2026 pages") generalises to NvStreams too.
 - **SW-L05-036 `owner_id` is null** while **SW-L06-001 points at L06-001** for the same artefact — the two records should canonicalise to one entity id, and the *product* record should live in L06 (silicon-bound stack) with L05 keeping the middleware aspect.
 - **SW-L01-020 (GM)**: source is a secondary article; the **primary GM release is dated 2025-10-22** and its headline does not name NVIDIA. "GM centralised computing on NVIDIA" should be carried as *announced, NVIDIA attribution press-sourced*.
-- **SW-L05-036 `certification`** phrase "TUV SUD certified DriveOS QNX safety configuration as ASIL-D conformant to ISO 26262 (per NVIDIA's own product page)" is accurate *as a claim*, but the record's `confidence: high` overstates it — recommend medium pending a certificate reference, per SHARED-2 §4.
-- Wave 1's L05 note "contributes to ROS 2 (ros2_drive) but not to AUTOSAR Adaptive": the ROS 2 contribution was not re-verified in this pass; **no AUTOSAR conformance publication for Halos Core was found**, so the census's `standards[]` entries should be labelled *vendor process claims* rather than conformance items.
+- **SW-L05-036 `certification`** phrase "TUV SUD certified DriveOS QNX safety configuration as ASIL-D conformant to ISO 26262 (per NVIDIA's own product page)" is accurate *as a claim*, but the record's `confidence: high` overstates it — recommend medium pending a certificate reference.
+- Pass 1's L05 note "contributes to ROS 2 (ros2_drive) but not to AUTOSAR Adaptive": the ROS 2 contribution was not re-verified at the study cut-off; **no AUTOSAR conformance publication for Halos Core was found**, so the census's `standards[]` entries should be labelled *vendor process claims* rather than conformance items.
 
 ## Sources
 

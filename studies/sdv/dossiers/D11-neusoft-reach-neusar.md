@@ -46,7 +46,7 @@ matrix, Premium is one of the tiers that carries both specification exploitation
 group cooperation. So NeuSAR is a **licensed, paying AUTOSAR partner shipping executable software**,
 whereas the same standard's own code release (CAPI) is distributed to non-members under an
 information-only disclaimer with the copyright held by a different Chinese vendor (D09 §7). The two
-are the opposite route to the same platform, and the comparison is the campaign's cleanest control
+are the opposite route to the same platform, and the comparison is the study's cleanest control
 experiment.
 
 ## 2. Version and release reality
@@ -71,7 +71,7 @@ Reconstructed from vendor pages and dated trade press (all fetched 2026-12-26):
 **The census's central premise is now stale.** SW-L05-033 describes "aCore 4.0 implements AUTOSAR
 Adaptive R21-11" and calls "release lag versus AUTOSAR R25-11 … the concrete gap". As of
 2026-12-18 both halves of the stack are on **R25-11**, i.e. **one release behind the current R26-11**
-(wave 1) — the same lag as AUTOSAR's own CAPI code, which is baselined on R20-11 (D09 §2).
+(pass 1) — the same lag as AUTOSAR's own CAPI code, which is baselined on R20-11 (D09 §2).
 
 **Internal inconsistency worth flagging in an audit:** the vendor's own pages disagree about the
 current baseline on the same day. `reachauto.com/neusar/acore/` still says "NeuSAR aCore 4.0提供符合
@@ -112,7 +112,7 @@ tens-of-millions figures.
 
 - **AUTOSAR:** Premium Member since 2017; implements CP + AP; the vendor claims inclusion of NeuSAR
   in **AUTOSAR's 20th-anniversary success-case booklet** (neusar.com news headline; the booklet
-  itself was not retrievable in this pass). Host-level involvement is visible: the Vehicle OS 6.0
+  itself was not retrievable at the study cut-off). Host-level involvement is visible: the Vehicle OS 6.0
   launch was staged at the **AUTOSAR China Center** Q4 user-group meeting (2026-12-18).
 - **Chinese ecosystem:** AUTOSEMO standard/technology workshop host (2026-09), co-editor of
   《中国汽车基础软件发展研究/白皮书》 (2026-11-05 news item), Liaoning/China Association of
@@ -120,7 +120,7 @@ tens-of-millions figures.
   basic-software work (cCore selected as an annual RISC-V automotive BSW representative product,
   2026-12-11, in the context of MIIT/NDRC document 工信部联规[2026]216号).
 - **Conformance testing:** **no AUTOSAR conformance test result is published** for aCore or cCore.
-  This matches wave 1's finding of zero published conformance certificates across the named Adaptive
+  This matches pass 1's finding of zero published conformance certificates across the named Adaptive
   implementations. Separate the three words: NeuSAR **claims conformity** (self-declared, credible
   given Premium membership), is **certified against ISO 26262/21434** by a named third party (§5),
   and is **not** independently conformance-tested in any public artefact.
@@ -158,9 +158,9 @@ product.**
    **2023年4月**，睿驰基于NeuSAR OS平台、搭载QNX® OS for Safety打造的新一代智能辅助驾驶域控制器，已在
    **一家中国头部车企实现量产**" — a dated, concrete production milestone, but the OEM is unnamed.
 
-**Net assessment for the campaign.** "ASIL-D" as a blanket capability statement (SW-L05-033, and the
+**Net assessment for the study.** "ASIL-D" as a blanket capability statement (SW-L05-033, and the
 2020-11 NeuSAR 3.0 marketing) is **imprecise**: ASIL D is claimed for named Classic BSW modules;
-the Adaptive product is ASIL B. This is the mirror image of the iSOFT case in wave 1 ("held, not
+the Adaptive product is ASIL B. This is the mirror image of the iSOFT case in pass 1 ("held, not
 printed": ASIL-D/ASPICE-L3 asserted on a partner page with no certificate reference). Neusoft Reach
 is better than iSOFT on one axis — the assessor (SGS) and the ceremony dates are public — and no
 better on the axis that matters to a diligence buyer: **there is still no certificate identifier a
@@ -227,13 +227,13 @@ third party could verify.**
 - X-Box 5.0 L2+ urban-navigation domain controller described as first mass-produced large-model
   driving application product on Horizon Journey 6E (2024-12-11).
 
-**Announced / design-win only:** NXP CoreRide Z248 reference pairing (census; sourced in wave 1 to a
+**Announced / design-win only:** NXP CoreRide Z248 reference pairing (census; sourced in pass 1 to a
 paywalled 佐思汽研 database — treat as secondary), Renesas R-Car co-development (2024-04-25 press
 release), 欧冶半导体 and IAR/HighTec partnerships, the "international OEM global platform" work
 (2026-12-01).
 
 **Not substantiated:** the census's specific OEM attributions "FAW Bestune, Chery, GAC sphere" were
-**not found** on any Neusoft Reach page, news item or trade article fetched in this pass
+**not found** on any Neusoft Reach page, news item or trade article fetched at the study cut-off
 (reachauto.com CN/EN, neusar.com, Gasgoo, jgvogel, eet-china, yicai). Worse, the trade article that
 anchors the "three domestic AUTOSAR players" framing assigns **Changan, Chery, GAC, Geely and SAIC to
 Puhua/iSOFT**, not to Neusoft Reach (eet-china, 2022-08-26). See §12.
@@ -295,7 +295,7 @@ Cross-references only — do not duplicate D08/D09.
   (Premium since 2017).
 - **iSOFT / 普华基础软件 (D09; census L05-007)** — the vendor that authored the code AUTOSAR now
   distributes as CAPI, and the one the trade press credits with Changan/Chery/GAC/Geely/SAIC
-  customer lists. Where iSOFT's safety/ASPICE claims are "held, not printed" (wave 1), Neusoft
+  customer lists. Where iSOFT's safety/ASPICE claims are "held, not printed" (pass 1), Neusoft
   Reach prints assessor names and dates but not certificate IDs. Neither gives a verifiable
   reference.
 - **Puhua (普华) is iSOFT's Chinese brand family in these lists** — census L05-007 names it
@@ -328,7 +328,7 @@ Cross-references only — do not duplicate D08/D09.
 6. Is the AUTOSAR 20th-anniversary success-case inclusion documented in a retrievable AUTOSAR
    artefact, or only in the vendor's news headline?
 
-**Conflicts with census records (no lane files edited)**
+**Conflicts with census records**
 1. **SW-L05-033 / L05-008 — "founded 2018" is wrong; L02-023's 2015 is right.** Corporate registry:
    entity established **2015-10-23** (Tianyancha, read 2026-12-26). 2018 is the year the **first
    NeuSAR release** shipped (neusar.com: "2018年，东软睿驰正式发布NeuSAR基础软件版本"). L05-008
@@ -425,7 +425,7 @@ Third-party:
 - Tianyancha corporate records for 东软睿驰汽车技术（上海）有限公司 — established 2015-10-23, registered
   capital RMB 1,594,332,579, legal representative 王勇峰, type 有限责任公司（外商投资、非独资）
   (secondary aggregator; read 2026-12-26).
-- Census records SW-L05-033, SW-L02-031, L05-008, L02-023 (`registers/all.jsonl`, as of 2026-12-26).
+- Census records SW-L05-033, SW-L02-031, L05-008, L02-023 (`registers/software.csv`, `registers/entities.csv`, as of 2026-12-26).
 
 Access limitations: AUTOSAR's public site returned 404 for every partner-list path tried
 (`/partner-network`, `/partner-network/partners`, `/association/partners`, `/partners/`,

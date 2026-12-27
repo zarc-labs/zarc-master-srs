@@ -1,6 +1,6 @@
 {
   "name": "zarc-master-srs",
-  "version": "0.1.0",
+  "version": "5.0.0",
   "private": true,
   "description": "The complete requirements specification for the zarc-labs organization.",
   "license": "Apache-2.0",

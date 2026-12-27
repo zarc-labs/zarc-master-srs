@@ -2,15 +2,15 @@
 
 **Layer** L05 · **Census records** SW-L05-041 (primary, spec family), merged: SW-L05-007 (vsomeip), SW-L05-008 (CommonAPI C++) · **As of** 2026-12-26 · **Confidence** high on the vsomeip tree (source read directly) and on the rights artefacts; medium on the adoption statistics (press-only)
 
-**Dossier question:** the spec-vs-implementation rights split; vsomeip's actual copyright holder; which
+**Core questions this dossier answers:** the spec-vs-implementation rights split; vsomeip's actual copyright holder; which
 serialisation/service-discovery behaviours are proprietary extension versus standard; and a sourced test of the
-wave-1 claim that SOME/IP won service-oriented ECUs but lost AD to DDS and the cloud plane to gRPC/MQTT.
+pass 1 claim that SOME/IP won service-oriented ECUs but lost AD to DDS and the cloud plane to gRPC/MQTT.
 
 ---
 
 ## 1. What it actually is
 
-Two different artefacts are being sold as one story, and the campaign's value is in separating them:
+Two different artefacts are being sold as one story, and the study's value is in separating them:
 
 **(a) The specification family — AUTOSAR Partnership.** `AUTOSAR_PRS_SOMEIPProtocol.pdf`
 states on its title page: **Document ID 696**, "Part of AUTOSAR Standard: **Foundation**",
@@ -206,7 +206,7 @@ part.** Each of those three is a different instrument:
    - **Exactly one non-BMW copyright exists in the whole tree:**
      `test/common/include/common/external/process.hpp`, "// The MIT License (MIT) / Copyright (c)
      2015-2020 Ole Christian Eidheim" — a vendored single file inside the test harness.
-   - Wave-1's correction of the Bosch attribution is therefore **confirmed twice over**: in the
+   - Pass 1's correction of the Bosch attribution is therefore **confirmed twice over**: in the
      code, and independently by COVESA ("the BMW Group initially contributed the vSomeIP code",
      2025-03-11) and by Critical Software ("developed within the BMW Group", Dec 2024).
    - **There is no `NOTICE` file** in vsomeip — unlike CAPI, which uses a NOTICE to carry its
@@ -241,7 +241,7 @@ membership-and-vendor products.** Where CAPI's finding was "AUTOSAR closed the s
 left the code-to-product gap licensed", SOME/IP is the mirror image: **the code-to-product gap is
 open source, and the spec-to-current-version gap is paywalled.**
 
-## 8. Adoption evidence — sourced test of the wave-1 claim
+## 8. Adoption evidence — sourced test of the pass 1 claim
 
 The claim has three parts. Each is tested separately.
 
@@ -267,7 +267,7 @@ BEYOND IT.**
   choice in ROS 2**. It is used to transfer commands, sensor data and even video and point clouds
   between components." Autoware and the wider ROS 2 ADAS/robotics field therefore run DDS, not
   SOME/IP, by construction.
-- AUTOSAR hedging against itself: wave 1 established that R25-11 opened Classic Platform to DDS,
+- AUTOSAR hedging against itself: pass 1 established that R25-11 opened Classic Platform to DDS,
   and D09 §4 verified that CAPI vendors **Fast-DDS 3.4.0** as an `ara::com` binding behind
   `ARA_ENABLE_COM_FASTDDS`. The standards body shipping a DDS path in its own reference code is the
   strongest available evidence that SOME/IP does not carry the high-throughput data plane.
@@ -291,8 +291,8 @@ BEYOND IT.**
 - Census SW-L05-044 corroborates the cloud-plane momentum with dates: gRPC v1.86.1 plus parallel
   v1.85.5/v1.84.5 all cut 2026-12-15, protobuf v37.1 on 2026-12-09 — a multi-branch LTS cadence
   that vsomeip's single-branch monthly point releases do not resemble.
-- MQTT is the telematics/backhaul default in the same period; the census treats it in the cloud
-  lane rather than here, so no independent sourcing is claimed in this dossier.
+- MQTT is the telematics/backhaul default in the same period; the census carries it under the cloud
+  protocols rather than here, so no independent sourcing is claimed in this dossier.
 
 **Refined verdict.** The claim survives, but the honest boundary is not "ECU vs AD vs cloud" — it is
 **"inside the AUTOSAR-defined perimeter vs every perimeter AUTOSAR did not define."** SOME/IP is
@@ -300,7 +300,7 @@ still winning, and being extended, exactly where AUTOSAR sets the interface (CAP
 free spec tier, OEM deployment specs) and is losing everywhere a non-AUTOSAR ecosystem picks the
 interface: ROS 2/AD (DDS), vehicle-data abstraction (KUKSA/gRPC, VISS/WebSocket), cross-domain
 middleware (uProtocol/Zenoh/MQTT), and intra-SoC zero-copy (iceoryx / AUTOSAR's own `npc`,
-Eclipse S-CORE — wave 1).
+Eclipse S-CORE — pass 1).
 
 ## 9. Lock-in mechanics
 
@@ -331,7 +331,7 @@ SOME/IP-TP segmentation, SOME/IP Reliable/TCP, E2E profiles 01/04/05/07, SD defa
 `VSOMEIP_SD_DEFAULT_MULTICAST "224.224.224.0"` and `VSOMEIP_SD_DEFAULT_PORT 30490`
 (`implementation/service_discovery/include/defines.hpp:28-29`).
 
-**vsomeip-proprietary extensions — the list the brief asked for:**
+**vsomeip-proprietary extensions, as enumerated from the master tree:**
 1. **The routing-manager internal protocol** (`documentation/vsomeipProtocol.md`): a full local
    message set from `VSOMEIP_ASSIGN_CLIENT (0x00)` through `VSOMEIP_CONFIG (0x31)`, including
    security-policy update messages `0x23`–`0x28`, and already-deprecated operations —
@@ -374,7 +374,7 @@ dormant since 2024-10-09, so new programmes must either hand-roll payloads or bu
 | Vehicle-data abstraction / in-vehicle northbound API | Eclipse KUKSA (gRPC), VISS v2 | KUKSA explicitly treats SOME/IP as the ECU-side protocol hidden behind its gRPC API |
 | Vehicle-to-cloud / telematics | MQTT (plus gRPC for tooling) | census SW-L05-044: gRPC/protobuf release cadence and CNCF backing |
 | Cross-domain abstraction that must survive OEM middleware choices | Eclipse uProtocol | SOME/IP is one transport among Zenoh/MQTT; still alpha-pinned (v1.6.0-alpha.7) |
-| Intra-SoC zero-copy | AUTOSAR `npc` (CAPI), Eclipse iceoryx / S-CORE | wave 1: S-CORE 1.0 on 2026-12-15, Apache-2.0, no stack certification |
+| Intra-SoC zero-copy | AUTOSAR `npc` (CAPI), Eclipse iceoryx / S-CORE | pass 1: S-CORE 1.0 on 2026-12-15, Apache-2.0, no stack certification |
 
 **One-line trade:** take SOME/IP when the interface is AUTOSAR's problem and an OEM deployment
 spec already fixes the payload; take DDS when the peer is a perception stack; take gRPC/MQTT when
@@ -399,7 +399,7 @@ because no open artefact in this family supplies it.
 6. Is `up-transport-vsomeip`'s pin to uProtocol v1.6.0-alpha.7 (2026-08-12) still current, and does
    a uProtocol 1.0 release keep SOME/IP as a first-class transport?
 
-**Conflicts with census records (no lane files edited)**
+**Conflicts with census records (no register edit made)**
 1. **SW-L05-007, `bsp` field — "macOS" is unsupported.** Zero hits for `DARWIN`/`__APPLE__`/`macos`
    in `CMakeLists.txt` or `implementation/` at master (2026-12-26). QNX is present but only as
    undocumented `build_qnx/` scaffolding. Recommend: "Linux (glibc), Android (AOSP tree with
@@ -438,7 +438,7 @@ because no open artefact in this family supplies it.
    (2024-10-08/09) after 3.2.3-r7 (2023-10-23): 26 months dormant as of 2026-12-26.
 10. **Secondary literature correction (not a census field):** Critical Software's whitepaper claim
     of "end-to-end encryption mechanisms" is contradicted by the tree (zero crypto/TLS references).
-    Any lane text inheriting that phrase should be amended.
+    Any study text inheriting that phrase should be amended.
 
 ## Sources
 
@@ -478,13 +478,13 @@ Secondary (labelled):
   AUTOSAR", "impossible to thoroughly vet them all", CMMI L5.
 - `https://github.com/eclipse-uprotocol/up-transport-vsomeip-cpp`; `https://crates.io/crates/up-transport-vsomeip`
   (2026-08-12, pinned to uProtocol v1.6.0-alpha.7); `https://uprotocol.org/`.
-- Census records SW-L05-041, SW-L05-007, SW-L05-008, SW-L05-044 (`registers/all.jsonl`, as of
+- Census records SW-L05-041, SW-L05-007, SW-L05-008, SW-L05-044 (`../registers/software.csv`, as of
   2026-12-26).
 
 Cross-references: **D09** (CAPI rights instrument, AP[Light] table, nsomeip/Fast-DDS toggles, the
 "code-to-product gap" line), **D11** (NeuSAR implements an AP stack whose COM layer is the paid
 alternative to vsomeip), **D12** (DDS-adjacent Apex.Ida connectors; the safety-certainty contrast),
-wave-1 lane files on Eclipse S-CORE and uProtocol.
+the pass 1 register records on Eclipse S-CORE and uProtocol.
 
 ## Machine-readable summary
 ```yaml
@@ -518,7 +518,7 @@ key_findings:
   - "vsomeip never claims ara::com or AUTOSAR conformance; its only AUTOSAR citations are R20-11 E2E and R22-11 CP CRC - the tested baseline is 4-6 AUTOSAR releases behind R26-11"
   - "macOS support and the end-to-end-encryption claim are both unsupported by the tree (zero Darwin references, zero crypto references)"
   - "Proprietary-extension surface: routing-manager internal protocol, nPDU/Zugverfahren, TTL factors, debounce and offer watchdogs, max_remote_subscribers=3, UNIX-credential policy manager with audit mode, tracing/debounce/acceptances/partitions"
-  - "Wave-1 adoption claim survives with a sharper boundary: SOME/IP wins every AUTOSAR-defined interface and loses every interface AUTOSAR did not define (ROS2/AD -> DDS, vehicle data -> KUKSA gRPC, cloud -> gRPC/MQTT, cross-domain -> uProtocol alpha)"
+  - "Pass 1 adoption claim survives with a sharper boundary: SOME/IP wins every AUTOSAR-defined interface and loses every interface AUTOSAR did not define (ROS2/AD -> DDS, vehicle data -> KUKSA gRPC, cloud -> gRPC/MQTT, cross-domain -> uProtocol alpha)"
 census_conflicts:
   - "SW-L05-007 bsp: macOS unsupported; QNX undocumented"
   - "SW-L05-007 standards: repo cites only R20-11 E2E and R22-11 CRC, never PRS_SOMEIPProtocol/SD"

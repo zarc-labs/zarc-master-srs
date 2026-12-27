@@ -6,7 +6,7 @@ The governance rules are in [GOVERNANCE.md](GOVERNANCE.md); the domain boundarie
 
 ## Adding a row
 
-Write it as a JSON object in `registers/drafts/<lane>.jsonl` — one object per line, UTF-8, LF endings —
+Write it as a JSON object in `registers/lanes/<lane>.jsonl` — one object per line, UTF-8, LF endings —
 then run the chain in [GOVERNANCE.md §9](GOVERNANCE.md). Never write into `registers/master.csv`,
 `registers/allocations.csv`, `registers/verification.csv` or `SRS.md`; all four are generated.
 

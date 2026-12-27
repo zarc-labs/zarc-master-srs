@@ -115,7 +115,7 @@ the AIDL mechanism themselves are AUTOSAR/Android-standard.
   no public list of certified devices** — conformance is a private gate between Google and the OEM (and, for
   GAS, a precondition of the licence). Conformant ≠ certified here: passing VTS is *conformance to Google's
   interface definition*, and it carries no safety meaning whatsoever.
-- No ISO/AUTOSAR/SAE standardisation of VHAL exists; it is a de-facto standard by install base only. Wave 1's
+- No ISO/AUTOSAR/SAE standardisation of VHAL exists; it is a de-facto standard by install base only. Pass 1's
   related finding that AUTOSAR publishes no public Platform Test register still holds and is not filled here.
 
 ## 5. Certification and safety posture — what replaces "AAOS is ASIL"
@@ -169,7 +169,7 @@ deploys on Google Cloud Workstations "in about 30 minutes".
   version of GAS applications, **reach out to your Google point of contact**" — i.e. terms are NDA-gated.
   Covered in D24.
 - Compatibility artifacts (CDD/CTS/CTS-V) are distributed by Google under their own terms rather than Apache,
-  and the emulator/system images under the Automotive SDK / Android SDK terms. I did not find a public
+  and the emulator/system images under the Automotive SDK / Android SDK terms. The study found no public
   AAOS-specific certification fee schedule; treat any figure quoted in press as unverified.
 - **What an OEM must build with no Google participation at all** (bare-AOSP AAOS, the BMW/Audi/Rivian/Hyundai-
   Kia pattern): the whole `IVehicle` implementation and its SOME/IP or vendor-IPC gateway to the vehicle
@@ -186,7 +186,7 @@ deploys on Google Cloud Workstations "in about 30 minutes".
 | **Renault Trafic E-Tech electric is the named AAOS SDV production vehicle, "production set to begin in late 2026"** | announced-with-production-date (Google's own claim) | Google Android Developers Blog, 2026-03-24 ("Production Ready: Partnering with Renault"); corroborated by WardsAuto 2026-03-30 and SAE/Mobility Engineering 2026-01-30 |
 | Qualcomm = "lead scaling partner" for AAOS, pre-integrated SDV stack, "starting with Android 17" | announced / design-win | SAE Media interview, 2026-01-30 (Contreras, Granger, Duggal quoted) |
 | AAOS SDV open-sourced in AOSP | **shipping in AOSP as of Android 17 / 17 QPR2** — the docs now publish VSIDL, SDV Core/Media/IVI targets, samples | source.android.com, read 2026-12-26 |
-| uProtocol in a production ECU | **no evidence** | unchanged from wave 1 |
+| uProtocol in a production ECU | **no evidence** | unchanged from pass 1 |
 
 ## 9. Lock-in mechanics
 
@@ -232,7 +232,7 @@ deploys on Google Cloud Workstations "in about 30 minutes".
 ## 11. Alternatives and the actual trade
 
 - **AUTOSAR Adaptive (`ara::com`, AUnit, someip)** — real ISO 26262 lineage, OEM-owned safety case, and per
-  wave 1, only low-single-digit vehicle lines and zero published conformance certificates. Trade: you get
+  pass 1, only low-single-digit vehicle lines and zero published conformance certificates. Trade: you get
   engineering-grade signal semantics and lose the 100k+ Android developer ecosystem and the app catalogue.
 - **QNX + Hypervisor ("Q + A")** — the incumbent answer to the exact safety problem §5 exposes; D01 covers the
   certificate evidence. Trade: certified artifacts and small, licensed, vendor-controlled binaries.
@@ -259,10 +259,10 @@ deploys on Google Cloud Workstations "in about 30 minutes".
    ("VSIDL is the most important AAOS-side SDV signal of 2026") understates it: **VSIDL + SDV Core are shipped
    in AOSP with a named production vehicle (Renault Trafic E-Tech, late-2026 SOP)**, which is a design win, not
    a signal.
-4. `bsp` names MediaTek/Samsung/Renesas as AAOS SoCs. I found **no AOSP document listing supported automotive
+4. `bsp` names MediaTek/Samsung/Renesas as AAOS SoCs. The study found **no AOSP document listing supported automotive
    SoCs**; those names trace to vendor pages, not to Google. Mark re-check-needed.
 
-**Against the wave-1 finding this dossier was assigned to test** (`adjudications.md`, L05 section: "what actually ships
+**Against the pass 1 L05 finding, re-tested here against public material** (reported in the first census pass, not independently re-verified; the claim quoted: "what actually ships
 is AAOS VHAL AIDL plus the VSS/VISS vocabulary that uProtocol itself consumes", i.e. not uProtocol):
 - **Half confirmed, half corrected.** uProtocol: still **no** OEM/Tier-1 series-production evidence; confirmed.
   VHAL AIDL shipping: confirmed and it is the widest-deployed vehicle property API. **But the vocabulary that
@@ -275,8 +275,8 @@ is AAOS VHAL AIDL plus the VSS/VISS vocabulary that uProtocol itself consumes", 
   has no Google-side counterpart, no conformance story, and no evidence of use on a production programme.
 - Worse for the "VSS everywhere" framing: Google's **new** signal catalogue (AAOS SDV "Standard Signal
   Catalog", and the telemetry Vehicle Signal Catalog) is **protobuf/VSIDL-based and contains no VSS dependency
-  in the documentation I read**. So the 2026 fight is not open-VSS vs proprietary-XML; it is **VSS tree vs
-  Google VSIDL catalogue vs OEM dictionaries**, with uProtocol a distant fourth. Wave 1's sentence should be
+  in the documentation the study read**. So the 2026 fight is not open-VSS vs proprietary-XML; it is **VSS tree vs
+  Google VSIDL catalogue vs OEM dictionaries**, with uProtocol a distant fourth. Pass 1's sentence should be
   amended to "VHAL AIDL + Google's property/VSIDL vocabulary in the car; VSS/VISS in the data and cloud plane".
 
 **Could not determine from public material:**
@@ -327,7 +327,7 @@ Tier-1 / trade press:
     "20, 30, 40 different OEMs" quote; 400 M vehicles with ≥1 Snapdragon Digital Chassis feature.
 19. https://www.wardsauto.com/news/google-announces-android-automotive-os-for-software-defined-vehicles-aaossdv/815672/
     (2026-03-30) — trade-press corroboration of the AOSP SDV release and Renault adoption.
-20. Census: SW-L05-035 as recorded in L05; SW-L10-001 and L10-001 as recorded in L10.
+20. Census: SW-L05-035 and SW-L10-001 as recorded in `registers/software.csv`; L10-001 as recorded in `registers/entities.csv`.
 
 ## Machine-readable summary
 ```yaml

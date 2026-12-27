@@ -5,7 +5,7 @@
 **Dossier question:** which Apex component carries which ISO 26262 certificate and reference; whether any
 series-production vehicle uses it; contributor concentration and bus factor; and the licensing model for the
 safety-critical variants versus the open components. Census gap noted at intake and **confirmed below**:
-**zero PseZ rows exist** in `registers/all.jsonl` (1,332 rows scanned, 1,261 active) — reported in §12.
+**zero PseZ rows exist** in the consolidated register (1,332 rows scanned, 1,261 active) — reported in §12.
 
 **Grade rationale:** `evidence_grade: B` — the vendor's primary pages are readable, dated and quotable, and the
 adoption/corporate story resolves cleanly against primary sources, but the load-bearing artifact (a certificate
@@ -79,7 +79,7 @@ From the current product pages (read 2026-12-26):
   importers for **OMG IDL, AUTOSAR ARXML, Franca IDL, CAN DBC**; plus data recording (rosbag2/MCAP, and CARLA
   simulation hooks on the Grace side). The ARXML importer is the concrete AUTOSAR seam (§4): it lets an
   AUTOSAR-defined service interface be consumed from an Apex application without a commercial Adaptive stack
-  licence, which is the *compatibility* claim the brief asks about - and it is tooling-level, not conformance-tested.
+  licence, which is the *compatibility* claim Apex makes for it - and it is tooling-level, not conformance-tested.
   **WebRTC and the connector list are vendor page text (read 2026-12-26); no interoperability test report is public.**
 - **Apex.Alan**: the current page sells **process, not platform** - version control, artifact management, a
   scalable build cloud, variation and configuration management, and "bi-directional traceability from requirement
@@ -113,7 +113,7 @@ artefacts are **forks of the AUTOSAR-delivered CAPI/CAPICXX runtime** (`capicxx-
 `capicxx-someip-runtime` in the ApexAI GitHub org), i.e. Apex consumes AUTOSAR reference code as an
 implementation starting point; that is the direction of travel, not "Apex implements AUTOSAR Adaptive".
 
-**Resolve the brief's question: did any Apex AUTOSAR Adaptive / PSE5 project get standardised? Found: no.**
+**Did any Apex AUTOSAR Adaptive / PSE5 project get standardised? Found: no.**
 Searching AUTOSAR and Eclipse SDV material on 2026-12-26 turned up **no AUTOSAR PSE (Premeasurement for Software
 Ecosystem) package, standardised or in draft, that names Apex.AI as author or contributor**, and no Apex-branded
 Adaptive Platform release. Apex's AUTOSAR work remains *member participation + its own compatibility tooling*,
@@ -141,7 +141,7 @@ to a standards claim.
   Functional safety / ISO/SAE 21434 - Cybersecurity / ISO 27001 - Information security" with no number, assessor
   or date. **The register's L05-vs-L09 disagreement is therefore a vendor-internal inconsistency to be recorded
   as such, not old-claim-versus-new-claim.**
-- **The scope qualifier neither census lane captured.** Apex's own blog post
+- **The scope qualifier neither census layer captured.** Apex's own blog post
   [AUTOSAR and ROS 2 for Software-Defined Vehicle](https://www.apex.ai/post/autosar-and-ros-2-for-software-defined-vehicle)
   (May 11 2022, updated Feb 13 2023), verbatim: **"Apex.OS* is certified by TÜV Nord as a Safety Element out of
   Context (SEooC) up to ASIL D according to the ISO 26262 standard, and Apex.Middleware* is planned to be
@@ -160,7 +160,7 @@ to a standards claim.
   quality management processes applied to our product" - *compliance* language, not certification. For the 26-x
   product line, then, the evidence package is finished and the independent assessment is the next phase; the
   historical ASIL D statement attaches to the pre-rename 2022-era Apex.OS (now Apex.Grace) SEooC.
-- **Apex.Alan - verify or drop: DROP.** The brief's premise that Apex.Alan is the AUTOSAR-Adaptive-compliant
+- **Apex.Alan - separate certificate: none found.** The census premise that Apex.Alan is the AUTOSAR-Adaptive-compliant
   variant with its own certificate is **not supported by the current page**.
   [apex.ai/apex-alan](https://www.apex.ai/apex-alan) describes an integration/build/delivery environment - version
   control, artifact management, scalable build cloud, variation and configuration management, "bi-directional
@@ -231,16 +231,16 @@ material — it requires a vendor statement.
 - **Eclipse iceoryx2**: **Apache-2.0 OR MIT** (dual, per D17), but *not an Apex.AI artifact* - it comes from
   **ekxide GmbH** (Alice Abadszwili / Mathias Krause lineage); Apex.AI is one of several backers. Census record
   SW-L05-010 (v0.11.0 current) has this right and D12 does not claim iceoryx2 as Apex IP.
-- **PseZ**: **could not be confirmed as a public Apex.AI artifact at all.** No row in `registers/all.jsonl`
+- **PseZ**: **could not be confirmed as a public Apex.AI artifact at all.** No row in `registers/software.csv`
   mentions it (verified, §12), no `ApexAI/psez` repository exists in the GitHub org listing read 2026-12-26, no
   apex.ai product/nav item carries the name, and web searching that name returns unrelated results. So the
-  licence question cannot be answered from public material: **not found is the answer**, and the campaign brief's
+  licence question cannot be answered from public material: **not found is the answer**, and the study's earlier
   framing of PseZ as "Apex's open AUTOSAR-Adaptive-compatibility layer" is itself unverified rather than
   established.
 - **Apex.Crypto**: **not an Apex.AI product** - the current site nav enumerates exactly "Apex.OS, Apex.Grace,
   Apex.Ida, Apex.Alan, Apex.OS for V&V" and the footer trademark set contains no Apex.Crypto (read 2026-12-26);
   searching the name returns Salesforce's "Apex Crypto" global class and an FCA warning for an unrelated
-  "Apex Crypto Global". **The brief's attribution is an error, recorded in §12.** No Apex cryptographic component
+  "Apex Crypto Global". **The layer scope's attribution is an error, recorded in §12.** No Apex cryptographic component
   - open or closed - could be evidenced.
 - **Commercial terms**: no public price list, no public EULA text, evaluation under NDA. The licensing split that
   *is* evidenced is: **open = the IPC lineage Apex donated (Apache-2.0); closed = everything carrying the safety
@@ -274,7 +274,7 @@ strategic investor (SI) in Korea" ([매일경제 / mk.co.kr, 2025-02-21](https:/
 — following an earlier **MOU-based strategic collaboration** dated **2024-12-18** (Seoul, Apex.AI/LG joint
 announcement, "December 18" in the vendor text). `L05-013` itself lists LG among **thirteen investors** — i.e. the
 active row already encodes *investor*, while its `design_losses` field then says "lost independence after the LG
-acquisition", contradicting the same row. The L09 lane is the origin of the error: retired duplicate `L09-054`
+acquisition", contradicting the same row. the L09 layer is the origin of the error: retired duplicate `L09-054`
 asserts "acquired by LG Electronics (announced 2022)", which is **wrong on both the transaction type and the
 year**. No acquisition, merger or change-of-control for Apex.AI is publicly announced anywhere read on
 2026-12-26; the Korea activity since (ivis MOU, HL Klemove selection, Korean-language media kit) reads as channel
@@ -333,7 +333,7 @@ generally bought a kernel certificate plus their own middleware qualification, n
 
 ## 12. Open questions / census conflicts
 
-**The five register claims the brief asked to resolve, resolved:**
+**The five register claims the dossier set out to resolve, resolved:**
 1. **ASIL D vs ASIL B** - both are vendor statements and both are current on the same domain on the same date:
    `/about` says ASIL D, `/apexos` + `/apexgrace` say ASIL B, `/apexida` + `/apex-alan` say nothing. The dated
    2022/2023 source names **TÜV NORD** and an **SEooC "up to ASIL D"** scope. **This is not old-claim-vs-new-claim;
@@ -367,13 +367,13 @@ generally bought a kernel certificate plus their own middleware qualification, n
 4. **`SW-L05-019` / `L05-013` design_wins: add HL Klemove (2026-01-27)** - Tier-1 ADAS middleware selection
    "with production intent" for newly awarded Highway/Parking Assistance programs, multi-year expected. Grade it
    **design win with production intent**, not in-production, and not a certification reference.
-5. **Census gap — PseZ has zero rows.** Verified: no row in `registers/all.jsonl` (1,332 rows / 1,261 active)
+5. **Census gap — PseZ has zero rows.** Verified: no row in the consolidated register (1,332 rows / 1,261 active)
    mentions PseZ in any field. **An empty section is a finding, not a defect to paper over** - but note the gap is
    double: on 2026-12-26 no `ApexAI/psez` repository, no apex.ai page, and no third-party mention could be located
    either. So the correct census action is either (a) record PseZ with `evidence_grade: C`, "public status
-   unverified", and a pointer to where it was seen, or (b) remove it from the campaign's expectation list as a
+   unverified", and a pointer to where it was seen, or (b) remove it from the study's expectation list as a
    mis-attributed name. Silent absence is the wrong outcome either way.
-6. **Brief attribution error — "Apex.Crypto" is not an Apex.AI component** (site nav, trademark list, GitHub org and
+6. **Attribution error — "Apex.Crypto" is not an Apex.AI component** (site nav, trademark list, GitHub org and
    search all fail to corroborate it; §7). Nothing in the register should carry it. If a crypto component is
    intended, the nearest real candidates are Apex's `Apex.Ida` security features or unrelated third-party projects.
 7. Retired duplicate ids `SW-L09-037` (product) and `L09-054` (entity) were merged into the active rows
@@ -384,7 +384,7 @@ generally bought a kernel certificate plus their own middleware qualification, n
 - The **certificate itself**: number, issue date, scope statement, ISO 26262 revision (2018 presumed, Edition 3
   pending), and whether it covers Apex.Grace alone or the Apex.OS Cert bundle. Requires a TÜV NORD certificate
   register lookup with a browser session (the April-2021 AWF PDF that plausibly carries the reference is
-  Flate-compressed and returned no extractable text in this pass) or a customer NDA request.
+  Flate-compressed and returned no extractable text at the study cut-off) or a customer NDA request.
 - **Why the published grade differs across pages of the same site on the same day** - process-capability vs
   product-certification scope, or an un-updated marketing page; unconfirmable from public material.
 - **Apex.Ida's own assessment status**: the 2022 text said Middleware was "planned to be certified ... in 2023";
@@ -393,7 +393,7 @@ generally bought a kernel certificate plus their own middleware qualification, n
   not-determinable.
 - Whether the **HL Klemove programs** reach SOP, on which ECU/SoC, and with which Apex component named - the single
   highest-value follow-up, since it would move `adoption_grade` from *design win* to *in production*.
-- **PseZ / Apex.Crypto** existence as campaign-described artifacts (see 5, 6).
+- **PseZ / Apex.Crypto** existence as study-described artifacts (see 5, 6).
 
 ## Rust-in-the-car reality check (part 2 of the dossier question)
 
@@ -446,7 +446,7 @@ certification detail — it is not re-derived here. The census-relevant summary:
   That is the honest scale of Rust in automotive engineering as of this survey: a low-teens minority language,
   growing slowly, in a field of 450+ self-reported professionals - **usage, not certification, and not
   series-production content**.
-- **Verdict for the campaign**: as of 2026-12-26, "Rust is in a production car" is **not supported** by any
+- **Verdict for the study**: as of 2026-12-26, "Rust is in a production car" is **not supported** by any
   public, citable, certificate-or-OEM-disclosure evidence for a series passenger vehicle. What is supported is:
   a qualified toolchain (Ferrocene, D33), a certified library subset, an open-source Rust data-plane project under
   Eclipse governance (iceoryx2, D17), a vendor product page with a Rust core and no certificate (PopcornSAR PARA),
@@ -488,13 +488,13 @@ Secondary (trade press / partner):
 26. Eclipse project record for the iceoryx lineage (`technology.iceoryx`; stale `latest_release_name`), read 2026-12-26 — https://projects.eclipse.org/projects/technology.iceoryx
 27. GitHub release-asset checks, read 2026-12-26: https://github.com/eclipse-iceoryx/iceoryx/releases (v2.0.8) and https://github.com/eclipse-iceoryx/iceoryx2/releases (v0.7.0 -> v0.11.0) — both publish assets; the closed Apex SDKs publish nothing
 28. ApexAI GitHub organisation repo inventory (capicxx forks; no `psez` repo; no Apex.Crypto), read 2026-12-26 — https://github.com/orgs/ApexAI/repositories
-29. Campaign register, read 2026-12-26: `registers/all.jsonl` rows `SW-L05-019`, `L05-013`, `SW-L05-010` (retired `SW-L09-037`, `L09-054` reached via `merged_from`)
+29. Census register, read 2026-12-26: `registers/software.csv` and `registers/entities.csv` rows `SW-L05-019`, `L05-013`, `SW-L05-010` (retired `SW-L09-037`, `L09-054` reached via `merged_from`)
 30. Cross-dossier (read-only, not duplicated): `dossiers/D33-ferrocene-rust.md` for Rust toolchain certificate references; `dossiers/D17-zenoh-iceoryx.md` for iceoryx/iceoryx2 licences, Eclipse governance, contributor counts and the archived `iceoryx-automotive-soa` repo
 
 **Evidence-quality note:** apex.ai runs on Wix, so automated fetches can return bootstrap JSON instead of clean
 article HTML; the page text quoted above was recovered from rendered readable sources plus keyword-window
 extraction on 2026-12-26, and quotations are reproduced verbatim. The April 2021 AWF PDF (source 9) is
-Flate-compressed and yielded no extractable certificate reference to the tools used here — recorded as not-found,
+Flate-compressed and yielded no extractable certificate reference at the study cut-off — recorded as not-found,
 not as absence of a certificate.
 
 ## Machine-readable summary

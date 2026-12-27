@@ -1,6 +1,6 @@
 # Ferrocene — Ferrous Systems GmbH (Safety-qualified Rust toolchain)
 
-**Layer** L11 · **Census records** SW-L11-002 (primary), SW-L06-008 (silicon-lane duplicate, merged); entity L11-002 · **As of** 2026-12-26 · **Confidence** high on §1–§7 (primary docs read), medium on §8
+**Layer** L11 · **Census records** SW-L11-002 (primary), SW-L06-008 (silicon-layer duplicate, merged); entity L11-002 · **As of** 2026-12-26 · **Confidence** high on §1–§7 (primary docs read), medium on §8
 
 ## 1. What it actually is
 
@@ -43,7 +43,7 @@ Separating the three verbs, per the Safety Manual and 26.11.0 release notes (bot
 | **IEC 61508 SIL 4 / EN 50716 SIL 4 / DO-178C DAL C** | *customer* certification targets | **supported, not held** — "supports customer certification efforts toward" | [ferrocene.dev](https://ferrocene.dev/); [industries page](https://ferrocene.dev/industries/) |
 | **ISO 9001** (Ferrous Systems QMS) | certified | **certified** — TÜV SÜD ISO 9001 certificate badge on ferrous-systems.com | [ferrous-systems.com footer](https://ferrous-systems.com/) |
 
-**Claim drift worth flagging.** The 2023 announcement said "we've also gone for the highest level of risk reduction and qualified it at **SIL4**" ([Officially Qualified blog, 2023-11-08](https://ferrous-systems.com/blog/officially-qualified-ferrocene/)). Today's primary documents say IEC 61508 **class T3 / SIL 3 for the toolchain**, supporting customers toward SIL 4; the repo `README.md` on `main` still says "IEC 61508 (SIL 4)". Three public artefacts, three phrasings. The Safety Manual is the authoritative one and it says **T3**. Note also that IEC 61508 tool *classes* (T1/T2/T3) and SIL levels are different axes; conflating them is exactly the "conformant vs certified vs compatible" failure SHARED-2 §4 targets.
+**Claim drift worth flagging.** The 2023 announcement said "we've also gone for the highest level of risk reduction and qualified it at **SIL4**" ([Officially Qualified blog, 2023-11-08](https://ferrous-systems.com/blog/officially-qualified-ferrocene/)). Today's primary documents say IEC 61508 **class T3 / SIL 3 for the toolchain**, supporting customers toward SIL 4; the repo `README.md` on `main` still says "IEC 61508 (SIL 4)". Three public artefacts, three phrasings. The Safety Manual is the authoritative one and it says **T3**. Note also that IEC 61508 tool *classes* (T1/T2/T3) and SIL levels are different axes; conflating them is exactly the "conformant vs certified vs compatible" failure this study separates.
 
 **Conformance to a language standard:** there is no ISO/IEC 36106-style conformance claim for Rust — Rust has no such standard — so the FLS *is* the normative surface, and it is Ferrocene's own document. That is a genuine (if unavoidable) gap in the conformance story.
 
@@ -126,7 +126,7 @@ The 2023 launch terms are also on the record: initial availability was "a minimu
 
 **The commercial boundary is the signature, not the source.** Every public document page carries a "Digitally signed: **Unsigned**" marker and the banner "This is a preview from our development branch. It might be incomplete or inaccurate", and links out to `docs.ferrocene.dev` ("Documentation access for customers") and `customers.ferrocene.dev`. The original blog is explicit that what you buy is "**Ferrous Systems' digital signatures of the qualification documents (to present to the assessors when certifying your projects)**", plus pre-built validated binaries and rendered qualification documents for all versions. On 2026-12-26 the customer-only `safety-manual/signature/index.html` path returned 404 on the public site and `qualification/technical-report.pdf` returned 404 — consistent with signed/assessor artefacts being gated.
 
-**Evaluation access:** no licence server, usable fully offline and in air-gapped environments ([26.11.0 notes](https://ferrocene.dev/blogs/ferrocene-26110/)) — a materially better DevOps story than every proprietary competitor in this lane, and a direct contrast to D34/D35. Since the source is MIT/Apache and the docs public, a prospective customer can audit the entire qualification method **before** paying, which the vendor markets deliberately ("know before you buy").
+**Evaluation access:** no licence server, usable fully offline and in air-gapped environments ([26.11.0 notes](https://ferrocene.dev/blogs/ferrocene-26110/)) — a materially better DevOps story than every proprietary competitor in this layer, and a direct contrast to D34/D35. Since the source is MIT/Apache and the docs public, a prospective customer can audit the entire qualification method **before** paying, which the vendor markets deliberately ("know before you buy").
 
 **Funding/company:** Ferrous Systems GmbH, founded 2018 in Berlin per the Red Hat boilerplate (Ferrocene initiative started 2019); HQ Berlin, "engineers worldwide". No headcount, revenue or funding figure is public; a company-profile source reports no outside funding raised (secondary, low confidence). "Ferrocene is a registered trademark of **Critical Section GmbH**" — the company's former legal name, still stamped on every qualification document.
 
@@ -149,7 +149,7 @@ Named production users from the vendor's own [industries page](https://ferrocene
 
 Deliberately minimal by design, but four real bindings survive the open licence:
 
-1. **The qualification dossier.** The §12/§13 constraints and the TCL 3 / ASIL D evidence are Ferrocene-specific. Leaving means re-running ISO 26262-8 clause 11 tool qualification against a different compiler with no assessor report. This is the same mechanism the census identifies for every toolchain in this lane and it is the dominant one.
+1. **The qualification dossier.** The §12/§13 constraints and the TCL 3 / ASIL D evidence are Ferrocene-specific. Leaving means re-running ISO 26262-8 clause 11 tool qualification against a different compiler with no assessor report. This is the same mechanism the census identifies for every toolchain in this layer and it is the dominant one.
 2. **Signed evidence is subscription-scoped.** You can build from MIT/Apache source, but the assessor-facing, *signed* document set, per-version patch availability, and "certification assistance" sit behind Enterprise. A programme that switches to self-built binaries loses the artefact its customer's safety manager reviewed.
 3. **`ferrocene::unvalidated` / `prevalidated` / `requires_validation` annotations.** These are Ferrocene-namespace attributes; upstream `rustc` will not recognise them, so an annotated codebase does not build unmodified with stock Rust without cfg/licence-aware tooling or lint-allow scaffolding. Small in volume, permanent in effect — every certified-subset claim in the safety case is expressed in this dialect.
 4. **Certified-subset membership as a negotiating asset.** §12.1: if a needed function is outside the subset, the documented remedy is "contact Ferrous Systems to discuss the option of adding your desired function to the certified subset". Subset breadth is therefore a vendor relationship, not a standard.
@@ -179,7 +179,7 @@ The honest axis: Ferrocene wins on **price transparency, source access, auditabi
 
 ## 12. Open questions / census conflicts
 
-**Census conflicts (recorded here, not edited into lane files):**
+**Census conflicts (recorded here, not edited into register files):**
 
 1. **`SW-L11-002.license` is wrong.** It reads "Source-available under the Ferrocene Commercial License for production use … NOT OSI open source". Verified against `raw.githubusercontent.com/ferrocene/ferrocene/main/LICENSE-APACHE` and `LICENSE-MIT` plus per-file SPDX headers: the licence is **MIT OR Apache-2.0**, production use included, no commercial licence file in the repo. `SW-L06-008` is correct. The record's `notes` field ("CORRECTION CANDIDATE: the claim that Ferrocene went open source is wrong in the OSI sense") should be inverted.
 2. **`SW-L11-002.bsp` lists "Infineon AURIX TC3xx via partner integrations" and "RISC-V"** as targets. Neither appears in the Safety Manual qualification-scope table or the 26.11.0 release notes. `SW-L06-008` correctly lists no TriCore/RISC-V and flags the missing MCU-class real-time target as the practical blocker. Recommend the L11 record's `bsp` be corrected to Arm (v8-A/v7-R/v7E-M/v8-M Mainline), x86-64, Linux, QNX 7/8, RHIVOS, plus RTOS-on-request.
@@ -187,7 +187,7 @@ The honest axis: Ferrocene wins on **price transparency, source access, auditabi
 4. **"IEC 61508 SIL 4" (`SW-L11-002.standards`/`certification`) is not the claim in the primary documents.** Safety Manual: IEC 61508:2010 **class T3** for the toolchain; marketing: "SIL 3 with support for customer certification toward SIL 4". The repo README does say SIL 4. Recommend the record state "IEC 61508:2010 class T3 (toolchain); supports customers certifying toward SIL 4" and note the README/marketing drift.
 5. **`SW-L11-002` misses EN 50716** (railway, tool class T3 / library SIL 2, added in 26.11.0 on 2026-12-17) — a fourth qualified standard, and evidence the qualification is extending faster than the census snapshot.
 6. **`SW-L06-008.certification` says the qualification kit/documents "are public rather than NDA-gated, which is unusual"** — substantially true, but incomplete: the assessor **Technical Report** PDF and the **digital signatures** are not in the public preview (404 on 2026-12-26). Correct characterisation: *the qualification method and all core documents are public and unsigned; the signed evidence set and assessor PDF are subscription-gated.*
-7. **`adjudications.md` L06-section headline correction** ("Ferrocene open-sourced? → yes") should be footnoted with the date **2023-10-04**, because wave-1 readers may otherwise infer a 2025/2026 change; the L11 record's stale commercial-licence claim is most likely an artefact of that ambiguity plus the 23.06.0 proprietary-partner exception.
+7. **The open-sourcing correction ("Ferrocene open-sourced? → yes") should carry the date 2023-10-04** (source 19), because pass 1 readers may otherwise infer a 2025/2026 change; the L11 record's stale commercial-licence claim is most likely an artefact of that ambiguity plus the 23.06.0 proprietary-partner exception.
 
 **Open questions:**
 

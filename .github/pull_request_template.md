@@ -16,7 +16,7 @@ carried in from an estate register; the build assigns the number and the number 
 
 ## Which register files moved
 
-- [ ] `registers/drafts/<lane>.jsonl` and/or a file under `registers/`
+- [ ] `registers/lanes/<lane>.jsonl` and/or a file under `registers/`
 - [ ] Regenerated artifacts are in this same change: `npm run build`, `npm run render`
 - [ ] A vocabulary amendment is its own reviewed change; a row never invents a token
 

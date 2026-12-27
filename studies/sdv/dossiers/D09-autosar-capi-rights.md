@@ -39,7 +39,7 @@ question in §7 matters more than the API question.
 | Commits on `main` | **one**: "Initial CAPI release 1.0.0", 2026-08-19T13:33:44Z, author `capi@autosar.org` (no personal name) | `commits/main.atom`, 2026-12-26 |
 | Repo counters | 89 stars, 14 watchers, 33 forks | repo page, 2026-12-26 |
 | Spec baseline | "mostly follows ... **R20-11** and has forward-looking compatibility with **some R23-11** interfaces" | `docs/release_notes/1.0_release_notes.md`; AUTOSAR `/capi` page |
-| Current Adaptive release | **R26-11** (wave-1 established) | autosar.org release news |
+| Current Adaptive release | **R26-11** (pass 1 established) | autosar.org release news |
 | Release cadence claim | "quarterly releases" | `README.rst`; `/capi` page ("code-first advantages and quarterly releases") |
 | Actual cadence achieved | 0 further releases in the ~18 weeks after 2026-08-20 | GitHub atom feeds, 2026-12-26 |
 
@@ -83,7 +83,7 @@ provided by the project.
 * **Evidence:** none published. There is no conformance test report, no P4110/P4120 result, no
   certification/attestation artefact in the repository (`docs/` contains only architecture, coding
   standards, one ADR, tutorials and release notes), and AUTOSAR runs no public conformance programme
-  for Adaptive implementations — consistent with wave 1's finding of **zero published conformance
+  for Adaptive implementations — consistent with pass 1's finding of **zero published conformance
   certificates across the seven named Adaptive implementations**.
 * **Structural problem:** CAPI is simultaneously the claimed reference implementation and the
   object of conformance. AUTOSAR cannot certify its own baseline, and the ADR that governs feature
@@ -104,7 +104,7 @@ provided by the project.
 * The marketing pages say *"designed for functional safety (ISO 26262) and cybersecurity
   (ISO/SAE 21434) from the ground up"* and *"certification-ready"* (autosar.org `/capi`, retrieved
   2026-12-26). **Label: press/marketing claim, single-source, no certificate reference.**
-* Verdict for the campaign: **certification-ready ≠ certified**, and the phrase "certification-ready"
+* Verdict for the study: **certification-ready ≠ certified**, and the phrase "certification-ready"
   appears only in prose, never next to a report number. Any procurement document that treats CAPI as
   a safety-qualified base is wrong on AUTOSAR's own text.
 
@@ -240,7 +240,7 @@ that list are made by Core-Partner decision, "in written form or text form (e.g.
   a license" gate, the same annual-fee partnership instrument, and the copyright retained by the
   contributing company. AUTOSAR did not adopt an OSI licence, a CLA, a DCO, or a public contribution
   instrument; it published a vendor's code inside its existing membership business.
-* Sharpened campaign phrasing, building on wave 1: *AUTOSAR closed the spec-to-code gap and left the
+* Sharpened study phrasing, building on pass 1: *AUTOSAR closed the spec-to-code gap and left the
   code-to-product gap licensed — and the code is licensed to a Chinese vendor's copyright, distributed
   on a membership ticket.* The practical consequence is the inversion that matters in diligence:
   with real open source, an abandoned project can be forked; **CAPI cannot be lawfully forked or
@@ -309,7 +309,7 @@ that list are made by Core-Partner decision, "in written form or text form (e.g.
   `zlib.json`), i.e. no integrity verification, and the build also applies AUTOSAR-local patches
   (`fast-dds.patch`, `fast-cdr.patch`, `tinyxml2.patch`, `rapidjson.patch`).
 * **Baseline staleness.** R20-11 code against an R26-11 world: R25-11's Classic-to-DDS exposure and
-  the Vehicle Data Protocol (wave 1) are, by construction, absent from CAPI 1.0.
+  the Vehicle Data Protocol (pass 1) are, by construction, absent from CAPI 1.0.
 * **Build fragility.** Pinned to Ubuntu 20.04 (EOL standard support) and Python 3.8 in the documented
   path; `tar`-based SDK with symlink-dependent `sdk-utils/src/template/` content (extraction of the
   public tarball fails to create one symlink on Windows, observed 2026-12-26 — cosmetic but
@@ -323,7 +323,7 @@ that list are made by Core-Partner decision, "in written form or text form (e.g.
 
 | Alternative | Licence | What it buys | What it costs |
 |---|---|---|---|
-| **Eclipse S-CORE** (1.0, 2026-12-15) | **Apache-2.0**, 279 contributors / 63 committers | A genuinely forkable SDV base stack; no membership fee | Less Adaptive-Platform coverage; no stack certification either (wave 1) |
+| **Eclipse S-CORE** (1.0, 2026-12-15) | **Apache-2.0**, 279 contributors / 63 committers | A genuinely forkable SDV base stack; no membership fee | Less Adaptive-Platform coverage; no stack certification either (pass 1) |
 | **Commercial AP stacks** — Vector MICROSAR Adaptive, ETAS RTA-AMIX, EB corbos, HiRain INTEWORK-EAS (D08), NeuSAR aCore (D11), iSOFT AUTOSEED/CAVO | proprietary | LTS, safety case support, conformance argument, integration services | Per-programme licence fees; vendor lock-in at the tool layer |
 | **COVESA / Eclipse comms layer** — vsomeip (D10), iceoryx, Zenoh (D17), uProtocol (D18) | permissive (BMW-authored vsomeip is MPL-2.0) | SOME/IP and IPC interop without AUTOSAR membership | Not a platform: no exec/ucm/phm/diag, no generator |
 | **ROS 2 / Autoware, AGL, ZARC** | permissive | research/prototyping freedom | No automotive-grade AP semantics |
@@ -337,7 +337,7 @@ leverage. That use is legitimate under the licence only for partners — which i
 
 ## 12. Open questions / census conflicts
 
-**Conflicts with census records (report only; lane files not edited):**
+**Conflicts with census records (report only; no register edit made):**
 
 1. **SW-L12-065 — "the announcement does not state an OSI-approved licence, which is a material
    unknown" / "Licence terms are not stated publicly".** Now determinable, and stronger than an
@@ -349,19 +349,19 @@ leverage. That use is legitimate under the licence only for partners — which i
    **no Classic content** (zero "AUTOSAR OS" references in 4,229 files).
 3. **SW-L11-043 — "license: Community source under an open licence as published in the repository" /
    "distribution: Open source".** Directly contradicted by the licence text (§7.1) and by
-   `NOASSERTION` in the GitHub licence field. This record is the campaign's main mischaracterisation
+   `NOASSERTION` in the GitHub licence field. This record is the study's main mischaracterisation
    risk; it should be corrected to "source-available, partner-gated, not OSI open source".
 4. **SW-L05-002 — "repo pushed as of 2026-12".** The last commit is 2026-08-19T13:33:44Z and there is
    exactly one commit; nothing has been pushed since. Also: its cluster list, flagged in the census as
    LinkedIn-derived and "re-verify against the repo README", is now verified from the tree itself.
 5. **SW-L05-032 — "CAPI 1.0 release announced 2026-10-28".** Outlier against three primary sources
    dated 20.08.2026 (GitHub release 2026-08-20T07:09:19Z; AUTOSAR news item "AUTOSAR Releases CAPI
-   1.0" 20.08.2026; release notes). Wave-1 adjudication (June-2026 contribution announcement +
+   1.0" 20.08.2026; release notes). The pass 1 dating (June-2026 contribution announcement +
    2026-08-20 release) stands; do not restate 2026-10-28.
 6. **Entity L12-001 — "non-profit consortium (AUTOSAR e.V.), Berlin" and "Ships specs and reference
    tooling, not production code".** Both need correction: every AUTOSAR page footer retrieved
    2026-12-26 gives the address as **Niederfeldstrasse 18, 85413 Hörgertshausen, Germany**; and as of
-   2026-08-20 AUTOSAR ships production-oriented code (CAPI), which is the lane's central governance
+   2026-08-20 AUTOSAR ships production-oriented code (CAPI), which is the study's central governance
    change.
 7. **SW-L05-032 — "CAPI licence terms are set by AUTOSAR, not iSOFT".** True for distribution terms,
    incomplete as a rights statement: **copyright is held by iSOFT** (`NOTICE` §1), so any future
@@ -379,7 +379,7 @@ leverage. That use is legitimate under the licence only for partners — which i
   repository, and `NOTICE` §2 is empty; the contribution/licensing mechanism is presumably inside the
   partner agreement.
 * Whether any of the **33 GitHub forks** contains derivative work, and whether any Chinese Hub member
-  has shipped a product from CAPI — GitHub API was rate-limited this session (see Sources note).
+  has shipped a product from CAPI — GitHub API was rate-limited at the study cut-off (see Sources note).
 * Whether CAPI will move to an OSI licence — AUTOSAR has made no public commitment either way.
 * `iso.org` was unreachable for ISO 26262/21434 catalogue cross-checks (blocked for automated fetch);
   no CAPI-related ISO certificate reference was found through national-catalogue mirrors either.
@@ -420,9 +420,9 @@ Secondary
 Access notes
 * `api.github.com` returned "API rate limit exceeded" for this egress IP throughout the session;
   repo metadata was taken from the repository HTML and GitHub atom feeds instead.
-* Census records read: `registers/all.jsonl` → SW-L12-065, SW-L05-002, SW-L05-032, SW-L11-043, L12-001.
-* Wave-1 context used without re-deriving: `adjudications.md` (AP R26-11 current; CAPI dates;
-  "held, not printed" list; seven AP implementations with zero published conformance certificates).
+* Census records read: `../registers/software.csv` → SW-L12-065, SW-L05-002, SW-L05-032, SW-L11-043; `../registers/entities.csv` → L12-001.
+* Pass 1 context used without re-deriving: `../LANDSCAPE.md` (AP R26-11 current; CAPI 1.0 dates;
+  seven AP implementations with zero published conformance certificates).
 
 ## Machine-readable summary
 ```yaml
@@ -451,7 +451,7 @@ open_questions:
   - Is there a patent grant from iSOFT to downstream CAPI users, and does it survive membership termination?
   - What instrument assigns contributor rights (no CLA/DCO in repo; NOTICE community section empty)?
   - Will CAPI 1.1/quarterly cadence appear — no second release or commit as of 2026-12-26?
-  - Do any of the 33 forks contain derivative/commercial work (GitHub API rate-limited this session)?
+  - Do any of the 33 forks contain derivative/commercial work (GitHub API rate-limited at the study cut-off)?
   - Can the R20-11 baseline be reconciled with R25-11/R26-11 features (Classic-to-DDS, Vehicle Data Protocol) without a fork?
 census_conflicts:
   - SW-L12-065: "licence terms not stated publicly / material unknown" -> determinable; LICENSE equals AUTOSAR Terms of Use disclaimer

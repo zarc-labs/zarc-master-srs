@@ -1,6 +1,6 @@
 # C-V2X in China — direct communication stack and the vehicle-road-cloud standard set
 
-**Layer** L10 + L12 (census lanes) · **Census records** SW-L10-016, SW-L12-066 (+ entity L12-065 CCSA; cross-refs L12-062 SAC/TC114, L02-027 Thundersoft) · **As of** 2026-12-26 · **Confidence** high on regulatory/spectrum facts (primary Chinese notices), high on city-level deployment evidence (dated trade reporting), medium on standards-content claims (texts are closed)
+**Layer** L10 + L12 (census layers) · **Census records** SW-L10-016, SW-L12-066 (+ entity L12-065 CCSA; cross-refs L12-062 SAC/TC114, L02-027 Thundersoft) · **As of** 2026-12-26 · **Confidence** high on regulatory/spectrum facts (primary Chinese notices), high on city-level deployment evidence (dated trade reporting), medium on standards-content claims (texts are closed)
 
 Record language note: essentially all evidence here is **Chinese-language primary or trade material**; the English-language V2X literature (5GAA, ETSI) does not cover the Chinese app-layer or platform standards.
 
@@ -16,7 +16,7 @@ Consequence for engineering diligence: **there is no single owner of the "C-V2X 
 
 ## 2. Version and release reality — the spectrum decision is the gate
 
-This is the answer to the brief's "which regulator decision gates deployment":
+The answer to "which regulator decision gates deployment" is a single date sequence:
 
 | Date | Instrument | What it did |
 |---|---|---|
@@ -27,7 +27,7 @@ This is the answer to the brief's "which regulator decision gates deployment":
 
 Reading of that record: as of 2026-12-26 China has **widened the channel options inside the same 20 MHz and still has not opened a new NR-V2X band**. The 10 MHz split is what a deployment needs to run roadside and on-board links concurrently, so the 2024 notice is the enabling artefact for denser RSU reuse — but **the deployment ceiling remains LTE-V2X PC5**, and the census framing of "LTE-V2X PC5 / 5G NR sidelink" overstates the current regulatory position (§12).
 
-For contrast (needed because wave 1's other lanes cite it): the **US FCC** decision to make C-V2X the sole technology in the 5.9 GHz band took effect **2025-02-11**, ending the DSRC/802.11p path; NHTSA had already withdrawn its V2V DSRC FMVSS proposal in Nov 2023. The **EU** still legally recognises ITS-G5 while shifting to C-V2X. So all three regions now point at C-V2X in the same band — and the divergence is entirely at the message/platform/security layer (§4).
+For contrast (needed because pass 1's other layers cite it): the **US FCC** decision to make C-V2X the sole technology in the 5.9 GHz band took effect **2025-02-11**, ending the DSRC/802.11p path; NHTSA had already withdrawn its V2V DSRC FMVSS proposal in Nov 2023. The **EU** still legally recognises ITS-G5 while shifting to C-V2X. So all three regions now point at C-V2X in the same band — and the divergence is entirely at the message/platform/security layer (§4).
 
 ## 3. Interfaces a developer touches
 
@@ -35,7 +35,7 @@ For contrast (needed because wave 1's other lanes cite it): the **US FCC** decis
 - **Roadside side:** RSU + MEC + camera/radar fusion, with the **platform–RSU data interface** now standardised and testable (YD/T 7143-2026, and a C-V2X abnormal-behaviour management interaction protocol test method listed by CCSA on 2026-11-27).
 - **Cloud side:** city 云控基础平台 contracts (e.g. 上海车云数据科技有限公司 won the 2025 Jiading O&M lot; 之江/城投-type platform companies elsewhere), increasingly signed by a *platform company* per city — hence the **应用试点城市平台公司联盟 first working meeting, Beijing 2026-05-26** (CICV news list).
 - **Security side:** SCMS integration — 根CA / 中间CA / 注册CA / 假名CA / 应用CA chain, with 假名证书 rotation (products from 卫士通/infosec, 北京数字认证 bjca). This is the most under-estimated integration cost and the one with no Western analogue at scale.
-- **What is not available:** no open reference stack, no public conformance test suite free of charge, and the standards texts themselves sit behind CSAE/CCSA membership or paid channels (same access problem as the GB corpus — see D32). Wave-1's finding that "every other lane cites the Chinese corpus and none can read it" applies here too: the message-level field tables were **not** readable in this pass; §4 statements about content are therefore reconstructed from the standards-designation list, test-method titles and Chinese secondary technical material, and are labelled as such.
+- **What is not available:** no open reference stack, no public conformance test suite free of charge, and the standards texts themselves sit behind CSAE/CCSA membership or paid channels (same access problem as the GB corpus — see D32). Pass 1's finding that "every other layer cites the Chinese corpus and none can read it" applies here too: the message-level field tables were **not** readable at the study cut-off; §4 statements about content are therefore reconstructed from the standards-designation list, test-method titles and Chinese secondary technical material, and are labelled as such.
 
 ## 4. Standards and conformance — what the Chinese texts require that ETSI ITS does not
 
@@ -47,7 +47,7 @@ The Chinese set is **not** a translation of ETSI EN 302 663 / EN 302 637 (CAM/DE
 4. **Uu + PC5 coordinated operation.** CCSA's group standard **T/CCSA 961-2026 《车联网系统中Uu和PC5协同技术要求》** (CCSA 团体标准 list, seen 2026-12-26) normalises using the cellular network *together with* direct mode — network-assisted scheduling/handover of sidelink. ETSI ITS-G5 has no Uu concept at all; 3GPP Rel-16/17 V2X does, but the Chinese text is where it becomes a deployment requirement.
 5. **A national identity/trust regime, with cross-city mutual recognition as an explicit task.** MIIT ran a dedicated **车联网身份认证和安全信任试点** (办公厅 notice, 2021-06; technical guide 1.0 covering 车与云/车与车/车与路/车与设备, 2021-09), and CAICT operates the **工信部车联网安全信任根管理平台** which issues and maintains the trusted root certificate list to enable cross-enterprise, cross-region mutual recognition (CAICT service pages, 2020-11-26 and 2021-04-29, the latter claiming **100+ enterprises served** — the census rightly flags this number as stale, since the source page dates to 2021). The pilot's item 7 repeats it as an obligation: 健全 C-V2X 直连通信身份认证基础设施, certify roadside devices and vehicles into the network, support 跨车型、跨城市互联互认互通. National-crypto (SM-series) certificate chains are the practical form — an artefact ETSI/US stacks do not require.
 
-The deployable designator list is **车路云一体化标准体系及应用试点推荐标准清单** published through CICV (2025-03-06; census SW-L12-066 already cites it, and it is the single best artefact showing which CCSA + TC114 items are actually designated — organised by category numbers such as 网联功能与应用 630 / 协同预警功能 631 → T/CSAE 53-2020, T/ITS 0058-2020). The copy at the CICV file URL 404'd on 2026-12-26 — the list exists and is cited, but **its full text could not be re-read in this pass**; field-level claims should stay graded B.
+The deployable designator list is **车路云一体化标准体系及应用试点推荐标准清单** published through CICV (2025-03-06; census SW-L12-066 already cites it, and it is the single best artefact showing which CCSA + TC114 items are actually designated — organised by category numbers such as 网联功能与应用 630 / 协同预警功能 631 → T/CSAE 53-2020, T/ITS 0058-2020). The copy at the CICV file URL 404'd on 2026-12-26 — the list exists and is cited, but **its full text could not be re-read at the study cut-off**; field-level claims should stay graded B.
 
 Conformance vocabulary: module and RSU vendors claim **conformant** to the YD/T and T/CSAE items; the 四跨 / 新四跨 inter-op campaigns demonstrate **compatible** across vendors; nothing here is **certified** in a functional-safety sense, and there is **no public conformant-product registry** (the census's own finding, unchanged by this pass).
 
@@ -58,7 +58,7 @@ What actually gates market placement for the radio, in order:
 - **Vehicle type approval (公告)** for the car, with the V2X terminal as an on-board component — the cybersecurity/software-update/DSSAD obligations are GB 44495/44496/44497-2024 (reconstructed in D32); V2X itself is not a type-approval function in China.
 - **Frequency licence** per operating entity (启明信息 precedent, 2020-08).
 - **Certificate/CA enrolment** against the MIIT trust root, with 假名证书 rotation.
-- No ISO 26262 / ISO 21448 / safety certificate specific to V2X functions was found from any Chinese vendor in this pass, and none is required. **Assessor + certificate number + date: not applicable/not published** — the honest statement is that V2X in China is a *conformance-and-authorization* regime, not a safety-certification regime. Cooperative functions remain assistance-level; no regulator document reviewed here attributes an autonomous-driving safety credit to infrastructure.
+- No ISO 26262 / ISO 21448 / safety certificate specific to V2X functions was found from any Chinese vendor at the study cut-off, and none is required. **Assessor + certificate number + date: not applicable/not published** — the honest statement is that V2X in China is a *conformance-and-authorization* regime, not a safety-certification regime. Cooperative functions remain assistance-level; no regulator document reviewed here attributes an autonomous-driving safety credit to infrastructure.
 
 ## 6. Hardware and OS reach
 
@@ -110,7 +110,7 @@ Grade for the YAML: the radio is **in-production** (named mass models, dated fit
 - **Utilisation vs build.** Concrete symptom: 长沙 has 486 RSU for 200 km² while its connected-vehicle base is dominated by test fleets; 十堰 cancelled its concession tender outright; Beijing's flagship project slipped ~a year after a policy adjustment.
 - **Chicken-and-egg is asymmetric now that single-vehicle intelligence improved**: an ADS stack with 896-line LiDAR and end-to-end models (see D29) substitutes for much of what cooperative perception was supposed to buy, which is precisely why 中国信科's own recommendation is to spend narrowly ("精准投资, 优先在事故高发路段、高速匝道部署") and to force **营运车辆前装** — commercial fleets first, not private cars.
 - **Programme risk for a Western assessor**: the architecture has no export market; a stack built to it cannot be reused in EU (ITS-G5/C-V2X + EN 303 926) or US (CPST messages, now C-V2X-only band) without re-engineering the app layer and the whole security chain.
-- **Not established in this pass**: whether any *consumer* production car in 2026 actively uses cooperative features (as opposed to carrying the hardware); which city's platform has actually consumed OEM data at scale; per-module BOM cost.
+- **Not established at the study cut-off**: whether any *consumer* production car in 2026 actively uses cooperative features (as opposed to carrying the hardware); which city's platform has actually consumed OEM data at scale; per-module BOM cost.
 
 ## 11. Alternatives and the actual trade
 
@@ -122,7 +122,7 @@ Grade for the YAML: the radio is **in-production** (named mass models, dated fit
 
 ## 12. Open questions
 
-1. **NR-V2X band decision** — has any 2026 instrument opened a wider/different band or a Rel-16/17 sidelink mode for automotive? Not found; MIIT's 2022 "适时开展研究" remains the latest positioning I can evidence. This is the gating artefact.
+1. **NR-V2X band decision** — has any 2026 instrument opened a wider/different band or a Rel-16/17 sidelink mode for automotive? Not found; MIIT's 2022 "适时开展研究" remains the latest positioning evidenced from public material. This is the gating artefact.
 2. Full text of T/CSAE 53-2020 / 157-2020 field tables (message IDs, ranges, cycle times) — closed; needs CSAE membership.
 3. Whether the 2024-12-18 10 MHz option has actually been *used* in any 2025–2026 tender spec (evidence of OBU operating 5905-5915 while RSU uses 5915-5925).
 4. Consumer-facing cooperative features in 2026 production cars (beyond fleets) — need OEM feature lists + an owner's manual, not vendor decks.
@@ -135,7 +135,7 @@ Grade for the YAML: the radio is **in-production** (named mass models, dated fit
 - **SW-L10-016** lists `3GPP Rel-14+`, ETSI ITS-G5, SAE J2735/CPST, and "China CVIS/GB C-V2X messages" as standards, but omits the two Chinese-specific architectural layers that actually differentiate the stack: the **cloud-control platform** and the **Uu+PC5 coordination** standard (T/CCSA 961-2026), plus **GB/T 47324-2026** for platform cybersecurity. Recommend adding the dated 2026 items.
 - **SW-L12-066**: the record's YD/T citation is limited to "3400 series"; CCSA's own pages as of 2026-12-26 additionally list **YD/T 7143—2026** (platform↔RSU data interface protocol test method) and a **车辆C-V2X异常行为管理交互协议测试方法** item dated 2026-11-27, and **T/CCSA 961/962-2026** group standards. Also the record says "no public conformant-product registry was located" — that still holds (grade the record's compliance claim as vendor-asserted). The 100+ enterprise CAICT figure should stay marked stale (source page dated 2021-04-29).
 - Spectrum dates: any census text implying the band was allocated in **2018-11** should be reconciled — MIIT's own 2024 write-up dates the 管理规定 to **2018-10**, while publicised coverage runs 2018-10-23 (people.cn) and 2018-11-13 (people.cn/CAICT, "拟规划"/release). Prefer "October 2018 (工信部无〔2018〕203号), publicised through November 2018".
-- Cross-lane note: **L02-027 Thundersoft** appears in this corpus as a *roadside sensing equipment* tender candidate (21jingji 2024-07-31), not only as a cockpit software vendor — worth reflecting in the L02 record's role description.
+- Cross-layer note: **L02-027 Thundersoft** appears in this corpus as a *roadside sensing equipment* tender candidate (21jingji 2024-07-31), not only as a cockpit software vendor — worth reflecting in the L02 record's role description.
 
 ## Sources
 
@@ -153,7 +153,7 @@ Chinese trade/secondary:
 - CAICT 车联网白皮书 (2023-01 PDF) — 20+ production models, 红旗E-HS9/高合HiPhi X/蔚来ET7 standard-fit.
 - 21世纪经济报道 2024-07-31 (roadside lot bidders incl. 中信科智联, 万集, 中科创达); 国联证券 RSU report via fxbaogao (2024-07); 东方财富 sell-side 2024-08-05 (317–528 亿元); 瞭望 2024-09-10; 佐思汽研 figures via db.shujubang (2024-05-17); 星云互联 brand profile (chinapp); 移远 四跨 coverage (eeworld 2021-10-23); 中国证监报/cnstock 启明信息 frequency licence (2020-08-07).
 
-Internal cross-references: the L10 record SW-L10-016 and the L12 records SW-L12-066, L12-065 (SW-L10-016 and SW-L12-066 carried in `registers/corrections.json`); `dossiers\D32-gb-corpus-what-it-requires.md` (GB 44495/44496/44497 and the 公告 mechanism that the V2X terminal rides in); `dossiers\D29-huawei-qiankun-ads.md` (the single-vehicle alternative that competes with this architecture).
+Internal cross-references: the L10 record SW-L10-016 and the L12 records SW-L12-066, L12-065 (SW-L10-016 and SW-L12-066 carried in `registers/corrections.json`); `studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md` (GB 44495/44496/44497 and the 公告 mechanism that the V2X terminal rides in); `studies/sdv/dossiers/D29-huawei-qiankun-ads.md` (the single-vehicle alternative that competes with this architecture).
 
 ## Machine-readable summary
 ```yaml

@@ -27,7 +27,7 @@ Named product objects that exist behind that label:
   (§5).
 - **RTA-BSW** — module + configuration-tool layer under ISOLAR-B (tertiary source; see §3).
 - **RTA-FBL** (flash bootloader) and **RTA-HVR** (hypervisor) — sibling RTA objects; RTA-HVR is the correct name
-  per the campaign-wide correction already in adjudications.md line 424-425.
+  per the study-wide correction recorded in pass 1.
 - **ISOLAR-A / ISOLAR-B / ISOLAR-VRTE** — the ETAS configuration/authoring tools; **INCA** (measurement/calibration),
   **ECU-TEST**, **LABCAR** (HiL), **ESCRYPT** (security), **solyid** (OTA), **VOCARIO** (vehicle data/cloud) are
   adjacent ETAS lines that appear in the same purchase conversation.
@@ -39,7 +39,7 @@ Associates approx.", "**39** locations in **14** countries", "**542 million euro
 (etas.com/en/about-etas/company/, pageId 4321693, fetched 2026-12-26). Unlike Vector (family-held, no reporting)
 and unlike Elektrobit (subsidiary of a listed group with no product-line split), ETAS publishes a **current group
 revenue figure** — the only hard market-size anchor among the three Western CP BSW vendors, and it is a whole-company
-number covering tools, BSW, ESCRYPT and solyid. Leadership datum for the entity lane: Mariella Minutolo, President
+number covering tools, BSW, ESCRYPT and solyid. Leadership datum for the entity register: Mariella Minutolo, President
 of ETAS since July 2026; supervisory board chaired by Dr Walter Schirm with Hans-Joachim Bosch as a member
 (same page).
 
@@ -60,29 +60,29 @@ vocabulary directly: "Enhance your **SDV.OS** stack with our modular offerings."
 
 **(a) No public version train for the BSW — confirmed for RTA-CAR.** The RTA-CAR page carries **zero** AUTOSAR
 release identifiers (no R19-11, R22-11, R24-11, R25-11), no product version string, and no date. The suite page is
-the same. Wave 1's "no public version number on the product pages" (SW-L05-030) is **correct as written for the
+the same. Pass 1's "no public version number on the product pages" (SW-L05-030) is **correct as written for the
 product pages**.
 
 **(b) …but the blanket "no public version numbers" is too broad, exactly as in D06 §2c.** Three public, dated
 versioned artefacts exist on etas.com:
 - **RTA-FBL STLA V2.1.0 Release Notes**, `etas.com/media/a_downloads/etas-rta-fbl-stla-release-notes-v2-1-en-20241125.pdf`
   (**2024-11-25**) — an RTA-family release-notes PDF hosted publicly, and its file name proves the *OEM-variant*
-  release structure wave 1 was reaching for with "release letters per project" (this one is a Stellantis variant).
+  release structure pass 1 was reaching for with "release letters per project" (this one is a Stellantis variant).
 - **DESK-LABCAR v3.8.0** on a public download page (`/en/downloads/software-downloads-overview/desk-labcar-v3-8-0/`,
-  verified in wave 1 and recorded in adjudications.md line 179) — dated tool versions are public.
+  verified in pass 1; the download page path is cited above) — dated tool versions are public.
 - **Flyers carrying date-stamped file names**: `250513_etas_flyer_rta_car_en.pdf` (2025-05-13) and
   `rta-vrte-flyer-en-etas-231212.pdf` (2023-12-12) — marketing cadence, not software baselines, but useful for dating
   claims.
 
 **(c) The documentation estate is public in URL but not machine-readable in content.** `docs.etas.com` ("ETAS
-Documentation Portal") returned a 2,185-unit client-rendered shell in this pass — no version number could be
+Documentation Portal") returned a 2,185-unit client-rendered shell at the study cut-off — no version number could be
 extracted — and the DXF Download Center (Software installation packages / Online documentation / FAQs / **Known
 issue reports** / **Certificates** / **Terms and conditions**) returned only "You need to enable JavaScript to run
 this app". Practical consequence for diligence: **ETAS publishes more *kinds* of artefact than Vector does publicly
 (documentation, known issues, terms, certificates) but none of it is crawlable or archivable without a browser
 session**, so an auditor cannot diff it programmatically.
 
-**(d) Wave 1's release-train inference is unsupported by public material.** SW-L03-007's version field asserts "RTA
+**(d) Pass 1's release-train inference is unsupported by public material.** SW-L03-007's version field asserts "RTA
 releases follow AUTOSAR release trains". It is a reasonable engineering inference — AUTOSAR's current CP release is
 **R25-11** (autosar.org release overview, 2025-11-27) and ETAS modules certainly track ASR releases internally — but
 **no public ETAS page states a module ↔ ASR mapping**. Treat it as inference, not source. Likewise the phrase
@@ -101,8 +101,8 @@ contract for (§5, §7).
 
 - **AUTOSAR CP module APIs** as configured (`CanIf_*`, `PduR_*`, `NvM_*`, `Dem_*`, `Dcm_*`) — the standard surface,
   portable in principle.
-- **RTA-OS OSEK/AUTOSAR OS API** — Task/Alarm/Resource/Service calls; the object wave 1 wanted for standalone OS
-  licensing.
+- **RTA-OS OSEK/AUTOSAR OS API** — Task/Alarm/Resource/Service calls; the object of the standalone OS licensing
+  claim (§7).
 - **RTA-RTE generator** — SWC-to-BSW porting; also usable against third-party BSW, which is the reason it appears
   as a separate census entry at all, and it is named on the compliance page as certified (§5).
 - **ETAS tooling formats.** "ISOLAR-A: An authoring tool used for architecture design, system configuration, and
@@ -132,10 +132,10 @@ contract for (§5, §7).
 ## 4. Standards and conformance
 
 - **AUTOSAR Classic Platform** implementation plus **AUTOSAR Adaptive Platform** (RTA-VRTE) and AUTOSAR OS/OSEK.
-  ETAS is an AUTOSAR partner of the top tier; wave 1 wrote "Core Partner" (SW-L05-030) — that tier name is stale
-  across the campaign (see D06 §12 conflict D; current top-tier label is **Premium Partner**), and no ETAS page
-  fetched in this pass states the tier at all. Grade C, needs the AUTOSAR partner list.
-- **No public per-product AUTOSAR conformance certificate** — campaign-wide finding: AUTOSAR publishes no public
+  ETAS is an AUTOSAR partner of the top tier; pass 1 wrote "Core Partner" (SW-L05-030) — that tier name is stale
+  across the study (see D06 §12 conflict D; current top-tier label is **Premium Partner**), and no ETAS page
+  fetched at the study cut-off states the tier at all. Grade C, needs the AUTOSAR partner list.
+- **No public per-product AUTOSAR conformance certificate** — study-wide finding: AUTOSAR publishes no public
   platform-test register, so "AUTOSAR-compliant" for RTA-CAR, MICROSAR and tresos alike is a vendor claim (§12).
 - **ISO 26262** — two different claim types on ETAS's own compliance page, and the distinction matters
   (verbatim, pageId 4321694, fetched 2026-12-26): "ASCET-MD/-SE V6.x. and ASCET-DEVELOPER 7.x are **suitable to be
@@ -158,7 +158,7 @@ contract for (§5, §7).
 
 ## 5. Certification and safety posture
 
-**This is the section where ETAS is materially better documented than wave 1 recorded — and where a campaign-wide
+**This is the section where ETAS is materially better documented than pass 1 recorded — and where a study-wide
 claim needs narrowing.**
 
 - **Vendor statement, product-level, on the company's own compliance page** (fetched 2026-12-26): "**ETAS GmbH
@@ -166,10 +166,10 @@ claim needs narrowing.**
   and RTA-RTE are certified for ISO 26262**", and every certificate line deep-linking into the public download
   centre `?path=%2FCertificates&search=ISO26262` (and `search=TISAX`, `search=ISO21434`, …). This is a **named
   certificate folder that anyone can open** — not a login portal.
-- **Honest limit:** the Download Center is a client-rendered Bosch DXF app; the listing returned no rows to this
-  fetch, so the **printed certificate/report numbers, issue dates, ASIL scope and ISO edition for RTA-OS and
+- **Honest limit:** the Download Center is a client-rendered Bosch DXF app; the listing returned no rows to
+  automated retrieval, so the **printed certificate/report numbers, issue dates, ASIL scope and ISO edition for RTA-OS and
   RTA-RTE are still not captured.** Needed: open the Certificates folder in a browser and transcribe. See §12
-  conflict A — this *narrows* rather than *reverses* the wave-1 gap statement.
+  conflict A — this *narrows* rather than *reverses* the pass 1 gap statement.
 - **RTA-VRTE (Adaptive): a named third-party certifier is public.** ETAS newsroom "Strengthening Automotive Safety
   Compliance", headline "**ETAS achieves ISO 26262 ASIL-B Certification for RTA-VRTE**": "ETAS has officially
   received **ISO 26262 ASIL-B certification from TÜV Süd** for its AUTOSAR Adaptive stack, RTA-VRTE"; "The
@@ -177,7 +177,7 @@ claim needs narrowing.**
   — critically — "ETAS … with **plans to offer ASIL-D solutions** in collaboration with clients. The company is also
   **actively pursuing certification for an ASIL-D Safety Element out of Context (SEooC)**" (pageId 4670167, fetched
   2026-12-26; the page carries **no visible publication date** and no certificate number — grade B). This resolves
-  the wave-1 re-check item adjudications.md line 813-814 ("RTA-VRTE's ASIL-B wording sourced to a Chinese page"):
+  the pass 1 re-check item ("RTA-VRTE's ASIL-B wording sourced to a Chinese page"):
   the English page exists and says it plainly.
 - **The ASIL-D language is a capability/deployment claim, not a certificate.** Compare, verbatim: RTA-CAR page —
   "It meets stringent automotive safety (**ISO26262 ASIL-D**) and security (ISO21434, UN-R155) standards";
@@ -191,7 +191,7 @@ claim needs narrowing.**
 - **Evidence is sold as an SKU.** Each suite profile lists a "**Functional Safety Qualification Pack**" — ETAS
   packages the SEooC artefact set (safety manual, assumptions of use, verification evidence) as a distinct
   purchasable object. That is a real commercial differentiator versus D05/D06, where the safety-evidence scope is
-  buried in the module licence, and it matches the "code-free / evidence-paid" pattern CONSOLIDATION §L04 names for
+  buried in the module licence, and it matches the "code-free / evidence-paid" pattern recorded in `../LANDSCAPE.md` for
   ThreadX→Eclipse.
 - **Supporting corroboration, weaker tiers:** an ETAS Academy course "**RTA-OS Safety** … a basic understanding of
   the ISO 26262 requirements, a comprehensive understanding of AUTOSAR Safety mechanisms" (course catalogue, undated)
@@ -220,8 +220,8 @@ claim needs narrowing.**
   QNX/INTEGRITY/EB safety-OS campaigns (cross-ref D08 §6 pattern).
 - **Target class claim:** "ideal for critical automotive domains like **body, powertrain, and gateways**", and
   "single solution scales from small ECUs to **central vehicle computers**" — the memory-footprint argument
-  ("Up to 50% less ECU memory") is ETAS's differentiated wedge, which ties directly to the campaign-wide finding
-  that ECU memory pressure is an architectural driver, not a procurement footnote (adjudications.md line 862).
+  ("Up to 50% less ECU memory") is ETAS's differentiated wedge, which ties directly to the study-wide finding
+  that ECU memory pressure is an architectural driver, not a procurement footnote.
 - **Host and virtual targets:** on the Adaptive side, applications tested on **QNX or Linux**, VirtualBox host VM,
   AWS Marketplace, "virtual and physical ECUs". A vECU offering is also carried in the census name field for the
   suite; the RTA-CAR page itself does not name a Classic vECU — flag as claim needing the details subpage.
@@ -232,7 +232,7 @@ claim needs narrowing.**
 - **China reach:** ETAS runs a regional AUTOSAR/middleware team in Shanghai (ARXML automation scripts, engineer
   interview on the RTA-CAR page), exhibited the suite at Auto Shanghai 2025 (census), and — a caution flag rather
   than a BSW fact — **sold the LABCAR HiL brand and technology to Shanghai Vehinfo in late 2022** while still
-  distributing DESK-LABCAR v3.8.0 (adjudications.md line 179, wave-1 verified). A Western BSW vendor does have
+  distributing DESK-LABCAR v3.8.0 (pass 1 verified; not independently re-verified in this dossier). A Western BSW vendor does have
   precedent for regional IP divestiture here.
 
 ## 7. Licensing and commercial terms
@@ -250,7 +250,7 @@ almost no stated model, yet more public transactional objects.
 - **A public transactable entry point exists — for the Adaptive profile.** "Get your **Starter Kit (also available
   via AWS marketplace)** and try it out now", linking to an AWS Marketplace product page
   (`aws.amazon.com/marketplace/pp/prodview-jlqt5o2xcsi3m`). **This is the only self-service procurement channel for
-  AUTOSAR middleware found anywhere in this campaign** — no other BSW vendor (Vector, EB, HiRain) lists a middleware
+  AUTOSAR middleware found anywhere in this study** — no other BSW vendor (Vector, EB, HiRain) lists a middleware
   kit in a public marketplace. Its listed price could not be read: AWS rendered only its client-side application
   shell, so treat "publicly transactable" as grade B (existence) and "price" as unknown (§12).
 - **Licence terms are a published artefact.** The download centre exposes a **Terms and conditions** section
@@ -259,15 +259,15 @@ almost no stated model, yet more public transactional objects.
   (`/kir`). Both are client-rendered; content not captured.
 - **Safety evidence is an item on the order form:** the per-profile "**Functional Safety Qualification Pack**"
   (§5) — for a Tier-1, this is the clearest public statement of *what you pay extra for* with ETAS.
-- **Standalone OS licensing:** RTA-OS is offered independently of the full BSW bundle (TASKING partner page; wave-1
+- **Standalone OS licensing:** RTA-OS is offered independently of the full BSW bundle (TASKING partner page; pass 1
   census claim "RTA-OS is often licensed standalone"). This is the one licensing fact in the dossier with
   third-party corroboration and no vendor counter-claim.
 - **Production royalties / per-unit licences: nothing public.** Same honest position as D05 §7 and D06 §7 —
   **do not record a royalty model as fact for ETAS either.**
 - **Open-source overlay:** the suite is "based on S-Core", and the census records the S-CORE components as available
-  under an "Eclipse Software Distribution License". **Not verified in this pass** (Eclipse project page not fetched
+  under an "Eclipse Software Distribution License". **Not verified at the study cut-off** (Eclipse project page not fetched
   for this dossier; the licence name and its obligations must be checked before it enters the master dataset — it is
-  the crux of the §9 exit-hatch argument). ESCRYPT is sold as a **separate security line** (wave-1 claim; consistent
+  the crux of the §9 exit-hatch argument). ESCRYPT is sold as a **separate security line** (pass 1 claim; consistent
   with the compliance page carrying an ISO/SAE 21434 organisation certificate rather than a product one).
 
 ## 8. Adoption evidence
@@ -287,13 +287,13 @@ almost no stated model, yet more public transactional objects.
 
 **Absences worth stating.** ETAS, like Vector (D06 §8), publishes **no OEM name-plate for a Classic BSW programme**
 in its own embedded-software material; the "4 billion ECUs" figure is unverifiable from outside, and no independent
-source in this pass counts RTA-CAR units. The comparative market-intelligence statement that *is* supportable:
+source at the study cut-off counts RTA-CAR units. The comparative market-intelligence statement that *is* supportable:
 ETAS group revenue (€542 m, 2025) is roughly comparable in scale to Vector's last self-published group figure
 (€770 m for 2019, D06 §1) — both are whole-company numbers, and neither discloses a BSW line.
 
 ## 9. Lock-in mechanics
 
-Wave 1 said "high — BSW + tooling + safety manuals are one bundle". That is right; the mechanism, item by item:
+Pass 1 said "high — BSW + tooling + safety manuals are one bundle". That is right; the mechanism, item by item:
 
 1. **The configuration is an ETAS file.** ISOLAR-A/ISOLAR-B projects (and the RTA-CAR configurator behind them)
    hold the ECUC/system description the team edits daily. ARXML in/out is standard, but the *working project* is
@@ -313,7 +313,7 @@ Wave 1 said "high — BSW + tooling + safety manuals are one bundle". That is ri
    SOME/IP/SOVD/TSN modules, qualification packs and Starter Kits. Buying the suite rather than the module makes
    the exit a re-architecture conversation, not a re-procurement.
 6. **Adjacent-tool gravity:** INCA, ECU-TEST, ISOLAR, LABCAR, ESCRYPT, solyid, VOCARIO are the same supplier's
-   contracts; wave 1's "tooling depth" phrasing is accurate.
+   contracts; pass 1's "tooling depth" phrasing is accurate.
 7. **Group dependency (an organisational, not technical, lock-in):** ETAS is Bosch's software company and its
    roadmap tracks Bosch's SDV.OS positioning. For a non-Bosch Tier-1 that is a competitive-information concern
    worth a contract clause, not merely a slide bullet — it is the mirror image of D05's Elektrobit/VW concern.
@@ -343,21 +343,21 @@ question.
 - **Evidence is public but unarchivable.** docs.etas.com, the certificate folder, the KIR section and the AWS
   listing are all client-rendered (§2c, §7): quality-management teams cannot snapshot them, and a CMDB keyed on
   URLs will silently rot. **Practical mitigation: download PDFs at contract time and store them; do not cite URLs.**
-- **Alias/packaging churn.** RTA-CAR → "AUTOSAR Classic Profile"; "RTA-AD" is RTA-VRTE (already corrected at
-  adjudications.md line 805); RTA-HVR is the hypervisor name; the suite brand is newer than the products. Traceability
+- **Alias/packaging churn.** RTA-CAR → "AUTOSAR Classic Profile"; "RTA-AD" is RTA-VRTE (already corrected
+  in pass 1); RTA-HVR is the hypervisor name; the suite brand is newer than the products. Traceability
   paperwork keyed on old names will not match new quotations.
 - **Multi-line seams inside one supplier.** Security historically via ESCRYPT (separate line), OTA via solyid,
-  cloud via VOCARIO, calibration via INCA: wave-1's integration-risk note ("split responsibility between ETAS BSW
+  cloud via VOCARIO, calibration via INCA: pass 1's integration-risk note ("split responsibility between ETAS BSW
   and the OEM's own RTE/DCM configuration, plus ESCRYPT sold as a separate security line") remains the correct
   characterisation; the suite brand does not remove those seams, it bundles them.
 - **Bosch-group and China exposure.** Bosch captive depth is a route-to-market asset and an information asymmetry
   risk; the LABCAR/Vehinfo divestiture (§6) is precedent that ETAS product lines can end up China-localised. For a
-  Chinese-market programme the export/licence risk that wave 1 attributes to Western BSW applies to ETAS exactly as
+  Chinese-market programme the export/licence risk that pass 1 attributes to Western BSW applies to ETAS exactly as
   to Vector (D06 §10), and not to HiRain (D08).
-- **Research-method note for later passes:** etas.com **does** server-render its marketing body text (unlike EB),
-  which made this dossier possible — but the **substantive evidence (certificates, release notes, docs, terms) sits
-  in two JS applications and PDF files that were not parsed here.** The next pass needs a browser session, not more
-  fetches.
+- **Site-rendering note for later verification:** etas.com **does** server-render its marketing body text (unlike EB),
+  which is why §1–§8 are quotable — but the **substantive evidence (certificates, release notes, docs, terms) sits
+  in two JS applications and PDF files that were not parsed here.** A browser session, not more fetches, is what these
+  items need.
 
 ## 11. Alternatives and the actual trade
 
@@ -380,7 +380,7 @@ readable acquisition model and citable assessor artefacts; **EB tresos** if the 
 evaluation download and virtual-ECU trials; **RTA-OS standalone** if the real need is only an AUTOSAR OS;
 **Eclipse S-CORE / open-source BSW** if the programme can carry its own ASIL-D qualification (almost no Tier-1 can,
 which is why the Qualification Pack exists); **HiRain** for China-market programmes (D08). The single most valuable
-sentence wave 1 should take from this dossier: *the only Western Classic BSW vendor whose compliance page names
+sentence pass 1 should take from this dossier: *the only Western Classic BSW vendor whose compliance page names
 product-level ISO 26262 certification for both its OS and its RTE is ETAS — and none of its certificate identifiers
 are machine-readable.*
 
@@ -393,7 +393,7 @@ are machine-readable.*
 3. **RTA-VRTE ASIL-D SEooC status in December 2026** — the news item says "actively pursuing"; undated page, so the
    date of that statement is itself unknown. Needed: the dated press release or TÜV Süd confirmation.
 4. **AWS Marketplace Starter Kit price and terms** — listing exists and is linked by ETAS; the page did not render.
-   If it lists a real price, it is the campaign's only public middleware price point.
+   If it lists a real price, it is the study's only public middleware price point.
 5. **What exactly is in a "Functional Safety Qualification Pack"** (documents, version pinning, re-use rights,
    whether it covers ASIL D) — the flyer (2025-09-08) is the likely source and was not parsed.
 6. **Public RTA-CAR ↔ ASR mapping and supported-derivative/compiler matrix** — none found on the product pages;
@@ -405,11 +405,11 @@ are machine-readable.*
    §9 exit-hatch argument depends on it.
 9. **AUTOSAR partnership tier for ETAS/Bosch under current naming** (Premium vs the census's "Core Partner").
 10. **Does ETAS publish a vECU for Classic, and is it included in the licence?** (census name field asserts it; no
-    public page in this pass).
+    public page at the study cut-off).
 
 ### Conflicts with census records (reported, not edited)
 
-- **Conflict A — adjudications.md line 444-446 ("no certificate/report numbers exist in public material for …
+- **Conflict A — the pass 1 gap statement ("no certificate/report numbers exist in public material for …
   RTA-OS …").** **Narrowed, not reversed.** ETAS's own compliance page states "RTA-OS and RTA-RTE are certified for
   ISO 26262" and links each certificate class to a **public** download-centre folder (`/Certificates`), so the
   documents are published, not portal-only; and for the Adaptive stack the **assessor is named (TÜV Süd)**. What
@@ -421,7 +421,7 @@ are machine-readable.*
   etas.com compliance page, 2026-12-26); RTA-VRTE — ISO 26262 **ASIL-B** certified by **TÜV Süd**, ASIL-D SEooC
   pending (ETAS newsroom)*. The ASIL-B/ASIL-D asymmetry is the substantive correction: **the record's flat
   "ISO 26262 certified up to ASIL D per the RTA-CAR flyer" overstates what a third party has attested.**
-- **Conflict C — wave-1 "held, not printed" item (adjudications.md line 813-814), "RTA-VRTE's ASIL-B wording sourced
+- **Conflict C — pass 1 "held, not printed" item: "RTA-VRTE's ASIL-B wording sourced
   to a Chinese page".** **Resolved:** the English-language ETAS page exists (pageId 4670167) and states TÜV Süd as
   certifier with an attributed quote from Thomas Hahn, Chief Product Manager. Upgrade to print-able, with the two
   caveats that the page carries no date and that the certification is ASIL-**B**.
@@ -436,10 +436,10 @@ are machine-readable.*
   deployment".** The VSP Suite page now names the component profiles, the ASIL-B/D certification claim, modular
   purchase, the S-CORE basis and a **Starter Kit transactable via AWS Marketplace**; it also repeats RTA-CAR's
   "350+ customers" figure. The record's *caution is still right about the Classic line* (no named OEM Classic BSW
-  programme), but its emptiness is now a coverage gap rather than a source gap — the fields exist on the page wave 1
+  programme), but its emptiness is now a coverage gap rather than a source gap — the fields exist on the page pass 1
   itself listed as a source. Recommend `maturity: shipping (component lines) / ramping (suite as a whole)`.
 - **Conflict F — SW-L03-007 `version`: "RTA releases follow AUTOSAR release trains".** **Unsupported by public
-  sources** in this pass — no ASR identifier appears on the RTA-CAR, suite or Adaptive pages. Keep as inference;
+  sources** at the study cut-off — no ASR identifier appears on the RTA-CAR, suite or Adaptive pages. Keep as inference;
   replace the version field with the dated artefacts actually found (RTA-FBL STLA **V2.1.0**, 2024-11-25;
   **DESK-LABCAR v3.8.0**; flyer 2025-05-13 / 2023-12-12; ASR current = R25-11, 2025-11-27).
 - **Conflict G — SW-L03-007 component list "(RTA-CAR, RTA-VRTE, ISOLAR, ECU-TEST, INCA, solyid, vECU)".** Align to
@@ -452,7 +452,7 @@ are machine-readable.*
   "AUTOSAR partner (tier per current AUTOSAR naming; verify)" rather than "Core Partner".
 - **Cross-reference notes:** (i) SW-L05-003 (RTA-VRTE) should carry the TÜV Süd ASIL-B certificate datum, not this
   record; (ii) the suite page's "Enhance your **SDV.OS** stack" is the cleanest public confirmation that
-  Bosch's SDV.OS naming is a supplier-facing product architecture — worth propagating to the Bosch entity lane
+  Bosch's SDV.OS naming is a supplier-facing product architecture — worth propagating to the Bosch entity record
   (L03); (iii) `RTA-HVR` is the hypervisor product name for L04's cross-check; (iv) the LABCAR→Vehinfo China
   divestiture plus DESK-LABCAR's continued distribution belongs in the L03/Bosch and L16 China-exposure discussions
   as a *precedent*, not an ETAS-BSW risk.
@@ -488,7 +488,7 @@ are machine-readable.*
    — pageId 4670167, © 2026 ETAS; fetched 2026-12-26. Basis for §5 (TÜV Süd ASIL-B, "on the first attempt", Thomas
    Hahn quote, "plans to offer ASIL-D solutions … actively pursuing certification for an **ASIL-D SEooC**") and
    §12 conflict C. **Limitation: the page shows no publication date and no certificate number; the item was reached
-   with ASIL-B wording only via a Chinese page in wave 1, and this English page is the re-check that CONSOLIDATION
+   with ASIL-B wording only via a Chinese page in pass 1, and this English page is the re-check that pass 1
    asked for.**
 5. ETAS GmbH press release, **Stuttgart, 2026-01-09**, "RTA-CAR for NXP S32N7 accelerates SDV development",
    https://www.etas.com/en/about-etas/newsroom/overview/etas-autosar-runtime-platform-for-new-nxp-soc-accelerates-software-defined-vehicle-development/
@@ -528,15 +528,15 @@ are machine-readable.*
     security, and diagnostics". **Grade C tertiary** — used only for tool taxonomy, cross-checked against ETAS's own
     nav naming.
 14. AUTOSAR Consortium, "R25-11 release overview" — **2025-11-27**; used only as the reference point for the current
-    CP release when assessing source-7's/wave-1's release-train inference (§2d, conflict F).
+    CP release when assessing source-7's/pass 1's release-train inference (§2d, conflict F).
 15. Texas Instruments, "Hercules Safety Microcontrollers" training deck — **2013-10-28**, lists "ETAS RTA-OS &
     RTA-RTE" among AUTOSAR/ASIL-relevant components. Historical corroboration for §5 (long public trail), not used
     for current claims.
-16. Wave-1 library claims corrected here: SW-L05-030, SW-L03-007, SW-L07-020 (as recorded in L05, L03 and
-    L07; SW-L07-020 is also carried in `registers/corrections.json`; all `as_of` 2026-12-26) and adjudications.md lines 179, 424-425, 444-446, 805, 813-814, 1017.
-    The `542` vs `542000000` unit mismatch noted at adjudications.md line 1017 is resolved in favour of
+16. Pass 1 library claims corrected here: SW-L05-030, SW-L03-007, SW-L07-020 (as recorded in L05, L03 and
+    L07; SW-L07-020 is also carried in `registers/corrections.json`; all `as_of` 2026-12-26).
+    The `542` vs `542000000` unit mismatch noted in pass 1 is resolved in favour of
     **€542 million (2025)** per source 6.
-17. **Access note for this dossier:** etas.com server-renders readable marketing copy (unlike elektrobit.com in
+17. **Access constraint for sources 1–8:** etas.com server-renders readable marketing copy (unlike elektrobit.com in
     D05), so §1–§8 rest on primary vendor text; but **every substantive evidence object (certificates, release
     notes, documentation, licence terms, marketplace price) is either a PDF that was not parsed or a
     JavaScript application that did not render.** A browser-driven pass is required to move this dossier from grade
@@ -574,10 +574,10 @@ open_questions:
   - "AUTOSAR partnership tier under current naming (census 'Core Partner' is stale)"
   - "Does ETAS publish a vECU for Classic, and is it licensed with RTA-CAR?"
 conflicts:
-  - "adjudications.md L444-446: 'no certificate/report numbers in public material for RTA-OS' -> narrowed: certificates are published in a public folder; identifiers not machine-readable (browser transcription needed)"
+  - "pass 1 gap list: 'no certificate/report numbers in public material for RTA-OS' -> narrowed: certificates are published in a public folder; identifiers not machine-readable (browser transcription needed)"
   - "SW-L05-030: 'ISO 26262 certified up to ASIL D' overstates third-party attestation (only ASIL-B for RTA-VRTE is assessor-named; RTA-OS/RTE certification lacks public ASIL+edition)"
   - "SW-L07-020: owner_org 'ETAS AG' -> ETAS GmbH; empty apis/certification/adoption fields are fillable from the vendor's own page"
   - "SW-L03-007: 'RTA releases follow AUTOSAR release trains' unsupported by public pages -> label as inference"
   - "SW-L05-030: 'AUTOSAR CP remains a Core Partner position' -> stale tier label (same defect as D06 conflict D)"
-  - "Wave-1 'held, not printed' item on RTA-VRTE ASIL-B -> resolved on the English ETAS page (TUEV SUED named)"
+  - "Pass 1 'held, not printed' item on RTA-VRTE ASIL-B -> resolved on the English ETAS page (TUEV SUED named)"
 ```

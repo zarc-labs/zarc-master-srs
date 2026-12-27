@@ -1,22 +1,30 @@
 version = 1
 
+# SPDX-FileCopyrightText and SPDX-License-Identifier for every tracked path.
+# A file is covered either by its own header or by an entry below; GOVERNANCE.md §12 states the rule.
+
 [[annotations]]
 path = [
+  ".editorconfig",
   ".gitattributes",
+  ".github/**",
   ".gitignore",
   "CHANGELOG.md",
   "CONTRIBUTING.md",
   "GOVERNANCE.md",
+  "LICENSE",
+  "NOTICE",
   "README.md",
   "REUSE.toml",
+  "SECURITY.md",
   "SRS.md",
   "TAXONOMY.md",
-  "package.json",
   "annexes/**",
-  "docs/**",
-  "lanes/**",
-  "provenance/**",
+  "census/**",
+  "package.json",
   "registers/**",
+  "studies/**",
+  "tests/**",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "zarc-labs"

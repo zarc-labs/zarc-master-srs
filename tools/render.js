@@ -18,11 +18,25 @@ const CSV = require("./csv.js");
 const ROOT = path.resolve(__dirname, "..");
 const REG = path.join(ROOT, "registers");
 const OUT = path.join(ROOT, "SRS.md");
-const verify = process.argv.includes("--verify");
+const argv = process.argv.slice(2);
+// Fail closed on an argument this file does not implement: `--verfiy` would otherwise WRITE SRS.md while
+// the caller believed it was only comparing it.
+for (const a of argv) if (a !== "--verify") {
+  console.error(`render.js: unknown argument '${a}'. Usage: node tools/render.js [--verify]`);
+  process.exit(2);
+}
+const verify = argv.includes("--verify");
 
+// No input is optional. Read as "absent means empty", a deleted annex rendered its section as a table of
+// zeros and `--verify` then reported no drift against that shrunken document, so the drift gate could not
+// tell an empty annex from a missing one.
 const readCsv = (...p) => {
   const f = path.join(ROOT, ...p);
-  return fs.existsSync(f) ? CSV.read(f).records : [];
+  if (!fs.existsSync(f)) {
+    console.error(`render.js: required input ${p.join("/")} is absent — run node tools/build.js first`);
+    process.exit(2);
+  }
+  return CSV.read(f).records;
 };
 const master = readCsv("registers", "master.csv");
 const domains = readCsv("registers", "domains.csv");
@@ -42,15 +56,49 @@ const gapCov = readCsv("annexes", "vocabulary-gaps.csv");
 if (!master.length) { console.error("registers/master.csv is empty or absent — run node tools/build.js first"); process.exit(2); }
 if (!parts.length || parts.length !== new Set(domains.map((d) => Number(d.Part))).size) { console.error("parts.csv does not cover every part in use — refusing to render a document with unnamed parts"); process.exit(2); }
 
+// The renderer interpolates these fields into running prose, not only into tables. A renamed or dropped
+// column would otherwise print the literal word "undefined" inside a requirement heading and both
+// `--verify` gates would bless the result, because they compare bytes and the bytes are reproducible.
+const PROSE_FIELDS = {
+  "registers/master.csv": ["ID", "Domain", "Part", "Title", "Requirement", "Rationale", "Acceptance",
+    "Verification_Method", "Gate", "Profile", "Owner", "Scope", "Applicability", "Needs", "Claim_scope",
+    "Basis", "Origin", "Anchor_grade", "Source_Anchor", "Status", "Evidence", "Split_candidate", "Notes"],
+  "registers/parts.csv": ["Part", "Title", "Question_answered", "Reading_note"],
+  "registers/domains.csv": ["Domain", "Part", "Title", "Owning_Role", "Intent_of_the_domain"],
+  "registers/clauses.csv": ["ID", "Master_Parent", "Domain", "Scope", "Requirement", "Acceptance"],
+  "registers/vocabulary.csv": ["Set", "Value", "Kind", "Meaning"],
+  "registers/needs-coverage.csv": ["ID", "Need", "Rows", "Adopted", "Authored", "Parts", "Gates"],
+};
+for (const [src, cols] of Object.entries(PROSE_FIELDS)) {
+  const rows = src === "registers/master.csv" ? master : src === "registers/parts.csv" ? parts
+    : src === "registers/domains.csv" ? domains : src === "registers/clauses.csv" ? clauses
+      : src === "registers/vocabulary.csv" ? vocab : needsCov;
+  for (const r of rows) for (const c of cols) if (r[c] === undefined) {
+    console.error(`render.js: ${src} has no '${c}' column (row ${r.ID || "?"}) — that field is interpolated into prose, where a missing value prints as the word "undefined"`);
+    process.exit(2);
+  }
+}
+
 const vmean = new Map(vocab.map((v) => [`${v.Set} ${v.Value}`, v.Meaning]));
-const kindOf = new Map(vocab.filter((v) => v.Set === "condition").map((v) => [v.Value, v.Kind]));
-const metric = (k, fb = "0") => { const d = defects.find((x) => x.Metric === k); return d ? String(d.Value) : String(fb); };
+// A metric that no longer exists is not a metric worth zero. Defaulting made a renamed or lost row in
+// defect-metrics.csv render as a clean bill of health: "0 orphans" printed whether the measurement said
+// zero or the measurement had been deleted.
+const metric = (k) => {
+  const d = defects.find((x) => x.Metric === k);
+  if (!d) {
+    console.error(`render.js: registers/defect-metrics.csv carries no metric '${k}' — rendering a lost measurement as zero would report it as a clean result`);
+    process.exit(2);
+  }
+  return String(d.Value);
+};
 const count = (fn) => master.filter(fn).length;
 const N = master.length;
 const ADOPTED = count((r) => r.Origin === "ADOPTED");
 const AUTHORED = count((r) => r.Origin === "AUTHORED");
 const STUDY = count((r) => r.Basis === "sdv-study");
 const CENSUS = count((r) => r.Basis === "estate-census");
+const NEEDS_ZERO = needsCov.filter((n) => !Number(n.Rows)).length;
+const ROWS_UNLINKED = Number(metric("rows_need_unassigned"));
 const PARTS_USED = [...new Set(master.map((r) => Number(r.Part)))].sort((a, b) => a - b);
 
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
@@ -81,11 +129,26 @@ const BASIS_MEANING = {
 const L = [];
 const p = (s = "") => L.push(s);
 
+// ---------- release identity ----------
+// The document version is not typed here: it is read from package.json and cross-checked against the
+// CHANGELOG section for that version, so a release that bumps one file and forgets the other fails the
+// render instead of publishing a document whose identity no committed file backs.
+const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+const RELEASE = String(PKG.version || "");
+if (!/^\d+\.\d+\.\d+$/.test(RELEASE)) { console.error(`render.js: package.json version '${RELEASE}' is not a release identifier`); process.exit(2); }
+const CHANGELOG = fs.readFileSync(path.join(ROOT, "CHANGELOG.md"), "utf8");
+const relLine = CHANGELOG.split("\n").find((l) => new RegExp(`^##\\s+\\[?${RELEASE.replace(/\./g, "\\.")}\\]?`).test(l)) || null;
+if (!relLine) { console.error(`render.js: package.json declares version ${RELEASE}, but CHANGELOG.md has no '## ${RELEASE}' section — the document would publish a version no committed record describes`); process.exit(2); }
+const REL_DATE = (/\d{4}-\d{2}-\d{2}/.exec(relLine) || [])[0] || null;
+if (!REL_DATE) { console.error(`render.js: the CHANGELOG.md section for ${RELEASE} carries no YYYY-MM-DD date, so the document cannot publish a release date`); process.exit(2); }
+const UNMARKED = count((r) => r.Status === "DRAFT" && r.Evidence === "NOT RUN");
+
 p(`# ZARC-Labs Master Software Requirements Specification`);
 p();
 p(`| | |`);
 p(`| --- | --- |`);
-p(`| **Document status** | DRAFT — all ${N} rows carry \`Status=DRAFT\` and \`Evidence=NOT RUN\` |`);
+p(`| **Document version** | ${RELEASE} — released ${REL_DATE}; the identity held in \`package.json\` and \`CHANGELOG.md\`, which this render refuses to contradict |`);
+p(`| **Document status** | Published for customer review — ${UNMARKED} of ${N} rows carry \`Status=DRAFT\` and \`Evidence=NOT RUN\` |`);
 p(`| **Register digest** | \`${DIGEST}\` — SHA-256 over \`registers/master.csv\`, first 16 hex characters |`);
 p(`| **Rows** | ${N} — ${ADOPTED} carried from the estate's controlled register, ${AUTHORED} newly written |`);
 p(`| **Basis of the new rows** | ${CENSUS} against measured conditions in the estate repositories, ${STUDY} against the ecosystem study |`);
@@ -98,14 +161,16 @@ p(`## Reproducing this document`);
 p();
 p(`\`\`\`bash`);
 p(`node tools/build.js            # assemble master.csv and every derived table from registers/`);
-p(`node tools/check.js            # fail-closed validation; exit 1 on any error`);
+p(`node tools/check.js            # fail-closed validation; exit 1 on any error, exit 2 when a measurement cannot be taken`);
 p(`node tools/render.js           # regenerate SRS.md`);
-p(`npm run verify                 # build --verify && render --verify && check --master`);
+p(`npm test                       # ${PKG.scripts.test}`);
+p(`npm run verify                 # ${PKG.scripts.verify}`);
 p(`\`\`\``);
 p();
 p(`Both \`--verify\` gates exit 3 when a committed artifact is not the byte output of its inputs, so a`);
-p(`generated file cannot be quietly hand-edited. Nothing in this document is typed by hand except the`);
-p(`paragraphs you are reading; every number, table and identifier range is computed from the registers.`);
+p(`generated file cannot be quietly hand-edited, and \`npm run verify\` ends by running the gate suite that`);
+p(`mutates each rule to prove it can still fail. Every count and table here is computed from \`registers/\`;`);
+p(`what the register actually contains.`);
 p();
 p(`Identifiers never move. \`ZRS-<DOM>-<nnn>\` uses permanent blocks — \`001-199\` for rows carried from the`);
 p(`estate's controlled register, \`200\` reserved and permanently empty, \`201-999\` for authored rows — so`);
@@ -169,6 +234,10 @@ p(`## I.4 Reading conventions`);
 p();
 p(`- **Status and evidence.** Every row is \`DRAFT\` with \`Evidence=NOT RUN\`. This specification is the demand`);
 p(`  side of the estate, not the result side; it records what must be true, not what has been shown.`);
+p(`- **Row labels.** A row block prints \`Applicability\`, \`Anchor\` and \`Notes\` beneath the obligation. \`Anchor\``);
+p(`  is that row's \`Source_Anchor\` — the file whose measured state motivated the requirement — and is never`);
+p(`  labelled \`Evidence\`, because in this register that word belongs only to the honesty marker`);
+p(`  \`Evidence=NOT RUN\`. A citation is not a claim that the cited file satisfies the row.`);
 p(`- **One obligation per row.** A requirement contains exactly one \`shall\`. A row holding two is either split`);
 p(`  or flagged \`Split_candidate: yes\` with both halves stated; the counts are in section V.5.`);
 p(`- **Applicability** is written \`<activation> / <qualifier>\`. Both halves must exist in the condition`);
@@ -251,10 +320,10 @@ p();
 p(tbl(["Need", "Statement", "Rows", "Carried", "Authored", "Parts", "Gates"],
   needsCov.map((n) => ({ Need: `\`${n.ID}\``, Statement: n.Need, Rows: n.Rows, Carried: n.Adopted, Authored: n.Authored, Parts: n.Parts, Gates: n.Gates }))));
 p();
-p(`${needsCov.filter((n) => !Number(n.Rows)).length} needs are served by no row;`);
-p(`${needsCov.filter((n) => Number(n.Rows) >= 20).length} are served by twenty or more. ${metric("rows_need_unassigned")} rows`);
-p(`carry no need linkage. The build does not infer one: fabricating a demand linkage a row never stated would`);
-p(`turn traceability into decoration, so the count is published as an open input (section V.7, item 4).`);
+p(`${NEEDS_ZERO} needs are served by no row; ${needsCov.filter((n) => Number(n.Rows) >= 20).length} are served by twenty or`);
+p(`more, and ${ROWS_UNLINKED} rows carry no need linkage. The build does not infer one: fabricating a demand`);
+p(`linkage a row never stated would turn traceability into decoration, so an unfinished spine is published as`);
+p(`an open input in section V.7 rather than filled in.`);
 p();
 p(`---`);
 p();
@@ -298,7 +367,7 @@ for (const partNo of PARTS_USED) {
       p(`**Acceptance.** ${r.Acceptance}`);
       const extras = [];
       if (r.Applicability) extras.push(`- Applicability: \`${r.Applicability}\``);
-      if (r.Source_Anchor) extras.push(`- Evidence: ${r.Source_Anchor}`);
+      if (r.Source_Anchor) extras.push(`- Anchor: ${r.Source_Anchor}`);
       if (r.Notes) extras.push(`- Notes: ${r.Notes}`);
       if (extras.length) { p(); p(extras.join("\n")); }
     }
@@ -354,10 +423,22 @@ p(tbl(["Metric", "Value", "Meaning"], defects.map((d) => ({ Metric: `\`${d.Metri
 p();
 p(`## V.6 Ecosystem study consumption`);
 p();
+// Computed from the census rather than asserted: the sentence used to claim "${metric(...)} dossiers remain
+// uncited" while the only uncited object was a LANDSCAPE section, and the dossier limb of that figure is an
+// error the build cannot ship with. The two classes are stated separately and cross-checked against the
+// published metric, so a renamed class shows up as a refusal instead of a wrong sentence.
+const UNC_DOSS = studyCov.filter((s) => s.Kind === "dossier" && !Number(s.Rows_citing)).length;
+const UNC_SECT = studyCov.filter((s) => s.Kind === "study-section" && !Number(s.Rows_citing));
+if (UNC_DOSS + UNC_SECT.length !== Number(metric("study_objects_uncited"))) {
+  console.error(`render.js: study-coverage.csv counts ${UNC_DOSS} uncited dossiers and ${UNC_SECT.length} uncited sections, which is not the ${metric("study_objects_uncited")} that defect-metrics.csv publishes`);
+  process.exit(2);
+}
 p(`\`studies/sdv/\` is not a bibliography. The register is required to have read it: ${studyCov.filter((s) => s.Kind === "dossier").length}`);
-p(`subject dossiers and ${studyCov.filter((s) => s.Kind === "study-section").length} study sections are enumerated, and a`);
-p(`dossier cited by no requirement is a validation **error** rather than a warning — ${metric("study_objects_uncited")} remain`);
-p(`uncited. ${STUDY} rows (${pct(STUDY, N)} of the register) carry the study as their basis.`);
+p(`subject dossiers and ${studyCov.filter((s) => s.Kind === "study-section").length} study sections are enumerated below, each with`);
+p(`the number of rows that cite it. A dossier cited by no requirement is a validation **error**, and ${UNC_DOSS}`);
+p(`stand${UNC_DOSS === 1 ? "s" : ""} uncited; an uncited section is reported rather than quietly excluded, and`);
+p(`${UNC_SECT.length} stand${UNC_SECT.length === 1 ? "s" : ""} uncited${UNC_SECT.length ? ` (${UNC_SECT.map((s) => `\`${s.Object}\``).join(", ")})` : ""}.`);
+p(`${STUDY} rows (${pct(STUDY, N)} of the register) carry the study as their basis.`);
 p();
 p(`### V.6.1 Study sections`);
 p();
@@ -381,20 +462,28 @@ p(`## V.7 Open owner inputs`);
 p();
 p(`Recorded as inputs, not decisions. Nothing below is resolved by this document and no row claims it is.`);
 p();
-p(`1. **Profile catalogue reconciliation** — the estate's validator and its published catalogue disagree;`);
-p(`   this register preserves the validator's set and the divergence (${metric("profile_codes_declared")} declared, ${metric("profile_codes_used")} used).`);
-p(`2. **Gate ladder semantics** — section II.1 is this document's reading, offered for correction by the owner`);
-p(`   who allocated the gates.`);
-p(`3. **Applicability normalization** — ${metric("rows_applicability_out_of_grammar")} carried rows sit outside the two-token grammar.`);
-p(`4. **Need assignment** — ${metric("rows_need_unassigned")} rows carry no \`ZRN\` linkage and ${needsCov.filter((n) => !Number(n.Rows)).length} needs serve no row.`);
-p(`5. **Multi-obligation splits** — ${metric("rows_multi_obligation")} rows hold more than one modal verb, of which ${metric("rows_split_candidate")} are declared split candidates.`);
-p(`6. **Vocabulary amendments** — the ${gapCov.length} tokens in section V.6.3, plus any condition token`);
-p(`   required by a stack family the inherited vocabulary does not name.`);
-p(`7. **Baseline signature and acceptance state** — governed by the estate's §30 record: signing not`);
-p(`   recorded, approval unsigned, acceptance not run. This repository changes none of that and has no`);
-p(`   authority to.`);
-p(`8. **Licensing coverage** — estate SPDX coverage is uneven; this repository's own declaration is in`);
-p(`   \`LICENSE\`, \`REUSE.toml\` and \`SECURITY.md\`.`);
+// Numbered as data. The list was hand-numbered, which let a closed item stay printed: "Need assignment — 0
+// rows carry no ZRN linkage and 0 needs serve no row" was offered to a customer as an open input while
+// defect-metrics.csv reported both figures at zero. An item now appears only while its figure is non-zero,
+// and the numbering follows the list rather than the author.
+const OPEN_INPUTS = [
+  `**Profile catalogue reconciliation** — the estate's validator and its published catalogue disagree;
+   this register preserves the validator's set and the divergence (${metric("profile_codes_declared")} declared, ${metric("profile_codes_used")} used).`,
+  `**Gate ladder semantics** — section II.1 is this document's reading, offered for correction by the owner
+   who allocated the gates.`,
+  `**Applicability normalization** — ${metric("rows_applicability_out_of_grammar")} carried rows sit outside the two-token grammar.`,
+  ...(NEEDS_ZERO || ROWS_UNLINKED
+    ? [`**Need assignment** — ${ROWS_UNLINKED} rows carry no \`ZRN\` linkage and ${NEEDS_ZERO} needs serve no row.`] : []),
+  `**Multi-obligation splits** — ${metric("rows_multi_obligation")} rows hold more than one modal verb, of which ${metric("rows_split_candidate")} are declared split candidates.`,
+  `**Vocabulary amendments** — the ${gapCov.length} tokens in section V.6.3, plus any condition token
+   required by a stack family the inherited vocabulary does not name.`,
+  `**Baseline signature and acceptance state** — governed by the estate's §30 record: signing not
+   recorded, approval unsigned, acceptance not run. This repository changes none of that and has no
+   authority to.`,
+  `**Licensing coverage** — estate SPDX coverage is uneven; this repository's own declaration is in
+   \`LICENSE\`, \`REUSE.toml\` and \`NOTICE\`, and \`SECURITY.md\` states how to report a vulnerability.`,
+];
+p(OPEN_INPUTS.map((o, i) => o.split("\n").map((l, j) => (j === 0 ? `${i + 1}. ${l}` : l)).join("\n")).join("\n"));
 p();
 p(`---`);
 p();
@@ -406,8 +495,13 @@ p(`| A | \`annexes/lineage.csv\` | ${lineage.length} rows mapping each carried r
 p(`| B | \`annexes/domain-part-summary.csv\` | Per-domain counts by origin, basis and anchor grade |`);
 p(`| C | \`annexes/study-coverage.csv\` | ${studyCov.length} study objects with the number of rows citing each |`);
 p(`| D | \`annexes/vocabulary-gaps.csv\` | Declared token gaps awaiting an owner amendment |`);
-p(`| E | \`census/\` | ${7} measured census files over the estate repositories — the evidence base for every \`estate-census\` row |`);
-p(`| F | \`studies/sdv/\` | The layered ecosystem study: ${studyCov.filter((s) => s.Kind === "dossier").length} subject dossiers, the cross-layer reference, adjudications and machine registers |`);
+// Derived, not typed. A literal here was the hand-written number the document's own preamble claimed did
+// not exist: splitting or renaming a census file left "7 measured census files" printed while the directory
+// held eight, and both drift gates stayed green because nothing recomputed it.
+const CENSUS_DOCS = fs.readdirSync(path.join(ROOT, "census")).filter((f) => f.endsWith(".md") && f !== "README.md").length;
+const STUDY_REGS = fs.readdirSync(path.join(ROOT, "studies", "sdv", "registers")).filter((f) => /\.(csv|json)$/.test(f)).length;
+p(`| E | \`census/\` | ${CENSUS_DOCS} measured census files over the estate repositories — the evidence base for every \`estate-census\` row |`);
+p(`| F | \`studies/sdv/\` | The layered ecosystem study: ${studyCov.filter((s) => s.Kind === "dossier").length} subject dossiers, the cross-layer reference, and ${STUDY_REGS} machine registers under \`studies/sdv/registers/\` |`);
 p(`| G | \`registers/*.csv\` | Machine form of every table in this document |`);
 p(`| H | \`TAXONOMY.md\`, \`GOVERNANCE.md\` | Domain boundaries; which estate rules this register adopts and which it tightens |`);
 p();
@@ -415,17 +509,27 @@ p(`*(generated from \`registers/master.csv\` digest \`${DIGEST}\`; ${N} rows; ${
 p();
 
 const text = L.join("\n") + "\n";
-if (verify) {
-  const have = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : null;
-  if (have !== text) {
-    console.error(`SRS.md drift: ${have === null ? "absent" : `${Math.abs(have.length - text.length)} bytes differ`}`);
-    process.exit(3);
-  }
-  console.log("render --verify: no drift");
-  process.exit(0);
-}
-fs.writeFileSync(OUT, text);
+// The vacuity guard runs before the verify early-exit. It used to sit after it, so CI — which calls only
+// the `--verify` form — never reached the one assertion that asks whether the register's rows appear as
+// headings at all.
 const expect = master.length;
 const rendered = (text.match(/^#### ZRS-/gm) || []).length;
 if (rendered !== expect) { console.error(`RENDER VACUITY: ${rendered} requirement headings for ${expect} rows`); process.exit(2); }
+if (verify) {
+  const have = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : null;
+  if (have !== text) {
+    // A byte-count delta is not a diagnosis: a same-length edit reported "0 bytes differ", and the lengths
+    // are UTF-16 code units besides. Report the real size and where the two documents split.
+    let at = 0;
+    if (have !== null) while (at < text.length && have[at] === text[at]) at++;
+    const where = have === null
+      ? "absent"
+      : `at offset ${at}: on disk ${JSON.stringify(have.slice(at, at + 40))}, rendered ${JSON.stringify(text.slice(at, at + 40))}`;
+    console.error(`SRS.md drift (${Buffer.byteLength(have ?? "")} bytes on disk, ${Buffer.byteLength(text)} rendered): ${where}`);
+    process.exit(3);
+  }
+  console.log(`render --verify: no drift (${rendered} rows, ${Buffer.byteLength(text)} bytes)`);
+  process.exit(0);
+}
+fs.writeFileSync(OUT, text);
 console.log(`wrote SRS.md lines=${text.split("\n").length} bytes=${Buffer.byteLength(text)} rows=${N} headings=${rendered}`);

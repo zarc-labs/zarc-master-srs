@@ -13,13 +13,13 @@
 //   registers/needs-bindings.csv row -> need bindings for rows whose lane text left the need unstated
 //   registers/adopted.csv        rows carried in from the estate's controlled register
 //   registers/clauses.csv        sub-clauses (<master-id>.<k>)
-//   registers/drafts/*.jsonl     authored rows; A* = measured against the estate, S* = derived from the SDV study
+//   registers/lanes/*.jsonl      authored rows; A* = measured against the estate, S* = derived from the SDV study
 //
 // Also committed, also an input, but generated rather than hand-maintained:
 //   registers/allocations.csv    the permanent identifier ledger (`ID,Key` with Key = `<lane>#<Title>`)
 // It seeds itself from positional numbering on a repository with no ledger, then freezes: every later
 // build resolves an existing row's number from the ledger instead of from its position, so adding a row
-// anywhere cannot renumber a row anywhere else. See the allocation block below `// ---------- assemble`.
+// anywhere cannot renumber a row anywhere else. See the block headed `---------- identifier allocation`.
 //
 // Determinism contract: output depends only on these files and on stable sort keys
 // (part, domain, sequence) — never on mtime, hash order or file arrival order. Every number in
@@ -57,8 +57,16 @@ const CSV = require("./csv.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const REG = path.join(ROOT, "registers");
-const DRAFTS = path.join(REG, "drafts");
-const verify = process.argv.includes("--verify");
+const LANES = path.join(REG, "lanes");
+// Fail closed on an argument this file does not implement. `includes("--verify")` read a typo
+// (`--verfiy`) as "not verifying", which writes the artifacts while the caller believes it is only
+// comparing them — the reverse of the safe direction for a generator that CI gates on.
+const argv = process.argv.slice(2);
+for (const a of argv) if (a !== "--verify") {
+  console.error(`build.js: unknown argument '${a}'. Usage: node tools/build.js [--verify]`);
+  process.exit(2);
+}
+const verify = argv.includes("--verify");
 
 const MASTER_COLS = [
   "ID", "Domain", "Part", "Title", "Requirement", "Rationale", "Acceptance", "Verification_Method",
@@ -66,7 +74,7 @@ const MASTER_COLS = [
   "Origin", "Basis", "Source_Anchor", "Anchor_grade", "Split_candidate", "Notes",
 ];
 
-// Draft basis by file prefix: A<lane> = measured against the estate repositories,
+// Lane basis by file prefix: A<lane> = measured against the estate repositories,
 // S<lane> = derived from the ecosystem study shipped under studies/.
 const BASIS = (lane) => (/^A/.test(lane) ? "estate-census" : /^S/.test(lane) ? "sdv-study" : "unclassified");
 // The profile vocabulary declares combinations as values ("P-INTEROP / P-BROKER"), so spacing is
@@ -88,7 +96,7 @@ const vocab = readCsv(REG, "vocabulary.csv");
 // catalogue is cross-checked here rather than left for the reader to notice.
 const PART_CODES = new Set(parts.map((x) => Number(x.Part)));
 for (const d of domains) if (!PART_CODES.has(Number(d.Part))) throw new Error(`domains.csv: ${d.Domain} has Part ${d.Part}, which parts.csv does not declare`);
-for (const x of parts) if (!domains.some((d) => Number(d.Part) === Number(x.Part))) throw new Error(`parts.csv: part ${x.Part} (${x.Title}) contains no domain — an empty part is a drafting error`);
+for (const x of parts) if (!domains.some((d) => Number(d.Part) === Number(x.Part))) throw new Error(`parts.csv: part ${x.Part} (${x.Title}) contains no domain — an empty part is an authoring error`);
 const needs = readCsv(REG, "needs.csv");
 const adopted = readCsv(REG, "adopted.csv");
 const clausesIn = readCsv(REG, "clauses.csv");
@@ -126,12 +134,24 @@ function needsFor(id, own) {
 const condSet = new Set(vocab.filter((v) => v.Set === "condition").map((v) => v.Value));
 
 // ---------- authored rows ----------
-const draftFiles = fs.existsSync(DRAFTS) ? fs.readdirSync(DRAFTS).filter((f) => f.endsWith(".jsonl")).sort() : [];
 const authored = [];
 const malformed = [];
-for (const f of draftFiles) {
-  const text = fs.readFileSync(path.join(DRAFTS, f), "utf8");
-  if (text.includes("\r\n")) throw new Error(`${f}: CRLF — drafts must use LF endings`);
+const laneDir = fs.existsSync(LANES) ? fs.readdirSync(LANES) : [];
+const laneFiles = laneDir.filter((f) => f.endsWith(".jsonl")).sort();
+// Refuse an unrecognised name outright. The A/S prefix is what assigns a row its Basis, so a scratch
+// file left in this directory would otherwise be ingested and published as register evidence with an
+// undeclared basis — and one filtered out by the `.jsonl` test would be invisible instead of refused.
+for (const f of laneFiles) if (!/^[AS]\d+\.jsonl$/.test(f)) {
+  console.error(`REFUSING to build — ${path.join(LANES, f)} is not a lane file. Names are A<number>.jsonl (rows measured against the estate repositories) or S<number>.jsonl (rows derived from the ecosystem study); the prefix sets each row's Basis.`);
+  process.exit(2);
+}
+for (const f of laneDir) if (!f.endsWith(".jsonl")) {
+  console.error(`REFUSING to build — ${path.join(LANES, f)} is not a lane file and is being ignored by the build. Anything authored belongs in an A<number>.jsonl or S<number>.jsonl lane; anything else does not belong in ${LANES}.`);
+  process.exit(2);
+}
+for (const f of laneFiles) {
+  const text = fs.readFileSync(path.join(LANES, f), "utf8");
+  if (text.includes("\r\n")) throw new Error(`${f}: CRLF — lane files must use LF endings`);
   const lane = f.replace(/\.jsonl$/, "");
   const body = text.split("\n");
   if (body.length && body[body.length - 1] === "") body.pop();   // a text file ends with one LF
@@ -149,7 +169,7 @@ for (const f of draftFiles) {
   });
 }
 if (malformed.length) {
-  console.error("REFUSING to build — malformed draft rows:\n  " + malformed.slice(0, 12).join("\n  "));
+  console.error("REFUSING to build — malformed lane rows:\n  " + malformed.slice(0, 12).join("\n  "));
   if (malformed.length > 12) console.error(`  ... ${malformed.length - 12} more`);
   process.exit(2);
 }
@@ -321,15 +341,18 @@ const profileTokens = () => {
 const idBlocks = () => domains.map((d) => {
   const ns = built.filter((r) => r.Domain === d.Domain)
     .map((r) => Number(r.ID.match(/-(\d{3})$/)[1])).sort((a, b) => a - b);
-  const low = ns.filter((n) => n <= 199), high = ns.filter((n) => n >= 201);
+  // Named `carried`/`authored`: calling the second list `high` shadowed the module-level ledger map of
+  // the same name, so the guard below read `high[d.Domain]` off an *array*, always got `undefined`, and
+  // published the live maximum as the next free number — which would re-offer a retired row's number.
+  const carried = ns.filter((n) => n <= 199), authored = ns.filter((n) => n >= 201);
   // The next free number is the high-water mark of the LEDGER, not of the live rows: a retired row has
   // spent its number, so `Next_free` must not offer it again.
   const last = Math.max(ns.length ? ns[ns.length - 1] : 0, high[d.Domain] || 0);
   return {
     Domain: d.Domain, Part: d.Part, Title: d.Title, Rows: ns.length,
-    Adopted_rows: low.length, Adopted_max: low.length ? String(low[low.length - 1]).padStart(3, "0") : "-",
-    Authored_rows: high.length, Authored_min: high.length ? String(high[0]).padStart(3, "0") : "-",
-    Authored_max: high.length ? String(high[high.length - 1]).padStart(3, "0") : "-",
+    Adopted_rows: carried.length, Adopted_max: carried.length ? String(carried[carried.length - 1]).padStart(3, "0") : "-",
+    Authored_rows: authored.length, Authored_min: authored.length ? String(authored[0]).padStart(3, "0") : "-",
+    Authored_max: authored.length ? String(authored[authored.length - 1]).padStart(3, "0") : "-",
     Next_free: String(last + 1).padStart(3, "0"), Headroom: 999 - last,
     Separator_200_empty: ns.includes(200) ? "VIOLATION" : "ok",
   };
@@ -420,7 +443,7 @@ for (const r of built) {
   }
 }
 const vocabularyGaps = [...gapMap.values()].map((g) => ({
-  Kind: g.kind, Token: g.Token, Rows: g.rows.length, Domains: [...g.domains].sort().join(" "),
+  Kind: g.kind, Token: g.token, Rows: g.rows.length, Domains: [...g.domains].sort().join(" "),
   Row_ids: g.rows.slice(0, 12).join(" ") + (g.rows.length > 12 ? " …" : ""),
 })).sort((a, b) => b.Rows - a.Rows || cmp(a.Token, b.Token));
 
@@ -482,7 +505,16 @@ const put = (file, header, recs) => {
   if (verify) {
     const have = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
     compared++;
-    if (have !== want) out.push(`DRIFT ${file} (${have === null ? "absent on disk" : `${Math.abs(have.length - want.length)} bytes differ`})`);
+    if (have !== want) {
+      // A byte-count delta alone is not a diagnosis: two artifacts of equal length that differ in the
+      // middle reported "0 bytes differ", which read as though nothing was wrong. Show where they split.
+      let at = 0;
+      if (have !== null) while (at < want.length && have[at] === want[at]) at++;
+      const where = have === null
+        ? "absent on disk"
+        : `first difference at offset ${at}: on disk ${JSON.stringify(have.slice(at, at + 40))}, built ${JSON.stringify(want.slice(at, at + 40))}`;
+      out.push(`DRIFT ${file} (${where})`);
+    }
     return;
   }
   fs.mkdirSync(path.dirname(target), { recursive: true });

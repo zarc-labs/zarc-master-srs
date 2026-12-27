@@ -25,7 +25,7 @@ independently developed by Hirain" (en.hirain.com/product/480.html, page timesta
 
 - **INTEWORK-EAS-CP** (`/product/…-480.html`) — the Classic Platform BSW line, the subject of this dossier.
 - **INTEWORK-EAS-AP** (`/product/…-484.html`) — the Adaptive Platform line, for "MPU 端" (MPU-side) high-performance
-  domain controllers. Recorded separately by wave 1 as SW-L02-034.
+  domain controllers. Recorded separately by pass 1 as SW-L02-034.
 - **INTEWORK-EAS-Boot** (`/product/Bootloader解决方案-INTEWORK-EAS-Boot-728.html`) — a boot-loader solution page that
   is the *previous* link to EAS-AP in the product carousel, i.e. a fourth SKU the census does not carry at all.
 - **EAS.Configurator** and **EAS.SwcDesigner** — the CP configuration and SWC-design tools (§3).
@@ -35,7 +35,7 @@ independently developed by Hirain" (en.hirain.com/product/480.html, page timesta
   story as "**HIRAIN OS.EAS-CP**" (immorta.com/news/504.html, 2026-10-22). The census knows only "INTEWORK-EAS.CP".
 
 **The vendor's dual role is the defining fact.** HiRain is simultaneously (a) a listed automotive-electronics Tier-1
-that builds domain controllers, and (b) the BSW vendor selling the software inside them. Wave 1 encoded this in a
+that builds domain controllers, and (b) the BSW vendor selling the software inside them. Pass 1 encoded this in a
 separate record: `L05-009` has `kind: tier1` with the note "both a Tier-1 hardware supplier and a BSW vendor, so EAS
 ships in its own controllers at volume". The Chinese site's own navigation shows the three reportable business
 segments — 汽车电子产品 (electronics products), 研发服务 (development services, where EAS sits), 大总成及特种载具
@@ -47,7 +47,7 @@ as a product-line store**, which is the single clearest signal of how it is actu
 Listed on the SSE STAR Market, **stock code 688326**, ticker 经纬恒润**-W** — the "-W" suffix marks a
 **differentiated (weighted) voting-rights** share structure, which is a governance datum no census record carries (hirain.com footer
 links cninfo `stockCode=688326&orgId=9900048779`; investor relations pages of the site, fetched 2026-12-26).
-Wave 1 left `L02-031.founded: null` with the note "2003 commonly cited but not confirmed" while `L05-009` states 2003
+Pass 1 left `L02-031.founded: null` with the note "2003 commonly cited but not confirmed" while `L05-009` states 2003
 (§12 Conflict E).
 
 ## 2. Version and release reality
@@ -62,14 +62,14 @@ Verbatim, same product page:
   naming (4.9 was the last of that series).
 
 So a procurement or functional-safety diligence team that reads only `en.hirain.com` gets **no ASR identifier at all**,
-while the Chinese page names R21-11. Neither is the campaign's reference baseline: **R25-11** is the dated current CP
-release (autosar.org R25-11 release overview, 2025-11-27, the same anchor D07 used) and wave 1 / D09 record the
+while the Chinese page names R21-11. Neither is the study's reference baseline: **R25-11** is the dated current CP
+release (autosar.org R25-11 release overview, 2025-11-27, the same anchor D07 used) and pass 1 / D09 record the
 current Adaptive release as **R26-11**. R21-11 → R25-11 is a four-release gap on Classic.
 
-**(b) The Adaptive side confirms wave 1 exactly — and only for Adaptive.** "遵循AUTOSAR Adaptive **R19-11和R22-11**
+**(b) The Adaptive side confirms pass 1 exactly — and only for Adaptive.** "遵循AUTOSAR Adaptive **R19-11和R22-11**
 规范，使用**C++11、C++17**语言开发" and, in the tool section, "兼容多种数据库：支持ARXML、ODX/PDX等标准数据库文件，
-**向下兼容R19-03对应ARXML文件**" (EAS-AP page, fetched 2026-12-26). This is the source of the census/CONSOLIDATION
-line "HiRain shipping R19-11/R22-11" (the L02 lane notes line 74; adjudications.md line 697-699) — **but that pair is
+**向下兼容R19-03对应ARXML文件**" (EAS-AP page, fetched 2026-12-26). This is the source of the pass 1 census
+line "HiRain shipping R19-11/R22-11" (recorded on SW-L02-034, `registers/software.csv`) — **but that pair is
 an AP-only statement.** Any record that applies R19-11/R22-11 to the CP line is conflating the two platforms
 (§12 Conflict H). D58 §12 already used "R21-11/R22-11 (Neusoft/HiRain)" as data points; the CP figure R21-11 is now
 sourced verbatim here.
@@ -121,8 +121,8 @@ DaVinci/ISOLAR-equivalent role; unlike those tools it has **no public documentat
 **Tool-chain shape.** "解决方案包含完整的AUTOSAR工具链，运行于PC机上，分别实现AUTOSAR分层架构中各层软件的设计、生成与
 配置功能" — a complete PC-based chain covering design/generation/configuration per layer. The chain is presented as
 **two images** ("软件组件" architecture diagram and "工具链" diagram); there is no textual module list, and the
-English page names **no tools at all**. Wave 1's census tool names ("INTEWORK-TEST, SIM, DM") are **not corroborated
-by any page fetched in this pass** (§12 Conflict D); the site's menus do carry separate 电子系统研发工具（自研）and
+English page names **no tools at all**. Pass 1's census tool names ("INTEWORK-TEST, SIM, DM") are **not corroborated
+by any page fetched at the study cut-off** (§12 Conflict D); the site's menus do carry separate 电子系统研发工具（自研）and
 电子系统研发工具业务 service pages, which is where a tool-level inventory would have to come from.
 
 **AP interfaces — AP.Assistor.** "AP.Assistor 是一套配合经纬恒润 AUTOSAR 平台产品**EAP.AP**使用的工具产品，实现AUTOSAR
@@ -138,11 +138,11 @@ dynamic deployment and an integrated C++ build are the two things an AP develope
 
 **Delivery form is the differentiator:** "提供70多个标准模块，**嵌入式源码交付**" (CN) / "more than 50 standard
 modules, **embedded source code delivery**" (EN); and separately "EAS.BSW … provided to users in the form of
-**source code**". No other dossier in this wave can say that: EB, Vector and ETAS all deliver licensed binaries or
+**source code**". No other dossier in this study can say that: EB, Vector and ETAS all deliver licensed binaries or
 source under NDAs that are not publicly described.
 
 **What a developer cannot do without the vendor:** there is no public API reference, no header listing, no sample
-repository, no simulator/vECU download, no community, no issue tracker. Wave 1 already recorded "no public developer
+repository, no simulator/vECU download, no community, no issue tracker. Pass 1 already recorded "no public developer
 community" for the AP record (SW-L02-034). The vendor's own answer to that is a service: "本地化团队提供现场集成和
 产品使用培训服务" plus a listed curriculum — "AUTOSAR原理培训（基础+高级）/ 产品使用培训（软件使用培训+关键技术培训）/
 行业标准培训". **Documentation arrives as a person on site.**
@@ -152,14 +152,14 @@ community" for the AP record (SW-L02-034). The vendor's own answer to that is a 
 **AUTOSAR membership — dated and self-ranked.** "经纬恒润于**2009年加入AUTOSAR组织，是国内首家AUTOSAR软件供应商会员**，
 有10多年的AUTOSAR软件开发、推广和项目应用经验，可为客户提供完整的AUTOSAR软件产品和工具链" (hirain.com news, published
 **2020-10-10 10:06**). Joined 2009; claims to be the **first Chinese AUTOSAR software-supplier member**. The
-partnership **tier** is not stated on any page fetched here, and wave 1 records only "AUTOSAR member since 2009".
-Adjacent campaign fact to reconcile: adjudications.md line 697-699 records "**Puhua as the first Chinese premium
-partner** co-releasing CAPI 1.0 on 2026-10-28". Two "first-Chinese" claims coexist (member-of-2009 vs premium-partner);
+partnership **tier** is not stated on any page fetched here, and pass 1 records only "AUTOSAR member since 2009".
+Adjacent study fact to reconcile: pass 1 records "**Puhua as the first Chinese premium
+partner** co-releasing CAPI 1.0 on 2026-10-28" (release date contested in D09 §12 item 5). Two "first-Chinese" claims coexist (member-of-2009 vs premium-partner);
 they are compatible in wording but neither is verifiable from vendor pages, so §12 asks for the current AUTOSAR partner
 list as the arbiter. Same stale-tier defect class as D06 conflict D and D07 conflict H.
 
 **No AUTOSAR conformance report is published.** Nothing on either language site — no conformance class, no
-"demo achievement" statement, no ASR-extract list, no report PDF. Wave 1's record is correct: "no AUTOSAR conformance
+"demo achievement" statement, no ASR-extract list, no report PDF. Pass 1's record is correct: "no AUTOSAR conformance
 report publicly available" (SW-L05-034). Compliance rests on the phrase "符合AUTOSAR标准" plus a version claim (§2).
 
 **Company/management-system certifications, with the dates the vendor itself prints** (en.hirain.com/blank221.html,
@@ -192,7 +192,7 @@ gives it credit for.
 文档和服务，帮助客户更容易地实现功能安全相关要求" / "development process and products have obtained functional safety
 **ASIL-D dual certificates**". "Dual" = **development process** + **product**.
 
-**And here the campaign's census gap is wrong in HiRain's favour.** SW-L05-034 records only "vendor page states
+**And here the study's census gap is wrong in HiRain's favour.** SW-L05-034 records only "vendor page states
 certifications … but no certificate numbers published - single-source". The underlying announcements exist, are
 dated, and **name the assessor**:
 
@@ -234,9 +234,9 @@ ASIL-D mixed-criticality ECU needs; nothing public ties the TÜV NORD certificat
 **Adaptive has no safety story at all.** The EAS-AP page contains **zero** ISO 26262 / ASIL / safety-manual wording. The
 2020 announcement had explicitly framed it as future work: "未来，经纬恒润将继续与北德、**莱茵**等专业咨询公司合作，探索
 以太网、**AUTOSAR Adaptive Platform的功能安全**". Six years later, in December 2026, there is **no public AP functional
-safety certificate, claim, or statement of intent** on the vendor site. For the campaign's Adaptive line-count question
-(adjudications.md line 786-790: "seven named Adaptive implementations, **zero published conformance certificates**"),
-HiRain is a clean confirming data point *and* the only one of the four in this wave whose Adaptive line also carries no
+safety certificate, claim, or statement of intent** on the vendor site. For the study's Adaptive line-count question
+(recorded in pass 1: "seven named Adaptive implementations, **zero published conformance certificates**"),
+HiRain is a clean confirming data point *and* the only one of the four in this study whose Adaptive line also carries no
 safety wording.
 
 **Ranking the four dossiers on citability of safety artefacts (as of 2026-12-26):**
@@ -249,11 +249,11 @@ safety wording.
 3. **HiRain** — third: assessor **named and dated** (TÜV NORD, 2020-10-10, ASIL-D product certificate) and a scope
    narrative with document counts, but **no identifiers, no readable PDF, no recency**.
 4. **EB** — fourth in this specific respect: exida's 2017-03-09 ASIL-D statement for RTE/OS/TimE/E2E with no number
-   found in this campaign — D05 §5.
+   found in this study — D05 §5.
 
 So D07 §11's cell "Vendor-claimed only (see D08)" **understates HiRain** and should read: "TÜV NORD product ASIL-D
 certificate announced 2020-10-10; no certificate ID, edition or module scope published". That is a genuine improvement
-on the wave-1 record — and the reason the dossier exists.
+on the pass 1 record — and the reason the dossier exists.
 
 ## 6. Hardware and OS reach
 
@@ -266,7 +266,7 @@ on the wave-1 record — and the reason the dossier exists.
   (MCAL、BSW、RTE、CDD和SWC)" (flagchip.com.cn, **2023-03-07**). Census adds an FS805x-class item for the same supplier.
 - **Nucleisys 芯来 RISC-V** — "INTEWORK-EAS…在芯来提供的**HP060**开发板上成功适配芯来科技的RISC-V处理器"
   (nucleisys.com, **2024-04-11**); the census records the same event as an EAS-CP/AP sibling port, and it is the
-  campaign's RISC-V AUTOSAR data point.
+  study's RISC-V AUTOSAR data point.
 - **Immorta 芯必达 IM94** — "芯必达IM94 系列车规级MCU 已完成与**经纬恒润 HIRAIN OS.EAS-CP** 的AUTOSAR Classic Platform
   (CP) 基础软件适配" (**2026-10-22**, immorta.com and hirain.com/news_detail/527.html). The most recent public item.
 - **Geehy** — in census SW-L05-034 (`bsp` field); **no page fetched here confirms it** (§12 open question).
@@ -274,7 +274,7 @@ on the wave-1 record — and the reason the dossier exists.
   and foreign chip vendors and compiler environments. Compare ETAS's explicit "**more than 60 microcontrollers and
   compiler ports** … over 40 industry partners" (D07 §6). **HiRain publishes no port count at all.**
 
-**The gap is the other half of the market.** In this pass **no public, dated HiRain or third-party item was found for
+**The gap is the other half of the market.** At the study cut-off **no public, dated HiRain or third-party item was found for
 Infineon AURIX (TC3xx/TC4xx), NXP S32, Renesas RH850, TI, ST or Microchip** AUTOSAR CP ports — the six families that
 carry most Western volume (and the families ETAS and Vector name directly). That does not prove absence — HiRain's own
 wording says "国内外的芯片厂家" (domestic *and* foreign) — but it means a Tier-1 outside China cannot source an
@@ -283,7 +283,7 @@ domestic-Chinese-MCU roadmap, which is an asset in a China programme and a liabi
 
 **Adaptive / MPU-side reach:** "EAS.AP已适配**Linux、Android、QNX**等多个主流车载 POSIX 操作系统。成功搭载入**智驾、座舱、
 中央、车身、动力底盘域控及TBOX**内的SOC平台，和多家国内外主流厂商完成量产适配，助力多家OEM车型项目开发及量产" — i.e. the
-three POSIX bases (with QNX named, which matters for the QNX lane in L04), and in-house claims of volume adaptation
+three POSIX bases (with QNX named, which matters for the QNX record in L04), and in-house claims of volume adaptation
 across all five domain-controller categories plus T-BOX SoCs. The QNX/Android/Linux breadth is the strongest *technical*
 breadth claim on the AP page; it is unquantified and has no customer name attached (census L02-031 classifies the same
 sentence as "vendor claim").
@@ -299,7 +299,7 @@ the English page's wording in brackets:
 - "多种License类型来满足客户不同的研发和项目需求" — *"[f]lexible license authorization methods"*. Type names, duration,
   node/ECC structure: none published.
 - "嵌入式源码交付" / "EAS.BSW … provided to users in the form of source code" — **source code delivery as a standard
-  offer**, the only such public statement in this wave.
+  offer**, the only such public statement in this study.
 - "可提供主流OEM定制版本" — OEM-customised versions, i.e. variant forks per OEM are the norm rather than the exception.
 - Services are priced into the conversation, not the SKU: "全项目周期的技术支持服务，贯穿项目售前、启动、开发、集成、测试、
   验收、售后", on-site integration and training, custom development ("根据客户需求，提供定制化的方案和服务"),
@@ -323,7 +323,7 @@ RTA-VRTE Starter Kit) and minus D05's free evaluation download.
   parse** — grade B/C, see Sources 6–8.)
 - Segment datum: "2025年H1 电子产品业务收入为25.46亿元，同比+51.56%" (analyst note, **2025-09-01**) — growth is in the
   electronics/products business, not in the services line where EAS sits.
-- FX conversion is mine, not the vendor's: RMB 6.848 bn ≈ **€ 0.87 bn** at ~7.9 RMB/EUR.
+- FX conversion is the study's own, not the vendor's: RMB 6.848 bn ≈ **€ 0.87 bn** at ~7.9 RMB/EUR.
 
 **Read that against the other three:** ETAS **€542 m (2025)** for a company where BSW/tools are the core business
 (D07 §7); Vector ~**€770 m (2019)**, last widely cited public figure (D06 §7); Elektrobit a subsidiary with no
@@ -349,7 +349,7 @@ ships in its own controllers at volume" — self-supply is the one adoption clai
 2026-10-22 — are the strongest *independent* public corroboration that the product exists and is integrated with real
 silicon; note they are mutual-marketing co-announcements, i.e. vendor-adjacent rather than neutral.
 
-**Other lanes' cross-references:** census `SW-L06-001` (NVIDIA) lists "HiRain/ZEEKR" among DRIVE-based programmes, and
+**Other dossiers' cross-references:** census `SW-L06-001` (NVIDIA) lists "HiRain/ZEEKR" among DRIVE-based programmes, and
 `L02-031` records the AP product appearing in 智驾/座舱/中央/车身/动力底盘 domain controllers and T-BOX SoCs, classified
 as a **vendor claim**; the cechina product page for the company is dated **2024-11-06** (census).
 
@@ -358,10 +358,10 @@ as a **vendor claim**; the cechina product page for the company is dated **2024-
 量产适配，助力多家OEM车型项目开发及量产" — "many", no count, no name, no date. Compare ETAS's "350+ customers /
 4 billion ECUs in production" and Vector's module/package counts (D06/D07 §8). **HiRain publishes the weakest quantified
 adoption story of the four while plausibly having one of the strongest real deployment bases (its own ECUs) — which is
-exactly the profile of a black-box supplier.** Wave 1 already flagged the flip side of the dual role: "HiRain is a
+exactly the profile of a black-box supplier.** Pass 1 already flagged the flip side of the dual role: "HiRain is a
 competitor Tier-1 makes some OEMs treat it as a black box" (SW-L05-034 `integration_risk`).
 
-**China-market frame for the campaign.** adjudications.md line 697-699 groups HiRain with Neusoft Reach and Puhua as the
+**China-market frame for the study.** Pass 1 groups HiRain with Neusoft Reach and Puhua as the
 国产AUTOSAR三巨头 and concludes "**China is not forking AUTOSAR; it is buying a seat in it while legislating around
 it**." D08 is the dossier that tests that sentence hardest, because HiRain is the only one of the three with a dated
 Western-assessor product certificate (TÜV NORD, 2020-10-10) **and** the only one that has published an ASR identifier
@@ -410,8 +410,8 @@ the qualification work yourself.
 - **ASR currency is a ceiling, not a footnote.** A CP line whose published baseline is **R21-11** (CN page) or
   "**AUTOSAR 4.x**" (EN page) cannot, on public evidence, carry the features that the 2026 programmes actually specify:
   the R22-11→R25-11 CP evolution, Ethernet-heavy zonal topologies, **Classic-platform DDS** (opened in R25-11 per D10),
-  SOVD-style service-oriented diagnostics, TSN breadth. This interacts with the campaign's memory-shortage finding
-  (adjudications.md line 862: "the memory shortage is an architectural driver, not a procurement footnote") only
+  SOVD-style service-oriented diagnostics, TSN breadth. This interacts with the study's memory-shortage finding
+  (recorded in pass 1: "the memory shortage is an architectural driver, not a procurement footnote") only
   obliquely — HiRain's page does not make memory-footprint claims at all, unlike ETAS's "up to 50 %" (D07 §1).
 - **Version invisibility blocks upgrade planning.** No version, no release notes, no known-issue list, no ASR mapping
   table → an OEM cannot write an upgrade clause into a contract because there is nothing to reference.
@@ -425,16 +425,16 @@ the qualification work yourself.
   the authoritative engineering artefacts to be Chinese-language and to need translation in the safety case.
 - **Cybersecurity evidence gap for export programmes.** No ISO/SAE 21434, TISAX or CSMS statement found (§4) — for an EU
   type-approval path this is a hard supplier-onboarding item, independent of AUTOSAR quality.
-- **Competitor-as-supplier.** §9; also recorded by wave 1 in SW-L05-034 as the reason some OEMs treat HiRain as a black
+- **Competitor-as-supplier.** §9; also recorded by pass 1 in SW-L05-034 as the reason some OEMs treat HiRain as a black
   box.
 - **Naming drift inside the vendor's own communications** — "INTEWORK-EAS", "INTEWORK-EAS-CP", "**HIRAIN OS**",
   "**HIRAIN OS.EAS-CP**" (2026-10-22) — means BOM/contract/Part-Number hygiene is on the customer: a purchase document
   naming one may not match a certificate naming another.
 - **AP release lag** — R19-11/R22-11 against a R26-11 current Adaptive release (D09 §1), with **no safety wording** on
-  the AP page at all (§5). Wave 1's `integration_risk` "AP release lag (R19-11/R22-11 vs R25-11)" is confirmed and, for
+  the AP page at all (§5). Pass 1's `integration_risk` "AP release lag (R19-11/R22-11 vs R25-11)" is confirmed and, for
   safety-bearing AP uses, understated.
 - **Method note for later passes:** what is *absent* from public sources here is itself data — no errata, no customer
-  complaints, no independent technical write-ups, no conference papers were reachable in this pass, so the negative
+  complaints, no independent technical write-ups, no conference papers were reachable at the study cut-off, so the negative
   findings cannot be read as quality signals, only as coverage limits.
 
 ## 11. Alternatives and the actual trade
@@ -451,7 +451,7 @@ Same question as D05 §11, D06 §11, D07 §11: **what does a Tier-1 actually pay
 
 **Verdict.** HiRain is the mirror image of ETAS. Where ETAS sells **evidence as a product** (Qualification Packs) and
 hides its code and its prices, HiRain **sells the code and hides the evidence**: the strongest public commercial terms
-in this wave — readable source, per-module purchase, OEM-specific variants — attached to the weakest public
+in this study — readable source, per-module purchase, OEM-specific variants — attached to the weakest public
 documentation and the least verifiable certification story (assessor named and dated, everything else unpublished).
 
 A Tier-1 buying EAS is buying: (1) the ability to own and port the BSW it pays for; (2) immediate alignment with the
@@ -462,15 +462,15 @@ scope, no re-audit since 2020-10-10; (3) cybersecurity/process evidence that EU 
 arm's-length procurement, because the vendor sells competing controllers.
 
 **Substitutes, by programme type.** For a **China-market** vehicle where domestic silicon is mandated or priced-in:
-**Neusoft Reach NeuSAR** (D11) and **Puhua/iSOFT** (D09) are the direct alternates — the 国产AUTOSAR三巨头 grouping in
-adjudications.md line 697-699 is the market's own categorisation, and the tie-breakers are chip relationships, not
+**Neusoft Reach NeuSAR** (D11) and **Puhua/iSOFT** (D09) are the direct alternates — the 国产AUTOSAR三巨头 grouping
+recorded in pass 1 is the market's own categorisation, and the tie-breakers are chip relationships, not
 AUTOSAR features. For a **global** programme: **Vector** if procurement needs the deepest citable assessor trail and
 the broadest MCU base (D06); **EB** if a free, public evaluation and virtual-ECU trials drive the decision (D05);
 **ETAS** if memory footprint and a large named port list decide it (D07); **Eclipse S-CORE / open-source BSW** (D13) if
 the programme can carry its own qualification — an option HiRain's source-code offer partially duplicates, at the price
 of owning everything.
 
-**The single most valuable sentence wave 1 should take from this dossier:** *HiRain is the only BSW vendor in this study
+**The single most valuable sentence pass 1 should take from this dossier:** *HiRain is the only BSW vendor in this study
 that publicly sells source code and per-module licences, and the only one whose entire third-party attestation consists
 of two six-minutes-apart news items dated 2020-10-10 — so the commercial terms are legible and the safety evidence is
 not, which is the reverse of every Western vendor here.*
@@ -497,11 +497,11 @@ not, which is the reverse of every Western vendor here.*
 8. **Western-MCU ports** — public evidence for Infineon AURIX, NXP S32, RH850, TI, ST, Microchip; plus a supported
    compiler list. Determines whether EAS is a global option or a China-programme option.
 9. **AUTOSAR partnership tier today**, and the arbiter between HiRain's "国内首家AUTOSAR软件供应商会员 (2009)" and
-   Puhua's "first Chinese premium partner" (adjudications.md line 697-699).
+   Puhua's "first Chinese premium partner" (recorded in pass 1; see D09 §12 item 5).
 10. **EAS.AP functional-safety status in 2026** — the 2020 news promised exploration of AP safety with TÜV NORD and TÜV
     Rheinland; the current AP page is silent. Also: which SoCs and which OEM programmes, and what "量产适配" means
     numerically.
-11. **Tool inventory reconciliation** — wave 1's "INTEWORK-TEST, SIM, DM" names and the "sold bundled with INTEWORK
+11. **Tool inventory reconciliation** — pass 1's "INTEWORK-TEST, SIM, DM" names and the "sold bundled with INTEWORK
     toolchain" licence statement are not corroborated on any page fetched here; the EAS-CP page names only
     EAS.Configurator and EAS.SwcDesigner.
 12. **Geehy support** — census-only claim; no dated third-party item found.
@@ -518,7 +518,7 @@ not, which is the reverse of every Western vendor here.*
   Recommended field: `certification: "ISO 26262 product ASIL-D (TÜV NORD, announced 2020-10-10) + ISO 26262 process
   ASIL-D (dev + production, 2020-10-10); org-level ISO26262:2011 audit 2018 → ISO26262:2018 upgrade 2021;
   CMMI-DEV v2.0-L3 2021-08; CNAS 2014-05; no certificate IDs public"`.
-- **Conflict B — adjudications.md line 444-446** ("no certificate/report numbers exist in public material for QNX OS for
+- **Conflict B — the pass 1 gap list** ("no certificate/report numbers exist in public material for QNX OS for
   Safety 8.0, Hypervisor for Safety 8.0, INTEGRITY/Multivisor, RTA-OS, COQOS, MICROSAR Safe, VOSySmonitor or SkyOS-M").
   **HiRain is absent from the list it is supposed to enumerate.** Its gap is at least as severe as RTA-OS's (RTA-OS at
   least has a public certificate folder), so the gap list should include **INTEWORK-EAS** — with the asymmetry recorded
@@ -528,7 +528,7 @@ not, which is the reverse of every Western vendor here.*
   CP baseline **R21-11** (CN `/product/…-480.html`) vs "**AUTOSAR 4.x**" (EN `/product/480.html`); "**70多个**" modules
   (CN) vs "**more than 50**" (EN); both fetched 2026-12-26. A single-value `standards` field is not adequate. D05/D06
   precedent: record both with source-site labels.
-- **Conflict H — adjudications.md line 697-699 and the L02 lane notes line 74: "HiRain shipping R19-11/R22-11".**
+- **Conflict H — the pass 1 shorthand and the L02 register note (SW-L02-034): "HiRain shipping R19-11/R22-11".**
   **Correct but mis-scoped.** R19-11/R22-11 is the **Adaptive** pair, from the EAS.AP page. The **Classic** page names
   R21-11. Applying the AP pair to the CP record (as the shorthand invites) under-states CP currency by one release and
   mis-attributes the C++11/C++17 statement, which is also AP-only.
@@ -551,22 +551,22 @@ not, which is the reverse of every Western vendor here.*
 - **Conflict F (adjacent, cross-vendor) — Puhua `L02-024` vs "iSOFT Infrastructure Software Co., Ltd. (普华基础软件)"
   `L05-007`.** Confirmed during this pass as a **same-company duplicate/alias pair**, which inflates any count of
   Chinese AUTOSAR vendors used in §11 comparisons ("三巨头" arithmetic depends on it). Reported here because D08 is the
-  dossier that runs the Chinese-vendor comparison; no lane edit made.
+  dossier that runs the Chinese-vendor comparison; no register edit made.
 - **Conflict G (adjacent, cross-vendor) — Vector entity `L05-004`: founded 1988 and "STAR-RTE" among its programs.**
   D06 §12 already flagged **STAR-RTE as unverified**; this pass adds that the census's **1988** conflicts with D06's
-  1987 founding figure, i.e. the entity lane needs its own check. Unrelated to HiRain; recorded so the same edit pass
+  1987 founding figure, i.e. the entity register needs its own check. Unrelated to HiRain; recorded so the same edit pass
   fixes both.
-- **Cross-reference notes for the consolidation pass:** (i) **D07 §11's HiRain cell "Vendor-claimed only" should be
+- **Cross-reference notes for the register owner:** (i) **D07 §11's HiRain cell "Vendor-claimed only" should be
   upgraded** to "TÜV NORD product ASIL-D, announced 2020-10-10; no ID/edition/scope published" — D08 §5 is the source.
   (ii) **D06 §10's claim that HiRain faces no licence/export risk** (D06 line 326) is worth re-reading: the risk
   direction is inverted — HiRain is *exposed* to Western customers' cybersecurity/21434 onboarding requirements rather
   than to export controls on its own tooling, and the missing 21434/TISAX trail (§4) is a real barrier for EU programmes.
-  (iii) **`HIRAIN OS` and `HIRAIN OS.EAS-CP`** should be added to the alias table (adjudications.md line 1077 already
-  canonicalises `hirain`). (iv) **`INTEWORK-EAS-Boot`** (`/product/…-728.html`) is a product object no census record
-  carries. (v) HiRain's FY2025 **RMB 6.848 bn / RMB 99.54 m net** belongs in the market-size lane (L02) next to
+  (iii) **`HIRAIN OS` and `HIRAIN OS.EAS-CP`** should be added to the alias table (`hirain` is already
+canonicalised in the entity register). (iv) **`INTEWORK-EAS-Boot`** (`/product/…-728.html`) is a product object no census record
+  carries. (v) HiRain's FY2025 **RMB 6.848 bn / RMB 99.54 m net** belongs in the market-size layer (L02) next to
   ETAS €542 m (2025) and Vector ~€770 m (2019), and resolves no unit conflict but should carry an explicit currency tag
-  to prevent the class of error recorded at adjudications.md line 1017. (vi) The **AP page's explicit Linux/Android/QNX
-  POSIX support** is a useful corroboration for the L04 QNX-for-safety lane: a Chinese BSW vendor shipping on licensed
+  to prevent the class of error recorded in pass 1 (the ETAS `542` unit mismatch). (vi) The **AP page's explicit Linux/Android/QNX
+  POSIX support** is a useful corroboration for the L04 QNX-for-safety record: a Chinese BSW vendor shipping on licensed
   QNX is a market fact the QNX record does not currently note.
 
 ## Sources
@@ -633,7 +633,7 @@ not, which is the reverse of every Western vendor here.*
    系列车规级MCU 已完成与经纬恒润 HIRAIN OS.EAS-CP 的AUTOSAR Classic Platform (CP) 基础软件适配". Companion vendor
    article: `https://www.hirain.com/news_detail/527.html`, "软硬协同 | 经纬恒润HIRAIN OS成功适配芯必达IM94系列车规级MCU",
    same date. **Basis for the §12 naming conflict (`HIRAIN OS.EAS-CP`) and the only 2026-dated technical item found.**
-   Grade B (counterparty announcement, date printed by the publisher; full text not re-fetched in this pass).
+   Grade B (counterparty announcement, date printed by the publisher; full text not re-fetched at the study cut-off).
 8. **SemiDrive (芯驰) / FlagChip (旗芯微) / Nucleisys (芯来) adaptation announcements** —
    `https://www.semidrive.com/en/news/view-Mzc5MzE=.html` (**2022-11-07**, "多核操作系统AUTOSAR OS及INTEWORK-EAS-CP
    基础软件成功适配芯驰科技的高性能MCU'控之芯'E3"); `https://www.flagchip.com.cn/News/1/4.html` (**2023-03-07**,
@@ -650,10 +650,10 @@ not, which is the reverse of every Western vendor here.*
    +51.56%"); 2026 H1 report (`notice.10jqka.com.cn/api/pdf/c5cce68cd6c2192c.pdf`, period 2026-06-30). Figures used:
    **FY2025 revenue RMB 6.848 bn, net profit attributable RMB 99.54 m; R&D/revenue 15.45 % (2025), 22.36 % (2024),
    22.88 % (2023), 18.52 % (2025 H1), 23.35 % (2026 H1)**. **Method limit: the PDFs returned compressed object streams
-   and were not text-parsed in this pass** — all figures come from aggregator/flash-report renderings of the disclosed
+   and were not text-parsed at the study cut-off** — all figures come from aggregator/flash-report renderings of the disclosed
    documents. Grade **B** for the flash-report headline pair, **C** for the R&D ratios; the RMB→EUR conversion
-   (≈ €0.87 bn at ~7.9) is my arithmetic, not a source.
-10. **Census (wave-1) records, read-only** — the L05 record **SW-L05-034** (`registers/corrections.json`) (CP; `certification` "no certificate
+   (≈ €0.87 bn at ~7.9) is study arithmetic, not a source.
+10. **Census (pass 1) records, read-only** — the L05 record **SW-L05-034** (`registers/corrections.json`) (CP; `certification` "no certificate
     numbers published - single-source"; `license` "bundled with INTEWORK toolchain (TEST, SIM, DM)"; `integration_risk`
     AP lag + "competitor Tier-1 … black box"; `bsp` FlagChip FS805x-class, Geehy, Nucleisys 2024-04-11),
     the L02 record **SW-L02-034** (`registers/corrections.json`) (AP; `certification: []`; "source/binary licence"; HP060 2024-04; "no public
@@ -661,32 +661,32 @@ not, which is the reverse of every Western vendor here.*
     but not confirmed"; cechina page 2024-11-06; AP-in-five-domains as vendor claim) and **L05-009** (`kind: tier1`,
     founded 2003, "AUTOSAR member since 2009", design wins/losses); plus **L05-004** (Vector entity: founded 1988,
     "STAR-RTE"), **L02-024 / L05-007** (Puhua vs iSOFT same-company alias), **SW-L06-001** (NVIDIA: "HiRain/ZEEKR").
-11. **adjudications.md (wave-1 roll-up), read-only** — lines 444-446 (certificate-number gap list, which omits HiRain),
-    697-699 (国产AUTOSAR三巨头; Puhua "first Chinese premium partner"; CAPI 1.0 on 2026-10-28; "China is not forking
-    AUTOSAR; it is buying a seat in it while legislating around it"), 786-790 (seven Adaptive implementations, zero
-    published conformance certificates), 813-814 (dossier-wave re-check rule), 862 (memory shortage as architectural
-    driver), 179 (LABCAR→Vehinfo; DESK-LABCAR v3.8.0), 1017 (ETAS `542` unit conflict), 1077 (alias canonicalisation).
-12. **Sister dossiers in this wave, for cross-references** — `dossiers/D05-eb-tresos.md` (exida 2017-03-09 ASIL D, no
+11. **Pass 1 findings referenced in this dossier** — each one is carried in the registers or the sister
+    dossiers above: the certificate-number gap list (Conflict B, §12); the 国产AUTOSAR三巨头 grouping, Puhua
+    "first Chinese premium partner" and the CAPI 1.0 announcement date (§4, §11, §12; D09 conflicts); the seven
+    Adaptive implementations / zero published conformance certificates finding (§5); the memory-shortage finding (§10);
+    the ETAS `542` unit mismatch (§12); the `hirain` alias canonicalisation (§12, entity register).
+12. **Sister dossiers, for cross-references** — `dossiers/D05-eb-tresos.md` (exida 2017-03-09 ASIL D, no
     number; free evaluation as the origin of the §11 table), `dossiers/D06-vector-microsar.md` (exida report
     **1410-091-C R004** / certificate **V1R3** / surveillance **2020-04-23**; 29+19 modules; Vector Driver Package
     **26.41.0**, 2026-12-10; SIP→BSW Package; line 326 export-risk claim), `dossiers/D07-etas-rta.md` (RTA-OS/RTA-RTE
     "certified for ISO 26262" with a public-but-JS certificate folder; RTA-VRTE **TÜV Süd ASIL-B**, ASIL-D "actively
     pursuing"; "**more than 60 microcontrollers and compiler ports**"; **€542 m 2025**; §11 table origin),
-    `dossiers/D09-autosar-capi-rights.md` (AP **R26-11** as current per wave 1; HiRain INTEWORK-EAS listed among
+    `dossiers/D09-autosar-capi-rights.md` (AP **R26-11** as current per pass 1; HiRain INTEWORK-EAS listed among
     commercial AP stacks), `dossiers/D10-someip-vsomeip.md` (Classic-to-DDS opened in R25-11),
     `dossiers/D58-eb-corbos.md` line 141 (already uses "R21-11/R22-11 (NeuSAR/HiRain)" as comparison data points),
     `dossiers/D11-neusoft-reach-neusar.md` (direct Chinese alternate; cross-reference, not duplicated),
     `dossiers/D13-eclipse-s-core.md` (the open-stack exit route).
 13. **AUTOSAR Consortium, "R25-11 release overview"** — **2025-11-27** — reference point for the currency gap in
     §2/§10, used identically in D07 §2 (source 14 there).
-14. **Access / method notes for this dossier.** (a) `hirain.com` and `en.hirain.com` **server-render readable body
+14. **Access and method constraints.** (a) `hirain.com` and `en.hirain.com` **server-render readable body
     text**, so §1–§7 rest on primary vendor prose — unlike elektrobit.com in D05. (b) The DCloud/thefastmake tenant JSON
     embedded in every page gives **createTime/updateTime/pcPublishTime stamps**, which is how the CN-vs-EN divergence and
     the 2025-02-28 site rebuild were dated; these are **migration** dates, so printed article dates (发布时间) were used
     for content claims. (c) **Certificate images (JPG) were not OCR'd** and **financial PDFs could not be text-extracted**
     (compressed object streams) — the two hard limits that keep this dossier at grade C on the evidence axis despite
-    grade B on the vendor-prose axis. (d) No git commands were run and no file outside
-    `C:\workspace\sdv-landscape\dossiers\` was written in preparing this dossier.
+    grade B on the vendor-prose axis. (d) Every quoted string above is verbatim from the fetched page,
+    with dates exactly as printed there.
 
 ```yaml
 id: D08
@@ -697,8 +697,8 @@ buildable: "conditional - strongest published buildability terms in the study (s
 evidence_grade: C   # vendor prose is grade B; zero third-party documents readable; assessor named but certificate unreadable
 company_anchor: "FY2025 revenue RMB 6.848 bn, net profit attributable RMB 99.54 m (~1.5% margin); R&D/revenue 15.45% (2025) vs 22.36% (2024) vs 22.88% (2023); H1-2025 electronics revenue RMB 2.546 bn +51.56%; ~EUR 0.87 bn at 7.9 RMB/EUR (own conversion) - vs ETAS EUR 542 m (2025), Vector ~EUR 770 m (2019)"
 version_reality:
-  cp_asr: "R21-11 (Chinese product page) / 'AUTOSAR 4.x' (English product page) - same product id 480, two answers; current CP baseline per campaign = R25-11 (2025-11-27)"
-  ap_asr: "R19-11 and R22-11; ARXML back-compatible to R19-03; languages C++11/C++17; campaign-current AP release = R26-11"
+  cp_asr: "R21-11 (Chinese product page) / 'AUTOSAR 4.x' (English product page) - same product id 480, two answers; current CP baseline in the study = R25-11 (2025-11-27)"
+  ap_asr: "R19-11 and R22-11; ARXML back-compatible to R19-03; languages C++11/C++17; study-current AP release = R26-11"
   product_versions: "none published anywhere; no release notes, no known-issues list, no docs portal, no downloads"
   dated_proxies: [2020-10-10 certificates, 2022-11-07 SemiDrive E3, 2023-03-07 FlagChip FC4150, 2024-04-11 Nucleisys HP060, 2026-10-22 Immorta IM94]
 cert_refs_found:
@@ -713,8 +713,8 @@ licence_model: "Proprietary; published terms are the most permissive of the four
 adoption_grade: "shipping-self-declared - self-supply in its own domain controllers is the strongest claim; named customers (PACCAR 2018/2019, Navistar 2018, FAW Jilin 2018, GWM lab 2020) attach to ECUs/services, not to an EAS licence; no quantified customer or ECU count; four dated Chinese-silicon co-adaptations (2022/2023/2024/2026)"
 lock_in: "medium technical / high strategic"
 exit_hatch: "Genuine and unusual: delivered as readable C source, so recompilation for new derivatives and post-relationship maintenance are possible; standard ARXML/DBC/LDF/ODX/PDX import is the portable surface. Blocked by: unpublished rights (modify/re-certify/redistribute), the 2020 certificate not transferring to modified code, MCAL coupling to Chinese silicon suppliers, no open-source base (unlike ETAS/S-CORE), and knowledge concentrated in the vendor's on-site integration/training teams"
-campaign_implications:
-  - "The census gap list (adjudications.md L444-446) must include HiRain/INTEWORK-EAS - it currently omits the one vendor whose assessor IS named and dated but whose evidence is images"
+study_implications:
+  - "The pass 1 census gap list must include HiRain/INTEWORK-EAS - it currently omits the one vendor whose assessor IS named and dated but whose evidence is images"
   - "HiRain supplies the study's only public 'source code + per-module purchase' BSW offer, which is the benchmark D05/D06/D07 procurement sections were missing"
   - "It also supplies the study's cleanest negative: a CP vendor with a Western-assessor ASIL-D product story and NO public ISO/SAE 21434/TISAX/CSMS trail - the China-market trade-off is certification-visibility, not capability"
   - "Chinese-vendor comparison arithmetic needs the Puhua (L02-024) vs iSOFT (L05-007) duplicate resolved first"
@@ -734,9 +734,9 @@ open_questions:
   - "Geehy support evidence (census-only claim)"
 conflicts:
   - "SW-L05-034 'vendor page states certifications ... no certificate numbers published - single-source' -> narrowed: assessor (TUEV NORD), scope narrative (680 documents, OS/comms/memory/MCAL/toolchain), date (2020-10-10) and a second production-process certificate are public; identifiers are not, and certificates are images"
-  - "adjudications.md L444-446 gap list omits HiRain although its evidence gap is at least as severe as RTA-OS's -> add INTEWORK-EAS"
+  - "Pass 1 gap list omits HiRain although its evidence gap is at least as severe as RTA-OS's -> add INTEWORK-EAS"
   - "EN vs CN product page: 'AUTOSAR 4.x' / 'more than 50 modules' vs 'R21-11' / '70多个标准模块'; assessor named only in Chinese -> single-value standards field is inadequate"
-  - "Wave-1 shorthand 'HiRain shipping R19-11/R22-11' is AP-only; the CP page names R21-11 (L02 lane notes L74, adjudications.md L697-699)"
+  - "Pass 1 shorthand 'HiRain shipping R19-11/R22-11' is AP-only; the CP page names R21-11 (SW-L02-034 register note)"
   - "SW-L05-034 license field names INTEWORK TEST/SIM/DM tools that no fetched page corroborates, and omits the source-code-delivery and module-by-module-purchase facts, which are the most procurement-relevant published terms"
   - "Entity duplication: L02-031 (founded null, '2003 not confirmed') vs L05-009 (founded 2003) vs SW-L05-034 vs SW-L02-034; legal name and SSE STAR 688326 '-W' belong in L02-031"
   - "SW-L02-034 certification: [] vs SW-L05-034 unnumbered certification claims -> the empty AP field is CORRECT (AP page has no safety wording); make the CP/AP split explicit rather than filling AP"

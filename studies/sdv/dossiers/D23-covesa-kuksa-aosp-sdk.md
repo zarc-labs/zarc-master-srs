@@ -6,7 +6,7 @@ the GitHub release/tag/organisation APIs, the Eclipse project registry and the C
 directly on 2026-12-26); medium for §8 (adoption is alliance- and vendor-side self-description, no dated
 production program found).
 
-**Headline for the orchestrator:** these are *two unrelated artifacts in two different foundations* that the
+**Headline:** these are *two unrelated artifacts in two different foundations* that the
 census bundles into one "open vehicle-data middle tier" row. Kuksa is real, active, Apache-2.0 and shippable
 today (v0.7.2, 2026-11-17). The COVESA AOSP SDK is a ~1,000-line reference pattern, unversioned, last touched
 2025-03-03, maintained by two consultancies, with **no OEM-implemented vehicle-data interface in the tree at
@@ -97,7 +97,7 @@ disabled-by-default in 0.4.5, deleted in 0.7.0; `kuksa.val.v1` still marked *"De
 a 4–6 year vehicle program that gap is the whole problem: an OEM pins 0.6.x, then must absorb a breaking API
 removal plus a JWT-scope semantics change to get to 0.7.x.
 
-**The registrar lag the brief asked about is real and it is the census's source problem.** The Eclipse project
+**The registrar lag is real and it is the census's source problem.** The Eclipse project
 page lists *"Latest Releases From 2026-04-09 to 2019-02-12"*, top row **0.6.1 / 2026-04-09**, next **0.5.0 /
 2024-12-20** (with a public release-review link), then 0.4.1 / 2023-10-31
 ([projects.eclipse.org/projects/automotive.kuksa](https://projects.eclipse.org/projects/automotive.kuksa)).
@@ -355,7 +355,7 @@ Low by construction, which is the point of the row — but the *exit costs* are 
 
 ## 12. Open questions / census conflicts
 
-**Conflicts with census records (report only; lane files untouched).**
+**Conflicts with census records (report only; register files untouched).**
 
 a. **SW-L05-043 licence is wrong.** The record says *"repo license MPL-2.0 family (COVESA convention); verify per
    file before shipping"*. The repo is **Apache-2.0** (GitHub license object `spdx_id: Apache-2.0`; 11,357-byte
@@ -397,7 +397,7 @@ i. **Record's language claim.** "Rust core + C and Python SDKs" — public SDK r
    org (the C/C++ client lived in `kuksa.val.services`, archived 2024-03-11). Correct to "…+ Java/Android SDKs".
 j. **Single-source weakness.** SW-L12-028 cited only `projects.eclipse.org/projects/automotive.kuksa`. This
    dossier supersedes that with ≥4 independent hosts (GitHub API, GitHub raw docs, Eclipse registry, Eclipse
-   Kuksa site/website repo) and with COVESA's own governance pages for the AOSP side — so the wave-1 pattern of
+   Kuksa site/website repo) and with COVESA's own governance pages for the AOSP side — so the pass 1 pattern of
    "one generated page ⇒ one source" is closed for D23's records.
 k. **Governance fact re-verified and NOT contradicted — no loud flag needed, and here is the loud statement
    instead.** COVESA is its own not-for-profit alliance, not a Linux Foundation umbrella: *"COVESA is a

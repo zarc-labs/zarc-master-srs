@@ -1,6 +1,6 @@
 # Huawei Qiankun ADS (乾崑智驾) — Huawei IAS / Yinwang
 
-**Layer** L02 (census lane) · **Census record** SW-L02-010 (+ entity L02-005, L02-026, L02-038, SW-L02-008, SW-L02-046, SW-L02-036) · **As of** 2026-12-26 · **Confidence** medium-high on certificates and tier content (Huawei primary pages, Chinese); medium on adoption grading; low on commercial terms (not public)
+**Layer** L02 (census layer) · **Census record** SW-L02-010 (+ entity L02-005, L02-026, L02-038, SW-L02-008, SW-L02-046, SW-L02-036) · **As of** 2026-12-26 · **Confidence** medium-high on certificates and tier content (Huawei primary pages, Chinese); medium on adoption grading; low on commercial terms (not public)
 
 Lens applied: market intelligence + engineering diligence. Almost everything below is from **Chinese-language primary material** (huawei.com/cn, auto.huawei.com, developer.yinwang.com) plus Chinese trade press; the source language is tagged per entry in Sources.
 
@@ -20,7 +20,7 @@ Version naming is Huawei's weakest evidential area and the census inherits it. R
 
 | Claim | Status | Evidence quality |
 |---|---|---|
-| ADS 1.0 / 2.0 / 3.0 (2022–2024, Avatr 11 → 问界 → ADS 3.0 with GOD/PDP end-to-end) | historical, released | B — Chinese press, no archived Huawei release checked in this pass |
+| ADS 1.0 / 2.0 / 3.0 (2022–2024, Avatr 11 → 问界 → ADS 3.0 with GOD/PDP end-to-end) | historical, released | B — Chinese press, no archived Huawei release checked at the study cut-off |
 | **ADS 4** launched **2025-04-22**, with HarmonyOS Cockpit 5 | released | B (census L02-005 + Huawei launch coverage); architecture = **WEWA** (cloud 世界引擎 World Engine + vehicle 世界行为模型 World Action Model) — this attribution to ADS 4 is explicit in Gasgoo, 2026-04-10 (Chinese) |
 | **ADS 4 four tiers SE / Pro / Max / Ultra all in series production** | **production** — confirmed by 2026-04 tier mapping (§6, §8) | B, corroborated by named shipping models and prices |
 | **ADS 5** — "为自动驾驶而来", WEWA 2.0 | brand is **live on Huawei's own ADS page as of 2026-12-26**; Huawei's page does not date a fleet-wide OTA. Census says "announced". | C — treat as *announced/rolling out, no independently dated mass OTA found*. Do not cite an ADS 5 ship date. |
@@ -49,7 +49,7 @@ The census record SW-L02-010 has **empty `standards` and `certification` arrays*
 - **CC / ISO-IEC 15402 + 18045, EAL 5+** — security certification of the same OS kernel (2019-09). Huawei's release does **not name the assessor or a certificate number**.
 - **GB/T 40429-2021** (组合驾驶辅助系统, Chinese national recommended standard, effective 2022-03-01) and the **GB 44495/44496/44497-2024** mandatory corpus are the regulatory frame ADS L2 products must satisfy via the MIIT 公告 catalogue; requirements and timing are reconstructed in **D32**. Huawei publishes no ADS-side self-declaration text against them — the OEM is the certificate holder of record for the vehicle.
 - **灵衢 / UnifiedBus** — Huawei's own in-vehicle (and interconnect) bus named in 乾崑OS marketing. As far as this pass could establish, it is a **proprietary interconnect, not an adopted SDO deliverable**; no IEEE/ISO/SAE or T/CSAE reference was found. Treat as vendor-defined.
-- **AUTOSAR** — no ADS AUTOSAR profile, adaptive-platform conformance or membership status was verified in this pass; do not assert either way (recorded in §12).
+- **AUTOSAR** — no ADS AUTOSAR profile, adaptive-platform conformance or membership status was verified at the study cut-off; do not assert either way (recorded in §12).
 
 Conformance vocabulary for this record: ADS is **conformant-by-vendor-assertion** at system level; the certified artefacts are the OS kernel, the MCU and the compute platform design — **not** the ADS feature set.
 
@@ -63,7 +63,7 @@ This is the strongest provable part of the Huawei story, and the most commonly m
 | **2020-05-18** | **ISO 26262 ASIL-D product certificate for the 自动驾驶操作系统内核 (incl. virtualisation mechanism)** — Huawei states it is 我国首个获得 ASIL-D 认证的操作系统内核 and the first commercial OS kernel with Security & Safety "双高" certification | **TÜV Rheinland (TÜV莱茵)** | **product** certification. Release describes 多轮交付件评审、现场审核、专家终审 and a certification cycle "比行业缩短 1 年" | same release, Shenzhen dateline |
 | 2020-05-18 (same release) | ISO 26262 **ASIL-D 功能安全管理体系** certificates for **华为智能电动 (mPower)**, **华为高阶自动驾驶全栈解决方案 (ADS)** and **华为MDC智能驾驶计算平台** | TÜV (莱茵) per the release | **process / management-system** certification for all three — explicitly *not* product certification. Huawei's own text draws this line: *"这三者是研发流程和管理体系认证，但华为自动驾驶操作系统内核是产品本身获得车规功能安全ASIL-D认证"* | same release |
 | **2020-12-11** | **MDC 610 设计审核通过报告** — design review pass report confirming the then-current system design meets **ISO 26262:2018 ASIL D**; design review completed 2020-09-30; Huawei calls MDC 610 the first intelligent-driving platform product to pass this type of assessment | **TÜV SÜD (TÜV南德意志集团)** | **design review report**, not a certificate and not a production release | huawei.com/cn/news/2020/12/huawei-passes-asild-certification-mdc-610-design |
-| 2021 | mPower MCU — 德国莱茵TÜV **全流程全要素** certification (management system + 量产产品 + 8 named-track 功能安全工程师 certified) | TÜV Rheinland | mixed product/process/people certification; Huawei claims 国内首家 across all three | huawei.com MCU release (date not re-verified in this pass — grade C) |
+| 2021 | mPower MCU — 德国莱茵TÜV **全流程全要素** certification (management system + 量产产品 + 8 named-track 功能安全工程师 certified) | TÜV Rheinland | mixed product/process/people certification; Huawei claims 国内首家 across all three | huawei.com MCU release (date not re-verified at the study cut-off — grade C) |
 | 2022-08-15 | mPower **车载MCU ASIL-D 产品功能安全认证**, claimed 国内首个 | TÜV SÜD | product certificate for the motor-control MCU (not ADS) | huawei.com newsroom listing, date from the index entry |
 
 **Certificate-number hunt result: none published.** No TÜV Rheinland/TÜV SÜD certificate identifier, no publicly resolvable database entry, and no ADS-specific (as opposed to kernel/MDC/MCU) functional-safety certificate exists in the material reached. ISO 26262 management-system certificates are also not the kind of artefact a buyer can re-verify in a public register.
@@ -92,7 +92,7 @@ Safety claims that are **marketing, not evidence** (all Huawei-originated, all u
 
 **OEM side: not public.** No rate card, no licence text, no published interface agreement. What is knowable:
 - Four engagement models, in ascending order of Huawei control: **部件供应** (component: buy MDC / optics / XMC) → **HI** (Huawei Inside: full stack, OEM owns brand and integration) → **HI Plus** → **HIMA / 鸿蒙智行** (Huawei-led product definition and retail channel; census L02-038; 五界 as of 2026 reporting, 四界 in 2024–2025).
-- **Yinwang is the legal holder** of the business and the counterparty, and OEMs are shareholders in it — that equity design (reported: Seres and Changan/Avatr each taking a 10% stake for RMB 11.5 bn, announced 2024-12, with completion reported in 2025) is **grade C in this pass**: widely reported in Chinese financial press, not re-verified from a filing here. Use it as background, not as a documented term.
+- **Yinwang is the legal holder** of the business and the counterparty, and OEMs are shareholders in it — that equity design (reported: Seres and Changan/Avatr each taking a 10% stake for RMB 11.5 bn, announced 2024-12, with completion reported in 2025) is **grade C at the study cut-off**: widely reported in Chinese financial press, not re-verified from a filing here. Use it as background, not as a documented term.
 - The third-party access terms that *do* exist are portal terms of use: Huawei enterprise support entitlement for MDC artefacts; 华为账号/W3账号 registration plus 用户协议/法律声明/隐私声明/Cookie协议 on developer.yinwang.com (Chinese). That is the whole visible licence artefact set.
 
 **End-user side (the real market-intel signal, Chinese/Gasgoo 2026-04):** ADS capability is sold as a **per-vehicle software feature pack priced against the OEM's subsidy**:
@@ -112,7 +112,7 @@ So in China the "SDV software revenue" question is answered by subsidy-driven fe
 - 46 深蓝 SL03 L3 vehicles were plated and running **11 days after approval** (cls.cn, Chinese) — the operational reality of Chinese L3 is small fleets in designated zones.
 - 问界 reportedly holds **11 L3 test plates**; 岚图 was tied to ADS 4.0 for a Q4-2025 highway-L3 slot (eastmoney-hosted industry PDF 2025-12-23, Chinese) — **announced/ramping**, not confirmed in production.
 
-**Negative-space findings:** no independent audit of ADS safety statistics; no public recall notice naming ADS as cause surfaced in this pass; no non-Chinese OEM programme confirmed (the census's "Jeep" attribution is wrong — see §12); no European or North American certification footprint at all.
+**Negative-space findings:** no independent audit of ADS safety statistics; no public recall notice naming ADS as cause surfaced at the study cut-off; no non-Chinese OEM programme confirmed (the census's "Jeep" attribution is wrong — see §12); no European or North American certification footprint at all.
 
 **Adoption grade for the YAML: in-production** (multi-brand, multi-tier, dated model list). The L3 element is programme-confirmed only through the Arcfox approval and only on the C-grade attribution above.
 
@@ -137,7 +137,7 @@ Countervailing force: ADS is **not** an AUTOSAR-adjacent layer you can interoper
 - **Claim-vs-artifact gap.** Product-level ASIL-D exists **for the kernel**, not for the driving functions; MDC 610 has a **design review report**, not a certificate. Anyone in a procurement chain citing "Huawei ADS is ASIL-D certified" has mis-stated the artefact.
 - **Liability posture.** Huawei's own disclaimer puts the driver in the loop; the vehicle type-approval holder is the OEM. In an incident, the interface between Huawei telemetry and OEM responsibility is not publicly documented — this is the diligence hole a buyer should price.
 - **Supply constraint.** Ascend/MDC fabrication capacity and export-control exposure cannot be assessed from public material; ramp claims from Huawei events (milestones quoted in units of 万辆) are not reconcilable to any published volume.
-- **Not established here:** ADS field-safety performance, OTA failure history, and any SAMR/recall record. A follow-on pass needs SAMR 召回 notices (Chinese) and the OEM owner's-manual limitation text (the actual legal interface).
+- **Not established here:** ADS field-safety performance, OTA failure history, and any SAMR/recall record. Closing these needs SAMR 召回 notices (Chinese) and the OEM owner's-manual limitation text (the actual legal interface).
 
 ## 11. Alternatives and the actual trade
 
@@ -158,11 +158,11 @@ Competitors named in the same Chinese trade coverage (2026-04, Gasgoo) with thei
 4. What exactly is OpenChassis (2026-11-30) open *to*: actuator driver interface? E/E spec? Under what licence?
 5. Is Huawei an AUTOSAR member (user/partner), and does any ADS-layer component claim AUTOSAR Adaptive conformance? Unverified here.
 6. Which party is the type-approval holder for 极狐阿尔法S L3版, and what does its approval scope permit? Needed: MIIT 公告 entry + the approval document, not a Weibo post.
-7. Yinwang equity table and per-OEM licence structure — no filing read in this pass.
+7. Yinwang equity table and per-OEM licence structure — no filing read at the study cut-off.
 8. Ascend/MDC capacity and process node constraint on ADS ramp — unknowable from public material; would need supply-chain evidence.
 9. 灵衢/UnifiedBus automotive status: any T/CSAE, CCSA or IEEE activity behind it?
 
-**Conflicts with census records (reported here, lane files not edited):**
+**Conflicts with census records (reported here, register files not edited):**
 - **SW-L02-010**: (a) "Pro = vision+radar no LiDAR in some markets" is contradicted by the shipped Pro definition, which is defined *by* the Limera in-windshield LiDAR-vision module (Gasgoo 2026-04-10, Chinese); (b) "192-line vs 896-line LiDAR is a clean version discriminator" does not hold — 896-line units appear across ADS 4 models (尚界Z7, 智界S7/R7 896线版, 问界M6, 岚图泰山Ultra) and Max is described with a 192-line main unit; (c) the record's `standards` and `certification` arrays are empty while six dated certification artefacts exist (§5); (d) the record's tier note omits that tiers differ by **licence/feature pack and redundancy architecture**, not only sensors.
 - **L02-005**: "ADS 5 announced with 896-line LiDAR" mis-attributes the sensor — it is shipping in ADS 4-era vehicles; and the ADS 5 brand is live on Huawei's own product page as of 2026-12-26, so "announced" needs a status split (brand announced / tier production).
 - **L02-026 (Yinwang)**: founding year is null; the developer portal's ICP record number **粤ICP备2024323366号** and ©2026 copyright prove the site is operated by Yinwang and are consistent with a 2024 establishment, but they are not a founding record — keep null rather than infer.
@@ -175,7 +175,7 @@ Competitors named in the same Chinese trade coverage (2026-04, Gasgoo) with thei
 Huawei / Yinwang primary (all Chinese-language; retrieved 2026-12-26 unless dated):
 - [华为自动驾驶操作系统内核获车规功能安全ASIL-D认证 (2020-05-18)](https://www.huawei.com/cn/news/2020/5/aos-core-asil-d-certificate) — ASIL-D product cert (TÜV Rheinland), CC EAL 5+ 2019-09, and the explicit statement that ADS / mPower / MDC hold **研发流程和管理体系** (process/MS) ASIL-D certs.
 - [安全优先：华为MDC 610设计通过ASIL D级功能安全评估 (2020-12-11)](https://www.huawei.com/cn/news/2020/12/huawei-passes-asild-certification-mdc-610-design) — TÜV SÜD design-review-pass report, review completed 2020-09-30, 160 TOPS, L3–L4 positioning.
-- huawei.com MCU releases: 德国莱茵TÜV 全流程全要素 (management system + 量产产品 + 8 engineers) and [智能电动 车载MCU ASIL-D 产品认证 (2022-08-15)](https://www.huawei.com/cn/news/) — dates from the newsroom index; the first was not re-dated in this pass (grade C).
+- huawei.com MCU releases: 德国莱茵TÜV 全流程全要素 (management system + 量产产品 + 8 engineers) and [智能电动 车载MCU ASIL-D 产品认证 (2022-08-15)](https://www.huawei.com/cn/news/) — dates from the newsroom index; the first was not re-dated at the study cut-off (grade C).
 - [auto.huawei.com/cn/ads — 华为乾崑智驾 ADS™ 5 "为自动驾驶而来"](https://auto.huawei.com/cn/ads) — ADS 5 branding live, plus the driver-assistance disclaimer quoted in §1 (page renders as a CSS shell to automated fetch; text recovered from the readable capture).
 - [auto.huawei.com/cn/vehicle-models](https://auto.huawei.com/cn/vehicle-models) — Huawei's own 合作车型 list used for programme grading.
 - [developer.yinwang.com 乾崑开发者社区](https://developer.yinwang.com/) — Yinwang self-description, five solution domains, 华为账号/W3账号 registration, gated 文档 tree, 粤ICP备2024323366号, QiankunCommunity@yinwang.com; SSR payload error blocked catalogue enumeration.
@@ -190,7 +190,7 @@ Trade press and secondary (Chinese unless noted):
 - ithome / qctt / ifeng 2026-11-30 (Chinese) — OpenChassis 智能底盘开放生态平台 launch, openness scope.
 - Securities Times Network (STCN) ~2026-12-21 (Chinese), via census L02-047 — Yinwang 乾崑/星驰 dual-brand split; 靳玉志 L3-watershed framing at WIINTC 2026.
 
-Internal cross-references: the L02 records (L02-005, L02-026, L02-038, SW-L02-008, SW-L02-010, SW-L02-036, SW-L02-046; several carried in `registers/corrections.json`); `C:\workspace\sdv-landscape\dossiers\D32-gb-corpus-what-it-requires.md` (GB 44495/44496/44497, GB/T 40429 — the regulatory frame ADS sits in); `C:\workspace\sdv-landscape\dossiers\D30-c-v2x-stack.md` (cooperative sensing, which ADS does not depend on).
+Internal cross-references: the L02 records (L02-005, L02-026, L02-038, SW-L02-008, SW-L02-010, SW-L02-036, SW-L02-046; several carried in `registers/corrections.json`); `studies/sdv/dossiers/D32-gb-corpus-what-it-requires.md` (GB 44495/44496/44497, GB/T 40429 — the regulatory frame ADS sits in); `studies/sdv/dossiers/D30-c-v2x-stack.md` (cooperative sensing, which ADS does not depend on).
 
 ## Machine-readable summary
 ```yaml

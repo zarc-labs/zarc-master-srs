@@ -370,6 +370,7 @@ ZRS-MET-211,S8#Disagreement Cause Token List
 ZRS-MET-212,S8#Unreachable Source Gate Bar
 ZRS-MET-213,S8#Cited Rulebook Edition Date
 ZRS-MET-214,S12#Briefed Premise Source Attribution
+ZRS-MET-215,S12#Premise Source Attribution
 ZRS-MID-201,S11#Compliance Claim Needs Register Entry
 ZRS-MID-202,S2#SOME/IP Specification Revision Pinning
 ZRS-MID-203,S2#Non-Standard Middleware Behaviour Inventory

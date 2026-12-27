@@ -1,9 +1,9 @@
 # Euro NCAP 2026 assessment protocols (Overall v10.0 / Assisted Driving v11) and ISO/PAS 8800:2024 — voluntary instruments that behave like regulation — Euro NCAP / ISO
 
-Records: SW-L12-054 (Euro NCAP 2026 assessment protocols) and SW-L12-027 (ISO/PAS 8800:2024). Owner bodies: Euro NCAP aisbl (consortium of European crash-test authorities, consumer organisations and research institutes, with EU funding) [census L12, SW-L12-053/054]; ISO (TC 22/SC 32, with SAE and IEEE participation) for the PAS.
+Records: SW-L12-054 (Euro NCAP 2026 assessment protocols) and SW-L12-027 (ISO/PAS 8800:2024). Owner bodies: Euro NCAP aisbl (consortium of European crash-test authorities, consumer organisations and research institutes, with EU funding) [census L12, entity L12-053 and software SW-L12-054]; ISO (TC 22/SC 32, with SAE and IEEE participation) for the PAS.
 as_of: 2026-12-26
 
-**Access caveat that shapes this dossier.** Euro NCAP's protocol index (`euroncap.com/protocols/`) is a client-rendered Next.js application: fetching it returns style and script payload rather than a protocol table. The protocol documents themselves are hosted on `cdn.euroncap.com` as PDFs whose byte streams were not decodable to text in this environment, so **no protocol clause in this dossier was read from the authoritative PDF**; version strings come from published filenames and from Euro NCAP's own HTML pages and press releases, and technical content comes from dated engineering-side secondary sources. On the ISO side: `iso.org` blocks automated fetch (so catalogue id 83303 remains inferred from an iTeh sample URL, as wave 1 recorded), the Standards Council of Canada entry that wave 1 read for the publication date now returns **403 Forbidden** (checked **2026-12-26**), and `sgs.com` returns **403** for the Geely certification announcement, which was instead read in full from the publisher's German-branch mirror `sgs-tuev-saar.com` [local fetch, 2026-12-26]. Consequence: evidence_grade is **B**, not A. Every load-bearing statement below is dated and attributed to the layer it came from.
+**Access caveat that shapes this dossier.** Euro NCAP's protocol index (`euroncap.com/protocols/`) is a client-rendered Next.js application: fetching it returns style and script payload rather than a protocol table. The protocol documents themselves are hosted on `cdn.euroncap.com` as PDFs whose byte streams were not decodable to text here, so **no protocol clause in this dossier was read from the authoritative PDF**; version strings come from published filenames and from Euro NCAP's own HTML pages and press releases, and technical content comes from dated engineering-side secondary sources. On the ISO side: `iso.org` blocks automated fetch (so catalogue id 83303 remains inferred from an iTeh sample URL, as the census record notes), the Standards Council of Canada entry read in the first census pass for the publication date now returns **403 Forbidden** (checked **2026-12-26**), and `sgs.com` returns **403** for the Geely certification announcement, which was instead read in full from the publisher's German-branch mirror `sgs-tuev-saar.com` [local fetch, 2026-12-26]. Consequence: evidence_grade is **B**, not A. Every load-bearing statement below is dated and attributed to the layer it came from.
 
 **Thesis this dossier exists to test.** "Euro NCAP is voluntary, therefore it is marketing." That is wrong in a specific, checkable way: a rating regime with no legal force still fixes a **calendar of non-negotiable dates** and a **public artefact you cannot pre-audit**, and the toolchain reorganises itself around it roughly 18 months before the date bites. ISO/PAS 8800:2024 is the opposite pathology: a document that by ISO's own rules **cannot be certified against**, which assessment houses nevertheless certify against under their own schemes. The two instruments bracket the real question for an SDV programme — *what evidence do I have to produce, and who is allowed to say I produced it?*
 
@@ -13,9 +13,9 @@ as_of: 2026-12-26
 
 **Euro NCAP 2026 protocols.** Not a type approval, not a certification, not a standard. Euro NCAP is a **voluntary public assessment scheme**: the sponsor buys a test, Euro NCAP tests a retail-specification car against written protocols, and publishes a star rating plus four pillar percentages. Its basis is commercial and reputational, backed by consumer-protection mandates of the member authorities, not by legislation [Euro NCAP, protocols index, read 2026-12-26].
 
-The legal floor sits underneath it and is worth keeping separate: **Regulation (EU) 2019/2144 (General Safety Regulation II)** makes the mandatory equipment (including intelligent speed assistance) a condition of EU type approval, with the phased dates already established in wave 1. Euro NCAP grades **above** that floor and on its own cadence. ETSC is explicit about the direction of travel — **"voluntary ratings are not a substitute for legislation … The European Commission must now look to these updated standards as a blueprint for the next revision of the General Safety Regulation (GSR)"** [ETSC commentary on the 2026 protocols, 2026-01-12]. That sentence is the mechanism: NCAP results are the pre-competition for the next binding text, which is precisely why programmes treat protocol dates as regulatory dates.
+The legal floor sits underneath it and is worth keeping separate: **Regulation (EU) 2019/2144 (General Safety Regulation II)** makes the mandatory equipment (including intelligent speed assistance) a condition of EU type approval, with the phased dates recorded in the census. Euro NCAP grades **above** that floor and on its own cadence. ETSC is explicit about the direction of travel — **"voluntary ratings are not a substitute for legislation … The European Commission must now look to these updated standards as a blueprint for the next revision of the General Safety Regulation (GSR)"** [ETSC commentary on the 2026 protocols, 2026-01-12]. That sentence is the mechanism: NCAP results are the pre-competition for the next binding text, which is precisely why programmes treat protocol dates as regulatory dates.
 
-**ISO/PAS 8800:2024, Road vehicles — Safety and artificial intelligence.** A **Publicly Available Specification**, not an International Standard, published **12 December 2024** per the Standards Council of Canada catalogue entry recorded by wave 1 (that catalogue page itself is now unreachable; see §7 and §12). It is guidance: it structures a safety argument for AI used in series-production electrical/electronic systems in road vehicles, extending the practice of ISO 26262 (functional safety) and ISO 21448 (SOTIF) into data quality, model behaviour, ODD coverage and in-service monitoring [census SW-L12-027; ISO abstract via iTeh sample, read 2026-12-26]. **A PAS carries no presumption of conformity with EU law, is not harmonised, and does not become "certifiable" merely because a body audits against it.**
+**ISO/PAS 8800:2024, Road vehicles — Safety and artificial intelligence.** A **Publicly Available Specification**, not an International Standard, published **12 December 2024** per the Standards Council of Canada catalogue entry recorded in the first census pass (that catalogue page itself is now unreachable; see §7 and §12). It is guidance: it structures a safety argument for AI used in series-production electrical/electronic systems in road vehicles, extending the practice of ISO 26262 (functional safety) and ISO 21448 (SOTIF) into data quality, model behaviour, ODD coverage and in-service monitoring [census SW-L12-027; ISO abstract via iTeh sample, read 2026-12-26]. **A PAS carries no presumption of conformity with EU law, is not harmonised, and does not become "certifiable" merely because a body audits against it.**
 
 ## 2. Version and release reality
 
@@ -56,7 +56,7 @@ These are not clauses of law; they are the test items a car must survive. For en
 - **ISO 17840** (rescue information) — the 2026 post-crash scoring is *defined by reference to* an existing International Standard, which is rare in the NCAP world and worth noting: here a voluntary scheme simply adopts a standard's artefact as its deliverable [AB Dynamics, 2025-06-11].
 - **CP 520 / WorldSID model qualification** — Euro NCAP now qualifies *simulation models*, not just physical tests; a programme's virtual safety case needs accredited surrogate biofidelity evidence [Euro NCAP engineer page via AB Dynamics, 2025-06-11].
 - **ISO 26262 / ISO 21448 → ISO/PAS 8800** — the PAS extends established functional-safety and SOTIF practice to AI-specific evidence; it **does not replace** either document, and it gives no new legal route anywhere [census SW-L12-027; SMG PAS 8800 note, last updated 2026-11-19].
-- **EU AI Act / UN R185** — the census records PAS 8800 as "cited as input practice for AI Act high-risk documentation and for UN R185 safety cases". Treat that as **analyst inference, not a normative reference**: neither R185 nor the AI Act names ISO/PAS 8800 as a means of conformity in any text reachable this session (§12, conflict 3).
+- **EU AI Act / UN R185** — the census records PAS 8800 as "cited as input practice for AI Act high-risk documentation and for UN R185 safety cases". Treat that as **analyst inference, not a normative reference**: neither R185 nor the AI Act names ISO/PAS 8800 as a means of conformity in any text reachable the study cut-off (§12, conflict 3).
 - **ANCAP / other NCAPs** — protocols are region-specific; alignment is not identity, so a global platform cannot assume one test result travels [census SW-L12-054].
 
 ## 5. Conformity-assessment mechanism — rating versus certification, PAS versus International Standard
@@ -88,10 +88,10 @@ ISO/PAS 8800: AI used in **series-production E/E systems in road vehicles**; mop
 | Euro NCAP press results | `euroncap.com/press-media/…` | Free, readable via search snippets and index pages |
 | ETSC commentary | `etsc.eu` | Free, full text readable |
 | ISO/PAS 8800:2024 | `iso.org/standard/83303.html` (id inferred) | Paid; **iso.org blocks automated fetch** |
-| PAS 8800 catalogue metadata | `scc-ccn.ca/standardsdb/standards/8187375` | **403 Forbidden today**; wave 1 read it — the 2024-12-12 date now rests on the census record plus secondary corroboration |
+| PAS 8800 catalogue metadata | `scc-ccn.ca/standardsdb/standards/8187375` | **403 Forbidden today**; read in the first census pass — the 2024-12-12 date now rests on the census record plus secondary corroboration |
 | PAS 8800 preview | `cdn.standards.iteh.ai/samples/83303/…` | Free sample cover/abstract — the only public scope text |
 | Geely attestation | `sgs.com` news | **403**; readable via `sgs-tuev-saar.com` mirror (full text obtained) |
-| Certificate number | nowhere | **No public certificate reference found** for the Geely attestation; SGS-TÜV Saar does operate a public certificate database, but no PAS 8800 entry was locatable this session |
+| Certificate number | nowhere | **No public certificate reference found** for the Geely attestation; SGS-TÜV Saar does operate a public certificate database, but no PAS 8800 entry was locatable the study cut-off |
 
 ## 8. Adoption evidence
 
@@ -133,16 +133,16 @@ There is no substitute market instrument in Europe: ANCAP is aligned, Bharat NCA
 Not yet in force or not yet fixed:
 - The **2029 protocol cycle** — already a planning constraint for any 2026-aligned programme whose model life crosses it [census SW-L12-054].
 - The **ISO/PAS 8800 → International Standard** transition: no ISO date reachable; content and clause numbering of the future IS are unknown, so any PAS-structured evidence file is expected to need re-mapping.
-- Whether the **next GSR revision** lifts NCAP 2026 items into law — explicitly requested by ETSC on 2026-01-12, not yet acted on in any text reachable this session.
+- Whether the **next GSR revision** lifts NCAP 2026 items into law — explicitly requested by ETSC on 2026-01-12, not yet acted on in any text reachable the study cut-off.
 
-Conflicts with census records (reported here; no lane file edited):
+Conflicts with census records:
 1. **SW-L12-027 is superseded on the central adoption claim.** The census states "No OEM-publicised PAS 8800 conformity claim could be found, so production adoption should be treated as unproven." **On 2025-06-22 SGS-TÜV Saar announced an ISO/PAS 8800:2024 AI safety *process* certificate to Geely Auto, publicly claimed by the OEM and re-published by SGS on 2025-08-05.** The census is wrong as of 2026-12-26; "unproven product adoption" remains correct, since no vehicle-level claim exists.
 2. **Census conflates two different propositions.** "No certificate" is true of ISO's own conformity-assessment framework and false as a statement about the market: third-party bodies issue scheme certificates against the PAS text. Keep "no ISO certificate" and "a third-party process attestation exists, with no public certificate number" as separate facts.
-3. **"Cited as input practice … for UN R185 safety cases" is unsupported by any primary text read this session.** R185's evidence requirements (D45 §3) do not name ISO/PAS 8800. Downgrade that census field to analyst inference.
-4. **iso.org catalogue id 83303 remains inferred** (iTeh sample URL); unchanged from wave 1, still unverified.
-5. **`scc-ccn.ca/standardsdb/standards/8187375` returned 403 on 2026-12-26**, whereas wave 1 read it for the 12 December 2024 publication date. The date is retained (two independent secondary corroborations) but the catalogue corroboration is no longer re-checkable from this environment.
+3. **"Cited as input practice … for UN R185 safety cases" is unsupported by any primary text read the study cut-off.** R185's evidence requirements (D45 §3) do not name ISO/PAS 8800. Downgrade that census field to analyst inference.
+4. **iso.org catalogue id 83303 remains inferred** (iTeh sample URL); as recorded in the first census pass, still unverified.
+5. **`scc-ccn.ca/standardsdb/standards/8187375` returned 403 on 2026-12-26**, whereas the census record cites it for the 12 December 2024 publication date. The date is retained (two independent secondary corroborations) but the catalogue corroboration could not be re-checked at the study cut-off.
 6. **SW-L12-054's version field is incomplete rather than wrong.** It lists Overall Assessment v10.0 and Assisted Driving v11 from filenames; the reachable evidence adds **Safe Driving Driver Engagement v1.1**, **Safe Driving Vehicle Assistance v1.1.0 (July 2026 document date against a January 2026 implementation)** and **Post-Crash v10**, plus **CP 520 WorldSID Model Qualification** in the same 2026 protocol set. The mid-cycle revision fact should be added.
-7. **The census phrase "the largest change since 2009" was not verifiable** in any text read this session; treat it as press colour, not a fact of record.
+7. **The census phrase "the largest change since 2009" was not verifiable** in any text read the study cut-off; treat it as press colour, not a fact of record.
 
 Open questions: how many PAS 8800 attestations exist in total and whether any European OEM holds one; whether SGS-TÜV Saar's certificate database will list the Geely entry under a searchable standard reference; whether Euro NCAP will publish Assisted Driving gradings at volume under v11 (first-2026 results reported so far emphasise crash pillars); whether the 90-minute thermal-runaway and ISO 17840 requirements sit in the scored protocol or in guidance attached to it (PDF text unread); whether Euro NCAP's rating brand licence terms change with the four-pillar structure.
 
@@ -166,7 +166,7 @@ Open questions: how many PAS 8800 attestations exist in total and whether any Eu
 
 **Census**
 - the L12 rows SW-L12-054 (Euro NCAP 2026 protocols) and SW-L12-027 (ISO/PAS 8800:2024), both carried in `registers/corrections.json`, as_of 2026-12-26.
-- Wave-1 D-file context: UN R185 / UN GTR 26 adoption at the WP.29 June 2026 session, zero production approvals as of 2026-12-26 (D45).
+- Companion dossier context: UN R185 / UN GTR 26 adoption at the WP.29 June 2026 session, zero production approvals as of 2026-12-26 (D45).
 
 ## Machine-readable summary
 
@@ -182,9 +182,9 @@ licence_model: Euro NCAP protocols free as PDFs, ratings brand commercially lice
 adoption_grade: in-production
 lock_in: high
 open_questions:
-  - "Protocol PDFs unreadable in this environment: clause text and the exact location of the 90-minute thermal and ISO 17840 requirements are unverified"
+  - "Protocol PDFs unreadable at the study cut-off: clause text and the exact location of the 90-minute thermal and ISO 17840 requirements are unverified"
   - "Safe Driving Vehicle Assistance v1.1.0 dated July 2026 against a January 2026 implementation - mid-cycle revision invalidates unpinned programme baselines"
-  - "Wave-1 census claim that no OEM publicises PAS 8800 conformity is contradicted by the Geely/SGS-TUEV Saar attestation of 2025-06-22"
+  - "The census claim that no OEM publicises PAS 8800 conformity is contradicted by the Geely/SGS-TUEV Saar attestation of 2025-06-22"
   - "How many ISO/PAS 8800 process attestations exist worldwide, and does any European OEM hold one?"
   - "Will the International Standard replacing PAS 8800 re-map clause numbering, breaking evidence files built against the PAS?"
   - "Census claim that PAS 8800 is 'cited as input practice for UN R185 safety cases' has no primary-text support"

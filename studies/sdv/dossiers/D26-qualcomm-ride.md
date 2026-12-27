@@ -2,7 +2,7 @@
 
 **Layer** L05/L06 · **Census records** SW-L05-037 (primary), merged: SW-L06-003 + SA8775P-class silicon record · **As of** 2026-12-26 · **Confidence** medium-high on access/interfaces (vendor primary docs read in full), low on certification (no public assessor or certificate reference exists to read)
 
-> Read this dossier next to `D25-nvidia-drive-halos.md`. The two records encode the same wave-1 thesis — "the middleware layer is being swallowed into the SoC" — but Qualcomm is the *more* closed of the two on the safety claim and the *less* closed on documentation. Getting that asymmetry right is the point of the file.
+> Read this dossier next to `D25-nvidia-drive-halos.md`. The two records encode the same pass 1 thesis — "the middleware layer is being swallowed into the SoC" — but Qualcomm is the *more* closed of the two on the safety claim and the *less* closed on documentation. Getting that asymmetry right is the point of the file.
 
 ## 1. What it actually is
 
@@ -24,7 +24,7 @@ The software layer itself, per Qualcomm's own public documentation, is:
 - **Middleware / pub-sub and inter-VM transport:** exists (SW-L06-003 description) but **no public API names**; the vendor's own naming of the service layer is behind the portal.
 - **Tools:** **Snapdragon Ride SDK Console**, included in the SDK download; cloud retraining loop ("The DNN used in the device can be uploaded to the cloud for faster training. After that, the newly retrained networks can be redeployed to the device from the cloud", `snapdragon_ride_platform.md`).
 
-**Census correction that matters:** the brief-level framing "Ride Safe OS" as a shipping, certifiable artefact overstates what is public. What is public is a QNX-centric SDK with a "safety-certified library" claim attached to one of its components.
+**Census correction that matters:** the record-level framing "Ride Safe OS" as a shipping, certifiable artefact overstates what is public. What is public is a QNX-centric SDK with a "safety-certified library" claim attached to one of its components.
 
 ## 2. Version and release reality
 
@@ -51,7 +51,7 @@ Ranked by how much of the porting surface they own:
 2. **EVA 3.0 programming API (QNX).** Custom pre-/post-processing for optical flow and depth-from-stereo. Not an AUTOSAR, OpenCV-standard or VI framework; a vendor block with a vendor API.
 3. **QCD camera driver + QCarCam FuSa API.** Sensor bring-up and the *functional-safety view of the camera pipeline* are both Qualcomm artefacts. Moving a validated camera set to another SoC means re-doing sensor alignment and ISP tuning.
 4. **Hypervisor / inter-VM transport and the Ride pub-sub layer.** Functionally the same role as NvSciStream on NVIDIA, but with **no public specification**, so a Tier-1 cannot even write a compliance test against it.
-5. **Classic-AUTOSAR side:** MCAL via partners; **no AUTOSAR conformance publication found** (SW-L05-037 `certification`, unchanged in this pass).
+5. **Classic-AUTOSAR side:** MCAL via partners; **no AUTOSAR conformance publication found** (SW-L05-037 `certification`, unchanged at the study cut-off).
 6. **Ride SDK Console** — the local build/visualise/replay tool that ships with the download.
 
 Standard interfaces the vendor does *not* document as present: ara::com / SOME/IP / DDS as the primary data plane, OpenVX, or a published SAF-TLL class interface. Compare D25 §3: NVIDIA at least names NvSciCore/NvSciBuf/NvSciSync publicly. Qualcomm's equivalent layer is unnamed in public. **The absence of a public interface name is itself a lock-in mechanism** — you cannot spec a competitor against an API that has no documented name.
@@ -66,7 +66,7 @@ Exact vendor wording, strongest first:
 - docs `snapdragon_ride_sdk.md` (2024-06-10): *"rapid creation of customizable and **ASIL-compliant** ADAS solutions across the entire product line from entry level (L1) to premium (L3)"* → "ASIL-compliant" applied to a *solution the customer builds*, not to a delivered artefact. This is a category error that recurs in vendor copy and should never be transcribed into an adoption record as a product claim.
 - Press release 2020-01-05: *"The Snapdragon Ride SoCs and accelerator are **designed for** functional safety ASIL-D systems."* — the wording has not materially tightened in six years.
 - **Structural claim found only in third-party Chinese trade commentary** (Zhihu column, 2025-02-20): Qualcomm develops both hardware and software as **SEooCs**, with the main software development requirement at **ASIL B** and the **functional-safety island at ASIL D** ("高通的软件和硬件部分的开发都是按照SEOOC的方式，主要的开发要求是按照ASIL B，当然针对功能安全岛应按照ASIL D的要求去实施"). **Evidence grade C** — single secondary source, possibly vendor-briefed, and it contradicts the flat "ASIL-D" marketing. Flagged rather than adopted, but it is the most coherent explanation of the wording above: silicon-level ASIL-D island + ASIL-B-developed software elements + the customer's own decomposition argument.
-- **Eclipse S-CORE participation:** SW-L05-037 records Qualcomm's claim to open-automotive participation and flags "verify against the S-CORE member list before repeating". **Verification failed in this pass**: `projects.eclipse.org/api/projects/automotive.score` (fetched 2026-12-26) exposes only individual contributor/committer identities with no employer field, and the Eclipse membership directory was unreachable. **Treat as unknown; do not repeat.**
+- **Eclipse S-CORE participation:** SW-L05-037 records Qualcomm's claim to open-automotive participation and flags "verify against the S-CORE member list before repeating". **Verification failed at the study cut-off**: `projects.eclipse.org/api/projects/automotive.score` (fetched 2026-12-26) exposes only individual contributor/committer identities with no employer field, and the Eclipse membership directory was unreachable. **Treat as unknown; do not repeat.**
 - **ISO/SAE 21434 / UNECE R155:** referenced in SW-L06-003 without a dated source. Nothing in the public Ride SDK documentation set establishes a cybersecurity-management claim. **Not determinable.**
 
 ## 5. Certification and safety posture
@@ -96,11 +96,11 @@ Practical consequence for an assessor: **the customer certifies the system; the 
 
 ## 7. Licensing and commercial terms — open docs, gated binaries, delivered source
 
-Three separate gates, which wave 1 collapsed into one:
+Three separate gates, which pass 1 collapsed into one:
 
 1. **Documentation — genuinely public, and machine-readable.** Unlike NVIDIA (whose DRIVE/Halos doc pages are JS shells), `docs.qualcomm.com` publishes bundle **80-63195-3** topics and each has a Markdown source at
    `https://docs.qualcomm.com/bundle/publicresource/80-63195-3/topics/<topic>.md`
-   (the HTML root only returns *"This site is JavaScript rendered; use the corresponding Markdown source."*). **This closes a wave-1 coverage gap**: SW-L06-003 `notes` says "docs.qualcomm.com is JS-rendered so the doc body could not be extracted; built from search summaries plus vendor pages" — the body *is* extractable, at the `.md` path, and every topic carries a "Last Published" date. Recorded in §12.
+   (the HTML root only returns *"This site is JavaScript rendered; use the corresponding Markdown source."*). **This closes a pass 1 coverage gap**: SW-L06-003 `notes` says "docs.qualcomm.com is JS-rendered so the doc body could not be extracted; built from search summaries plus vendor pages" — the body *is* extractable, at the `.md` path, and every topic carries a "Last Published" date. Recorded in §12.
 2. **SDK binaries — portal-gated.** Download link resolves to `createpoint.qti.qualcomm.com/tools/#suite/11586/69184`; the public page says the SDK *"and platform are available for evaluating, prototyping, developing, and **productizing** your ADAS products"*, but the prerequisites are *"Snapdragon Ride™ Platform; Appropriate **QNX and Qualcomm Technologies, Inc. licenses/agreements**. Please **contact your local Qualcomm Technologies sales team** for further information."* → **not self-serve**; you cannot even get to a licence text without a sales interaction. The actual licence terms are therefore **not determinable from public material** — this is a legitimate finding, not a failure to find.
 3. **Source — delivered.** Verbatim, `sr_getting_started.md` (2024-06-10): *"Downloading the SDK will deliver the **source and libraries** needed to build and visualize end-to-end AD/ADAS applications."* **This directly contradicts SW-L05-037 (`license`: "no source redistribution")** and agrees with SW-L06-003 (`distribution`: "some source delivered under evaluation licence"). Qualcomm ships more source than the census credits; what it does *not* ship is source for the safety stack, the hypervisor, the NPU compiler or the boot firmware.
 
@@ -120,11 +120,11 @@ Grading rules used: **announced** = vendor and/or partner press statement, no ve
 | **BMW iX3 / Neue Klasse — Snapdragon Ride Pilot** | 2025-09-05 | Qualcomm release + Chinese mirror; *"Snapdragon Ride Pilot made its global debut today in the all-new BMW iX3, the first production vehicle in BMW's Neue Klasse"*, validated in **60 countries and regions** | **in-production / programme-confirmed.** Independently corroborated by SAE (2025-11-19): *"The long-awaited Snapdragon Ride Pilot will debut in the 2026 BMW iX3."* This is the only Qualcomm ADAS/AD claim that clears the bar. |
 | **BMW — next decade, cockpit + AD lead silicon supplier** | 2026-07-29 | Qualcomm press release (headline + article schema description), co-development agreement | **programme-confirmed**, forward slot (not production today). Strategically the most important line in this table: it converts a single-vehicle win into a platform-supplier relationship. |
 | **Bosch — central computing / ADAS on Snapdragon Ride** | Jan 2024 | Two-party press (Bosch + Qualcomm), no OEM vehicle named at announcement | **announced** (Tier-1-confirmed). |
-| **Cadillac** | 2024-06-10 | Named inside Qualcomm's own SDK doc: *"Collaborations include OEMs like BMW and Cadillac"* | **announced** — and note that a marketing sentence embedded in a technical document is a wave-1 pattern worth recording, not a programme. |
-| **Leapmotor — first OEM with dual SA8797P ("Snapdragon Ride Elite" + Cockpit Elite) domain controller** | 2026-01-05 / 2026-01-07 | Qualcomm CES press note ("the world's first controller built on dual Snapdragon Elite (SA8797P) platforms"); trade press coverage | **announced**; Leapmotor is a named OEM, but no independently published SOP/vehicle evidence was located in this pass. |
-| **BAIC / Arcfox (SA8775P), GAC Aion (SA8650)** | 2025 | Wave-1 silicon record, vehicle-level sources | **programme-confirmed** at the SoC level; the *software* stack identity (whose middleware) is not publicly established, so these confirm silicon, not Ride SDK. |
+| **Cadillac** | 2024-06-10 | Named inside Qualcomm's own SDK doc: *"Collaborations include OEMs like BMW and Cadillac"* | **announced** — and note that a marketing sentence embedded in a technical document is a pass 1 pattern worth recording, not a programme. |
+| **Leapmotor — first OEM with dual SA8797P ("Snapdragon Ride Elite" + Cockpit Elite) domain controller** | 2026-01-05 / 2026-01-07 | Qualcomm CES press note ("the world's first controller built on dual Snapdragon Elite (SA8797P) platforms"); trade press coverage | **announced**; Leapmotor is a named OEM, but no independently published SOP/vehicle evidence was located at the study cut-off. |
+| **BAIC / Arcfox (SA8775P), GAC Aion (SA8650)** | 2025 | Pass 1 silicon record, vehicle-level sources | **programme-confirmed** at the SoC level; the *software* stack identity (whose middleware) is not publicly established, so these confirm silicon, not Ride SDK. |
 | **Neusoft Reach / Neusoft Mobility cockpit controller on 8397; Desay SV; ThunderSoft; Zhuoyu; Momenta** | 2026-06-10 and earlier | Integrator announcements + Qualcomm China event coverage | **announced** at Tier-1 level; OEM names mostly absent. |
-| **ZF ADAS on Snapdragon Ride** (SW-L06-003) | — | Census record, no dated primary source found in this pass | **unknown** — see §12. |
+| **ZF ADAS on Snapdragon Ride** (SW-L06-003) | — | Census record, no dated primary source found at the study cut-off | **unknown** — see §12. |
 | **"Ride Flex secured 9 model design wins"; "8797: 18 design wins, 10 in mass production"; "20 design-wins" (Qualcomm, 2026-01-05)** | 2026-01 / 2026-06 | Vendor-stated counts, no programme names behind the numbers | **announced (unverifiable aggregate).** Never cite as production evidence. |
 | Li Auto / Nio / Xpeng "sphere" (SW-L05-037) | — | Census self-declares "unverified here" | **unknown** — see §12 conflict 5. |
 
@@ -174,19 +174,19 @@ Lock-in is **high**, and the census's "very high" is an out-of-enum value for a 
 6. What does the inter-VM/middleware API surface look like — is any of it AUTOSAR Adaptive-derived, and has conformance been assessed?
 7. Are licence terms materially different for mainland-China licensees? (Unknown, and deliberately not asserted.)
 
-**Conflicts with wave-1 census records — reported here, lane files not edited:**
+**Conflicts with pass 1 census records — reported here, register files not edited:**
 
 1. **SW-L05-037 `adoption`: "BMW … announced 2025-09-26".** The primary Qualcomm release is dated **2025-09-05** (IAA Mobility Munich opening; the English release URL slug and the `qualcomm.cn` mirror both carry 2025-09-05). The record's supporting source is an aggregator (ertico.com), not the vendor release. **Date is wrong; the claim should also be upgraded from "announced" to in-production/programme-confirmed**, because the same release says the iX3 is "the first production vehicle in BMW's Neue Klasse". The record also misses the **2026-07-29** "lead compute silicon provider … through the next decade" release, which is the stronger fact.
 2. **SW-L05-037 `license`: "SDK licence with NDA/developer programme, no source redistribution" and `distribution`: "documentation largely non-public".** Both are contradicted by vendor primary sources dated 2024-06-10: `sr_getting_started.md` states *"Downloading the SDK will deliver the **source and libraries** needed to build and visualize end-to-end AD/ADAS applications"*, and bundle **80-63195-3** is public on docs.qualcomm.com. The record also contradicts **SW-L06-003**, which correctly says "reference docs public … some source delivered under evaluation licence". **Merge to the SW-L06-003 wording.**
 3. **SW-L05-037 `lock_in`: "very high – …".** Enum violation: `lock_in` is `low|medium|high`. The prose is also unsupported relative to D25 — Qualcomm publishes a doc set and ships source; NVIDIA does neither. Set **high**.
-4. **SW-L05-037 `owner_id`: null**, while **SW-L06-003 `owner_id`: "L06-004"** resolves (verified in `registers/all.jsonl`) to entity **L06-004 — Qualcomm (automotive / Snapdragon Digital Chassis)**. Same company, two states. Set L05-037 → `L06-004`.
-5. **SW-L05-037 `adoption`: "large design-win base in China ADAS (Li Auto, Nio, Xpeng sphere — unverified here)".** No primary evidence for any of the three on a Snapdragon *Ride ADAS* programme was found in this pass; the documented China names are BAIC/Arcfox, GAC Aion, Leapmotor plus integrators (Desay SV, Neusoft Reach, ThunderSoft, Zhuoyu, Momenta). Li Auto's flagship AD platforms in this period are publicly associated with NVIDIA Orin. **Recommend deleting the three OEM names** rather than carrying an "unverified" hedge.
+4. **SW-L05-037 `owner_id`: null**, while **SW-L06-003 `owner_id`: "L06-004"** resolves (verified in `registers/entities.csv`) to entity **L06-004 — Qualcomm (automotive / Snapdragon Digital Chassis)**. Same company, two states. Set SW-L05-037 → `L06-004`.
+5. **SW-L05-037 `adoption`: "large design-win base in China ADAS (Li Auto, Nio, Xpeng sphere — unverified here)".** No primary evidence for any of the three on a Snapdragon *Ride ADAS* programme was found at the study cut-off; the documented China names are BAIC/Arcfox, GAC Aion, Leapmotor plus integrators (Desay SV, Neusoft Reach, ThunderSoft, Zhuoyu, Momenta). Li Auto's flagship AD platforms in this period are publicly associated with NVIDIA Orin. **Recommend deleting the three OEM names** rather than carrying an "unverified" hedge.
 6. **SW-L05-037 `standards`: "claims participation in open automotive efforts (Eclipse S-CORE) — verify".** Verification failed (see §4, §12.4). A `standards` field should not contain an unresolved claim; move to open questions.
-7. **SW-L06-003 `adoption`: "Bosch and ZF ADAS systems on Snapdragon Ride".** Bosch is supportable from Jan-2024 two-party press; **ZF was not confirmed by any dated primary source in this pass.** Downgrade ZF to unknown.
-8. **SW-L06-003 `notes`: "docs.qualcomm.com is JS-rendered so the doc body could not be extracted; built from search summaries plus vendor pages."** Method finding, not a fact conflict: the body **is** extractable at `…/80-63195-3/topics/<topic>.md`. This should be propagated to wave-1 methodology notes so other lanes stop treating Qualcomm docs as unreachable.
+7. **SW-L06-003 `adoption`: "Bosch and ZF ADAS systems on Snapdragon Ride".** Bosch is supportable from Jan-2024 two-party press; **ZF was not confirmed by any dated primary source at the study cut-off.** Downgrade ZF to unknown.
+8. **SW-L06-003 `notes`: "docs.qualcomm.com is JS-rendered so the doc body could not be extracted; built from search summaries plus vendor pages."** Method finding, not a fact conflict: the body **is** extractable at `…/80-63195-3/topics/<topic>.md`. The generalisable point: Qualcomm docs are reachable and should not be treated as unreachable by any part of this study.
 9. **SW-L05-037 `version`: "no public version numbers".** Slightly too strong — the public doc set does carry component version anchors ("EVA … v3.x", "Snapdragon Ride 3.0 Automotive Reference Platform", bundle 80-63195-3, last published 2024-06-10). The accurate statement is: *no public SDK release train or changelog*.
 10. **Naming**: "Ride Safe OS" is treated by both records as a shipping product. Public evidence for it is **one Sep-2022 investor deck**. Either label it *vendor-declared, product identity not publicly established* or drop the phrase from `name`.
-11. **SW-L06-003 `bsp`**: identifiers `qcom-sa8650p … qcom-sa8797p` are not Qualcomm's own part naming (SA8650P etc.) and do not correspond to a documented board ID. Cosmetic, but it makes automated cross-lane joins against the silicon records fail.
+11. **SW-L06-003 `bsp`**: identifiers `qcom-sa8650p … qcom-sa8797p` are not Qualcomm's own part naming (SA8650P etc.) and do not correspond to a documented board ID. Cosmetic, but it makes automated cross-layer joins against the silicon records fail.
 
 ## Sources
 
@@ -219,7 +219,7 @@ Third-party / trade:
 Infrastructure / method:
 
 - `https://projects.eclipse.org/api/projects/automotive.score` (fetched 2026-12-26) — contributor/committer lists carry no employer field; S-CORE membership of a specific company not determinable here
-- Infineon press release cited by SW-L05-037 (`https://www.infineon.com/press-release/2026/infpr202611-023`) — not read in this pass; retained as an open item
+- Infineon press release cited by SW-L05-037 (`https://www.infineon.com/press-release/2026/infpr202611-023`) — not read at the study cut-off; retained as an open item
 
 ## Machine-readable summary
 ```yaml

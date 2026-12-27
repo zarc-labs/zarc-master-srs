@@ -2,7 +2,7 @@
 
 **Layer** L04 (+ L11 for the toolchain) · **Census records** SW-L04-008 (primary), SW-L04-009, SW-L04-010, SW-L11-010; entities L04-003, L11-021 · **As of** 2026-12-26
 
-**Confidence** **A on certification** — this is the one lane artefact in wave 2 where *public certificate PDFs were located, downloaded and text-extracted*, with assessor names, certificate identifiers, scope versions and dates. **C on adoption** — no OEM-named series-production vehicle could be found; every automotive number on the vendor's own site is a "created with" claim.
+**Confidence** **A on certification** — this is the one dossier in pass 2 where *public certificate PDFs were located, downloaded and text-extracted*, with assessor names, certificate identifiers, scope versions and dates. **C on adoption** — no OEM-named series-production vehicle could be found; every automotive number on the vendor's own site is a "created with" claim.
 
 ---
 
@@ -34,7 +34,7 @@ The product page reviewed does not state a version — but the **certificates do
 | Next surveillance audit | **1 September 2029** | same |
 | Census claim to correct | SW-L04-008 `version` = *"INTEGRITY 11.x generation (exact latest version number not published on the product page reviewed, Dec 2026)"* → the current certified line is **19.1.6 / 20.1.4**; "INTEGRITY-11-OS" is a 2011-era release | this pass |
 
-Two methodological notes worth carrying into the rest of wave 2: (a) GHS publishes **no version number on its product pages**, so version truth lives inside certificate artefacts; (b) because a certificate names a build, **the certified version and the marketed version can differ** — a program buying "INTEGRITY" may not be buying 20.1.4.
+Two methodological notes worth carrying into the rest of pass 2: (a) GHS publishes **no version number on its product pages**, so version truth lives inside certificate artefacts; (b) because a certificate names a build, **the certified version and the marketed version can differ** — a program buying "INTEGRITY" may not be buying 20.1.4.
 
 ## 3. Interfaces a developer touches
 
@@ -64,7 +64,7 @@ Two methodological notes worth carrying into the rest of wave 2: (a) GHS publish
 
 ## 5. Certification and safety posture — the certificate hunt (this dossier's headline)
 
-**Result: three public exida certificates were located and text-extracted on 2026-12-26, plus one dated 2012 toolchain certification from two assessors.** This is the only lane record in the D01–D04 set with *recoverable certificate identifiers for the safety standards*.
+**Result: three public exida certificates were located and text-extracted on 2026-12-26, plus one dated 2012 toolchain certification from two assessors.** This is the only dossier in the D01–D04 set with *recoverable certificate identifiers for the safety standards*.
 
 | # | Assessor | Product | Standard | Level awarded | Certificate ID | Dated | Scope version |
 |---|---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Two methodological notes worth carrying into the rest of wave 2: (a) GHS publish
 | 2 | **exida** | INTEGRITY RTOS | **ISO 26262:2018 Pt 2, 6, 7, 8** | **ASIL C Capable** | **GHS 1411049 C003** | Rev 5.0, **2026-10-07** | 20.1.4 |
 | 3 | **exida** | INTEGRITY RTOS | **EN 50716:2023** | **SIL 3/4 Capable** | **GHS 1105010 C002** | Rev 5.0, **2026-10-07** | 20.1.4 |
 | 4 | **TÜV NORD** *and* **exida** | **MULTI** toolchain | IEC 61508:2010, EN 50128:2011, ISO 26262:2011 | **SIL 4 + ASIL D tool qualification** | certificate numbers not quoted in the release | **2012-09-18** (Boston ESC release) | MULTI IDE + compilers |
-| 5 | **NIAP (NSA/NIST)** | INTEGRITY-178B separation kernel | Common Criteria v2.3 + SKPP | **EAL 6+, High Robustness** | certificate number not captured on this pass (ST file `st_vid10362` located) | **2008** | 178B, build IN-ICR750-0101-GH01_Rel (per UK directory entry) |
+| 5 | **NIAP (NSA/NIST)** | INTEGRITY-178B separation kernel | Common Criteria v2.3 + SKPP | **EAL 6+, High Robustness** | certificate number not captured at the study cut-off (ST file `st_vid10362` located) | **2008** | 178B, build IN-ICR750-0101-GH01_Rel (per UK directory entry) |
 
 What the certificates *say*, verbatim, and what it means:
 
@@ -98,7 +98,7 @@ The **vendor's "world's most highly certified RTOS" claim is defensible on bread
 - µ-velOSity is the small-core play: TI AM26x (release 2025-04-02), NXP Cortex-M7/safety-island collaboration (NXP blog 2026-12-17).
 - RAD750 support implies rad-hard/space use; no named mission was verified this pass.
 
-## 7. Licensing and the certification-evidence business model (the brief's target)
+## 7. Licensing and the certification-evidence business model
 
 **Green Hills is the purest example in this layer of "the certificate is the product".** The observable structure, from the sources read:
 
@@ -106,8 +106,8 @@ The **vendor's "world's most highly certified RTOS" claim is defensible on bread
 - **The value proposition is certification-cost avoidance, stated in the vendor's own words** (2012-09-18 TÜV NORD/exida release): qualified tools deliver savings by *"lowering cost and time-to-certification, reducing product time-to-market, and reducing certification maintenance after product release"*. exida's president framed it as *"the first ever commercially available tools certification … significantly reducing the time and cost for end customers to certify their product offerings."*
 - **Evidence is versioned and re-sold.** Certificates are re-issued per kernel version (rev 5.0, 2026-10-07) and carry a surveillance-audit cycle (2029-09-01): the vendor is locked into continuous re-certification expenditure, which is exactly what a private, profitable, no-outside-capital company can afford and what a customer cannot replicate cheaply. **This is the moat** — and it also means a program's leverage decreases the more standards editions they maintain.
 - **Pricing is not public.** No price list, no reseller pricing, no revenue disclosure. `distribution`: binary + **source available under licence** (census) — the same mitigant as QNX, generally at a premium. µ-velOSity carries a **free evaluation licence** for Cortex-M-class parts (census SW-L04-010) = land-and-expand at the bottom of the market.
-- **Corporate facts (this is the brief's "headline, not footnote" check):** ghs.com/corporate, fetched 2026-12-26, verbatim: *"Green Hills Software was founded in **1982**, is **privately held**, has been **profitable since its inception**. Green Hills Software has averaged **nearly 30% per year revenue growth** and is now the world's largest independent RTOS company."* Registered/US address in the 2012 release: 30 West Sola Street, Santa Barbara, CA; **European headquarters Green Hills Software Ltd, Eastleigh, Hampshire, UK**. Founders named in the same material: **Dan O'Dowd (founder and CEO)**; Tracxn (secondary) adds Jean Dickinson and Carl Rosenberg, 1982.
-  **There was no BAE Systems acquisition.** L04-003's `ownership: "Subsidiary of BAE Systems (acquired 2018)"` is **false** — see §12 conflict 1. No GHS material read on this pass mentions BAE as an owner; BAE appears only as a *processor supplier* (RAD750) and as an end-customer market.
+- **Corporate facts (the "headline, not footnote" check):** ghs.com/corporate, fetched 2026-12-26, verbatim: *"Green Hills Software was founded in **1982**, is **privately held**, has been **profitable since its inception**. Green Hills Software has averaged **nearly 30% per year revenue growth** and is now the world's largest independent RTOS company."* Registered/US address in the 2012 release: 30 West Sola Street, Santa Barbara, CA; **European headquarters Green Hills Software Ltd, Eastleigh, Hampshire, UK**. Founders named in the same material: **Dan O'Dowd (founder and CEO)**; Tracxn (secondary) adds Jean Dickinson and Carl Rosenberg, 1982.
+  **There was no BAE Systems acquisition.** L04-003's `ownership: "Subsidiary of BAE Systems (acquired 2018)"` is **false** — see §12 conflict 1. No GHS material read at the study cut-off mentions BAE as an owner; BAE appears only as a *processor supplier* (RAD750) and as an end-customer market.
 - **Financial transparency grade: none.** The register must carry **no revenue value** for GHS (census correctly has `revenue.value: null, basis: "unverified"` in both L04-003 and L11-021). Any GHS revenue figure appearing in a market report is an estimate dressed as data.
 
 ## 8. Adoption evidence — aerospace deep, automotive thin, and why
@@ -122,7 +122,7 @@ The **vendor's "world's most highly certified RTOS" claim is defensible on bread
 | Automotive: "heavy in avionics … automotive concentrated in safety domains rather than cockpit" (census SW-L04-008) | **supported conclusion** | consistent with every page read; no cockpit/HMI win named anywhere public |
 | Named OEM or Tier-1 series-production programme running INTEGRITY in a car | **none found** | *Green Hills claims a broad automotive presence, no public OEM-named series-production certificate reference found* |
 
-**Why automotive series production looks thin next to aerospace — analysis, labelled as analysis (my inference from the evidence above, not a quoted claim):**
+**Why automotive series production looks thin next to aerospace — analysis, labelled as analysis (an inference from the evidence above, not a quoted claim):**
 
 1. **Evidence mismatch with what automotive buyers actually need.** Automotive wants ISO 26262 Part 5/6 support data for an ASIL D item; GHS's public certificate is **ASIL C capable**, and its deepest credentials (EAL 6+, DAL A, SKPP) are ones a car programme cannot monetise at audit.
 2. **Price/volume model.** Avionics pricing assumes tens of units; automotive assumes millions. GHS publishes no royalty model, and the "free evaluation licence for Cortex-M" move reads as an attempt to enter the volume market from its cheapest possible foothold (µ-velOSity on safety islands).
@@ -150,7 +150,7 @@ The **vendor's "world's most highly certified RTOS" claim is defensible on bread
 
 - **Reading the level wrong.** "INTEGRITY ISO 26262 certified" is true; "certified to ASIL D" is **not** what the public certificate says (§5). Programs that plan ASIL D decomposition on the assumption of an ASIL D OS inherit unplanned software-safety work (Part 6 activities at the higher level).
 - **Reseller inflation.** Third-party pages (e.g. Toradex) aggregate GHS claims into *"Certifications include ISO 26262 ASIL D and ISO/SAE 21434 cybersecurity"* — conflating µ-velOSity with INTEGRITY, and naming a certificate type (21434) that does not exist. Cite the certificate PDFs, never the reseller page.
-- **Age of the flagship security credential.** EAL 6+ is a **2008** evaluation against CC v2.3; no current-generation re-evaluation of the 20.x/178B-tuMP line was found on this pass. Do not assume it covers modern cores (Armv9, RISC-V) or the current build.
+- **Age of the flagship security credential.** EAL 6+ is a **2008** evaluation against CC v2.3; no current-generation re-evaluation of the 20.x/178B-tuMP line was found at the study cut-off. Do not assume it covers modern cores (Armv9, RISC-V) or the current build.
 - **DO-178A-vs-C and CAST-32A multicore claims** are the usual audit battleground: GHS's page titles "DO-178C with CAST-32A" (multicore timing interference guidance) but a DAL A certificate is the *airframer's/system integrator's*, so the program still owns the multicore interference argument.
 - **Vendor opacity and continuity.** No public financials, no public roadmap, no public headcount; a small private vendor with a fixed certification portfolio (census SW-L11-010 `integration_risk` says exactly this: "the risk is commercial"). Founder-CEO named in 2012 material — current officer list not verified this pass.
 - **Support model.** Defence-first distribution means automotive programs may get the OS but not the ecosystem (no automotive-grade BSP bench comparable to QNX/Wind River).
@@ -170,9 +170,9 @@ The **vendor's "world's most highly certified RTOS" claim is defensible on bread
 
 ## 12. Open questions / census conflicts
 
-**Conflicts against wave-1 records (reported here; no lane file was edited):**
+**Conflicts against pass 1 records (reported here; no register edit made):**
 
-1. **L04-003 `ownership: "Subsidiary of BAE Systems (acquired 2018) - verify current status"` and `capital: "Acquired by BAE Systems in 2018 (defense interest); no later sale found in this lane"` → FALSE, and the record's own hedge was the right instinct.** Primary-quality counter-evidence: ghs.com/corporate (2026-12-26) — *"founded in 1982, is privately held, has been profitable since its inception … world's largest independent RTOS company"*; the 2012-09-18 release names **Dan O'Dowd, founder and chief executive officer**; exida's 2026 certificates name the manufacturer as **"Green Hills Software LLC, Santa Barbara, CA - USA"** with no parent. L11-021's `ownership` is correct and should be the canonical text. *(Hypothesis for the myth, labelled as such: BAE Systems Applied Intelligence acquired the Australian embedded vendor **MileStone Systems** in 2018, and BAE appears in GHS material only as a processor/end-market — I did not verify the MileStone date on this pass.)* → **This is a headline correction; recommend flagging to the consolidation owner.**
+1. **L04-003 `ownership: "Subsidiary of BAE Systems (acquired 2018) - verify current status"` and `capital: "Acquired by BAE Systems in 2018 (defense interest); no later sale found in this layer"` → FALSE, and the record's own hedge was the right instinct.** Primary-quality counter-evidence: ghs.com/corporate (2026-12-26) — *"founded in 1982, is privately held, has been profitable since its inception … world's largest independent RTOS company"*; the 2012-09-18 release names **Dan O'Dowd, founder and chief executive officer**; exida's 2026 certificates name the manufacturer as **"Green Hills Software LLC, Santa Barbara, CA - USA"** with no parent. L11-021's `ownership` is correct and should be the canonical text. *(Hypothesis for the myth, labelled as such: BAE Systems Applied Intelligence acquired the Australian embedded vendor **MileStone Systems** in 2018, and BAE appears in GHS material only as a processor/end-market — the MileStone date was not verified at the study cut-off.)* → **This is a headline correction; the register owner should carry it as such.**
 2. **SW-L04-008 `version` "INTEGRITY 11.x generation" → superseded.** Certified line is **20.1.4** (with 19.1.6 also compliant); Safety Manual **V20.1 Rev A**. Update the field and cite the certificate, not the product page.
 3. **SW-L04-008 `standards` "ISO 26262 ASIL D" → conflicts with the public certificate (ASIL C capable).** The ASIL D claim is true for **µ-velOSity** (GHS 2025-04-02 release, repeated by TI). Recommend splitting the two claims per product in the register.
 4. **SW-L04-008 `standards` "EN 50128/50657/50716 SIL 4" → refine.** Certificates say **EN 50716:2023 → SIL 3/4 capable** (20.1.4) and EN 50128:2011+AMD1&2 / EN 50657:20… against 19.1.6. Flat "SIL 4" overstates; "SIL 3/4 capable" is the assessor's phrase.
@@ -181,12 +181,12 @@ The **vendor's "world's most highly certified RTOS" claim is defensible on bread
 7. **SW-L04-008 `adoption` "Hundreds of millions…" style boilerplate** → the automotive page's exact phrasing is *"vehicles contain software **created with** Green Hills Platforms for Automotive"*; the census record did not reproduce this qualifier. Recommend the register quote it verbatim, since the difference is the whole finding.
 8. **L04-003 `hq`/city detail:** L11-021 says Goleta, CA; 2012 and 2025 GHS releases dateline **Santa Barbara** (30 West Sola Street). Record "Santa Barbara / Goleta, CA (US); Green Hills Software Ltd, Eastleigh, UK (European HQ)".
 9. **SW-L11-010 `certification` "compiler toolchain carries its own certification evidence at the highest assurance levels" → supported but dated.** The only dated evidence found is the **2012-09-18** TÜV NORD + exida certification against **IEC 61508:2010 / EN 50128:2011 / ISO 26262:2011**. No re-qualification against ISO 26262:**2018** was found → open question that materially affects the L11 moat claim.
-10. **New sub-record worth registering:** exida's SAEL entry for INTEGRITY RTOS is the **only independent, public certificate register for an RTOS found anywhere in this wave**; it should be added to the L04 source list, and the same register checked for other lane vendors (Wind River, SYSGO, QNX) in a later pass.
+10. **New sub-record worth registering:** exida's SAEL entry for INTEGRITY RTOS is the **only independent, public certificate register for an RTOS found anywhere in the study**; it should be added to the L04 source list, and the same register checked for the other layer vendors (Wind River, SYSGO, QNX) in a later pass.
 11. **Census record `SW-L04-009` note "Only RTOS publicly documented to offer SMP and Bound Multiprocessing (BMP) as part of ARINC 653 support at DAL A"** → consistent with the vendor page read here; retain with `single-source: vendor`.
 
 **Open questions:**
 
-- **µ-velOSity ASIL D**: which assessor, which certificate number, which kernel version? Not found → *vendor claims µ-velOSity is ISO 26262 ASIL D certified, no public certificate reference found on this pass.*
+- **µ-velOSity ASIL D**: which assessor, which certificate number, which kernel version? Not found → *vendor claims µ-velOSity is ISO 26262 ASIL D certified, no public certificate reference found at the study cut-off.*
 - **NIAP certificate ID + validity period** for the 2008 INTEGRITY-178B EAL 6+ evaluation (ST located on the CC portal; report/cert cover not retrieved; NIAP API path returned 404).
 - Any **publicly identifiable FAA ETSOA/PMA or system-TSA** naming INTEGRITY-178 as the DAL A OS? None found.
 - Does GHS hold an **ISO 26262:2018 ASIL D** or **ISO/SAE 21434** assessment for anything (vs the 2011-edition tool certificates)? Not established.
@@ -200,7 +200,7 @@ The **vendor's "world's most highly certified RTOS" claim is defensible on bread
 - **exida certificate GHS 1105010 C001**, IEC 61508:2010 Pt1-3, SC3/SIL 3 capable, rev 5.0 2026-10-07 — `https://www.exida.com/2026/GHS_11-05-010_C001_V5R0_61508_Certificate_-_INTEGRITY_OS.pdf`
 - **exida certificate GHS 1411049 C003**, ISO 26262:2018 Pt 2,6,7,8, **ASIL C capable**, rev 5.0 2026-10-07 — `https://www.exida.com/2026/GHS_14-11-049_C003_V5R0_26262_Certificate_-_INTEGRITY_OS.pdf`
 - **exida certificate GHS 1105010 C002**, EN 50716:2023, SIL 3/4 capable, rev 5.0 2026-10-07 — `https://www.exida.com/2026/GHS_11-05-010_C002_V5R0_50716_Certificate_-_INTEGRITY_OS.pdf`
-- Common Criteria portal, "Green Hills Software INTEGRITY-178B Separation Kernel" Security Target (CC v2.3, Aug 2005 conformance) — `https://www.commoncriteriaportal.org/files/epfiles/st_vid10362-st.pdf` *(located and cited by snippet on this pass; full PDF not extracted)*
+- Common Criteria portal, "Green Hills Software INTEGRITY-178B Separation Kernel" Security Target (CC v2.3, Aug 2005 conformance) — `https://www.commoncriteriaportal.org/files/epfiles/st_vid10362-st.pdf` *(located and cited by snippet at the study cut-off; full PDF not extracted)*
 - NATO / UK CESG "Directory of INFOSEC Assured Products" listing INTEGRITY-178B Separation Kernel with build string — `https://www.ia.nato.int/documents/cc-directory.pdf` *(secondary PDF; snippet only)*
 
 **Vendor (ghs.com, fetched 2026-12-26):**
@@ -233,7 +233,7 @@ cert_refs_found:
   - "exida - certificate GHS 1411049 C003, ISO 26262:2018 Parts 2/6/7/8, ASIL C CAPABLE (not ASIL D), INTEGRITY RTOS 20.1.4, rev 5.0 dated 2026-10-07, assessment report GHS 14-11-049 R001 V5R0, mandatory Safety Manual V20.1 Rev A (PDF fetched 2026-12-26)"
   - "exida - certificate GHS 1105010 C002, EN 50716:2023, SIL 3/4 capable, rev 5.0 dated 2026-10-07 (PDF fetched 2026-12-26)"
   - "TUV NORD + exida - MULTI toolchain certified for IEC 61508:2010 / EN 50128:2011 / ISO 26262:2011 tool qualification at SIL 4 and ASIL D, vendor release dated 2012-09-18 (certificate numbers not quoted in the release)"
-  - "NIAP (NSA/NIST) - INTEGRITY-178B Common Criteria EAL 6+ High Robustness / SKPP, 2008; Security Target st_vid10362 on the CC portal; certificate ID not captured on this pass"
+  - "NIAP (NSA/NIST) - INTEGRITY-178B Common Criteria EAL 6+ High Robustness / SKPP, 2008; Security Target st_vid10362 on the CC portal; certificate ID not captured at the study cut-off"
   - "DO-178B/C DAL A - vendor states INTEGRITY-178 is 'part of systems that have been certified' (80+ airborne systems); no standalone RTOS certificate exists, none found"
   - "u-velOSity ISO 26262 ASIL D - vendor claims it (2025-04-02 release, echoed by TI and NXP), no public certificate reference found"
 licence_model: "proprietary; per-project platform licence (RTOS + MULTI + certified compilers + probe + industry middleware + safety manual/report), binary with source available under licence, free evaluation licence for u-velOSity on Cortex-M; no public pricing; private company with no disclosed revenue"

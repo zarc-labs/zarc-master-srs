@@ -97,7 +97,7 @@ The two roots admit no common record (both `additionalProperties: false`):
 ### A.6 Published (vendored) generation inside ZARC
 
 `ZARC/docs/upstream/oaif-2.0.0/` is a frozen **copy of an older generation**, not a pointer.
-`find C:/workspace/ZARC/docs/upstream -type f | wc -l` -> **75** files (`oaif-2.0.0/schemas` 13, `examples` 40, `specification` 10, `governance` 5, `bindings` 2, root manifests 5).
+`find ZARC/docs/upstream -type f | wc -l` -> **72** files (`oaif-2.0.0/schemas` 13, `examples` 41, `specification` 10, `governance` 5, `bindings` 2, `VENDOR-MANIFEST.json` 1; re-measured 2026-12-27 at ZARC `4499ea7f8`, where 71 imported upstream bytes plus the manifest is what the tree holds).
 
 `docs/upstream/oaif-2.0.0/schemas/` holds 12 schema JSON + `README.md`: `baseline, binding-catalog, binding, composition, interface, model-plan, native-plan, profiles.json, qualification, review-payload, value, wire-plan` — the **pre-4.0.0 set**. Absent there, present in `OAIF/schemas/`: `architecture-deployment.schema.json`, `consumer-requirement.schema.json`, `provider-offer.schema.json`, `profiles.schema.json` (4 files).
 
@@ -353,14 +353,14 @@ So a ZARC-side name of the shape `zarc.labs` cannot round-trip into an interface
 
 ### F.3 How ZARC IDs actually reach OAIF: prose only, never identity
 
-`grep -rno "ZARC-[A-Z0-9]\{2,\}*" --include='*.md' --include='*.json' --include='*.py' .` over `C:\workspace\OAIF` yields 15 distinct prefixes: `ZARC-ADOPT, ZARC-ASR, ZARC-CON, ZARC-ENG, ZARC-INT, ZARC-NET, ZARC-OUT, ZARC-PIN, ZARC-PL, ZARC-R3, ZARC-RT, ZARC-SEC, ZARC-SYS, ZARC-TEC` (+ bare `ZARC-`).
+`grep -rno "ZARC-[A-Z0-9]\{2,\}*" --include='*.md' --include='*.json' --include='*.py' .` over `OAIF` yields 15 distinct prefixes: `ZARC-ADOPT, ZARC-ASR, ZARC-CON, ZARC-ENG, ZARC-INT, ZARC-NET, ZARC-OUT, ZARC-PIN, ZARC-PL, ZARC-R3, ZARC-RT, ZARC-SEC, ZARC-SYS, ZARC-TEC` (+ bare `ZARC-`).
 Every occurrence sits inside free-text `description`/`purpose` fields, e.g. `OAIF/collection/contracts/foundation_za_01.json:827` — `"description": "... **Evidence / existing work:** ZARC-SYS-009; ZARC-PL-018; ZARC-RT-029"` — and its dialect4 twin `OAIF/collection/dialect4/contracts/foundation_za_01.json:8` where the same string lives under `"purpose"`. The same rows embed a ZARC tree URL as evidence anchor: `**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)`.
 IDs with sub-dots also appear (`ZARC-ADOPT-029.1`, `ZARC-SEC-001.1` at `foundation_za_02.json:388`), i.e. ZARC itself uses a revision-suffix form no OAIF identity grammar can encode.
 
 **Explicit negatives (commands run, nothing found):**
-- `grep -rno "REQ-[A-Z0-9-]\{3,\}" --include='*.md' --include='*.json' --include='*.py' .` in `C:\workspace\OAIF` -> **0 matches**: OAIF carries no `REQ-`-prefixed identifier at all.
-- `grep -n "re.compile|^\[A-Z\]|ID_RE|PATTERN" C:\workspace\ZARC\docs\verify_requirements.py` -> **no matches**: the requirements verifier in the docs tree defines no ID regex.
-- `grep -rn "REQ-|\^[A-Z]|regex|pattern" C:\workspace\ZARC\docs\standards\naming-conventions.md C:\workspace\ZARC\docs\architecture\conventions.md` -> **no matches**: the naming standard states prefixes in prose only (`docs/standards/naming-conventions.md:38`), no machine-checkable pattern.
+- `grep -rno "REQ-[A-Z0-9-]\{3,\}" --include='*.md' --include='*.json' --include='*.py' .` in `OAIF` -> **0 matches**: OAIF carries no `REQ-`-prefixed identifier at all.
+- `grep -n "re.compile|^\[A-Z\]|ID_RE|PATTERN" ZARC/docs/verify_requirements.py` -> **no matches**: the requirements verifier in the docs tree defines no ID regex.
+- `grep -rn "REQ-|\^[A-Z]|regex|pattern" ZARC/docs/standards/naming-conventions.md ZARC/docs/architecture/conventions.md` -> **no matches**: the naming standard states prefixes in prose only (`docs/standards/naming-conventions.md:38`), no machine-checkable pattern.
 
 ### F.4 ZARC's ID convention, quoted
 
@@ -428,7 +428,7 @@ Planned-but-unbuilt checks, `governance/change-control.md:179-183` (§8 `CHECK_N
 `OAIF/governance/terminology.md:3-9`:
 > "**Informative record, normative workflow.** The register in §4 records what this repository already says; it adds no obligation to the specification. The workflow in §2 and the usage rule in §3 are the process this lane proposes for the board to adopt, and **they bind nobody until a human adopts them**." ... "**Recorded:** 2026-12-22, actor `DELEGATED_AGENT`. **Review status:** `NOT_RECORDED`. **Effective status:** `AWAITING_OWNER_APPOINTMENT` — no term in this register can reach `Approved` while the approver role is `VACANT`"
 `:39` "| Draft → Under Review | domain lead (or maintainer while the lead is `VACANT`) |".
-**Explicit negative (command + exit code):** `grep -rn "terminology" tests/ ; echo $?` inside `C:\workspace\OAIF` produced **no output lines and exit_code=1** — no test in the OAIF suite mentions the word "terminology"; and `ls tests/ | grep -i "naming\|term"` returns only `test_profile_vocabulary.py`. So OAIF's terminology register has **zero automated enforcement**.
+**Explicit negative (command + exit code):** `grep -rn "terminology" tests/ ; echo $?` inside `OAIF` produced **no output lines and exit_code=1** — no test in the OAIF suite mentions the word "terminology"; and `ls tests/ | grep -i "naming\|term"` returns only `test_profile_vocabulary.py`. So OAIF's terminology register has **zero automated enforcement**.
 `OAIF/specification/interoperability.md:282` (via `governance/terminology.md:14-16`) admits the underlying gap: "The corpus leans on a set of terms of art that no glossary defined."
 
 ### H.3 ZARC side: naming IS enforced, by tooling another area owns
@@ -462,7 +462,7 @@ Scope rules `:9-13`: "OAIF contract development, normative schemas and portable 
 `source-lock.json`: `format: "oaif-verification.source-lock"`, `repository: "zarc-labs/OAIF"`, `origin_revision: "375c31866d393bcd2ff56307db25efa4daa2400f"`, `origin_tree: "612691cceafb7bdd082a5517d547e49a7d72220a"`, `files` 48 entries, `native_profiles` 50 entries, `scope: "Historical reference implementation, selected native and peer test source and environment inputs. Not a qualification decision or separate independent implementation."`
 **Four different OAIF revisions are pinned across the estate**: `375c3186...` (this repo's source lock), `932cdee7...` (ZARC + Studio candidate pin), `b5e42975...` (`OAIF-verification/.github/workflows/reference-verification.yml:62` `CANDIDATE` = "the OAIF 4.0.0 development candidate, verified at this commit"), and `06a2948302943e924b780a64076124cd7983a967` (ZARC's `UPSTREAM_OBSERVATION_REVISION`).
 
-**Correction to I.2 (self-measured, replaces the `b5e42975` guess above):** the pinned candidate value is `OAIF-verification/.github/workflows/reference-verification.yml:62` -> `CANDIDATE: 453a17322da7322cc7f901c53063d5ce701bf020`, enforced by `:84` `test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"` and named in the release evidence line `:85` `echo "OAIF $CANDIDATE verification $GITHUB_SHA"`. The four estate-wide pinned OAIF revisions are therefore `375c3186...` (source-lock), `932cdee7...` (ZARC/Studio), `453a1732...` (verification candidate job), `06a29483...` (ZARC observation constant).
+**Correction to I.2 (self-measured, supersedes the `b5e42975` value recorded above):** the pinned candidate value is `OAIF-verification/.github/workflows/reference-verification.yml:62` -> `CANDIDATE: 453a17322da7322cc7f901c53063d5ce701bf020`, enforced by `:84` `test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"` and named in the release evidence line `:85` `echo "OAIF $CANDIDATE verification $GITHUB_SHA"`. The four estate-wide pinned OAIF revisions are therefore `375c3186...` (source-lock), `932cdee7...` (ZARC/Studio), `453a1732...` (verification candidate job), `06a29483...` (ZARC observation constant).
 
 ### I.3 Conformance entry points a conforming implementation must pass
 
@@ -531,7 +531,7 @@ Each bullet states the measured motivation (path:line or command output). Tags: 
 All commands run read-only from the paths shown; outputs pasted verbatim.
 
 ```
-$ cd /c/workspace/OAIF && find schemas -name '*.json' -type f | wc -l
+$ cd OAIF && find schemas -name '*.json' -type f | wc -l
 16
 $ find schemas -type f | wc -l
 17
@@ -597,10 +597,10 @@ statement-index.json -> statements 106, rows_citing_a_vector 0
 
 OAIF-verification:
 ```
-$ (cd /c/workspace/OAIF-verification && find . -type f -not -path './.git/*') | wc -l
+$ (cd OAIF-verification && find . -type f -not -path './.git/*') | wc -l
 57
-$ (cd /c/workspace/OAIF-verification && find . -path './.git/*' -type f) | wc -l
-28                                    # earlier "85" from the workspace root is 57 + these; ignore it
+$ (cd OAIF-verification && find . -path './.git/*' -type f) | wc -l
+28                                    # 57 tracked + these .git files = the 85 seen one directory up
 $ find OAIF-verification/overlay -type f | wc -l
 48
 $ find OAIF-verification/candidate -type f | wc -l
@@ -611,15 +611,15 @@ $ python -c "import json;d=json.load(open('OAIF-verification/source-lock.json'))
 
 ZARC side:
 ```
-$ (cd /c/workspace/ZARC && find docs/upstream -type f) | wc -l
+$ (cd ZARC && find docs/upstream -type f) | wc -l
 72
-$ ls /c/workspace/ZARC/docs/upstream/oaif-2.0.0/schemas | wc -l
+$ ls ZARC/docs/upstream/oaif-2.0.0/schemas | wc -l
 13
-$ ls -d /c/workspace/ZARC/docs/upstream/oaif-2.0.0/*/
+$ ls -d ZARC/docs/upstream/oaif-2.0.0/*/
 bindings  examples  governance  schemas  specification
-$ ls /c/workspace/ZARC/docs/standards | wc -l
+$ ls ZARC/docs/standards | wc -l
 4          # naming-conventions.md, naming-exceptions.json, terminology.json, terminology.md
-$ ls /c/workspace/ZARC/.github/workflows/*.yml | wc -l
+$ ls ZARC/.github/workflows/*.yml | wc -l
 59
 $ python -c "import json;t=json.load(open('ZARC/docs/standards/terminology.json'));e=json.load(open('ZARC/docs/standards/naming-exceptions.json'));print(len(t['terms']),len(t['review_words']),len(t['acronyms']),len(e['files']),len(e['directories']))"
 34 22 28 60 6
@@ -629,25 +629,25 @@ Estate-wide standards file counts (command in G): `ASPICE 6, ISO 26262 54, 21434
 
 Explicit negatives (commands that returned nothing, recorded as findings):
 ```
-$ cd /c/workspace/OAIF && grep -rn "REQ-[A-Z0-9-]\{3,\}" --include='*.md' --include='*.json' --include='*.py' .
+$ cd OAIF && grep -rn "REQ-[A-Z0-9-]\{3,\}" --include='*.md' --include='*.json' --include='*.py' .
 (no output)                                  # OAIF carries zero REQ-* identifiers
 $ grep -rn "terminology" tests/ ; echo $?
 (no output) exit_code=1                      # OAIF has no terminology test
-$ grep -n "REQ-|pattern|regex" /c/workspace/ZARC/docs/standards/naming-conventions.md /c/workspace/ZARC/docs/architecture/conventions.md
+$ grep -n "REQ-|pattern|regex" ZARC/docs/standards/naming-conventions.md ZARC/docs/architecture/conventions.md
 (no output)                                  # ZARC identifier rule is prose-only
-$ grep -n "re.compile|RX|PATTERN|forbid" /c/workspace/ZARC/tests/test_repository_naming.py
+$ grep -n "re.compile|RX|PATTERN|forbid" ZARC/tests/test_repository_naming.py
 (no output)
-$ grep -n "re.compile|\^\[A-Z\]|ID_RE|PATTERN" /c/workspace/ZARC/docs/verify_requirements.py
+$ grep -n "re.compile|\^\[A-Z\]|ID_RE|PATTERN" ZARC/docs/verify_requirements.py
 (no output)
-$ grep -n "ASPICE" /c/workspace/OAIF/specification/references.md
+$ grep -n "ASPICE" OAIF/specification/references.md
 67: Two defects ... an ASPICE entry cited as
 69: Neither string is present: no revision of this file ... contains "ASPICE",
 71: ... No ASPICE entry has been added, for ...
-$ grep -rn "dialect" /c/workspace/OAIF/oaif/profile_registry.py
+$ grep -rn "dialect" OAIF/oaif/profile_registry.py
 (no output)
 ```
 
-Corrections to figures stated earlier in this file (self-measured, same session):
+Corrections to figures stated earlier in this file (self-measured, at the study cut-off):
 - A.6 first said "75 files" for `ZARC/docs/upstream`; the correct count is **72 tracked files** (71 imported upstream bytes + `VENDOR-MANIFEST.json`), matching `ZARC/docs/governance/oaif-2.0.0-candidate-consumption-2026-12-19.md:288`.
 - I.1/I.2 first cited README `:7` for the 27-declarations claim; the string is at **`OAIF-verification/README.md:9`**.
 - I.2 first named the candidate revision `b5e42975…`; the committed value is **`CANDIDATE: 453a17322da7322cc7f901c53063d5ce701bf020`** at `reference-verification.yml:62`.
@@ -655,7 +655,7 @@ Corrections to figures stated earlier in this file (self-measured, same session)
 
 ### Counts addendum (command syntax actually validated)
 
-The four "no output" negatives were re-run with ERE so the alternation is real, from `C:\workspace`:
+The four "no output" negatives were re-run with ERE so the alternation is real, from the directory holding the estate checkouts:
 ```
 $ grep -E "RX|re\.compile|PATTERN|forbid" ZARC/tests/test_repository_naming.py        -> no output
 $ grep -E "re\.compile|REQ-|pattern" ZARC/docs/verify_requirements.py                 -> no output
