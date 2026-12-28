@@ -123,22 +123,49 @@ supplied Git object IDs. These pins are candidate references, not a released or 
 
 | Repository / object | Exact candidate identifier |
 | --- | --- |
-| OAIF `main` commit | `154a7585881b06a0e45547a9b7536eec277e62d3` |
-| OAIF tree | `6b3383249af01d112cf28739d8de2ceb5b4786de` |
-| OAIF-verification `main` commit | `e3abfa19259351655c8884bd89a5faec5eea93ac` |
-| OAIF-verification tree | `557aec356dd1c01445624504332113847d6e7558` |
+| OAIF `main` commit | `1114e5a2ac7ad6d445b9a4d613cb460302673de8` |
+| OAIF tree | `3c70f235a3617d806c984a02a33bc3e7785580a7` |
+| OAIF published release commit `v6.0.0` | `b78f386513d1b143edf129ffbe020ed0db838687` (tree `beab414a6a00be74ae80045016e165e64169997e`) |
+| OAIF-verification `main` commit | `e46f7f6dbc4040c0819d9e005172fd458fe095f4` |
+| OAIF-verification tree | `9ab509f804983f8b834cfa2f046efc932b33b907` |
 | Genesis blob | `83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9` |
 
-Measured 2026-12-28 rather than carried as supplied: the OAIF row and tree are the live `main` tip of that
-repository at the time of writing and its resolved tree object, re-read with `git ls-remote` and
-`git rev-parse <commit>^{tree}`, and the OAIF-verification tree is the resolved tree of the commit named on
-its own row. The Genesis blob identifier is carried unchanged from the supplied set and was not re-derived
-here. The Edition 6 candidate surface moved on 2026-12-28, so an earlier draft of this section named OAIF
-`8db91c4f068f02be5e23f890462ee686e042eb05`; that value was superseded by the re-key rather than removed for
-being wrong about the date it was written.
+Read 2026-12-28T20:33Z rather than carried as supplied. The two `main` rows are a dated snapshot of a moving
+ref, not a baseline: this candidate surface has been re-keyed three times in one day. The immutable anchor in
+this table is the `v6.0.0` release row, and any reading that depends on a `main` tip must be re-derived before
+use:
 
-The object identities above are supplied targets; their existence, contents and correspondence have
-not been independently verified here. Publication, rights clearance and reviews remain pending.
+```bash
+gh api repos/zarc-labs/OAIF/commits/main --jq '"commit=\(.sha) tree=\(.commit.tree.sha)"'
+gh api repos/zarc-labs/OAIF-verification/commits/main --jq '"commit=\(.sha) tree=\(.commit.tree.sha)"'
+```
+
+The Genesis blob identifier is carried unchanged from the supplied set and was not re-derived here. The first
+draft of this section named OAIF `8db91c4f068f02be5e23f890462ee686e042eb05`; that value was superseded by the
+re-key rather than removed for being wrong about the date it was written.
+
+**Dated correction, later the same day.** OAIF `main` moved twice more after the first re-pin. Pull request
+#515 merged `343fb4108e7c0191bbf211ef3c80453c68e84029` onto `154a7585881b06a0e45547a9b7536eec277e62d3` (tree
+`6b3383249af01d112cf28739d8de2ceb5b4786de`) to give `a193ac03261ea0cc5506bf835cedd2a67c298850` (tree
+`57f2b541bc975a3bbd904a239066d70be1067175`), and `main` has since moved again to the value in the table above;
+both of those intermediate identities are named here rather than deleted, so the lineage of the pin is
+recoverable. The `v6.0.0` row was added because a release now exists to point at: GitHub release id
+`500282239`, published 2026-12-28T03:00:05Z from `b78f386513d1b143edf129ffbe020ed0db838687` with assets
+`OAIF-6.0.0.zip` and `OAIF-6.0.0.zip.sha256`. That tag is **lightweight** — the ref resolves to a commit object,
+not to a tag object, so it carries no tagger and no tag-object signature, and this register records it as a
+published object identity, not as an acceptance. The tag commit is an ancestor of the `main` commit named
+above. The OAIF-verification rows were re-read on the same pass and also moved: `e3abfa19259351655c8884bd89a5faec5eea93ac`
+is superseded by the `main` tip in the table above.
+
+What was verified here and what was not, stated per leg: every object identity in the table except the Genesis
+blob was read from the remote of the repository that owns it (`gh api .../commits/main`, which returns the commit
+object and its resolved tree in one reading), and the release id, timestamp and asset names came from
+`gh api repos/zarc-labs/OAIF/releases`. Not verified here: the *contents* of any of those objects, the
+correspondence between the published archive and the pinned tree, and the Genesis blob, which is carried from
+the supplied set.
+
+The Genesis blob above is a supplied target whose existence, contents and correspondence have not been
+independently verified here. Publication, rights clearance and reviews remain pending.
 This README does not authorize distribution, claim conformance or acceptance, record a signature
 or approval, or change any estate baseline state. The candidate remains `CANDIDATE_NOT_AUTHORIZED`;
 this register's rows remain `Status=DRAFT` and `Evidence=NOT RUN`.
