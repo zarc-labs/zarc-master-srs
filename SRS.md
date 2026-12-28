@@ -4,7 +4,7 @@
 | --- | --- |
 | **Document version** | 5.0.0 — released 2026-12-27; the identity held in `package.json` and `CHANGELOG.md`, which this render refuses to contradict |
 | **Document status** | Published for customer review — 1183 of 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
-| **Register digest** | `3030383edbc31b22` — SHA-256 over `registers/master.csv`, first 16 hex characters |
+| **Register digest** | `5602f7bbb9d5d4cb` — SHA-256 over `registers/master.csv`, first 16 hex characters |
 | **Rows** | 1183 — 382 carried from the estate's controlled register, 801 newly written |
 | **Basis of the new rows** | 407 against measured conditions in the estate repositories, 394 against the ecosystem study |
 | **Structure** | 12 parts · 57 domains · 62 stakeholder needs · 46 sub-clauses · 1183 verification records |
@@ -7399,7 +7399,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Open a generated report and require the admission field to read unapproved; a report omitting the field fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:D.3 + ZARC-Studio/tools/xrepo-sdk-bindings.mjs:6-33
+- Anchor: census/studio.md:D.3 + census/studio.md:237
+- Notes: estate-anchor: ZARC-Studio/tools/xrepo-sdk-bindings.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27) and no successor tool carries a cross-repository admission statement; its self-described DRAFT-level wording is quoted at census/studio.md:237
 
 #### ZRS-BND-211 — Catalog Region Scope Statement
 
@@ -7955,7 +7956,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** A row carrying an extra or missing key is rejected as an invalid index before any digest comparison occurs.
 
 - Applicability: `SELECTED:PARTNER / CONFIGURATION`
-- Anchor: census/studio.md:226, :317 + ZARC-Studio/core/oaif200-pins.mjs:23
+- Anchor: census/studio.md:226 + census/studio.md:317
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27) and no successor module holds the closed row-key set; the set is recorded with its quoted text at census/studio.md:226 and the surviving per-file rows sit at ZARC-Studio/examples/oaif-2.0.0/index.json:15-18
 
 #### ZRS-BRG-224 — Carrier outcome non-collapse
 
@@ -7968,7 +7970,8 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Seven fixtures, one per condition, each produce a different outcome token and no condition yields MATCHED.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:227, :317 + ZARC-Studio/core/oaif200-pins.mjs:25
+- Anchor: census/studio.md:227 + census/studio.md:317
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27) and no successor module holds the seven-outcome vocabulary; it is transcribed with all seven names at census/studio.md:227 and census/studio.md:317
 
 #### ZRS-BRG-225 — Carrier per-file pinning only
 
@@ -7981,7 +7984,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Altering one vendored byte names that file in the reported outcome and the index holds no set-level digest field.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:229 + ZARC-Studio/core/oaif200-pins.mjs:13-15
+- Anchor: census/studio.md:229 + ZARC-Studio/examples/oaif-2.0.0/index.json:15-18
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the carrier index itself survives at ZARC-Studio/examples/oaif-2.0.0/index.json with 43 per-file rows and no aggregate digest, and the no-aggregate-digest rule is quoted at census/studio.md:229
 
 ### IV.5.PLG — Extension and plugin model
 
@@ -8568,7 +8572,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Run the pin verifier against the vendored tree alone and require every file to resolve to one of the seven declared outcomes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:D.2 + ZARC-Studio/core/oaif200-pins.mjs:23,25, ZARC-Studio/examples/oaif-2.0.0/index.json
+- Anchor: census/studio.md:D.2 + census/studio.md:224 + ZARC-Studio/examples/oaif-2.0.0/index.json:15-18
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the vendored carrier index survives and carries the per-file digest and byte count the row demands, measured at ZARC-Studio/examples/oaif-2.0.0/index.json:15-18, and the index shape is recorded at census/studio.md:224
 
 #### ZRS-OAIF-207 — Vendored Non-Authorisation Flag
 
@@ -8581,7 +8586,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Alter each flag in a copy of the index and require the verifier to refuse it while naming the altered key.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:G item 13 + ZARC-Studio/core/oaif200-pins.mjs:36-38
+- Anchor: census/studio.md:G item 13 + census/studio.md:318 + ZARC-Studio/examples/oaif-2.0.0/index.json:7-10
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the four embedded flags survive in the carrier index at ZARC-Studio/examples/oaif-2.0.0/index.json:7-10, the verifier that refused a changed flag did not survive, so the refusal rule is carried by census/studio.md:318
 
 #### ZRS-OAIF-208 — Per-File Digest Attribution
 
@@ -8594,7 +8600,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Mutate one vendored byte and require the outcome to report that path as a digest or byte-count mismatch.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:D.2 + ZARC-Studio/core/oaif200-pins.mjs:13-15
+- Anchor: census/studio.md:D.2 + census/studio.md:229 + ZARC-Studio/examples/oaif-2.0.0/index.json:15-18
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); per-file attribution with no aggregate digest is readable in the surviving carrier index at ZARC-Studio/examples/oaif-2.0.0/index.json:15-18 and the rule is quoted at census/studio.md:229
 
 #### ZRS-OAIF-209 — Derived Consumer Pin Identifier
 
@@ -8607,7 +8614,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Search consumer modules for the pinned revision literal and fail on any occurrence outside the authoritative module.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:G item 10 + ZARC-Studio/core/oaif2-pin.mjs:72, ZARC-Studio/core/oaif-revision.mjs:20-21
+- Anchor: census/studio.md:G item 10 + census/studio.md:315 + ZARC-Studio/core/oaif-revision.mjs:20-21
+- Notes: estate-anchor: ZARC-Studio/core/oaif2-pin.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the authoritative identifier module ZARC-Studio/core/oaif-revision.mjs survives at the stated lines, and the derivation-not-hand-assertion rule it enforced is recorded at census/studio.md:315
 
 #### ZRS-OAIF-210 — Pin Staleness Publication
 
@@ -8750,7 +8758,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Feed a reading above the declared bound and require refusal; require refusal when the reported clock quality reads lost.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/studio.md:D.3 + ZARC-Studio/studio/oaif-consumer.mjs:186,212
+- Anchor: census/studio.md:D.3 + census/studio.md:234
+- Notes: estate-anchor: ZARC-Studio/studio/oaif-consumer.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27) and no successor module carries the consumer projection; both quoted refusals and their ppm bound are transcribed with their original line numbers at census/studio.md:234
 
 ### IV.6.STD — External standards alignment
 
@@ -16092,5 +16101,5 @@ Recorded as inputs, not decisions. Nothing below is resolved by this document an
 | G | `registers/*.csv` | Machine form of every table in this document |
 | H | `TAXONOMY.md`, `GOVERNANCE.md` | Domain boundaries; which estate rules this register adopts and which it tightens |
 
-*(generated from `registers/master.csv` digest `3030383edbc31b22`; 1183 rows; 57 domains; 12 parts)*
+*(generated from `registers/master.csv` digest `5602f7bbb9d5d4cb`; 1183 rows; 57 domains; 12 parts)*
 
