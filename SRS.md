@@ -4,7 +4,7 @@
 | --- | --- |
 | **Document version** | 5.0.0 — released 2026-12-27; the identity held in `package.json` and `CHANGELOG.md`, which this render refuses to contradict |
 | **Document status** | Published for customer review — 1183 of 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
-| **Register digest** | `7d8ea8eba454a3d0` — SHA-256 over `registers/master.csv`, first 16 hex characters |
+| **Register digest** | `be044eddc16581b9` — SHA-256 over `registers/master.csv`, first 16 hex characters |
 | **Rows** | 1183 — 382 carried from the estate's controlled register, 801 newly written |
 | **Basis of the new rows** | 407 against measured conditions in the estate repositories, 394 against the ecosystem study |
 | **Structure** | 12 parts · 57 domains · 62 stakeholder needs · 46 sub-clauses · 1183 verification records |
@@ -7296,7 +7296,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Query the catalog for executable slices and require the returned count to exclude every planned-not-tested row.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:B.5 + OAIF/governance/baseline-4.0.0.json counts
+- Anchor: census/interoperability.md:B.5
+- Notes: estate-anchor: OAIF/governance/baseline-4.0.0.json was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) and no estate repository holds a copy or a counts-bearing successor; its counts block (catalog_entries 120, planned_not_tested 47, fully_qualified 0) is transcribed with field names at census/interoperability.md:158
 
 #### ZRS-BND-203 — Catalog Informative Standing
 
@@ -7309,7 +7310,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Read the status row for the catalog and fail a build in which any consuming register derives an obligation from a catalog field.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:B.5, J.1 item 7 + OAIF/governance/normative-status.json
+- Anchor: census/interoperability.md:B.5, J.1 item 7 + OAIF/governance/artifact-status.json
+- Notes: estate-anchor: OAIF/governance/normative-status.json was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27); OAIF/governance/artifact-status.json added at OAIF 3e3591c is its replacement classification register, named as such by governance/README.md. Read it honestly: the deleted register classified bindings/catalog.json informative, and the replacement classifies the same path normative, so the standing this row asks for is not the state the estate now publishes
 
 #### ZRS-BND-204 — Admitted Binding Edition Licence
 
@@ -7336,7 +7338,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Require the qualification field on every row and fail a build in which any row reports assessment without an evidence pointer.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:B.5 + OAIF/governance/baseline-4.0.0.json
+- Anchor: census/interoperability.md:B.5 + OAIF/governance/release-gates.json
+- Notes: estate-anchor: OAIF/governance/baseline-4.0.0.json was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) with no successor carrying its counts; OAIF/governance/release-gates.json is the current release record and states in non_claims that OAIF owns no qualification, which is the unassessed default this row records. The frozen-baseline status literal is transcribed at census/interoperability.md:213
 
 #### ZRS-BND-206 — Generated Binding Declaration Digest
 
@@ -8459,7 +8462,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Count pointers naming the retired path after the rename and require the count to reach zero or to appear in a registered exception list.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: 123 stale pointers; census/interoperability.md:A.4 + OAIF/governance/relocation/release-acceptance-matrix-4.0.0.md:43
+- Anchor: GAP: 123 stale pointers; census/interoperability.md:A.4 + census/interoperability.md:69
+- Notes: estate-anchor: OAIF/governance/relocation/release-acceptance-matrix-4.0.0.md was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) together with the rest of governance/relocation; the 123-stale-pointer finding it stated at :43 is quoted at census/interoperability.md:69
 
 #### ZRS-LEG-207 — Superseded Corpus Byte Preservation
 
@@ -8472,7 +8476,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare corpus digests before and after the migration and require byte equality; any changed blob fails the migration.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:D.1, D.4 + OAIF/governance/relocation/collection-relocation-2026-12-23.md:9-16
+- Anchor: census/interoperability.md:D.1 + census/interoperability.md:D.4 + census/interoperability.md:245
+- Notes: estate-anchor: OAIF/governance/relocation/collection-relocation-2026-12-23.md was removed at OAIF ff401c3 (Remove obsolete relocation report and validate XML, YAML, JavaScript and expected negative fixtures, 2026-12-26), before the rest of the relocation directory went at OAIF 74637c0; its :9-16 byte-preservation wording is transcribed verbatim at census/interoperability.md:245
 
 #### ZRS-LEG-208 — Unreviewed Ledger Honesty
 
@@ -8485,7 +8490,8 @@ Gate `G1` · Scope `D` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read the review column and fail a row that is blank or promoted to reviewed without a recorded human entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: 201 unreviewed rows; census/interoperability.md:D.4 + OAIF/governance/relocation/relocation-register.csv
+- Anchor: GAP: 201 unreviewed rows; census/interoperability.md:D.4
+- Notes: estate-anchor: OAIF/governance/relocation/relocation-register.csv was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) with no successor ledger anywhere in the estate; its column set, the 201-row disposition tally and the all-NOT_RECORDED review state are recorded as measured at census/interoperability.md:252
 
 ### IV.6.OAIF — OAIF contract and conformance
 
@@ -8705,7 +8711,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare the published identifier set before and after a relocation wave and fail on any identifier that was retired or re-addressed.
 
 - Applicability: `ALL / RELEASE`
-- Anchor: census/interoperability.md:D.1, D.4 + OAIF/governance/owner-decisions-2026-12-23.md:39
+- Anchor: census/interoperability.md:D.1 + census/interoperability.md:195 + census/interoperability.md:201
+- Notes: estate-anchor: OAIF/governance/owner-decisions-2026-12-23.md was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) with no successor in any estate repository; the decisions table it carried is transcribed with its original line numbers at census/interoperability.md:195 and the G-2 row the :39 pointer named at census/interoperability.md:201
 
 #### ZRS-OAIF-216 — Type Layer Disposition Consistency
 
@@ -8718,7 +8725,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Join the status rows to the ledger rows by path and fail on any path where the two records disagree.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:C.2 + OAIF/governance/normative-status.json, OAIF/governance/relocation/relocation-register.csv
+- Anchor: census/interoperability.md:C.2 + OAIF/governance/artifact-status.json
+- Notes: estate-anchor: OAIF/governance/normative-status.json and OAIF/governance/relocation/relocation-register.csv were both removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27), and governance/relocation no longer exists in the repository; no successor holds the disposition column, so the pair the row compares survives only on the census side at census/interoperability.md:172 and census/interoperability.md:252, with artifact-status.json added at OAIF 3e3591c holding the classification half
 
 #### ZRS-OAIF-217 — Publication Ceiling Ordering
 
@@ -16115,5 +16123,5 @@ Recorded as inputs, not decisions. Nothing below is resolved by this document an
 | G | `registers/*.csv` | Machine form of every table in this document |
 | H | `TAXONOMY.md`, `GOVERNANCE.md` | Domain boundaries; which estate rules this register adopts and which it tightens |
 
-*(generated from `registers/master.csv` digest `7d8ea8eba454a3d0`; 1183 rows; 57 domains; 12 parts)*
+*(generated from `registers/master.csv` digest `be044eddc16581b9`; 1183 rows; 57 domains; 12 parts)*
 

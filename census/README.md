@@ -26,7 +26,7 @@ measured, and only the host root the command ran from is dropped — the reposit
 
 ## Line-number coupling
 
-400 register rows carry 445 anchors into these files, so a census line is addressed by number. **Inserting
+400 register rows carry 507 anchors into these files, so a census line is addressed by number. **Inserting
 or deleting a line silently re-points a citation while leaving it resolvable**, which is the one failure
 mode a `path:line` register cannot detect for itself. Edit these files by substitution that preserves the
 line count, then run `npm run check`. To re-measure the coupling:
@@ -45,7 +45,7 @@ studio 86
 
 The zero is reported, not removed. `oaif-verification.md` measures the conformance mechanics of the
 `OAIF-verification` repository, and every row that needed that finding was anchored to the repository's
-own paths instead of to this summary of them — 3 rows cite `OAIF-verification/…` directly. The file stays
+own paths instead of to this summary of them — 10 rows cite `OAIF-verification/…` directly. The file stays
 because a reader checking those rows needs the measurement it records, and it is listed here rather than in
 `annexes/study-coverage.csv` because that annex enumerates the study corpus, not this one.
 
