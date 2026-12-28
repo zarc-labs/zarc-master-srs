@@ -4,7 +4,7 @@
 | --- | --- |
 | **Document version** | 5.0.0 — released 2026-12-27; the identity held in `package.json` and `CHANGELOG.md`, which this render refuses to contradict |
 | **Document status** | Published for customer review — 1183 of 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
-| **Register digest** | `3030383edbc31b22` — SHA-256 over `registers/master.csv`, first 16 hex characters |
+| **Register digest** | `be044eddc16581b9` — SHA-256 over `registers/master.csv`, first 16 hex characters |
 | **Rows** | 1183 — 382 carried from the estate's controlled register, 801 newly written |
 | **Basis of the new rows** | 407 against measured conditions in the estate repositories, 394 against the ecosystem study |
 | **Structure** | 12 parts · 57 domains · 62 stakeholder needs · 46 sub-clauses · 1183 verification records |
@@ -4408,7 +4408,8 @@ Gate `R` · Scope `P` · Owner Platform Owner · Method Test and Inspection · P
 **Acceptance.** Diff the published inventory against the union of the nine pin files; every name, version and hash appears once with no divergence either way.
 
 - Applicability: `ALL / RELEASE`
-- Anchor: GAP: no OAIF/requirements.txt and no lockfile measured + census/implementation.md:A/B + ZARC/.github/dependencies/
+- Anchor: GAP: no lockfile measured; OAIF/governance/contract-only-scope.md records the contract-only scope + census/implementation.md:A/B + ZARC/.github/dependencies/ + OAIF-verification/edition5/requirements.txt + OAIF-verification/edition6/requirements.txt
+- Notes: estate-anchor: OAIF/requirements.txt was removed at OAIF 0f4d851 (Separate verifier, trace 106 obligations, exercise semantic cases and derive inventory from Git, 2026-12-27) and OAIF publishes no dependency file or lockfile at its main tip, which is what the gap states; the two surviving resolved inventories are OAIF-verification/edition5/requirements.txt and OAIF-verification/edition6/requirements.txt, the first byte-identical to the deleted OAIF file
 
 #### ZRS-DEP-202 — Hash-Pinned Container Dependency Installation
 
@@ -7295,7 +7296,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Query the catalog for executable slices and require the returned count to exclude every planned-not-tested row.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:B.5 + OAIF/governance/baseline-4.0.0.json counts
+- Anchor: census/interoperability.md:B.5
+- Notes: estate-anchor: OAIF/governance/baseline-4.0.0.json was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) and no estate repository holds a copy or a counts-bearing successor; its counts block (catalog_entries 120, planned_not_tested 47, fully_qualified 0) is transcribed with field names at census/interoperability.md:158
 
 #### ZRS-BND-203 — Catalog Informative Standing
 
@@ -7308,7 +7310,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Read the status row for the catalog and fail a build in which any consuming register derives an obligation from a catalog field.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:B.5, J.1 item 7 + OAIF/governance/normative-status.json
+- Anchor: census/interoperability.md:B.5, J.1 item 7 + OAIF/governance/artifact-status.json
+- Notes: estate-anchor: OAIF/governance/normative-status.json was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27); OAIF/governance/artifact-status.json added at OAIF 3e3591c is its replacement classification register, named as such by governance/README.md. Read it honestly: the deleted register classified bindings/catalog.json informative, and the replacement classifies the same path normative, so the standing this row asks for is not the state the estate now publishes
 
 #### ZRS-BND-204 — Admitted Binding Edition Licence
 
@@ -7321,7 +7324,8 @@ Gate `G2` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Enumerate admitted binding rows and require an edition value plus an expression the published licence token pattern accepts.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:G, J.1 item 5 + OAIF/oaif/contract.py:80, OAIF/specification/references.md:3,23
+- Anchor: census/interoperability.md:G, J.1 item 5 + census/interoperability.md:422 + OAIF-verification/edition5/oaif/contract.py:77 + OAIF/specification/references.md:3,23
+- Notes: estate-anchor: OAIF/oaif/contract.py was removed at OAIF 0f4d851 (Separate verifier, trace 106 obligations, exercise semantic cases and derive inventory from Git, 2026-12-27); the SPDX-shaped licence rule survives at OAIF-verification/edition5/oaif/contract.py:77, and the previous :80 pointer was already three lines off the last committed OAIF form, where SPDX_TOKEN_RX also sat at :77
 
 #### ZRS-BND-205 — Unassessed Qualification Default
 
@@ -7334,7 +7338,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Require the qualification field on every row and fail a build in which any row reports assessment without an evidence pointer.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:B.5 + OAIF/governance/baseline-4.0.0.json
+- Anchor: census/interoperability.md:B.5 + OAIF/governance/release-gates.json
+- Notes: estate-anchor: OAIF/governance/baseline-4.0.0.json was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) with no successor carrying its counts; OAIF/governance/release-gates.json is the current release record and states in non_claims that OAIF owns no qualification, which is the unassessed default this row records. The frozen-baseline status literal is transcribed at census/interoperability.md:213
 
 #### ZRS-BND-206 — Generated Binding Declaration Digest
 
@@ -7373,7 +7378,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Run the generator twice with differing seed environments and compare the emitted bytes; any difference fails.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:H.1 + OAIF/tests/test_profile_vocabulary.py:49
+- Anchor: census/interoperability.md:H.1 + census/interoperability.md:420
+- Notes: estate-anchor: OAIF/tests/test_profile_vocabulary.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27) and OAIF publishes no tests directory at its main tip; the five enforcement line numbers and the byte-determinism assertion are recorded at census/interoperability.md:420
 
 #### ZRS-BND-209 — Matching Input Count Ceiling
 
@@ -7386,7 +7392,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Submit one more offer than the declared ceiling and require a named refusal before any match verdict is emitted.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:D.3 + OAIF/oaif/interop.py:46-47
+- Anchor: census/interoperability.md:D.3 + census/interoperability.md:233
+- Notes: estate-anchor: OAIF/oaif/interop.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27) and no estate repository holds a copy or successor; MAX_OFFERS and MAX_BINDINGS with their declaring lines are recorded at census/interoperability.md:233
 
 #### ZRS-BND-210 — Cross Repository Check Admission Statement
 
@@ -7399,7 +7406,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test and Inspection · P
 **Acceptance.** Open a generated report and require the admission field to read unapproved; a report omitting the field fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:D.3 + ZARC-Studio/tools/xrepo-sdk-bindings.mjs:6-33
+- Anchor: census/studio.md:D.3 + census/studio.md:237
+- Notes: estate-anchor: ZARC-Studio/tools/xrepo-sdk-bindings.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27) and no successor tool carries a cross-repository admission statement; its self-described DRAFT-level wording is quoted at census/studio.md:237
 
 #### ZRS-BND-211 — Catalog Region Scope Statement
 
@@ -7955,7 +7963,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** A row carrying an extra or missing key is rejected as an invalid index before any digest comparison occurs.
 
 - Applicability: `SELECTED:PARTNER / CONFIGURATION`
-- Anchor: census/studio.md:226, :317 + ZARC-Studio/core/oaif200-pins.mjs:23
+- Anchor: census/studio.md:226 + census/studio.md:317
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27) and no successor module holds the closed row-key set; the set is recorded with its quoted text at census/studio.md:226 and the surviving per-file rows sit at ZARC-Studio/examples/oaif-2.0.0/index.json:15-18
 
 #### ZRS-BRG-224 — Carrier outcome non-collapse
 
@@ -7968,7 +7977,8 @@ Gate `G1` · Scope `P` · Owner Verification Owner · Method Test and Inspection
 **Acceptance.** Seven fixtures, one per condition, each produce a different outcome token and no condition yields MATCHED.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:227, :317 + ZARC-Studio/core/oaif200-pins.mjs:25
+- Anchor: census/studio.md:227 + census/studio.md:317
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27) and no successor module holds the seven-outcome vocabulary; it is transcribed with all seven names at census/studio.md:227 and census/studio.md:317
 
 #### ZRS-BRG-225 — Carrier per-file pinning only
 
@@ -7981,7 +7991,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Altering one vendored byte names that file in the reported outcome and the index holds no set-level digest field.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:229 + ZARC-Studio/core/oaif200-pins.mjs:13-15
+- Anchor: census/studio.md:229 + ZARC-Studio/examples/oaif-2.0.0/index.json:15-18
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the carrier index itself survives at ZARC-Studio/examples/oaif-2.0.0/index.json with 43 per-file rows and no aggregate digest, and the no-aggregate-digest rule is quoted at census/studio.md:229
 
 ### IV.5.PLG — Extension and plugin model
 
@@ -8036,7 +8047,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Register an artifact one byte above the declared ceiling and require refusal naming that ceiling.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Anchor: census/interoperability.md:D.3 + OAIF/oaif/extensions.py:104-110
+- Anchor: census/interoperability.md:D.3 + census/interoperability.md:232 + OAIF-verification/edition5/oaif/extensions.py:104-110
+- Notes: estate-anchor: OAIF/oaif/extensions.py was removed at OAIF 0f4d851 (Separate verifier, trace 106 obligations, exercise semantic cases and derive inventory from Git, 2026-12-27); OAIF-verification/edition5/oaif/extensions.py holds the identical blob, confirmed by git object id, so the ceiling block is still at 104-110
 
 #### ZRS-PLG-204 — Extension Statement Count Ceiling
 
@@ -8049,7 +8061,8 @@ Gate `G1` · Scope `P` · Owner Tooling Owner · Method Test · Profile Core / P
 **Acceptance.** Add one statement beyond the declared ceiling and require refusal; repeat for a dependency beyond its ceiling.
 
 - Applicability: `SELECTED:COMPONENTS / CONFIGURATION`
-- Anchor: census/interoperability.md:D.3 + OAIF/oaif/extensions.py:106,108
+- Anchor: census/interoperability.md:D.3 + OAIF-verification/edition5/oaif/extensions.py:106,108
+- Notes: estate-anchor: OAIF/oaif/extensions.py was removed at OAIF 0f4d851 (Separate verifier, trace 106 obligations, exercise semantic cases and derive inventory from Git, 2026-12-27); OAIF-verification/edition5/oaif/extensions.py is the identical blob, confirmed by git object id, so MAX_STATEMENTS and MAX_LIST keep their line numbers
 
 #### ZRS-PLG-205 — Extension Artifact Addressing Scheme
 
@@ -8334,7 +8347,8 @@ Gate `G1` · Scope `P` · Owner Developer Experience Owner · Method Test · Pro
 **Acceptance.** Build a record with one field beyond the declared ceiling and require a refusal naming that ceiling.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:D.3 + OAIF/oaif/sdk.py:696
+- Anchor: census/interoperability.md:D.3 + census/interoperability.md:237
+- Notes: estate-anchor: OAIF/oaif/sdk.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27); the same-named OAIF-verification/archive/oaif-legacy/collection/dialect4/sdk.py is a different 165-line file that declares no MAX_RECORD_FIELDS, so the ceiling is carried by the census record at census/interoperability.md:237
 
 ## IV.6 Interoperability and external standards
 
@@ -8448,7 +8462,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Count pointers naming the retired path after the rename and require the count to reach zero or to appear in a registered exception list.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: 123 stale pointers; census/interoperability.md:A.4 + OAIF/governance/relocation/release-acceptance-matrix-4.0.0.md:43
+- Anchor: GAP: 123 stale pointers; census/interoperability.md:A.4 + census/interoperability.md:69
+- Notes: estate-anchor: OAIF/governance/relocation/release-acceptance-matrix-4.0.0.md was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) together with the rest of governance/relocation; the 123-stale-pointer finding it stated at :43 is quoted at census/interoperability.md:69
 
 #### ZRS-LEG-207 — Superseded Corpus Byte Preservation
 
@@ -8461,7 +8476,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare corpus digests before and after the migration and require byte equality; any changed blob fails the migration.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:D.1, D.4 + OAIF/governance/relocation/collection-relocation-2026-12-23.md:9-16
+- Anchor: census/interoperability.md:D.1 + census/interoperability.md:D.4 + census/interoperability.md:245
+- Notes: estate-anchor: OAIF/governance/relocation/collection-relocation-2026-12-23.md was removed at OAIF ff401c3 (Remove obsolete relocation report and validate XML, YAML, JavaScript and expected negative fixtures, 2026-12-26), before the rest of the relocation directory went at OAIF 74637c0; its :9-16 byte-preservation wording is transcribed verbatim at census/interoperability.md:245
 
 #### ZRS-LEG-208 — Unreviewed Ledger Honesty
 
@@ -8474,7 +8490,8 @@ Gate `G1` · Scope `D` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read the review column and fail a row that is blank or promoted to reviewed without a recorded human entry.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: 201 unreviewed rows; census/interoperability.md:D.4 + OAIF/governance/relocation/relocation-register.csv
+- Anchor: GAP: 201 unreviewed rows; census/interoperability.md:D.4
+- Notes: estate-anchor: OAIF/governance/relocation/relocation-register.csv was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) with no successor ledger anywhere in the estate; its column set, the 201-row disposition tally and the all-NOT_RECORDED review state are recorded as measured at census/interoperability.md:252
 
 ### IV.6.OAIF — OAIF contract and conformance
 
@@ -8503,7 +8520,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Parse every consumer pin and require exactly one bare format token and no namespace-derived generation; a pin naming an unlisted generation fails.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:A.2, A.5 + OAIF/tests/test_artifact_classes.py:49, OAIF/schemas/interface.schema.json:5
+- Anchor: census/interoperability.md:A.2 + census/interoperability.md:78 + OAIF/schemas/interface.schema.json:5
+- Notes: estate-anchor: OAIF/tests/test_artifact_classes.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27) with no successor; the ID_BASE derivation that made the site namespace the grammar identity is quoted at census/interoperability.md:78 and the live schema row remains OAIF/schemas/interface.schema.json:5
 
 #### ZRS-OAIF-202 — Grammar Authority Exclusivity
 
@@ -8516,7 +8534,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Assert the authority table row count equals the declared dialect count and that no format constant appears in two schema files.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:A.5, B.2 + OAIF/tests/test_artifact_classes.py:162-165, :525
+- Anchor: census/interoperability.md:A.5 + census/interoperability.md:80 + census/interoperability.md:87
+- Notes: estate-anchor: OAIF/tests/test_artifact_classes.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27) with no successor; the declared GRAMMAR_AUTHORITY table is transcribed verbatim at census/interoperability.md:80 and its non-vacuity assertion at census/interoperability.md:87
 
 #### ZRS-OAIF-203 — Schema Index Token Agreement
 
@@ -8542,7 +8561,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read every dialect count in the documentation set and require it to equal the table length measured at the same revision.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: prose count drift; census/interoperability.md:B.2 + OAIF/tests/test_artifact_classes.py:525, OAIF/grammar/identity-token-model.md:40
+- Anchor: GAP: prose count drift; census/interoperability.md:B.2 + census/interoperability.md:87 + census/interoperability.md:93 + census/interoperability.md:115
+- Notes: estate-anchor: OAIF/tests/test_artifact_classes.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27), and OAIF/grammar/identity-token-model.md was rewritten to a three-line edition-5 note, so the :40 pointer named a line that no longer exists; the pinned count and its derivation are at census/interoperability.md:87, census/interoperability.md:93 and census/interoperability.md:115
 
 #### ZRS-OAIF-205 — Vendored Schema Set Delta
 
@@ -8568,7 +8588,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Run the pin verifier against the vendored tree alone and require every file to resolve to one of the seven declared outcomes.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:D.2 + ZARC-Studio/core/oaif200-pins.mjs:23,25, ZARC-Studio/examples/oaif-2.0.0/index.json
+- Anchor: census/studio.md:D.2 + census/studio.md:224 + ZARC-Studio/examples/oaif-2.0.0/index.json:15-18
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the vendored carrier index survives and carries the per-file digest and byte count the row demands, measured at ZARC-Studio/examples/oaif-2.0.0/index.json:15-18, and the index shape is recorded at census/studio.md:224
 
 #### ZRS-OAIF-207 — Vendored Non-Authorisation Flag
 
@@ -8581,7 +8602,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Alter each flag in a copy of the index and require the verifier to refuse it while naming the altered key.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:G item 13 + ZARC-Studio/core/oaif200-pins.mjs:36-38
+- Anchor: census/studio.md:G item 13 + census/studio.md:318 + ZARC-Studio/examples/oaif-2.0.0/index.json:7-10
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the four embedded flags survive in the carrier index at ZARC-Studio/examples/oaif-2.0.0/index.json:7-10, the verifier that refused a changed flag did not survive, so the refusal rule is carried by census/studio.md:318
 
 #### ZRS-OAIF-208 — Per-File Digest Attribution
 
@@ -8594,7 +8616,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Mutate one vendored byte and require the outcome to report that path as a digest or byte-count mismatch.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:D.2 + ZARC-Studio/core/oaif200-pins.mjs:13-15
+- Anchor: census/studio.md:D.2 + census/studio.md:229 + ZARC-Studio/examples/oaif-2.0.0/index.json:15-18
+- Notes: estate-anchor: ZARC-Studio/core/oaif200-pins.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); per-file attribution with no aggregate digest is readable in the surviving carrier index at ZARC-Studio/examples/oaif-2.0.0/index.json:15-18 and the rule is quoted at census/studio.md:229
 
 #### ZRS-OAIF-209 — Derived Consumer Pin Identifier
 
@@ -8607,7 +8630,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Search consumer modules for the pinned revision literal and fail on any occurrence outside the authoritative module.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:G item 10 + ZARC-Studio/core/oaif2-pin.mjs:72, ZARC-Studio/core/oaif-revision.mjs:20-21
+- Anchor: census/studio.md:G item 10 + census/studio.md:315 + ZARC-Studio/core/oaif-revision.mjs:20-21
+- Notes: estate-anchor: ZARC-Studio/core/oaif2-pin.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the authoritative identifier module ZARC-Studio/core/oaif-revision.mjs survives at the stated lines, and the derivation-not-hand-assertion rule it enforced is recorded at census/studio.md:315
 
 #### ZRS-OAIF-210 — Pin Staleness Publication
 
@@ -8633,7 +8657,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Feed every estate requirement identifier through both published identity patterns and require zero acceptances or one mapping row per identifier.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: legacy register carries 0 rows naming oaif; census/interoperability.md:F.2, F.3 + OAIF/collection/dialect4/schema.json:11
+- Anchor: GAP: legacy register carries 0 rows naming oaif; census/interoperability.md:F.2, F.3 + OAIF-verification/archive/oaif-legacy/collection/dialect4/schema.json:11
+- Notes: estate-anchor: OAIF/collection/dialect4/schema.json was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) when the collection lane left OAIF; OAIF-verification/archive/oaif-legacy/collection/dialect4/schema.json holds the identical blob, confirmed by git object id, so the identity pattern is still at :11
 
 #### ZRS-OAIF-212 — Identity Grammar Asymmetry Publication
 
@@ -8659,7 +8684,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Submit a record carrying an unmapped key and require a named refusal; a record that projects without error fails the check.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:B.3 + OAIF/collection/dialect4/project.py:9-59, OAIF/grammar/identity-token-model.md:103-114
+- Anchor: census/interoperability.md:B.3 + OAIF-verification/archive/oaif-legacy/collection/dialect4/project.py:9-59 + census/interoperability.md:93
+- Notes: estate-anchor: OAIF/collection/dialect4/project.py was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27); the archive copy is the identical blob, confirmed by git object id, so the projection span is unchanged. OAIF/grammar/identity-token-model.md:103-114 named lines past the end of the three-line edition-5 rewrite, so the naming claim is carried by census/interoperability.md:93
 
 #### ZRS-OAIF-214 — Interface-Breaking Change Classification
 
@@ -8685,7 +8711,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Compare the published identifier set before and after a relocation wave and fail on any identifier that was retired or re-addressed.
 
 - Applicability: `ALL / RELEASE`
-- Anchor: census/interoperability.md:D.1, D.4 + OAIF/governance/owner-decisions-2026-12-23.md:39
+- Anchor: census/interoperability.md:D.1 + census/interoperability.md:195 + census/interoperability.md:201
+- Notes: estate-anchor: OAIF/governance/owner-decisions-2026-12-23.md was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27) with no successor in any estate repository; the decisions table it carried is transcribed with its original line numbers at census/interoperability.md:195 and the G-2 row the :39 pointer named at census/interoperability.md:201
 
 #### ZRS-OAIF-216 — Type Layer Disposition Consistency
 
@@ -8698,7 +8725,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Join the status rows to the ledger rows by path and fail on any path where the two records disagree.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:C.2 + OAIF/governance/normative-status.json, OAIF/governance/relocation/relocation-register.csv
+- Anchor: census/interoperability.md:C.2 + OAIF/governance/artifact-status.json
+- Notes: estate-anchor: OAIF/governance/normative-status.json and OAIF/governance/relocation/relocation-register.csv were both removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27), and governance/relocation no longer exists in the repository; no successor holds the disposition column, so the pair the row compares survives only on the census side at census/interoperability.md:172 and census/interoperability.md:252, with artifact-status.json added at OAIF 3e3591c holding the classification half
 
 #### ZRS-OAIF-217 — Publication Ceiling Ordering
 
@@ -8711,7 +8739,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 **Acceptance.** Read both constants from the built artifact and require the publication limit to be strictly smaller than the parser limit.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:D.3 + OAIF/oaif/register.py:1641,1756-1759, OAIF/oaif/contract.py:38
+- Anchor: census/interoperability.md:D.3 + census/interoperability.md:227 + census/interoperability.md:239 + OAIF-verification/edition5/oaif/contract.py:35
+- Notes: estate-anchor: OAIF/oaif/register.py was removed at OAIF 7197f26 and OAIF/oaif/contract.py at OAIF 0f4d851 (Deep clean OAIF 5.0.0 contract-only release surface / Separate verifier, 2026-12-27); no successor holds PUBLICATION_LIMIT, so the ceiling and its quoted rationale are carried by census/interoperability.md:227 and census/interoperability.md:239, and the parser input bound survives at OAIF-verification/edition5/oaif/contract.py:35 rather than the drifted :38
 
 #### ZRS-OAIF-218 — Conformance Vector Byte Pinning
 
@@ -8750,7 +8779,8 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 **Acceptance.** Feed a reading above the declared bound and require refusal; require refusal when the reported clock quality reads lost.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/studio.md:D.3 + ZARC-Studio/studio/oaif-consumer.mjs:186,212
+- Anchor: census/studio.md:D.3 + census/studio.md:234
+- Notes: estate-anchor: ZARC-Studio/studio/oaif-consumer.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27) and no successor module carries the consumer projection; both quoted refusals and their ppm bound are transcribed with their original line numbers at census/studio.md:234
 
 ### IV.6.STD — External standards alignment
 
@@ -8890,7 +8920,8 @@ Gate `G1` · Scope `P` · Owner Program Owner · Method Test · Profile Core / P
 **Acceptance.** Run every register designator through the shared pattern and fail on any string it rejects or any module defining its own.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: one guard for twelve unverified rows; census/interoperability.md:G.2, H.1 + OAIF/tests/test_interop_matching_semantics.py:96
+- Anchor: GAP: one guard for twelve unverified rows; census/interoperability.md:G.2, H.1 + census/interoperability.md:423 + census/interoperability.md:408
+- Notes: estate-anchor: OAIF/tests/test_interop_matching_semantics.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27) with no successor in any estate repository; the compiled DESIGNATOR pattern it held is quoted at census/interoperability.md:423 and the ownership record that names it at census/interoperability.md:408
 
 #### ZRS-STD-205 — Standards Tracking Disposition Window
 
@@ -16092,5 +16123,5 @@ Recorded as inputs, not decisions. Nothing below is resolved by this document an
 | G | `registers/*.csv` | Machine form of every table in this document |
 | H | `TAXONOMY.md`, `GOVERNANCE.md` | Domain boundaries; which estate rules this register adopts and which it tightens |
 
-*(generated from `registers/master.csv` digest `3030383edbc31b22`; 1183 rows; 57 domains; 12 parts)*
+*(generated from `registers/master.csv` digest `be044eddc16581b9`; 1183 rows; 57 domains; 12 parts)*
 
