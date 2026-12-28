@@ -116,6 +116,37 @@ evidence stay in those repositories — the workflow in this one verifies this r
 authority over anything else. A `Source_Anchor` names the file that motivated a row — that is a citation,
 not a claim that the file satisfies it.
 
+## Demonstration baseline (non-normative candidate)
+
+For demonstration planning only, the proposed target snapshot is identified by the following
+supplied Git object IDs. These pins are candidate references, not a released or accepted baseline.
+
+| Repository / object | Exact candidate identifier |
+| --- | --- |
+| OAIF `main` commit | `154a7585881b06a0e45547a9b7536eec277e62d3` |
+| OAIF tree | `6b3383249af01d112cf28739d8de2ceb5b4786de` |
+| OAIF-verification `main` commit | `e3abfa19259351655c8884bd89a5faec5eea93ac` |
+| OAIF-verification tree | `557aec356dd1c01445624504332113847d6e7558` |
+| Genesis blob | `83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9` |
+
+Measured 2026-12-28 rather than carried as supplied: the OAIF row and tree are the live `main` tip of that
+repository at the time of writing and its resolved tree object, re-read with `git ls-remote` and
+`git rev-parse <commit>^{tree}`, and the OAIF-verification tree is the resolved tree of the commit named on
+its own row. The Genesis blob identifier is carried unchanged from the supplied set and was not re-derived
+here. The Edition 6 candidate surface moved on 2026-12-28, so an earlier draft of this section named OAIF
+`8db91c4f068f02be5e23f890462ee686e042eb05`; that value was superseded by the re-key rather than removed for
+being wrong about the date it was written.
+
+The object identities above are supplied targets; their existence, contents and correspondence have
+not been independently verified here. Publication, rights clearance and reviews remain pending.
+This README does not authorize distribution, claim conformance or acceptance, record a signature
+or approval, or change any estate baseline state. The candidate remains `CANDIDATE_NOT_AUTHORIZED`;
+this register's rows remain `Status=DRAFT` and `Evidence=NOT RUN`.
+
+Hosted CI for this repository checks the register only; a passing run would not establish
+verification of the demonstration candidate, its rights, or its readiness for publication. See
+[`GOVERNANCE.md`](GOVERNANCE.md) §§1–2 and 6 for the limits of this register's authority.
+
 ## License
 
 Apache-2.0, matching every other repository in the organization. See [`LICENSE`](LICENSE),
