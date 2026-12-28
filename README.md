@@ -123,11 +123,19 @@ supplied Git object IDs. These pins are candidate references, not a released or 
 
 | Repository / object | Exact candidate identifier |
 | --- | --- |
-| OAIF `main` commit | `8db91c4f068f02be5e23f890462ee686e042eb05` |
-| OAIF tree | `2118c0bc6ff61712f27c89dd71e4e1429db40672` |
+| OAIF `main` commit | `154a7585881b06a0e45547a9b7536eec277e62d3` |
+| OAIF tree | `6b3383249af01d112cf28739d8de2ceb5b4786de` |
 | OAIF-verification `main` commit | `e3abfa19259351655c8884bd89a5faec5eea93ac` |
 | OAIF-verification tree | `557aec356dd1c01445624504332113847d6e7558` |
 | Genesis blob | `83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9` |
+
+Measured 2026-12-28 rather than carried as supplied: the OAIF row and tree are the live `main` tip of that
+repository at the time of writing and its resolved tree object, re-read with `git ls-remote` and
+`git rev-parse <commit>^{tree}`, and the OAIF-verification tree is the resolved tree of the commit named on
+its own row. The Genesis blob identifier is carried unchanged from the supplied set and was not re-derived
+here. The Edition 6 candidate surface moved on 2026-12-28, so an earlier draft of this section named OAIF
+`8db91c4f068f02be5e23f890462ee686e042eb05`; that value was superseded by the re-key rather than removed for
+being wrong about the date it was written.
 
 The object identities above are supplied targets; their existence, contents and correspondence have
 not been independently verified here. Publication, rights clearance and reviews remain pending.
