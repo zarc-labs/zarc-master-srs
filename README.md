@@ -116,6 +116,29 @@ evidence stay in those repositories — the workflow in this one verifies this r
 authority over anything else. A `Source_Anchor` names the file that motivated a row — that is a citation,
 not a claim that the file satisfies it.
 
+## Demonstration baseline (non-normative candidate)
+
+For demonstration planning only, the proposed target snapshot is identified by the following
+supplied Git object IDs. These pins are candidate references, not a released or accepted baseline.
+
+| Repository / object | Exact candidate identifier |
+| --- | --- |
+| OAIF `main` commit | `8db91c4f068f02be5e23f890462ee686e042eb05` |
+| OAIF tree | `2118c0bc6ff61712f27c89dd71e4e1429db40672` |
+| OAIF-verification `main` commit | `e3abfa19259351655c8884bd89a5faec5eea93ac` |
+| OAIF-verification tree | `557aec356dd1c01445624504332113847d6e7558` |
+| Genesis blob | `83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9` |
+
+The object identities above are supplied targets; their existence, contents and correspondence have
+not been independently verified here. Publication, rights clearance and reviews remain pending.
+This README does not authorize distribution, claim conformance or acceptance, record a signature
+or approval, or change any estate baseline state. The candidate remains `CANDIDATE_NOT_AUTHORIZED`;
+this register's rows remain `Status=DRAFT` and `Evidence=NOT RUN`.
+
+Hosted CI for this repository checks the register only; a passing run would not establish
+verification of the demonstration candidate, its rights, or its readiness for publication. See
+[`GOVERNANCE.md`](GOVERNANCE.md) §§1–2 and 6 for the limits of this register's authority.
+
 ## License
 
 Apache-2.0, matching every other repository in the organization. See [`LICENSE`](LICENSE),
