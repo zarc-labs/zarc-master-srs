@@ -84,7 +84,7 @@ record an acceptance against it (§1 and §2 of [`GOVERNANCE.md`](GOVERNANCE.md)
   [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`census/README.md`](census/README.md)
   for the evidence corpus, `.editorconfig`, and under `.github/`: the verification workflow, a pull-request
   checklist, and two issue forms with their configuration.
-- Evidence corpus: `census/` — seven files, 3,547 lines measuring the estate's own repositories — and
+- Evidence corpus: `census/` — seven files, 3,669 lines measuring the estate's own repositories — and
   `studies/sdv/` — `LANDSCAPE.md` with eighteen survey layers plus sixty supplier dossiers. Anchors in
   the register point into these files, so they are committed with it. Mailboxes appear only as an
   organisation's published route; an address that reached a dossier as commit-author metadata is recorded at

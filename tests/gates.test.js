@@ -42,6 +42,44 @@ function withMutation(file, mutate, body) {
   }
 }
 
+// A validator limb that treats "the file is not here" as "nothing to check" can only be proved against an
+// actual absence, which withMutation cannot produce because it always writes the file back. The bytes are
+// moved OUTSIDE the repository rather than to a sibling name: the tree is scanned by the licence, record-id
+// and harness sweeps, so a stash left inside it would be graded as shipped content and could fail the probe
+// for a reason that has nothing to do with the gate under test.
+function withAbsent(file, body) {
+  const p = rel(file);
+  const original = fs.readFileSync(p);
+  const ws = fs.mkdtempSync(path.join(os.tmpdir(), "zrs-absent-"));
+  const stash = path.join(ws, path.basename(file));
+  // renameSync cannot cross volumes. On the windows CI runner the checkout lives on D: while
+  // os.tmpdir() lives on C:, so the move threw EXDEV and the probe never reached the gate under
+  // test; the same helper passed on a host where both paths share a volume. Copy-then-remove works
+  // on one volume or two, and comparing the stash bytes before deleting the tracked original means
+  // a truncated copy can never destroy the file it was stashing.
+  fs.writeFileSync(stash, original);
+  assert.ok(fs.readFileSync(stash).equals(original), `stash is not byte-identical for ${file}`);
+  fs.rmSync(p);
+  try {
+    assert.ok(!fs.existsSync(p), `the probe did not actually remove ${file}`);
+    return body();
+  } finally {
+    let restored = false;
+    try {
+      fs.writeFileSync(p, fs.readFileSync(stash));
+      restored = fs.readFileSync(p).equals(original);
+    } catch {
+      restored = false;
+    }
+    if (!restored) {
+      throw new Error(
+        `restore failed for ${file}; the original bytes remain at ${stash}`,
+      );
+    }
+    fs.rmSync(ws, { recursive: true, force: true });
+  }
+}
+
 // Replace the Nth line of a JSONL lane file through the parsed object, so the test does not depend
 // on where a token happens to sit in the line.
 function editLane(text, lineIndex, field, value) {
@@ -908,4 +946,207 @@ test("the release identity is one value that four published places must agree on
   }, () => run(["tools/check.js", "--docs"]));
   assert.equal(blind.status, 1, `a README that states no release identity passed the identity gate:\n${both(blind)}`);
   assert.match(both(blind), new RegExp(`README\.md's opening lines do not carry version ${v.replace(/\./g, "\.")}`));
+});
+
+// ---------- the generated annexes must be there, and must say something ----------
+// registers/*.csv were graded for absence and vacuity from the start; the four annexes under annexes/ were
+// not, and the one arithmetic check that touched them was written so that a missing file produced `null`
+// and the comparison returned without an error. Deleting an entire annex therefore printed "check clean".
+
+test("the annex gate refuses a generated annex that is absent, and one that holds only a header", () => {
+  const clean = run(["tools/check.js"]);
+  assert.equal(clean.status, 0, `the committed tree is not clean, so these probes would prove nothing:\n${both(clean).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+
+  // The sum limb: pre-fix, an absent annex handed `expect` a null and the gate said nothing at all.
+  const gone = withAbsent("annexes/domain-part-summary.csv", () => run(["tools/check.js"]));
+  assert.equal(gone.status, 1, `deleting annexes/domain-part-summary.csv passed as a clean verdict:\n${both(gone).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+  assert.match(both(gone), /annexes\/domain-part-summary\.csv is absent/);
+
+  const header = withMutation("annexes/domain-part-summary.csv", (t) => t.split("\n")[0] + "\n", () => run(["tools/check.js"]));
+  assert.equal(header.status, 1, `a header-only annex — well-formed CSV that states nothing — passed the gate:\n${both(header).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+  assert.match(both(header), /annexes\/domain-part-summary\.csv is empty/);
+
+  // The two annexes that had no presence check of their own. vocabulary-gaps.csv was only ever caught
+  // indirectly, by the dead link its removal leaves in GOVERNANCE.md, so the finding named a document
+  // problem instead of the missing artifact.
+  const gaps = withAbsent("annexes/vocabulary-gaps.csv", () => run(["tools/check.js"]));
+  assert.equal(gaps.status, 1, `deleting annexes/vocabulary-gaps.csv passed:\n${both(gaps)}`);
+  assert.match(both(gaps), /annexes\/vocabulary-gaps\.csv is absent — build did not generate it/);
+
+  const lin = withAbsent("annexes/lineage.csv", () => run(["tools/check.js"]));
+  assert.equal(lin.status, 1, `deleting annexes/lineage.csv passed:\n${both(lin)}`);
+  assert.match(both(lin), /annexes\/lineage\.csv is absent — build did not generate it/);
+
+  // The exemption is deliberate and must stay an exemption: render.js publishes an empty gap register as
+  // the sentence "*No gaps declared.*", so zero declared gaps is a measurement, not a missing one.
+  const emptyGaps = withMutation("annexes/vocabulary-gaps.csv", (t) => t.split("\n")[0] + "\n", () => run(["tools/check.js"]));
+  assert.doesNotMatch(both(emptyGaps), /annexes\/vocabulary-gaps\.csv is empty/);
+});
+
+// ---------- the corpus size the changelog advertises ----------
+// census/README.md's own file count and line total have been gated for a while. The copy in CHANGELOG.md is
+// what a reader of the release notes repeats, and it had fallen 122 lines behind the directory: nothing
+// re-read it, because checkDocs polices only four-digit totals followed by rows|row|records|requirements,
+// and a line count is none of those. The pinning predicate is the OTHER document's figure, which the census
+// gate already holds against the tree, so this test does not measure the number the way the gate does and
+// then agree with itself.
+
+test("the census corpus size CHANGELOG.md publishes is the figure the census gate holds to the directory", () => {
+  const CHANGE = fs.readFileSync(rel("CHANGELOG.md"), "utf8");
+  const README = fs.readFileSync(rel("census", "README.md"), "utf8");
+  const claimed = /`census\/` — ([A-Za-z]+|[\d,]+) files?, ([\d,]+) lines/.exec(CHANGE);
+  const stated = /([A-Za-z]+|[\d,]+) files?, ([\d,]+) lines/.exec(README);
+  assert.ok(claimed, "CHANGELOG.md no longer states the census corpus size, so the published figure is unpinnable");
+  assert.ok(stated, "census/README.md no longer states the census corpus size, so there is no cross-check");
+  assert.equal(claimed[1].toLowerCase(), stated[1].toLowerCase(), "CHANGELOG.md and census/README.md state different file counts for one directory");
+  assert.equal(claimed[2], stated[2], "CHANGELOG.md and census/README.md state different line totals for one directory");
+
+  const docs = () => run(["tools/check.js", "--docs"]);
+  assert.equal(docs().status, 0, "the committed changelog figure does not match the census directory");
+
+  const N = (s) => Number(String(s).replace(/,/g, ""));
+  const errs = (r) => both(r).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n");
+  const trueLines = N(stated[2]);
+
+  const off = withMutation("CHANGELOG.md", (x) => x.replace(claimed[0], claimed[0].replace(claimed[2], String(trueLines + 1))), docs);
+  assert.equal(off.status, 1, "a changelog corpus line total one off the directory passed as prose:\n" + errs(off));
+  assert.ok(both(off).includes("CHANGELOG.md: states " + claimed[1] + " files, " + (trueLines + 1) + " lines for census/"),
+    "the refusal did not name the stale figure it read:\n" + both(off));
+  const recount = /the directory holds (\d+) files and (\d+) lines/.exec(both(off));
+  assert.ok(recount, "the refusal did not carry the gate's own recount of the directory:\n" + both(off));
+  assert.equal(Number(recount[2]), trueLines, "the gate recounted a different line total than census/README.md holds against the tree");
+  assert.ok(N(recount[1]) >= 1, "the gate recounted an empty census directory:\n" + both(off));
+
+  // The shipped sentence spells the file count as a word, so a gate reading only digits would pass a wrong
+  // word. Perturb the word form and require the same refusal.
+  const word = withMutation("CHANGELOG.md", (x) => x.replace(claimed[0], claimed[0].replace(claimed[1], claimed[1] === "seven" ? "six" : "seven")), docs);
+  assert.equal(word.status, 1, "a wrong word-form file count in CHANGELOG.md passed as prose:\n" + errs(word));
+  assert.ok(both(word).includes("CHANGELOG.md: states "), "the word-form figure was refused for some other reason:\n" + both(word));
+
+  // And deleting the sentence must not fall through as clean prose.
+  const gone = withMutation("CHANGELOG.md", (x) => x.replace(claimed[0], "the census corpus"), docs);
+  assert.equal(gone.status, 1, "removing the census sentence silenced the gate instead of failing it:\n" + both(gone));
+  assert.match(both(gone), /no longer states the census corpus file count/);
+});
+
+// ---------- a docs table that stops matching the gate ----------
+// Two limbs of the prose gates read hand-written markdown tables by an exact cell shape. When the shape
+// moves, matchAll yields nothing, the loop body never runs, and the gate reports the figures it was built
+// to protect as unchecked — with exit 0. A wrong number in the shipped form was already refused (the
+// probes above); a reformatted document was not. Both are fixed by refusing a table that yields no row.
+
+test("the anchor-grade table is refused when its cells move out of the form the gate reads", () => {
+  const src = fs.readFileSync(rel("GOVERNANCE.md"), "utf8");
+  const rows = (src.match(/^\| `(register|measured|cited|documentary)` \| [\d,]+ \|/gm) || []).length;
+  assert.equal(rows, 4, "GOVERNANCE.md no longer publishes the four graded rows in the form the gate reads, so this test measures nothing");
+
+  const docs = () => run(["tools/check.js", "--docs"]);
+  assert.equal(docs().status, 0, "the committed governance tables do not pass the docs gate");
+
+  // Perturbation: drop the backticks from the grade name in all four rows. The figures stay in the file and
+  // stay wrong-or-right, but no row matches, so pre-fix the gate graded zero claims and exited clean.
+  const bare = src.replace(/^(\| )`(register|measured|cited|documentary)`( \| [\d,]+ \|)/gm, "$1$2$3");
+  assert.equal((bare.match(/^\| `(register|measured|cited|documentary)` \| [\d,]+ \|/gm) || []).length, 0,
+    "the mutation left a matching row, so it does not exercise the vacuous case");
+  const out = withMutation("GOVERNANCE.md", () => bare, docs);
+  assert.equal(out.status, 1, `a grade table whose cells moved out of the read form passed as clean:\n${both(out).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+  assert.match(both(out), /anchor-grade table states no grade in the form this gate reads/);
+
+  // Perturbation 2: delete one grade row (the `documentary` grade, which is stated as 0 and so has no
+  // arithmetic to fail). Pre-fix the loop simply saw three grades.
+  const lost = src.replace(/^\| `documentary` \| [\d,]+ \|[^\n]*\n/m, "");
+  assert.notEqual(lost, src, "the documentary row was not removed");
+  const out2 = withMutation("GOVERNANCE.md", () => lost, docs);
+  assert.equal(out2.status, 1, `a grade table that silently lost the documentary row passed:\n${both(out2)}`);
+  assert.match(both(out2), /anchor-grade table no longer states a row for grade `documentary`/);
+
+  // Positive control: the shipped form with a wrong figure is still refused by the arithmetic limb, so the
+  // new guard did not become the only thing that runs.
+  const wrong = bump(src, /^\| `measured` \| [\d,]+ \|/m, "the measured grade");
+  const out3 = withMutation("GOVERNANCE.md", () => wrong.text, docs);
+  assert.equal(out3.status, 1, `a wrong measured grade count passed:\n${both(out3)}`);
+  assert.match(both(out3), /anchor grade `measured` is stated as \d+ rows, the register grades \d+ rows/);
+});
+
+test("the census file table is refused when its rows move out of the form the gate reads", () => {
+  const src = fs.readFileSync(rel("census/README.md"), "utf8");
+  const shaped = /\|\s*\[`([\w-]+\.md)`\]\([\w-]+\.md\)\s*\|\s*([\d,]+)\s*\|/g;
+  assert.equal((src.match(shaped) || []).length, 7, "the census file table no longer has seven rows in the form the gate reads");
+  const docs = () => run(["tools/check.js", "--docs"]);
+
+  // Perturbation: unlink the filenames. The line counts remain in the document, unread.
+  const unlinked = src.replace(/\|\s*\[`([\w-]+\.md)`\]\([\w-]+\.md\)\s*\|/g, "| $1 |");
+  assert.equal((unlinked.match(shaped) || []).length, 0, "the mutation left a matching row");
+  const out = withMutation("census/README.md", () => unlinked, docs);
+  assert.equal(out.status, 1, `a de-linked census table passed as clean:\n${both(out).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+  assert.match(both(out), /file table publishes no line counts in the form the gate reads, so all 7 per-file figures are unchecked/);
+
+  // Perturbation 2: one row unlinked — six of seven still checked, and the gate must say which one went dark.
+  const one = src.replace(/\|\s*\[`studio\.md`\]\(studio\.md\)\s*\|/, "| studio.md |");
+  assert.notEqual(one, src, "the studio.md row was not unlinked");
+  const out2 = withMutation("census/README.md", () => one, docs);
+  assert.equal(out2.status, 1, `a census table that lost one row from the gate's view passed:\n${both(out2)}`);
+  assert.match(both(out2), /file table states line counts for 6 of the 7 census files, omitting studio\.md/);
+
+  // Positive control: a wrong line count in the shipped form is still refused arithmetically.
+  const wrong = bump(src, /\|\s*\[`studio\.md`\]\(studio\.md\)\s*\|\s*[\d,]+\s*\|/, "studio line count");
+  const out3 = withMutation("census/README.md", () => wrong.text, docs);
+  assert.equal(out3.status, 1, `a wrong census line count passed:\n${both(out3)}`);
+  assert.match(both(out3), /census\/studio\.md is stated as \d+ lines, it holds \d+/);
+});
+
+// ---------- the ledger's block law ----------
+// registers/allocations.csv is the AUTHORED-block ledger: README publishes its line count as "Identifiers
+// issued in the authored block", defect-metrics.csv calls the same figure `identifiers spent in the authored
+// block`, and the numbers it seeds are what keep a retired identifier from being reissued. Both readers of
+// the file refused only the reserved separator 200 and a malformed width, so a carried-block number (001-199)
+// written into the ledger counted as authored spend and moved the domain high-water into the adopted range.
+
+test("an identifier below the authored block is refused in the ledger by both readers", () => {
+  const below = (t) => {
+    const lines = t.split("\n");
+    const i = lines.findIndex((l, n) => n > 0 && /^ZRS-[A-Z]{2,4}-\d{3},/.test(l));
+    assert.ok(i > 0, "no allocation line found to probe — the block gate would be untested, not passing");
+    lines[i] = lines[i].replace(/^(ZRS-[A-Z]{2,4})-\d{3}/, "$1-150");
+    return lines.join("\n");
+  };
+  const built = withMutation("registers/allocations.csv", below, () => run(["tools/build.js"]));
+  assert.notEqual(built.status, 0, "a carried-block identifier written into the authored ledger built anyway:\n" + both(built).split("\n").slice(0, 4).join("\n"));
+  assert.match(both(built), /is below the authored block 201-999/);
+
+  const checked = withMutation("registers/allocations.csv", below, () => run(["tools/check.js", "--master"]));
+  assert.equal(checked.status, 1, "check.js accepted a carried-block identifier in the authored ledger:\n" + both(checked).split("\n").slice(-6).join("\n"));
+  assert.match(both(checked), /ZRS-[A-Z]{2,4}-150 is below the authored block 201-999/);
+
+  // The separator limb must survive the new one: 200 is still refused, and by the sentence that says why.
+  const sep = withMutation("registers/allocations.csv", renumberAllocation(200), () => run(["tools/check.js", "--master"]));
+  assert.equal(sep.status, 1, "the reserved separator passed the ledger gate:\n" + both(sep));
+  assert.match(both(sep), /occupies the reserved separator 200/);
+  assert.doesNotMatch(both(sep), /is below the authored block/, "200 was reported as a block error instead of the separator it is");
+});
+
+// ---------- the sub-clause parent law resolves against the rows the generator resolves against ----------
+// build.js attaches a clause by looking its Master_Parent up in `byId` over `built` — adopted AND authored
+// rows — and publishes clauses_without_parent from that same union. checkVocab graded the parent against
+// adopted.csv only, so a clause on one of the 801 authored rows was refused as "references absent parent"
+// by a gate whose own generator had just attached it and counted no orphan.
+
+test("a clause hanging on an authored row is a legal parent, not an absent one", () => {
+  const reg = CSV.read(rel("registers", "master.csv"));
+  const parent = reg.records.find((r) => /^ZRS-[A-Z0-9]{2,4}-(2\d\d|[3-9]\d\d)$/.test(r.ID) && /^[A-Z0-9]{2,4}$/.test(r.Domain));
+  assert.ok(parent, "the register holds no authored row to hang a clause on, so this limb is untested rather than passing");
+  const row = (pid, kid) => `${kid},${pid},${parent.Domain},D,"Each expanded obligation is stated once, with its own acceptance sentence.","A reviewer reads the clause and the parent and finds one duty between them."`;
+  const inputs = () => run(["tools/check.js", "--inputs"]);
+
+  assert.equal(inputs().status, 0, "the committed inputs do not pass the input layer, so this probe measures nothing");
+
+  const legal = withMutation("registers/clauses.csv", (t) => (t.endsWith("\n") ? t : t + "\n") + row(parent.ID, `${parent.ID}.1`) + "\n", inputs);
+  assert.equal(legal.status, 0, `a clause on the authored row ${parent.ID} was refused:\n${both(legal).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 5).join("\n")}`);
+  assert.doesNotMatch(both(legal), /references absent parent/);
+
+  // Positive control: a parent that exists in NEITHER block is still refused, so the union did not become
+  // "any identifier-shaped string".
+  const ghost = withMutation("registers/clauses.csv", (t) => (t.endsWith("\n") ? t : t + "\n") + row("ZRS-QQQ-999", "ZRS-QQQ-999.1") + "\n", inputs);
+  assert.equal(ghost.status, 1, "a clause with no parent anywhere passed the input layer:\n" + both(ghost));
+  assert.match(both(ghost), /clauses\.csv: ZRS-QQQ-999\.1 references absent parent ZRS-QQQ-999/);
 });

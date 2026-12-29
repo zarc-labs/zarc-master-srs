@@ -156,7 +156,14 @@ function checkVocab() {
     if (!/^(ZRS-[A-Z0-9]{2,4}-0(0[1-9]|[1-9][0-9])|ZRS-[A-Z0-9]{2,4}-1\d\d)$/.test(a.ID)) err(`adopted.csv: ${a.ID} is outside the adopted block 001-199`);
     if (!a.Prior_ID) err(`adopted.csv: ${a.ID} carries no Prior_ID — the row would be unattributable`);
   }
+  // A clause hangs on a register row, and 801 of those rows are authored, not carried. build.js attaches
+  // clauses by looking the parent up in every row it built (`byId` over `built` = adopted + authored) and
+  // publishes `clauses_without_parent` from that same union, so grading the parent against adopted.csv alone
+  // refused a legal authored parent as "absent" while the generator attached it and published zero orphans.
   const ids = new Set(adopted.map((a) => a.ID));
+  const masterIn = readCsv("registers/master.csv");
+  if (!masterIn) err("registers/master.csv is unread, so clause parents cannot be resolved against the authored rows build.js attaches them to");
+  else for (const r of masterIn) ids.add(r.ID);
   for (const c of clausesIn) {
     if (!ids.has(c.Master_Parent)) err(`clauses.csv: ${c.ID} references absent parent ${c.Master_Parent}`);
     if (!/^\w+-[A-Z0-9]{2,4}-\d{3}\.\d+$/.test(c.ID)) err(`clauses.csv: ${c.ID} is not <master-id>.<k>`);
@@ -592,7 +599,12 @@ function checkLedger(rows) {
     const key = String(a.Key || "");
     const h = key.indexOf("#");
     if (h < 2 || !key.slice(h + 1).trim()) { err(`allocations.csv: ${id} has no '<lane>#<Title>' key`); continue; }
-    if (Number(id.split("-")[2]) === 200) err(`allocations.csv: ${id} occupies the reserved separator 200`);
+    const n = Number(id.split("-")[2]);
+    if (n === 200) err(`allocations.csv: ${id} occupies the reserved separator 200`);
+    // Only the separator limb existed, so a carried-block number (001-199) written into the ledger passed as
+    // authored spend. build.js enforces the same law when it reads this file; the register's block law says
+    // the ledger records authored allocations 201-999. 200 is reported as the separator it is, not twice.
+    else if (n < 201) err(`allocations.csv: ${id} is below the authored block 201-999 — carried identifiers 001-199 are not allocated here`);
     if (byId.has(id)) err(`allocations.csv: identifier ${id} is allocated twice`);
     if (byKey.has(key)) err(`allocations.csv: key '${key}' is allocated to both ${byKey.get(key)} and ${id}`);
     byId.set(id, key); byKey.set(key, id);
@@ -697,6 +709,37 @@ function checkGenerated() {
     if (got === null) return;
     if (got !== want) err(`${label} sums to ${got} but master.csv holds ${want} rows`);
   };
+  // The generated annexes carry the same integrity obligation as the generated registers, and this limb
+  // used to be written so that it could not fail on the two states that matter most: with
+  // `annexes/domain-part-summary.csv` deleted, or reduced to its header, the expression below handed
+  // `expect` a `null` and `expect` returned without a word, so "the annex is not there" read as a clean
+  // run; and `annexes/vocabulary-gaps.csv` was graded for nothing at all. Absence and vacuity are refused
+  // here the way they are refused for `registers/*.csv` above. One annex is exempt from the non-empty
+  // rule on purpose: `vocabulary-gaps.csv` holds one row per declared token gap, and render.js publishes
+  // the empty case as the sentence "*No gaps declared.*", so zero rows is a measurement there, not a
+  // missing one.
+  const ANNEXES = [
+    ["annexes/domain-part-summary.csv", "the per-domain census that backs every row count in Part I.3 is unpublished", false],
+    ["annexes/study-coverage.csv", "study consumption is unproven", false],
+    ["annexes/vocabulary-gaps.csv", "the declared token gaps awaiting an owner amendment are unpublished", true],
+    ["annexes/lineage.csv", "adopted rows would be unattributable", false],
+  ];
+  for (const [t, why, mayBeEmpty] of ANNEXES) {
+    const recs = readCsv(t);
+    if (!recs) { err(`${t} is absent — build did not generate it, so ${why}`); continue; }
+    if (!recs.length) {
+      if (!mayBeEmpty) err(`${t} is empty — an annex with no rows states nothing about the register it summarizes`);
+      continue;
+    }
+    const cols = Object.keys(recs[0]);
+    if (!cols.length) { err(`${t}: no columns`); continue; }
+    const blankFirst = recs.filter((r) => !String(r[cols[0]] || "").trim()).length;
+    if (blankFirst) err(`${t}: ${blankFirst} rows have an empty ${cols[0]} column`);
+    const fullyBlank = recs.filter((r) => cols.every((c) => !String(r[c] || "").trim())).length;
+    if (fullyBlank) err(`${t}: ${fullyBlank} wholly empty rows`);
+    note("generated-annexes");
+  }
+
   expect("tally-gate.csv", parts("tally-gate.csv", "Rows"), master.length);
   expect("tally-owner.csv", parts("tally-owner.csv", "Rows"), master.length);
   expect("tally-scope.csv", parts("tally-scope.csv", "Rows"), master.length);
@@ -707,7 +750,11 @@ function checkGenerated() {
   expect("tally-part.csv", parts("tally-part.csv", "Rows"), master.length);
   expect("coverage-matrix.csv", parts("coverage-matrix.csv", "Rows"), master.length);
   expect("id-blocks.csv", parts("id-blocks.csv", "Rows"), master.length);
-  expect("annexes/domain-part-summary.csv", (readCsv("annexes/domain-part-summary.csv") || []).length ? sum(readCsv("annexes/domain-part-summary.csv"), "Rows") : null, master.length);
+  // Unconditional now that the loop above refuses an absent or vacuous annex: the sum of the per-domain
+  // row counts is the register length, and a table that cannot be added up is a finding whether or not it
+  // has rows in it.
+  const dps = readCsv("annexes/domain-part-summary.csv");
+  expect("annexes/domain-part-summary.csv", dps && dps.length ? sum(dps, "Rows") : null, master.length);
   // A row may serve several needs, so the table counts (row, need) pairs — not rows. Comparing it to
   // the row count would be a predicate mismatch, which is what most "the numbers disagree" findings are.
   const pairs = master.reduce((a, r) => a + String(r.Needs || "").split(",").map((s) => s.trim()).filter(Boolean).length, 0);
@@ -728,16 +775,10 @@ function checkGenerated() {
   const ib = single("id-blocks.csv");
   if (ib) for (const b of ib) if (String(b.Separator_200_empty) !== "ok") err(`id-blocks.csv: ${b.Domain} reports separator ${b.Separator_200_empty}`);
 
-  const cov = readCsv("annexes/study-coverage.csv");
-  if (!cov) err("annexes/study-coverage.csv is absent — study consumption is unproven");
-  else if (!cov.length) err("annexes/study-coverage.csv is empty");
-  const lin = readCsv("annexes/lineage.csv");
-  if (!lin) err("annexes/lineage.csv is absent — adopted rows would be unattributable");
-  else {
-    const bad = lin.filter((l) => !/^ZRS-/.test(l.ID) || !l.Prior_ID);
-    if (bad.length) err(`annexes/lineage.csv: ${bad.length} rows lack an identifier or a prior identifier`);
-    if (lin.length !== adopted.length) err(`annexes/lineage.csv holds ${lin.length} rows against ${adopted.length} adopted rows`);
-  }
+  const lin = readCsv("annexes/lineage.csv") || [];
+  const badLineage = lin.filter((l) => !/^ZRS-/.test(l.ID) || !l.Prior_ID);
+  if (badLineage.length) err(`annexes/lineage.csv: ${badLineage.length} rows lack an identifier or a prior identifier`);
+  if (lin.length !== adopted.length) err(`annexes/lineage.csv holds ${lin.length} rows against ${adopted.length} adopted rows`);
 }
 
 // ---------- prose hygiene ----------
@@ -866,11 +907,41 @@ function checkCensusDoc() {
       .split("\n").filter((l) => l.includes(`census/${n}`)).length;
     agree(num(claim[1]) === real, `census/README.md: states ${claim[1]} lines citing census/${n}, master.csv has ${real}`);
   }
-  // The table that introduces each file carries its line count too.
+  // The table that introduces each file carries its line count too. The match is format-coupled — a row is
+  // read only when the filename is a bracketed link to a bare .md — so a reformatting that drops the links
+  // removes every claim from the gate's view while the document still prints them. Grade the table against
+  // the directory: each census file is expected exactly once, and a table that yields no row at all is the
+  // vacuous-clean case this repository refuses elsewhere (`check.js`, `if (!figures) err(...)`).
+  const listed = [];
   for (const [, n, claimed] of text.matchAll(/\|\s*\[`([\w-]+\.md)`\]\([\w-]+\.md\)\s*\|\s*([\d,]+)\s*\|/g)) {
+    listed.push(n);
     if (!files.includes(n)) { err(`census/README.md: the file table lists census/${n}, which is not in the directory`); continue; }
     const real = lineCount(n);
     agree(num(claimed) === real, `census/README.md: census/${n} is stated as ${claimed} lines, it holds ${real}`);
+  }
+  if (!listed.length) {
+    err(`census/README.md: the file table publishes no line counts in the form the gate reads, so all ${files.length} per-file figures are unchecked`);
+  } else {
+    const missing = files.filter((n) => !listed.includes(n));
+    if (missing.length) err(`census/README.md: the file table states line counts for ${listed.length} of the ${files.length} census files, omitting ${missing.join(", ")}`);
+    const dupes = [...new Set(listed.filter((n, i) => listed.indexOf(n) !== i))];
+    if (dupes.length) err(`census/README.md: the file table lists ${dupes.join(", ")} more than once, so its figures are ambiguous`);
+  }
+
+  // CHANGELOG.md restates this corpus size for a reader who never opens census/. That copy was stale by 122
+  // lines against a directory whose own figure was gated, because checkDocs polices only four-digit totals
+  // followed by `rows|row|records|requirements`, and a line count is none of those. Measured here, against
+  // the same predicate, so the two published places cannot drift apart from the tree or from each other.
+  const cf = R("CHANGELOG.md");
+  if (!fs.existsSync(cf)) err("CHANGELOG.md is absent, so the census corpus figure it publishes cannot be re-read");
+  else {
+    const m = fs.readFileSync(cf, "utf8").match(/`census\/` — ([\w,]+) files?, ([\d,]+) lines/);
+    if (!m) err("CHANGELOG.md: no longer states the census corpus file count and line total in the form the gate reads, so the published figure is unpinnable");
+    else {
+      const nf = /^\d/.test(m[1]) ? num(m[1]) : WORDS[m[1].toLowerCase()];
+      agree(nf === files.length && num(m[2]) === total,
+        `CHANGELOG.md: states ${m[1]} files, ${m[2]} lines for census/, the directory holds ${files.length} files and ${total} lines`);
+    }
   }
   note("census-figures", figures);
 }
@@ -906,10 +977,27 @@ function checkStudyCoupling() {
     else agree(num(m[1]) === real && num(m[2]) === master.length, `GOVERNANCE.md: states \`${want}\` ${m[1]} of ${m[2]}, the register holds ${real} of ${master.length}`);
   }
 
-  // §5 — the anchor grades must each equal the register's own grade column.
-  for (const [, grade, claimed] of text.matchAll(/^\| `(register|measured|cited|documentary)` \| ([\d,]+) \|/gm)) {
+  // §5 — the anchor grades must each equal the register's own grade column. The match is format-coupled (the
+  // grade name must sit in backticks inside a table cell), so reformatting the table drops all four claims
+  // from the gate's view while the document keeps publishing them. Read the accepted names from one list —
+  // the pattern is built from it, so the names the gate looks for and the names it demands cannot drift
+  // apart — and refuse a table that yields no row, one that quietly loses a grade, and one that states a
+  // grade twice. Same doctrine as the `if (!figures)` guard below.
+  const PUBLISHED_GRADES = ["register", "measured", "cited", "documentary"];
+  const gradeRow = new RegExp(`^\\| \`(${PUBLISHED_GRADES.join("|")})\` \\| ([\\d,]+) \\|`, "gm");
+  const seenGrades = [];
+  for (const [, grade, claimed] of text.matchAll(gradeRow)) {
+    seenGrades.push(grade);
     const real = tally("Anchor_grade").get(grade) || 0;
     agree(num(claimed) === real, `GOVERNANCE.md: anchor grade \`${grade}\` is stated as ${claimed} rows, the register grades ${real} rows that way`);
+  }
+  if (!seenGrades.length) {
+    err("GOVERNANCE.md: the anchor-grade table states no grade in the form this gate reads, so every published grade figure is unchecked");
+  } else {
+    for (const g of PUBLISHED_GRADES) {
+      if (!seenGrades.includes(g)) err(`GOVERNANCE.md: the anchor-grade table no longer states a row for grade \`${g}\`, so its published figure is unpinnable`);
+      if (seenGrades.filter((x) => x === g).length > 1) err(`GOVERNANCE.md: the anchor-grade table states grade \`${g}\` more than once, so its figure is ambiguous`);
+    }
   }
 
   // §3 — each published vocabulary kind, its count, and the `Set` label it is filed under.
