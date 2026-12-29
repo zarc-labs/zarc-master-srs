@@ -901,6 +901,22 @@ function checkCensusDoc() {
     const real = lineCount(n);
     agree(num(claimed) === real, `census/README.md: census/${n} is stated as ${claimed} lines, it holds ${real}`);
   }
+
+  // CHANGELOG.md restates this corpus size for a reader who never opens census/. That copy was stale by 122
+  // lines against a directory whose own figure was gated, because checkDocs polices only four-digit totals
+  // followed by `rows|row|records|requirements`, and a line count is none of those. Measured here, against
+  // the same predicate, so the two published places cannot drift apart from the tree or from each other.
+  const cf = R("CHANGELOG.md");
+  if (!fs.existsSync(cf)) err("CHANGELOG.md is absent, so the census corpus figure it publishes cannot be re-read");
+  else {
+    const m = fs.readFileSync(cf, "utf8").match(/`census\/` — ([\w,]+) files?, ([\d,]+) lines/);
+    if (!m) err("CHANGELOG.md: no longer states the census corpus file count and line total in the form the gate reads, so the published figure is unpinnable");
+    else {
+      const nf = /^\d/.test(m[1]) ? num(m[1]) : WORDS[m[1].toLowerCase()];
+      agree(nf === files.length && num(m[2]) === total,
+        `CHANGELOG.md: states ${m[1]} files, ${m[2]} lines for census/, the directory holds ${files.length} files and ${total} lines`);
+    }
+  }
   note("census-figures", figures);
 }
 

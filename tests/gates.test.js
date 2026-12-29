@@ -964,3 +964,49 @@ test("the annex gate refuses a generated annex that is absent, and one that hold
   const emptyGaps = withMutation("annexes/vocabulary-gaps.csv", (t) => t.split("\n")[0] + "\n", () => run(["tools/check.js"]));
   assert.doesNotMatch(both(emptyGaps), /annexes\/vocabulary-gaps\.csv is empty/);
 });
+
+// ---------- the corpus size the changelog advertises ----------
+// census/README.md's own file count and line total have been gated for a while. The copy in CHANGELOG.md is
+// what a reader of the release notes repeats, and it had fallen 122 lines behind the directory: nothing
+// re-read it, because checkDocs polices only four-digit totals followed by rows|row|records|requirements,
+// and a line count is none of those. The pinning predicate is the OTHER document's figure, which the census
+// gate already holds against the tree, so this test does not measure the number the way the gate does and
+// then agree with itself.
+
+test("the census corpus size CHANGELOG.md publishes is the figure the census gate holds to the directory", () => {
+  const CHANGE = fs.readFileSync(rel("CHANGELOG.md"), "utf8");
+  const README = fs.readFileSync(rel("census", "README.md"), "utf8");
+  const claimed = /`census\/` — ([A-Za-z]+|[\d,]+) files?, ([\d,]+) lines/.exec(CHANGE);
+  const stated = /([A-Za-z]+|[\d,]+) files?, ([\d,]+) lines/.exec(README);
+  assert.ok(claimed, "CHANGELOG.md no longer states the census corpus size, so the published figure is unpinnable");
+  assert.ok(stated, "census/README.md no longer states the census corpus size, so there is no cross-check");
+  assert.equal(claimed[1].toLowerCase(), stated[1].toLowerCase(), "CHANGELOG.md and census/README.md state different file counts for one directory");
+  assert.equal(claimed[2], stated[2], "CHANGELOG.md and census/README.md state different line totals for one directory");
+
+  const docs = () => run(["tools/check.js", "--docs"]);
+  assert.equal(docs().status, 0, "the committed changelog figure does not match the census directory");
+
+  const N = (s) => Number(String(s).replace(/,/g, ""));
+  const errs = (r) => both(r).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n");
+  const trueLines = N(stated[2]);
+
+  const off = withMutation("CHANGELOG.md", (x) => x.replace(claimed[0], claimed[0].replace(claimed[2], String(trueLines + 1))), docs);
+  assert.equal(off.status, 1, "a changelog corpus line total one off the directory passed as prose:\n" + errs(off));
+  assert.ok(both(off).includes("CHANGELOG.md: states " + claimed[1] + " files, " + (trueLines + 1) + " lines for census/"),
+    "the refusal did not name the stale figure it read:\n" + both(off));
+  const recount = /the directory holds (\d+) files and (\d+) lines/.exec(both(off));
+  assert.ok(recount, "the refusal did not carry the gate's own recount of the directory:\n" + both(off));
+  assert.equal(Number(recount[2]), trueLines, "the gate recounted a different line total than census/README.md holds against the tree");
+  assert.ok(N(recount[1]) >= 1, "the gate recounted an empty census directory:\n" + both(off));
+
+  // The shipped sentence spells the file count as a word, so a gate reading only digits would pass a wrong
+  // word. Perturb the word form and require the same refusal.
+  const word = withMutation("CHANGELOG.md", (x) => x.replace(claimed[0], claimed[0].replace(claimed[1], claimed[1] === "seven" ? "six" : "seven")), docs);
+  assert.equal(word.status, 1, "a wrong word-form file count in CHANGELOG.md passed as prose:\n" + errs(word));
+  assert.ok(both(word).includes("CHANGELOG.md: states "), "the word-form figure was refused for some other reason:\n" + both(word));
+
+  // And deleting the sentence must not fall through as clean prose.
+  const gone = withMutation("CHANGELOG.md", (x) => x.replace(claimed[0], "the census corpus"), docs);
+  assert.equal(gone.status, 1, "removing the census sentence silenced the gate instead of failing it:\n" + both(gone));
+  assert.match(both(gone), /no longer states the census corpus file count/);
+});
