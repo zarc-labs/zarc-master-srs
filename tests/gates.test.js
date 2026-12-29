@@ -1049,3 +1049,30 @@ test("the anchor-grade table is refused when its cells move out of the form the 
   assert.equal(out3.status, 1, `a wrong measured grade count passed:\n${both(out3)}`);
   assert.match(both(out3), /anchor grade `measured` is stated as \d+ rows, the register grades \d+ rows/);
 });
+
+test("the census file table is refused when its rows move out of the form the gate reads", () => {
+  const src = fs.readFileSync(rel("census/README.md"), "utf8");
+  const shaped = /\|\s*\[`([\w-]+\.md)`\]\([\w-]+\.md\)\s*\|\s*([\d,]+)\s*\|/g;
+  assert.equal((src.match(shaped) || []).length, 7, "the census file table no longer has seven rows in the form the gate reads");
+  const docs = () => run(["tools/check.js", "--docs"]);
+
+  // Perturbation: unlink the filenames. The line counts remain in the document, unread.
+  const unlinked = src.replace(/\|\s*\[`([\w-]+\.md)`\]\([\w-]+\.md\)\s*\|/g, "| $1 |");
+  assert.equal((unlinked.match(shaped) || []).length, 0, "the mutation left a matching row");
+  const out = withMutation("census/README.md", () => unlinked, docs);
+  assert.equal(out.status, 1, `a de-linked census table passed as clean:\n${both(out).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+  assert.match(both(out), /file table publishes no line counts in the form the gate reads, so all 7 per-file figures are unchecked/);
+
+  // Perturbation 2: one row unlinked — six of seven still checked, and the gate must say which one went dark.
+  const one = src.replace(/\|\s*\[`studio\.md`\]\(studio\.md\)\s*\|/, "| studio.md |");
+  assert.notEqual(one, src, "the studio.md row was not unlinked");
+  const out2 = withMutation("census/README.md", () => one, docs);
+  assert.equal(out2.status, 1, `a census table that lost one row from the gate's view passed:\n${both(out2)}`);
+  assert.match(both(out2), /file table states line counts for 6 of the 7 census files, omitting studio\.md/);
+
+  // Positive control: a wrong line count in the shipped form is still refused arithmetically.
+  const wrong = bump(src, /\|\s*\[`studio\.md`\]\(studio\.md\)\s*\|\s*[\d,]+\s*\|/, "studio line count");
+  const out3 = withMutation("census/README.md", () => wrong.text, docs);
+  assert.equal(out3.status, 1, `a wrong census line count passed:\n${both(out3)}`);
+  assert.match(both(out3), /census\/studio\.md is stated as \d+ lines, it holds \d+/);
+});

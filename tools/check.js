@@ -895,11 +895,25 @@ function checkCensusDoc() {
       .split("\n").filter((l) => l.includes(`census/${n}`)).length;
     agree(num(claim[1]) === real, `census/README.md: states ${claim[1]} lines citing census/${n}, master.csv has ${real}`);
   }
-  // The table that introduces each file carries its line count too.
+  // The table that introduces each file carries its line count too. The match is format-coupled — a row is
+  // read only when the filename is a bracketed link to a bare .md — so a reformatting that drops the links
+  // removes every claim from the gate's view while the document still prints them. Grade the table against
+  // the directory: each census file is expected exactly once, and a table that yields no row at all is the
+  // vacuous-clean case this repository refuses elsewhere (`check.js`, `if (!figures) err(...)`).
+  const listed = [];
   for (const [, n, claimed] of text.matchAll(/\|\s*\[`([\w-]+\.md)`\]\([\w-]+\.md\)\s*\|\s*([\d,]+)\s*\|/g)) {
+    listed.push(n);
     if (!files.includes(n)) { err(`census/README.md: the file table lists census/${n}, which is not in the directory`); continue; }
     const real = lineCount(n);
     agree(num(claimed) === real, `census/README.md: census/${n} is stated as ${claimed} lines, it holds ${real}`);
+  }
+  if (!listed.length) {
+    err(`census/README.md: the file table publishes no line counts in the form the gate reads, so all ${files.length} per-file figures are unchecked`);
+  } else {
+    const missing = files.filter((n) => !listed.includes(n));
+    if (missing.length) err(`census/README.md: the file table states line counts for ${listed.length} of the ${files.length} census files, omitting ${missing.join(", ")}`);
+    const dupes = [...new Set(listed.filter((n, i) => listed.indexOf(n) !== i))];
+    if (dupes.length) err(`census/README.md: the file table lists ${dupes.join(", ")} more than once, so its figures are ambiguous`);
   }
 
   // CHANGELOG.md restates this corpus size for a reader who never opens census/. That copy was stale by 122
