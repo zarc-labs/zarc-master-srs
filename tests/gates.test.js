@@ -49,15 +49,33 @@ function withMutation(file, mutate, body) {
 // for a reason that has nothing to do with the gate under test.
 function withAbsent(file, body) {
   const p = rel(file);
+  const original = fs.readFileSync(p);
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), "zrs-absent-"));
   const stash = path.join(ws, path.basename(file));
-  fs.renameSync(p, stash);
+  // renameSync cannot cross volumes. On the windows CI runner the checkout lives on D: while
+  // os.tmpdir() lives on C:, so the move threw EXDEV and the probe never reached the gate under
+  // test; the same helper passed on a host where both paths share a volume. Copy-then-remove works
+  // on one volume or two, and comparing the stash bytes before deleting the tracked original means
+  // a truncated copy can never destroy the file it was stashing.
+  fs.writeFileSync(stash, original);
+  assert.ok(fs.readFileSync(stash).equals(original), `stash is not byte-identical for ${file}`);
+  fs.rmSync(p);
   try {
     assert.ok(!fs.existsSync(p), `the probe did not actually remove ${file}`);
     return body();
   } finally {
-    fs.renameSync(stash, p);
-    assert.ok(fs.existsSync(p), `restore failed for ${file}`);
+    let restored = false;
+    try {
+      fs.writeFileSync(p, fs.readFileSync(stash));
+      restored = fs.readFileSync(p).equals(original);
+    } catch {
+      restored = false;
+    }
+    if (!restored) {
+      throw new Error(
+        `restore failed for ${file}; the original bytes remain at ${stash}`,
+      );
+    }
     fs.rmSync(ws, { recursive: true, force: true });
   }
 }
