@@ -697,6 +697,37 @@ function checkGenerated() {
     if (got === null) return;
     if (got !== want) err(`${label} sums to ${got} but master.csv holds ${want} rows`);
   };
+  // The generated annexes carry the same integrity obligation as the generated registers, and this limb
+  // used to be written so that it could not fail on the two states that matter most: with
+  // `annexes/domain-part-summary.csv` deleted, or reduced to its header, the expression below handed
+  // `expect` a `null` and `expect` returned without a word, so "the annex is not there" read as a clean
+  // run; and `annexes/vocabulary-gaps.csv` was graded for nothing at all. Absence and vacuity are refused
+  // here the way they are refused for `registers/*.csv` above. One annex is exempt from the non-empty
+  // rule on purpose: `vocabulary-gaps.csv` holds one row per declared token gap, and render.js publishes
+  // the empty case as the sentence "*No gaps declared.*", so zero rows is a measurement there, not a
+  // missing one.
+  const ANNEXES = [
+    ["annexes/domain-part-summary.csv", "the per-domain census that backs every row count in Part I.3 is unpublished", false],
+    ["annexes/study-coverage.csv", "study consumption is unproven", false],
+    ["annexes/vocabulary-gaps.csv", "the declared token gaps awaiting an owner amendment are unpublished", true],
+    ["annexes/lineage.csv", "adopted rows would be unattributable", false],
+  ];
+  for (const [t, why, mayBeEmpty] of ANNEXES) {
+    const recs = readCsv(t);
+    if (!recs) { err(`${t} is absent — build did not generate it, so ${why}`); continue; }
+    if (!recs.length) {
+      if (!mayBeEmpty) err(`${t} is empty — an annex with no rows states nothing about the register it summarizes`);
+      continue;
+    }
+    const cols = Object.keys(recs[0]);
+    if (!cols.length) { err(`${t}: no columns`); continue; }
+    const blankFirst = recs.filter((r) => !String(r[cols[0]] || "").trim()).length;
+    if (blankFirst) err(`${t}: ${blankFirst} rows have an empty ${cols[0]} column`);
+    const fullyBlank = recs.filter((r) => cols.every((c) => !String(r[c] || "").trim())).length;
+    if (fullyBlank) err(`${t}: ${fullyBlank} wholly empty rows`);
+    note("generated-annexes");
+  }
+
   expect("tally-gate.csv", parts("tally-gate.csv", "Rows"), master.length);
   expect("tally-owner.csv", parts("tally-owner.csv", "Rows"), master.length);
   expect("tally-scope.csv", parts("tally-scope.csv", "Rows"), master.length);
@@ -707,7 +738,11 @@ function checkGenerated() {
   expect("tally-part.csv", parts("tally-part.csv", "Rows"), master.length);
   expect("coverage-matrix.csv", parts("coverage-matrix.csv", "Rows"), master.length);
   expect("id-blocks.csv", parts("id-blocks.csv", "Rows"), master.length);
-  expect("annexes/domain-part-summary.csv", (readCsv("annexes/domain-part-summary.csv") || []).length ? sum(readCsv("annexes/domain-part-summary.csv"), "Rows") : null, master.length);
+  // Unconditional now that the loop above refuses an absent or vacuous annex: the sum of the per-domain
+  // row counts is the register length, and a table that cannot be added up is a finding whether or not it
+  // has rows in it.
+  const dps = readCsv("annexes/domain-part-summary.csv");
+  expect("annexes/domain-part-summary.csv", dps && dps.length ? sum(dps, "Rows") : null, master.length);
   // A row may serve several needs, so the table counts (row, need) pairs — not rows. Comparing it to
   // the row count would be a predicate mismatch, which is what most "the numbers disagree" findings are.
   const pairs = master.reduce((a, r) => a + String(r.Needs || "").split(",").map((s) => s.trim()).filter(Boolean).length, 0);
@@ -728,16 +763,10 @@ function checkGenerated() {
   const ib = single("id-blocks.csv");
   if (ib) for (const b of ib) if (String(b.Separator_200_empty) !== "ok") err(`id-blocks.csv: ${b.Domain} reports separator ${b.Separator_200_empty}`);
 
-  const cov = readCsv("annexes/study-coverage.csv");
-  if (!cov) err("annexes/study-coverage.csv is absent — study consumption is unproven");
-  else if (!cov.length) err("annexes/study-coverage.csv is empty");
-  const lin = readCsv("annexes/lineage.csv");
-  if (!lin) err("annexes/lineage.csv is absent — adopted rows would be unattributable");
-  else {
-    const bad = lin.filter((l) => !/^ZRS-/.test(l.ID) || !l.Prior_ID);
-    if (bad.length) err(`annexes/lineage.csv: ${bad.length} rows lack an identifier or a prior identifier`);
-    if (lin.length !== adopted.length) err(`annexes/lineage.csv holds ${lin.length} rows against ${adopted.length} adopted rows`);
-  }
+  const lin = readCsv("annexes/lineage.csv") || [];
+  const badLineage = lin.filter((l) => !/^ZRS-/.test(l.ID) || !l.Prior_ID);
+  if (badLineage.length) err(`annexes/lineage.csv: ${badLineage.length} rows lack an identifier or a prior identifier`);
+  if (lin.length !== adopted.length) err(`annexes/lineage.csv holds ${lin.length} rows against ${adopted.length} adopted rows`);
 }
 
 // ---------- prose hygiene ----------

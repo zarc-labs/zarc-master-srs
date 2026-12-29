@@ -42,6 +42,26 @@ function withMutation(file, mutate, body) {
   }
 }
 
+// A validator limb that treats "the file is not here" as "nothing to check" can only be proved against an
+// actual absence, which withMutation cannot produce because it always writes the file back. The bytes are
+// moved OUTSIDE the repository rather than to a sibling name: the tree is scanned by the licence, record-id
+// and harness sweeps, so a stash left inside it would be graded as shipped content and could fail the probe
+// for a reason that has nothing to do with the gate under test.
+function withAbsent(file, body) {
+  const p = rel(file);
+  const ws = fs.mkdtempSync(path.join(os.tmpdir(), "zrs-absent-"));
+  const stash = path.join(ws, path.basename(file));
+  fs.renameSync(p, stash);
+  try {
+    assert.ok(!fs.existsSync(p), `the probe did not actually remove ${file}`);
+    return body();
+  } finally {
+    fs.renameSync(stash, p);
+    assert.ok(fs.existsSync(p), `restore failed for ${file}`);
+    fs.rmSync(ws, { recursive: true, force: true });
+  }
+}
+
 // Replace the Nth line of a JSONL lane file through the parsed object, so the test does not depend
 // on where a token happens to sit in the line.
 function editLane(text, lineIndex, field, value) {
@@ -908,4 +928,39 @@ test("the release identity is one value that four published places must agree on
   }, () => run(["tools/check.js", "--docs"]));
   assert.equal(blind.status, 1, `a README that states no release identity passed the identity gate:\n${both(blind)}`);
   assert.match(both(blind), new RegExp(`README\.md's opening lines do not carry version ${v.replace(/\./g, "\.")}`));
+});
+
+// ---------- the generated annexes must be there, and must say something ----------
+// registers/*.csv were graded for absence and vacuity from the start; the four annexes under annexes/ were
+// not, and the one arithmetic check that touched them was written so that a missing file produced `null`
+// and the comparison returned without an error. Deleting an entire annex therefore printed "check clean".
+
+test("the annex gate refuses a generated annex that is absent, and one that holds only a header", () => {
+  const clean = run(["tools/check.js"]);
+  assert.equal(clean.status, 0, `the committed tree is not clean, so these probes would prove nothing:\n${both(clean).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+
+  // The sum limb: pre-fix, an absent annex handed `expect` a null and the gate said nothing at all.
+  const gone = withAbsent("annexes/domain-part-summary.csv", () => run(["tools/check.js"]));
+  assert.equal(gone.status, 1, `deleting annexes/domain-part-summary.csv passed as a clean verdict:\n${both(gone).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+  assert.match(both(gone), /annexes\/domain-part-summary\.csv is absent/);
+
+  const header = withMutation("annexes/domain-part-summary.csv", (t) => t.split("\n")[0] + "\n", () => run(["tools/check.js"]));
+  assert.equal(header.status, 1, `a header-only annex — well-formed CSV that states nothing — passed the gate:\n${both(header).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+  assert.match(both(header), /annexes\/domain-part-summary\.csv is empty/);
+
+  // The two annexes that had no presence check of their own. vocabulary-gaps.csv was only ever caught
+  // indirectly, by the dead link its removal leaves in GOVERNANCE.md, so the finding named a document
+  // problem instead of the missing artifact.
+  const gaps = withAbsent("annexes/vocabulary-gaps.csv", () => run(["tools/check.js"]));
+  assert.equal(gaps.status, 1, `deleting annexes/vocabulary-gaps.csv passed:\n${both(gaps)}`);
+  assert.match(both(gaps), /annexes\/vocabulary-gaps\.csv is absent — build did not generate it/);
+
+  const lin = withAbsent("annexes/lineage.csv", () => run(["tools/check.js"]));
+  assert.equal(lin.status, 1, `deleting annexes/lineage.csv passed:\n${both(lin)}`);
+  assert.match(both(lin), /annexes\/lineage\.csv is absent — build did not generate it/);
+
+  // The exemption is deliberate and must stay an exemption: render.js publishes an empty gap register as
+  // the sentence "*No gaps declared.*", so zero declared gaps is a measurement, not a missing one.
+  const emptyGaps = withMutation("annexes/vocabulary-gaps.csv", (t) => t.split("\n")[0] + "\n", () => run(["tools/check.js"]));
+  assert.doesNotMatch(both(emptyGaps), /annexes\/vocabulary-gaps\.csv is empty/);
 });
