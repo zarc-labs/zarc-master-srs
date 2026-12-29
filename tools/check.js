@@ -592,7 +592,12 @@ function checkLedger(rows) {
     const key = String(a.Key || "");
     const h = key.indexOf("#");
     if (h < 2 || !key.slice(h + 1).trim()) { err(`allocations.csv: ${id} has no '<lane>#<Title>' key`); continue; }
-    if (Number(id.split("-")[2]) === 200) err(`allocations.csv: ${id} occupies the reserved separator 200`);
+    const n = Number(id.split("-")[2]);
+    if (n === 200) err(`allocations.csv: ${id} occupies the reserved separator 200`);
+    // Only the separator limb existed, so a carried-block number (001-199) written into the ledger passed as
+    // authored spend. build.js enforces the same law when it reads this file; the register's block law says
+    // the ledger records authored allocations 201-999. 200 is reported as the separator it is, not twice.
+    else if (n < 201) err(`allocations.csv: ${id} is below the authored block 201-999 — carried identifiers 001-199 are not allocated here`);
     if (byId.has(id)) err(`allocations.csv: identifier ${id} is allocated twice`);
     if (byKey.has(key)) err(`allocations.csv: key '${key}' is allocated to both ${byKey.get(key)} and ${id}`);
     byId.set(id, key); byKey.set(key, id);

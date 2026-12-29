@@ -218,7 +218,13 @@ if (allocIn) {
     if (!/^[A-Za-z0-9-]+#.+/.test(String(a.Key || ""))) throw new Error(`${ALLOC_FILE}: '${a.ID}' has no lane#Title key`);
     if (!PART.has(m[1])) throw new Error(`${ALLOC_FILE}: ${a.ID} names unknown domain ${m[1]}`);
     if (ALLOC.has(a.Key)) throw new Error(`${ALLOC_FILE}: key '${a.Key}' is allocated twice (${ALLOC.get(a.Key)} and ${a.ID})`);
-    if (+m[2] === 200) throw new Error(`${ALLOC_FILE}: ${a.ID} occupies the reserved separator 200`);
+    const num = Number(m[2]);
+    if (num === 200) throw new Error(`${ALLOC_FILE}: ${a.ID} occupies the reserved separator 200`);
+    // The ledger is the authored-block ledger (README: "Identifiers issued in the authored block";
+    // defect-metrics: `identifiers spent in the authored block`), and it is what makes a retired number
+    // unrecoverable. A carried-block number written here would be counted as authored spend and would
+    // seed the domain high-water from the wrong population, so the block law is graded, not assumed.
+    if (num < 201) throw new Error(`${ALLOC_FILE}: ${a.ID} is below the authored block 201-999 — carried identifiers 001-199 are not allocated here`);
     ALLOC.set(a.Key, a.ID);
     high[m[1]] = Math.max(high[m[1]] || 0, Number(m[2]));
   }

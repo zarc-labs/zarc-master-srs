@@ -1076,3 +1076,33 @@ test("the census file table is refused when its rows move out of the form the ga
   assert.equal(out3.status, 1, `a wrong census line count passed:\n${both(out3)}`);
   assert.match(both(out3), /census\/studio\.md is stated as \d+ lines, it holds \d+/);
 });
+
+// ---------- the ledger's block law ----------
+// registers/allocations.csv is the AUTHORED-block ledger: README publishes its line count as "Identifiers
+// issued in the authored block", defect-metrics.csv calls the same figure `identifiers spent in the authored
+// block`, and the numbers it seeds are what keep a retired identifier from being reissued. Both readers of
+// the file refused only the reserved separator 200 and a malformed width, so a carried-block number (001-199)
+// written into the ledger counted as authored spend and moved the domain high-water into the adopted range.
+
+test("an identifier below the authored block is refused in the ledger by both readers", () => {
+  const below = (t) => {
+    const lines = t.split("\n");
+    const i = lines.findIndex((l, n) => n > 0 && /^ZRS-[A-Z]{2,4}-\d{3},/.test(l));
+    assert.ok(i > 0, "no allocation line found to probe — the block gate would be untested, not passing");
+    lines[i] = lines[i].replace(/^(ZRS-[A-Z]{2,4})-\d{3}/, "$1-150");
+    return lines.join("\n");
+  };
+  const built = withMutation("registers/allocations.csv", below, () => run(["tools/build.js"]));
+  assert.notEqual(built.status, 0, "a carried-block identifier written into the authored ledger built anyway:\n" + both(built).split("\n").slice(0, 4).join("\n"));
+  assert.match(both(built), /is below the authored block 201-999/);
+
+  const checked = withMutation("registers/allocations.csv", below, () => run(["tools/check.js", "--master"]));
+  assert.equal(checked.status, 1, "check.js accepted a carried-block identifier in the authored ledger:\n" + both(checked).split("\n").slice(-6).join("\n"));
+  assert.match(both(checked), /ZRS-[A-Z]{2,4}-150 is below the authored block 201-999/);
+
+  // The separator limb must survive the new one: 200 is still refused, and by the sentence that says why.
+  const sep = withMutation("registers/allocations.csv", renumberAllocation(200), () => run(["tools/check.js", "--master"]));
+  assert.equal(sep.status, 1, "the reserved separator passed the ledger gate:\n" + both(sep));
+  assert.match(both(sep), /occupies the reserved separator 200/);
+  assert.doesNotMatch(both(sep), /is below the authored block/, "200 was reported as a block error instead of the separator it is");
+});
