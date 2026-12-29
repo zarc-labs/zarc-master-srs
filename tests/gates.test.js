@@ -1106,3 +1106,29 @@ test("an identifier below the authored block is refused in the ledger by both re
   assert.match(both(sep), /occupies the reserved separator 200/);
   assert.doesNotMatch(both(sep), /is below the authored block/, "200 was reported as a block error instead of the separator it is");
 });
+
+// ---------- the sub-clause parent law resolves against the rows the generator resolves against ----------
+// build.js attaches a clause by looking its Master_Parent up in `byId` over `built` — adopted AND authored
+// rows — and publishes clauses_without_parent from that same union. checkVocab graded the parent against
+// adopted.csv only, so a clause on one of the 801 authored rows was refused as "references absent parent"
+// by a gate whose own generator had just attached it and counted no orphan.
+
+test("a clause hanging on an authored row is a legal parent, not an absent one", () => {
+  const reg = CSV.read(rel("registers", "master.csv"));
+  const parent = reg.records.find((r) => /^ZRS-[A-Z0-9]{2,4}-(2\d\d|[3-9]\d\d)$/.test(r.ID) && /^[A-Z0-9]{2,4}$/.test(r.Domain));
+  assert.ok(parent, "the register holds no authored row to hang a clause on, so this limb is untested rather than passing");
+  const row = (pid, kid) => `${kid},${pid},${parent.Domain},D,"Each expanded obligation is stated once, with its own acceptance sentence.","A reviewer reads the clause and the parent and finds one duty between them."`;
+  const inputs = () => run(["tools/check.js", "--inputs"]);
+
+  assert.equal(inputs().status, 0, "the committed inputs do not pass the input layer, so this probe measures nothing");
+
+  const legal = withMutation("registers/clauses.csv", (t) => (t.endsWith("\n") ? t : t + "\n") + row(parent.ID, `${parent.ID}.1`) + "\n", inputs);
+  assert.equal(legal.status, 0, `a clause on the authored row ${parent.ID} was refused:\n${both(legal).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 5).join("\n")}`);
+  assert.doesNotMatch(both(legal), /references absent parent/);
+
+  // Positive control: a parent that exists in NEITHER block is still refused, so the union did not become
+  // "any identifier-shaped string".
+  const ghost = withMutation("registers/clauses.csv", (t) => (t.endsWith("\n") ? t : t + "\n") + row("ZRS-QQQ-999", "ZRS-QQQ-999.1") + "\n", inputs);
+  assert.equal(ghost.status, 1, "a clause with no parent anywhere passed the input layer:\n" + both(ghost));
+  assert.match(both(ghost), /clauses\.csv: ZRS-QQQ-999\.1 references absent parent ZRS-QQQ-999/);
+});

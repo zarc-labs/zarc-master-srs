@@ -156,7 +156,14 @@ function checkVocab() {
     if (!/^(ZRS-[A-Z0-9]{2,4}-0(0[1-9]|[1-9][0-9])|ZRS-[A-Z0-9]{2,4}-1\d\d)$/.test(a.ID)) err(`adopted.csv: ${a.ID} is outside the adopted block 001-199`);
     if (!a.Prior_ID) err(`adopted.csv: ${a.ID} carries no Prior_ID — the row would be unattributable`);
   }
+  // A clause hangs on a register row, and 801 of those rows are authored, not carried. build.js attaches
+  // clauses by looking the parent up in every row it built (`byId` over `built` = adopted + authored) and
+  // publishes `clauses_without_parent` from that same union, so grading the parent against adopted.csv alone
+  // refused a legal authored parent as "absent" while the generator attached it and published zero orphans.
   const ids = new Set(adopted.map((a) => a.ID));
+  const masterIn = readCsv("registers/master.csv");
+  if (!masterIn) err("registers/master.csv is unread, so clause parents cannot be resolved against the authored rows build.js attaches them to");
+  else for (const r of masterIn) ids.add(r.ID);
   for (const c of clausesIn) {
     if (!ids.has(c.Master_Parent)) err(`clauses.csv: ${c.ID} references absent parent ${c.Master_Parent}`);
     if (!/^\w+-[A-Z0-9]{2,4}-\d{3}\.\d+$/.test(c.ID)) err(`clauses.csv: ${c.ID} is not <master-id>.<k>`);
