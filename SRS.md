@@ -4,7 +4,7 @@
 | --- | --- |
 | **Document version** | 5.0.0 — released 2026-12-27; the identity held in `package.json` and `CHANGELOG.md`, which this render refuses to contradict |
 | **Document status** | Published for customer review — 1183 of 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
-| **Register digest** | `be044eddc16581b9` — SHA-256 over `registers/master.csv`, first 16 hex characters |
+| **Register digest** | `4b41f2c22e6f28d4` — SHA-256 over `registers/master.csv`, first 16 hex characters |
 | **Rows** | 1183 — 382 carried from the estate's controlled register, 801 newly written |
 | **Basis of the new rows** | 407 against measured conditions in the estate repositories, 394 against the ecosystem study |
 | **Structure** | 12 parts · 57 domains · 62 stakeholder needs · 46 sub-clauses · 1183 verification records |
@@ -5819,12 +5819,12 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 
 **Requirement.** Retained time-bearing records shall label every value with one identifier from a published clock source set covering monotonic, wall-clock and provider-derived sources.
 
-**Rationale.** ZARC/src/engineering/simulation/diagnostic_identity.py:7-8 pairs monotonic_timestamp_ms with clock_synchronization and ZARC/src/engineering/simulation/multi_telemetry.py:7 imports both datetime and time, with no shared set.
+**Rationale.** ZARC/src/engineering/services/diagnostic_identity.py:8-9 pairs monotonic_timestamp_ms with clock_synchronization and ZARC/src/engineering/simulation/multi_telemetry.py:7 imports both datetime and time, with no shared set.
 
 **Acceptance.** Inspect the published set and a sample of retained records; each time value resolves to one listed identifier and an unlabelled value fails the check.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interfaces.md:G + ZARC/src/engineering/simulation/diagnostic_identity.py:6-8 + ZARC/src/engineering/simulation/multi_telemetry.py:7
+- Anchor: census/interfaces.md:G + ZARC/src/engineering/services/diagnostic_identity.py:7-9 + ZARC/src/engineering/simulation/multi_telemetry.py:7
 
 #### ZRS-CLK-203 — Clock Reader Bound Publication
 
@@ -6070,12 +6070,12 @@ Gate `G2` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 
 **Requirement.** The diagnostic identity record emitted by the reconciliation tool shall have a published definition a recipient can validate against without importing the declaring module.
 
-**Rationale.** ZARC/src/engineering/simulation/diagnostic_identity.py:6-8 holds the schema name and its nine field names as Python values that an external recipient cannot check on its own.
+**Rationale.** ZARC/src/engineering/services/diagnostic_identity.py:7-9 holds the schema name and its nine field names as Python values that an external recipient cannot check on its own.
 
 **Acceptance.** Validate a captured record against the published definition from an environment holding no source checkout; an unresolvable definition leaves the row unmet.
 
 - Applicability: `SELECTED:DIAGNOSTICS / CONFIGURATION`
-- Anchor: census/interfaces.md:G3 + ZARC/src/engineering/simulation/diagnostic_identity.py:6-8
+- Anchor: census/interfaces.md:G3 + ZARC/src/engineering/services/diagnostic_identity.py:7-9
 
 #### ZRS-DBG-203 — DoIP Refusal Set Disclosure
 
@@ -16123,5 +16123,5 @@ Recorded as inputs, not decisions. Nothing below is resolved by this document an
 | G | `registers/*.csv` | Machine form of every table in this document |
 | H | `TAXONOMY.md`, `GOVERNANCE.md` | Domain boundaries; which estate rules this register adopts and which it tightens |
 
-*(generated from `registers/master.csv` digest `be044eddc16581b9`; 1183 rows; 57 domains; 12 parts)*
+*(generated from `registers/master.csv` digest `4b41f2c22e6f28d4`; 1183 rows; 57 domains; 12 parts)*
 
