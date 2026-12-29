@@ -951,10 +951,27 @@ function checkStudyCoupling() {
     else agree(num(m[1]) === real && num(m[2]) === master.length, `GOVERNANCE.md: states \`${want}\` ${m[1]} of ${m[2]}, the register holds ${real} of ${master.length}`);
   }
 
-  // §5 — the anchor grades must each equal the register's own grade column.
-  for (const [, grade, claimed] of text.matchAll(/^\| `(register|measured|cited|documentary)` \| ([\d,]+) \|/gm)) {
+  // §5 — the anchor grades must each equal the register's own grade column. The match is format-coupled (the
+  // grade name must sit in backticks inside a table cell), so reformatting the table drops all four claims
+  // from the gate's view while the document keeps publishing them. Read the accepted names from one list —
+  // the pattern is built from it, so the names the gate looks for and the names it demands cannot drift
+  // apart — and refuse a table that yields no row, one that quietly loses a grade, and one that states a
+  // grade twice. Same doctrine as the `if (!figures)` guard below.
+  const PUBLISHED_GRADES = ["register", "measured", "cited", "documentary"];
+  const gradeRow = new RegExp(`^\\| \`(${PUBLISHED_GRADES.join("|")})\` \\| ([\\d,]+) \\|`, "gm");
+  const seenGrades = [];
+  for (const [, grade, claimed] of text.matchAll(gradeRow)) {
+    seenGrades.push(grade);
     const real = tally("Anchor_grade").get(grade) || 0;
     agree(num(claimed) === real, `GOVERNANCE.md: anchor grade \`${grade}\` is stated as ${claimed} rows, the register grades ${real} rows that way`);
+  }
+  if (!seenGrades.length) {
+    err("GOVERNANCE.md: the anchor-grade table states no grade in the form this gate reads, so every published grade figure is unchecked");
+  } else {
+    for (const g of PUBLISHED_GRADES) {
+      if (!seenGrades.includes(g)) err(`GOVERNANCE.md: the anchor-grade table no longer states a row for grade \`${g}\`, so its published figure is unpinnable`);
+      if (seenGrades.filter((x) => x === g).length > 1) err(`GOVERNANCE.md: the anchor-grade table states grade \`${g}\` more than once, so its figure is ambiguous`);
+    }
   }
 
   // §3 — each published vocabulary kind, its count, and the `Set` label it is filed under.

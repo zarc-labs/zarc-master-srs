@@ -1010,3 +1010,42 @@ test("the census corpus size CHANGELOG.md publishes is the figure the census gat
   assert.equal(gone.status, 1, "removing the census sentence silenced the gate instead of failing it:\n" + both(gone));
   assert.match(both(gone), /no longer states the census corpus file count/);
 });
+
+// ---------- a docs table that stops matching the gate ----------
+// Two limbs of the prose gates read hand-written markdown tables by an exact cell shape. When the shape
+// moves, matchAll yields nothing, the loop body never runs, and the gate reports the figures it was built
+// to protect as unchecked — with exit 0. A wrong number in the shipped form was already refused (the
+// probes above); a reformatted document was not. Both are fixed by refusing a table that yields no row.
+
+test("the anchor-grade table is refused when its cells move out of the form the gate reads", () => {
+  const src = fs.readFileSync(rel("GOVERNANCE.md"), "utf8");
+  const rows = (src.match(/^\| `(register|measured|cited|documentary)` \| [\d,]+ \|/gm) || []).length;
+  assert.equal(rows, 4, "GOVERNANCE.md no longer publishes the four graded rows in the form the gate reads, so this test measures nothing");
+
+  const docs = () => run(["tools/check.js", "--docs"]);
+  assert.equal(docs().status, 0, "the committed governance tables do not pass the docs gate");
+
+  // Perturbation: drop the backticks from the grade name in all four rows. The figures stay in the file and
+  // stay wrong-or-right, but no row matches, so pre-fix the gate graded zero claims and exited clean.
+  const bare = src.replace(/^(\| )`(register|measured|cited|documentary)`( \| [\d,]+ \|)/gm, "$1$2$3");
+  assert.equal((bare.match(/^\| `(register|measured|cited|documentary)` \| [\d,]+ \|/gm) || []).length, 0,
+    "the mutation left a matching row, so it does not exercise the vacuous case");
+  const out = withMutation("GOVERNANCE.md", () => bare, docs);
+  assert.equal(out.status, 1, `a grade table whose cells moved out of the read form passed as clean:\n${both(out).split("\n").filter((l) => /^\s{2}\w/.test(l)).slice(0, 6).join("\n")}`);
+  assert.match(both(out), /anchor-grade table states no grade in the form this gate reads/);
+
+  // Perturbation 2: delete one grade row (the `documentary` grade, which is stated as 0 and so has no
+  // arithmetic to fail). Pre-fix the loop simply saw three grades.
+  const lost = src.replace(/^\| `documentary` \| [\d,]+ \|[^\n]*\n/m, "");
+  assert.notEqual(lost, src, "the documentary row was not removed");
+  const out2 = withMutation("GOVERNANCE.md", () => lost, docs);
+  assert.equal(out2.status, 1, `a grade table that silently lost the documentary row passed:\n${both(out2)}`);
+  assert.match(both(out2), /anchor-grade table no longer states a row for grade `documentary`/);
+
+  // Positive control: the shipped form with a wrong figure is still refused by the arithmetic limb, so the
+  // new guard did not become the only thing that runs.
+  const wrong = bump(src, /^\| `measured` \| [\d,]+ \|/m, "the measured grade");
+  const out3 = withMutation("GOVERNANCE.md", () => wrong.text, docs);
+  assert.equal(out3.status, 1, `a wrong measured grade count passed:\n${both(out3)}`);
+  assert.match(both(out3), /anchor grade `measured` is stated as \d+ rows, the register grades \d+ rows/);
+});
