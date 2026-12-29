@@ -1,6 +1,6 @@
 # Estate census
 
-Seven files, 3,547 lines, holding what was read out of the estate's own repositories before the authored
+Seven files, 3,669 lines, holding what was read out of the estate's own repositories before the authored
 rows in this register were written. They are **reference material, not normative text**: nothing in
 [`SRS.md`](../SRS.md) quotes a census, and changing a census line never changes a requirement.
 
@@ -56,7 +56,7 @@ because a reader checking those rows needs the measurement it records, and it is
 | [`governance.md`](governance.md) | 759 | baseline and signature machinery, licence and security surface, CODEOWNERS, CI and branch protection across the estate |
 | [`implementation.md`](implementation.md) | 96 | the `ZARC` source tree, tooling, test counts and build surface |
 | [`interfaces.md`](interfaces.md) | 422 | the `ZARC` interface and schema families, their validator, and the identifier-pattern defects that became rows |
-| [`interoperability.md`](interoperability.md) | 665 | `OAIF` contract generations, dialects, profile vocabulary and the binding surface |
+| [`interoperability.md`](interoperability.md) | 787 | `OAIF` contract generations, dialects, profile vocabulary and the binding surface; §E and §F are 2026-12-29 dated corrections appended after the pass |
 | [`oaif-verification.md`](oaif-verification.md) | 177 | the conformance harness: how a candidate is staged, executed and reported |
 | [`requirement-model.md`](requirement-model.md) | 925 | the requirement model itself — register schema, identifier law, traceability and the verifier's real behaviour |
 | [`studio.md`](studio.md) | 503 | `ZARC-Studio`: product surface, runtime, packaging and what the release state actually is |
@@ -78,6 +78,9 @@ earlier dates rather than being restated to match.
 
 A line re-measured after its pass says so where it sits, and names the revision it was re-measured against,
 because a bare number cannot be distinguished from a stale one. `interoperability.md` §A.6 carries such a
-line; `interfaces.md` §D-CORRECTION and `studio.md` §B.3 carry the two others. Where the estate has since
-corrected something a pass recorded, the correction is noted at the line that carries it rather than in a
-changelog nobody reads.
+line; `interfaces.md` §D-CORRECTION and `studio.md` §B.3 carry the two others. `interoperability.md` §E and
+§F are a third kind: they were appended on 2026-12-29 rather than substituted, because the estate had moved
+under them, and they leave the sentences they correct exactly as written. Where a census recorded something
+the estate has since corrected, the correction is noted at the line that carries it rather than in a
+changelog nobody reads; where the correction would renumber lines that 507 register anchors address, it is
+appended instead.

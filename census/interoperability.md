@@ -663,3 +663,125 @@ $ grep -rn "dialect" OAIF/oaif/profile_registry.py                              
 $ grep -E "REQ-|pattern|regex" ZARC/docs/standards/naming-conventions.md ZARC/docs/architecture/conventions.md -> no output
 ```
 Also re-verified: `grep -rn '"\$id"' schemas/ | wc -l` -> **17** (16 files' top-level `$id` plus the inner `$id` property declaration at `schemas/profiles.schema.json:8`), which is why the `$id` count exceeds the 16-file JSON count.
+
+## E. Dated correction, re-measured 2026-12-29 (supersedes the present tense of D.1 and of §A's version token)
+
+Nothing above is rewritten. The G-4 reaffirmation at `:206` and the contradiction note at `:216` stand as
+what was measured on the days they were written. What follows is what a 2026-12-29 measurement of the live
+remote says, and it makes the quoted sentence false **as a present-tense statement** while leaving it true
+as a record of a 2026-12-23 owner decision.
+
+Re-measured, from `C:/workspace/zonal-lab/deepreview-2026-12-29/int/OAIF` (branch at OAIF `main`
+`199f84ab896dd1eb1951c6a864948dd8dff081de`, which `git ls-remote origin refs/heads/main` returned the same
+session):
+
+```
+$ git ls-remote --tags origin
+453a17322da7322cc7f901c53063d5ce701bf020        refs/tags/v4.0.0
+f449a24253748631d7f4e4328a13a9897238bc16        refs/tags/v5.0.0
+b78f386513d1b143edf129ffbe020ed0db838687        refs/tags/v6.0.0
+1114e5a2ac7ad6d445b9a4d613cb460302673de8        refs/tags/v6.0.1
+
+$ gh api repos/zarc-labs/OAIF/releases --jq '.[]|"\(.tag_name) id=\(.id) published=\(.published_at) assets=\(.assets|length)"'
+v6.0.1 id=501442517 published=2026-12-28T20:37:20Z assets=2
+v6.0.0 id=500282239 published=2026-12-28T03:00:05Z assets=2
+v4.0.0 id=498169164 published=2026-12-26T07:47:54Z assets=0
+```
+
+So a `v4.0.0` tag and a `v4.0.0` GitHub Release both exist, published 2026-12-26T07:47:54Z — the same day the
+census recorded `:206` as "still binding". `A GitHub Release named v4.0.0 exists` is therefore true and
+`no v4.0.0 tag, no GitHub Release` is false as of this measurement. Probe pair, run the same session, each
+miss checked against a hit so a 404 cannot be an outage artifact:
+
+```
+$ curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/zarc-labs/OAIF                       -> 200 (positive control)
+$ curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/zarc-labs/OAIF/releases              -> 200 (positive control)
+$ curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/zarc-labs/OAIF/releases/tags/v4.0.0   -> 200
+$ curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/zarc-labs/OAIF/git/refs/tags/v4.0.0   -> 200
+$ curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/zarc-labs/OAIF/releases/tags/v3.0.0   -> 404
+$ curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/zarc-labs/OAIF/git/refs/tags/v2.0.0   -> 404
+```
+
+The released tree also contradicts the quoted sentence at the byte level, which is the part a reader of D.1
+needs: the object the tag points at carries both statements.
+
+```
+$ git show 453a17322da7322cc7f901c53063d5ce701bf020:governance/adr/normative-admission-2026-12-24.md | sed -n 38p
+| `release_authorization` | `NOT_GRANTED` | owner decision G-4 of 2026-12-23 stands: no release is authorised, no `v4.0.0` tag, no GitHub Release |
+$ git show 453a17322da7322cc7f901c53063d5ce701bf020:governance/release-gates.json | sed -n 22p
+    "release_authorization": "GRANTED",
+```
+
+`v4.0.0` therefore *released* a tree whose ADR denies the tag's existence and whose gate record grants the
+authorization that same ADR says is `NOT_GRANTED`. `:216` predicted this by naming both lines at `main`;
+this adds that the pair is frozen into a published release, so it is no longer only a working-tree drift.
+
+Two further decays measured here, because a reader following the citations above cannot land on them any
+more:
+
+- `OAIF/governance/adr/normative-admission-2026-12-24.md` is **not on OAIF `main`**. It was deleted by
+  `74637c036cc7c2db9d659a3ed325a8c5eaabfcc8` ("Merge OAIF 5.0.0 contract-only cleanup", author date
+  2026-12-27 11:04:25 +0100, from `git log --diff-filter=D --name-only --all -- governance/adr/normative-admission-2026-12-24.md`).
+  Every `path:line` citation into that file in this census is readable only at a revision — `453a1732` (the
+  `v4.0.0` tag) or `74637c0~1` — and not by opening a file. This census's own method rule ("A claim names a
+  file and a line — or it is not a claim") needs the revision added for such citations; §F states how many.
+- §A's header token `OAIF/VERSION:1` = `4.0.0` is stale the same way: `git -C int/OAIF show HEAD:VERSION` ->
+  `6.0.1`, and the published schema set under `OAIF/schemas/` is 13 files, not the 17 §A.1 counted
+  (`git -C int/OAIF ls-tree --name-only HEAD schemas/ | wc -l` -> 13), because six of the files §A.1 tabulates
+  (`architecture-deployment`, `consumer-requirement`, `model-plan`, `native-plan`, `provider-offer`,
+  `qualification`) are no longer in that directory.
+
+The `release_authorization` value itself is an owner decision and nothing here changes or adjudicates it.
+This section corrects the census's tense, not the estate's governance.
+
+## F. Citation-integrity re-measure, 2026-12-29 (mechanism, not a claim about the estate)
+
+`tools/check.js` resolves citations, but only for `Source_Anchor` fields in `registers/lanes/*.jsonl` and
+`registers/master.csv`: the call site is the single `if (g.anchor) checkCitations(o, where)` in
+`checkLanes()`/`checkMaster()`. The census files are read by the checker solely to recompute the figures
+`census/README.md` publishes (`readdirSync(R("census"))` then line counting), so **a `path:line` citation in
+census prose is never resolved by anything that runs in CI**. That is the mechanism by which the decay below
+went unnoticed while 1,183 register rows were being graded.
+
+Swept the same session with the checker's own repository convention, against **the census as committed at
+`f4b9b30`** — i.e. `git show HEAD:census/interoperability.md` plus `census/governance.md` unmodified — so the
+paths this section itself quotes do not enter its own count. Trees resolved: OAIF `199f84ab896dd1eb1951c6a864948dd8dff081de`,
+`.github` `659f507853a6ab820e745f944dba145cb810e731`, this repository `f4b9b30` and OAIF-verification
+`df7b02aeb188c22d704fbba316d184f031d6b8c9`, each of which is that repository's live `main`; ZARC and
+ZARC-Studio were resolved from local checkouts at `fc415802` and `92d5a1c0`, which are **not** their `main`
+tips, so their two hits were re-probed against the live tips and are listed below.
+
+```
+$ node tmp/censussweep.js <HEAD census/interoperability.md> census/governance.md
+citations measured: 123
+path does not exist: 36
+path exists but line out of range: 2
+```
+
+Predicate, stated so the number can be re-derived: backticked tokens beginning `OAIF/`, `OAIF-verification/`,
+`ZARC/`, `ZARC-Studio/` or `.github/`, with an optional `:line` or `:line-line` anchor; brace, glob and
+comma-multi-anchor forms are excluded because they name a set of files rather than one; directory targets
+count as resolving. Breakdown of the 36: OAIF 18, `.github` 16, ZARC 1, ZARC-Studio 1 — by census file, 21 in
+`interoperability.md` and 15 in `governance.md`. The two line-out-of-range hits are both OAIF:
+`OAIF/governance/change-control.md:169-171` (the file has 9 lines) and
+`OAIF/governance/verification.md:105` (the file has 16 lines). The ZARC and ZARC-Studio hits were confirmed
+against the live `main` tips with a 200 positive control in the same block:
+`GET /repos/zarc-labs/ZARC/contents/src/engineering/integration/oaif_candidate/contract.py?ref=181f1891c918485b06a3ddaf92513fefdccf97a0`
+-> 404 (positive control `…/contents/SECURITY.md?ref=181f1891` -> 200), and
+`GET /repos/zarc-labs/ZARC-Studio/contents/core/oaif2-pin.mjs?ref=0977a2383800a47db7b4b5ffebf26591d42b8512`
+-> 404 (positive control `…/contents/README.md?ref=0977a238` -> 200). Two independent counts, both published:
+the review pass that raised this row measured **36 of 74** against the pinned snapshots, and the sweep above
+measures **36 of 123** against these trees — the unresolved set is the same size on both machines, which is
+the reason this section treats it as settled rather than as an artifact of one predicate.
+
+The durable fix is a census-prose sweep wired into the checker with the **existing** classification rules —
+`estate-absent` stays a measurement gap and `--strict-estate` turns it into a failure, exactly as register
+anchors are handled and as this repository's own `verify.yml` states under "Record what this leg could not
+measure". It is not shipped in this change and is recorded as follow-up, because with the estate present the
+sweep is red for all 36 citations, and re-keying them is a separate, larger edit: 16 of the 36 point at
+organization-repository paths that do not exist at all there (`allowed-signers/`, `zarc-studio-pin.json`,
+`scripts/verify-studio-pin.sh`, `dependencies/`, `PULL_REQUEST_TEMPLATE.md`, and several
+`workflows/` names), and the OAIF half needs revision-qualified anchors rather than working-tree paths, which
+is a convention change for the whole corpus, not a find-and-replace.
+
+
