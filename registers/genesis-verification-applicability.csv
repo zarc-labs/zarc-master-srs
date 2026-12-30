@@ -1,0 +1,66 @@
+Genesis_Class,Verification_Method,Rows,Dischargeable_On_Genesis_Host,Limiting_Atomic_Method,Note
+genesis-mandatory,Analysis and Test,3,yes,,
+genesis-mandatory,Independent review and test when the acceptance criterion specifies a fixture,2,unknown,Independent review,
+genesis-mandatory,Review,3,yes,,
+genesis-mandatory,Review and Analysis,9,yes,,
+genesis-mandatory,Review and Test,7,yes,,
+genesis-mandatory,Simulation,4,conditional,,
+genesis-mandatory,Test,11,yes,,
+genesis-mandatory,Test and Analysis,5,yes,,
+genesis-mandatory,Test and Inspection,59,yes,,
+genesis-mandatory,Test and Review,4,yes,,
+genesis-optional,Independent review and test when the acceptance criterion specifies a fixture,1,unknown,Independent review,
+genesis-optional,Test,1,yes,,
+genesis-optional,Test and Analysis,3,yes,,
+genesis-optional,Test and HIL,1,no,HIL,
+subsequent-product-release,Analysis and Test,30,yes,,
+subsequent-product-release,Independent review and test when the acceptance criterion specifies a fixture,13,unknown,Independent review,
+subsequent-product-release,Review,29,yes,,
+subsequent-product-release,Review and Analysis,48,yes,,
+subsequent-product-release,Review and Test,19,yes,,
+subsequent-product-release,Simulation,1,conditional,,
+subsequent-product-release,Test,57,yes,,
+subsequent-product-release,Test and Analysis,51,yes,,
+subsequent-product-release,Test and Inspection,348,yes,,
+subsequent-product-release,Test and Review,44,yes,,
+subsequent-product-release,Test and Simulation,4,conditional,,
+experimental-research,Analysis and Test,1,yes,,
+experimental-research,Independent review and test when the acceptance criterion specifies a fixture,5,unknown,Independent review,
+experimental-research,Review,1,yes,,
+experimental-research,Review and Analysis,2,yes,,
+experimental-research,Review and Test,1,yes,,
+experimental-research,Test,4,yes,,
+experimental-research,Test and Analysis,1,yes,,
+experimental-research,Test and Inspection,11,yes,,
+experimental-research,Test and Review,3,yes,,
+experimental-research,Test and Simulation,15,conditional,,
+hardware-dependent,Analysis and Test,1,yes,,class is outside a software-only release regardless of method
+hardware-dependent,"Analysis, Test and HIL",19,no,HIL,class is outside a software-only release regardless of method
+hardware-dependent,Independent review and test when the acceptance criterion specifies a fixture,2,unknown,Independent review,class is outside a software-only release regardless of method
+hardware-dependent,Review,4,yes,,class is outside a software-only release regardless of method
+hardware-dependent,Review and Analysis,22,yes,,class is outside a software-only release regardless of method
+hardware-dependent,Review and Test,11,yes,,class is outside a software-only release regardless of method
+hardware-dependent,Simulation,2,conditional,,class is outside a software-only release regardless of method
+hardware-dependent,Test,5,yes,,class is outside a software-only release regardless of method
+hardware-dependent,Test and Analysis,6,yes,,class is outside a software-only release regardless of method
+hardware-dependent,Test and HIL,5,no,HIL,class is outside a software-only release regardless of method
+hardware-dependent,Test and Inspection,37,yes,,class is outside a software-only release regardless of method
+hardware-dependent,Test and Review,9,yes,,class is outside a software-only release regardless of method
+external-qualification-dependent,Analysis and Test,2,yes,,
+external-qualification-dependent,Review,5,yes,,
+external-qualification-dependent,Review and Analysis,21,yes,,
+external-qualification-dependent,Review and Test,5,yes,,
+external-qualification-dependent,Simulation,3,conditional,,
+external-qualification-dependent,Test,24,yes,,
+external-qualification-dependent,Test and Analysis,1,yes,,
+external-qualification-dependent,Test and Inspection,43,yes,,
+external-qualification-dependent,Test and Review,16,yes,,
+external-qualification-dependent,Test and Simulation,2,conditional,,
+not-applicable-to-initial-supported-release,Analysis and Test,3,yes,,
+not-applicable-to-initial-supported-release,Review,13,yes,,
+not-applicable-to-initial-supported-release,Review and Analysis,71,yes,,
+not-applicable-to-initial-supported-release,Review and Test,4,yes,,
+not-applicable-to-initial-supported-release,Test,1,yes,,
+not-applicable-to-initial-supported-release,Test and Analysis,2,yes,,
+not-applicable-to-initial-supported-release,Test and Inspection,35,yes,,
+not-applicable-to-initial-supported-release,Test and Review,8,yes,,
