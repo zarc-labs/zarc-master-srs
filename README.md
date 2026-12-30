@@ -174,6 +174,55 @@ Hosted CI for this repository checks the register only; a passing run would not 
 verification of the demonstration candidate, its rights, or its readiness for publication. See
 [`GOVERNANCE.md`](GOVERNANCE.md) §§1–2 and 6 for the limits of this register's authority.
 
+## Genesis scope selection (non-normative planning slice)
+
+The first supported engineering release is intended for software-only evaluation of an
+explicit virtual reference configuration, not qualification of a physical vehicle. The
+following proposed allocations are an initial review input for the Genesis coordinator,
+not a new baseline, an acceptance record, or a replacement for any estate-approved
+requirements authority. The source of full obligation text and acceptance criteria is
+[`registers/master.csv`](registers/master.csv); each selected identifier retains its existing
+verification method and its generated verification record. All evidence states here remain
+`NOT RUN`.
+
+Measured from the master register at
+[`ef6cad19c9208d24748ed598e08681115f039dc4`](https://github.com/zarc-labs/zarc-master-srs/tree/ef6cad19c9208d24748ed598e08681115f039dc4):
+1,183 data rows, 57 distinct domains and 23 fields per row; every row is DRAFT / NOT RUN.
+The following slice is deliberately incomplete and does not infer a disposition for the
+unlisted rows.
+
+| Proposed allocation | Requirement | Proposed owner repository | Acceptance evidence to collect (see full criterion in register) |
+| --- | --- | --- | --- |
+| Genesis mandatory candidate | ZRS-CHG-005 | .github, ZARC | Scope by supported configuration and an explicit unresolved-allocation review |
+| Genesis mandatory candidate | ZRS-TRC-008 | zarc-master-srs, ZARC | Bidirectional trace audit for each applicable stable identifier |
+| Genesis mandatory candidate | ZRS-BLD-206 | ZARC | Clean-environment installed distribution version command and repository-only refusal |
+| Genesis mandatory candidate | ZRS-CLI-204 | ZARC | Every version spelling agrees with distribution metadata |
+| Genesis mandatory candidate | ZRS-TST-010 | ZARC | Admitted configurations, interaction coverage and actual CI evidence |
+| Genesis mandatory candidate | ZRS-SIM-001 | ZARC | Deterministic reference scenario results under the register criterion |
+| Genesis mandatory candidate | ZRS-SIM-008 | ZARC | Virtual model scope, physical correlation plan and explicit simulation limits |
+| Genesis mandatory candidate | ZRS-STU-202 | ZARC-Studio | Distinct planned and recorded task artifact fields, with missing results preserved |
+| Genesis mandatory candidate | ZRS-STU-203 | ZARC-Studio | Explicit verdict field in every trace record |
+| Genesis mandatory candidate | ZRS-STU-214 | ZARC-Studio | Dated core keyboard workflow results or NOT MEASURED |
+| Genesis mandatory candidate | ZRS-EVI-005 | .github, ZARC | Claim scope reconciled with supported configurations and limitations |
+| Genesis mandatory candidate | ZRS-EVI-020 | ZARC | Evidence round-trip preserves each execution state separately from acceptance |
+| External evidence-dependent | ZRS-IFC-011 | OAIF, OAIF-verification, ZARC | Second implementation and recorded fixture verdicts; local declarations alone insufficient |
+| Hardware-dependent | ZRS-HWP-005 | ZARC | Reference-port evidence for selected silicon families; virtual-only results do not settle physical claims |
+| Hardware-dependent | ZRS-SIM-005 | ZARC | Virtual-to-physical comparison on named conditions against predefined tolerances |
+
+The remaining 1,168 rows require individual applicability review; their omission from the
+table is not a decision to defer, delete or satisfy them. Record selected profiles, source
+revision, responsible component, implementation reference, existing acceptance criterion,
+verification record and actual observed result for each applicable row before freezing a
+scope. The coordinator must distinguish later release, optional, research, hardware,
+external-evaluation and not-applicable allocations with rationale; any unknown critical
+allocation remains unresolved rather than accepted.
+
+The Genesis candidate must be reviewed in dependency order: master requirements,
+OAIF contract, OAIF-verification, ZARC realization, ZARC-Studio evaluation and organization
+release documentation. A project-level candidate cannot advance merely because register
+validation succeeds. Preserve all earlier dated demonstration references above and resolve
+the final manifest from exact component revisions after the integrated tree exists.
+
 ## License
 
 Apache-2.0, matching every other repository in the organization. See [`LICENSE`](LICENSE),
