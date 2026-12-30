@@ -686,7 +686,10 @@ function checkGenerated() {
   const single = (f) => readCsv(`registers/${f}`);
   for (const t of ["coverage-matrix.csv", "id-blocks.csv", "needs-coverage.csv", "defect-metrics.csv",
     "tally-gate.csv", "tally-owner.csv", "tally-scope.csv", "tally-method.csv", "tally-origin.csv",
-    "tally-basis.csv", "tally-anchor-grade.csv", "tally-profile.csv", "tally-part.csv", "verification.csv"]) {
+    "tally-basis.csv", "tally-anchor-grade.csv", "tally-profile.csv", "tally-part.csv", "verification.csv",
+    "genesis-classification.csv", "genesis-applicability-matrix.csv", "genesis-applicability-by-part.csv",
+    "genesis-allocation-matrix.csv", "genesis-traceability.csv", "genesis-verification-applicability.csv",
+    "genesis-future-development.csv", "genesis-open-decisions.csv", "genesis-metrics.csv", "tally-genesis-class.csv"]) {
     const recs = single(t);
     if (!recs) { err(`registers/${t}: absent — build did not generate it`); continue; }
     if (!recs.length) { err(`registers/${t}: generated table is empty`); continue; }
@@ -748,6 +751,9 @@ function checkGenerated() {
   expect("tally-basis.csv", parts("tally-basis.csv", "Rows"), master.length);
   expect("tally-anchor-grade.csv", parts("tally-anchor-grade.csv", "Rows"), master.length);
   expect("tally-part.csv", parts("tally-part.csv", "Rows"), master.length);
+  expect("tally-genesis-class.csv", parts("tally-genesis-class.csv", "Rows"), master.length);
+  expect("genesis-classification.csv", master.length, master.length);
+  expect("genesis-applicability-matrix.csv", sum(readCsv("registers/genesis-applicability-matrix.csv") || [], "Rows"), master.length);
   expect("coverage-matrix.csv", parts("coverage-matrix.csv", "Rows"), master.length);
   expect("id-blocks.csv", parts("id-blocks.csv", "Rows"), master.length);
   // Unconditional now that the loop above refuses an absent or vacuous annex: the sum of the per-domain
@@ -1974,13 +1980,146 @@ function checkRenderedLabels() {
   note("srs-anchors", rendered);
 }
 
+// ---------- Genesis release baseline ----------
+// The Genesis class of a row is a claim about the register, so it is graded here rather than trusted:
+// one class per row, classes drawn from the ladder's own declared set, rule tokens the vocabulary actually
+// publishes, and metrics that agree with the classification they summarize. Pinned estate references are
+// resolved with git at the recorded revision; an absent sibling checkout is reported as a measurement gap
+// (same law as the citation gate above), while a revision this workspace holds and a path it does not is a
+// defect in the register and fails.
+const GEN_PREDICATES = ["predicate-explicit-selection", "predicate-scope-in", "predicate-gate-in",
+  "predicate-claim-in", "predicate-part-in", "predicate-method-contains", "predicate-applicability-token",
+  "predicate-conjunction", "predicate-default"];
+function resolvePinned(repo, revision, p) {
+  const dir = path.join(WS, repo);
+  if (!fs.existsSync(dir)) return { state: "CHECKOUT-ABSENT" };
+  const run = (args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  try { run(["cat-file", "-e", `${revision}^{commit}`]); } catch { return { state: "COMMIT-ABSENT" }; }
+  try { return { state: "RESOLVED", bytes: Number(run(["cat-file", "-s", `${revision}:${p}`]).trim()) }; }
+  catch { return { state: "PATH-ABSENT" }; }
+}
+function checkGenesis() {
+  const master = readCsv("registers/master.csv") || [];
+  const rules = readCsv("registers/genesis-rules.csv");
+  const sel = readCsv("registers/genesis-selections.csv");
+  const src = readCsv("registers/genesis-sources.csv");
+  const cls = readCsv("registers/genesis-classification.csv");
+  const alloc = readCsv("registers/genesis-allocation-matrix.csv");
+  const trace = readCsv("registers/genesis-traceability.csv");
+  const matrix = readCsv("registers/genesis-applicability-matrix.csv");
+  const future = readCsv("registers/genesis-future-development.csv");
+  const metrics = readCsv("registers/genesis-metrics.csv");
+  const tally = readCsv("registers/tally-genesis-class.csv");
+  for (const [name, rows] of [["genesis-rules.csv", rules], ["genesis-selections.csv", sel], ["genesis-sources.csv", src],
+    ["genesis-classification.csv", cls], ["genesis-allocation-matrix.csv", alloc], ["genesis-traceability.csv", trace],
+    ["genesis-applicability-matrix.csv", matrix], ["genesis-future-development.csv", future],
+    ["genesis-metrics.csv", metrics], ["tally-genesis-class.csv", tally]]) {
+    if (!rows) { err(`registers/${name}: absent, so the Genesis baseline cannot be graded`); return; }
+    if (!rows.length) err(`registers/${name}: generated table is empty`);
+  }
+  if (!master.length || !rules || !sel || !src || !cls) return;
+  const metric = (k) => (metrics.find((m) => m.Metric === k) || {}).Value;
+  // 1. the class set is what the ladder declares, not what a reader expects
+  const classes = [...new Set(rules.map((r) => r.Genesis_Class).filter((c) => c !== "explicit-selection"))]
+    .concat(sel.map((s) => s.Genesis_Class)).filter(Boolean);
+  const closed = [...new Set(classes)].sort();
+  if (closed.length !== 7) err(`registers/genesis-rules.csv: declares ${closed.length} Genesis classes (${closed.join(", ")}); the Genesis directive fixes seven`);
+  // 2. rule table integrity
+  const orders = rules.map((r) => Number(r.Order));
+  if (new Set(orders).size !== orders.length) err("registers/genesis-rules.csv: rule orders repeat, so the ladder is not deterministic");
+  if (orders.join(",") !== [...orders].sort((a, b) => a - b).join(",")) err("registers/genesis-rules.csv: rules are not listed in the order the ladder applies them");
+  if (rules[rules.length - 1].Predicate !== "predicate-default") err("registers/genesis-rules.csv: the last rule is not the fallback, so a row can fall through unclassified");
+  const vocabValues = new Set((readCsv("registers/vocabulary.csv") || []).map((v) => v.Value));
+  for (const r of rules) {
+    if (!GEN_PREDICATES.includes(r.Predicate)) err(`registers/genesis-rules.csv: ${r.Rule_ID} names predicate '${r.Predicate}', which tools/build.js does not implement`);
+    if (!r.Rationale.trim()) err(`registers/genesis-rules.csv: ${r.Rule_ID} states no rationale, so the class it assigns is unarguable`);
+    if (r.Predicate === "predicate-applicability-token") {
+      for (const t of r.Values.split(";").filter(Boolean)) if (!vocabValues.has(t)) err(`registers/genesis-rules.csv: ${r.Rule_ID} matches token '${t}', which registers/vocabulary.csv does not declare`);
+    }
+  }
+  // 3. exactly one class per row, and only the declared classes
+  const ids = new Set(master.map((r) => r.ID));
+  const seen = new Map();
+  for (const c of cls) {
+    if (!ids.has(c.ID)) err(`registers/genesis-classification.csv: ${c.ID} is not a row in registers/master.csv`);
+    if (seen.has(c.ID)) err(`registers/genesis-classification.csv: ${c.ID} is classified ${seen.get(c.ID)} and again ${c.Genesis_Class}`);
+    if (!closed.includes(c.Genesis_Class)) err(`registers/genesis-classification.csv: ${c.ID} carries class '${c.Genesis_Class}', outside the ladder's set`);
+    if (!String(c.Rule_ID || "").trim()) err(`registers/genesis-classification.csv: ${c.ID} states no rule, so its class is unsourced`);
+    if (!String(c.Matched_Signal || "").trim()) err(`registers/genesis-classification.csv: ${c.ID} states no matched signal`);
+    seen.set(c.ID, c.Genesis_Class);
+  }
+  for (const r of master) if (!seen.has(r.ID)) err(`registers/genesis-classification.csv: ${r.ID} carries no Genesis class`);
+  if (cls.length !== master.length) err(`registers/genesis-classification.csv holds ${cls.length} rows against ${master.length} in registers/master.csv`);
+  // 4. selections and sources
+  const selIds = new Set();
+  for (const s of sel) {
+    if (!ids.has(s.ID)) err(`registers/genesis-selections.csv: ${s.ID} is not a register row`);
+    if (selIds.has(s.ID)) err(`registers/genesis-selections.csv: ${s.ID} is selected twice`);
+    selIds.add(s.ID);
+    if (!closed.includes(s.Genesis_Class)) err(`registers/genesis-selections.csv: ${s.ID} class '${s.Genesis_Class}' is outside the ladder's set`);
+    if (!s.Decision_Status.trim()) err(`registers/genesis-selections.csv: ${s.ID} carries no decision status`);
+    const c = cls.find((x) => x.ID === s.ID);
+    if (c && c.Genesis_Class !== s.Genesis_Class) err(`registers/genesis-classification.csv: ${s.ID} classified '${c.Genesis_Class}' against the selection's '${s.Genesis_Class}'`);
+    for (const k of String(s.Source_Keys || "").split(",").map((x) => x.trim()).filter(Boolean)) {
+      if (!src.some((x) => x.Key === k)) err(`registers/genesis-selections.csv: ${s.ID} cites source key '${k}', which registers/genesis-sources.csv does not declare`);
+    }
+  }
+  const keys = new Set();
+  let resolved = 0, unmeasured = 0;
+  for (const s of src) {
+    if (keys.has(s.Key)) err(`registers/genesis-sources.csv: source key '${s.Key}' repeats`);
+    keys.add(s.Key);
+    if (!/^[0-9a-f]{40}$/.test(s.Revision)) err(`registers/genesis-sources.csv: ${s.Key} revision '${s.Revision}' is not a full 40-character object id`);
+    if (!s.Path.trim()) err(`registers/genesis-sources.csv: ${s.Key} names no path`);
+    const r = resolvePinned(s.Repository, s.Revision, s.Path);
+    if (r.state === "RESOLVED") { resolved++; note("genesis-refs-resolved"); }
+    else if (r.state === "CHECKOUT-ABSENT") { unmeasured++; note("genesis-refs-unmeasured"); warn("genesis-ref-unmeasured", `${s.Key}: ${s.Repository} is not in this workspace, so ${s.Path} was not resolved`); continue; }
+    else if (STRICT_ESTATE) err(`registers/genesis-sources.csv: ${s.Key} ${s.Repository}@${s.Revision.slice(0, 12)}:${s.Path} is ${r.state} (--strict-estate)`);
+    else err(`registers/genesis-sources.csv: ${s.Key} ${s.Repository}@${s.Revision.slice(0, 12)}:${s.Path} is ${r.state}`);
+  }
+  // 5. the matrices cover exactly the release-scoped rows, and the metrics agree with the classification
+  const scoped = cls.filter((c) => c.Release_Scoped === "yes").map((c) => c.ID);
+  const scopedClass = new Set(scoped);
+  for (const [name, rows] of [["genesis-allocation-matrix.csv", alloc], ["genesis-traceability.csv", trace]]) {
+    const listed = new Set(rows.map((r) => r.ID));
+    if (listed.size !== rows.length) err(`registers/${name}: an identifier appears twice`);
+    for (const id of scoped) if (!listed.has(id)) err(`registers/${name}: release-scoped ${id} is missing`);
+    for (const id of listed) if (!scopedClass.has(id)) err(`registers/${name}: ${id} is listed but its class is not release-scoped`);
+  }
+  const out = cls.filter((c) => c.Release_Scoped !== "yes").map((c) => c.ID);
+  if (new Set(future.map((f) => f.ID)).size !== out.length || out.some((id) => !future.some((f) => f.ID === id))) err(`registers/genesis-future-development.csv does not hold exactly the ${out.length} rows outside the release scope`);
+  const counts = {};
+  for (const c of cls) counts[c.Genesis_Class] = (counts[c.Genesis_Class] || 0) + 1;
+  for (const m of matrix) if (Number(m.Rows) !== (counts[m.Genesis_Class] || 0)) err(`registers/genesis-applicability-matrix.csv: ${m.Genesis_Class} states ${m.Rows} rows, the classification holds ${counts[m.Genesis_Class] || 0}`);
+  if (matrix.length !== closed.length) err(`registers/genesis-applicability-matrix.csv lists ${matrix.length} classes, the ladder declares ${closed.length}`);
+  const sum = tally.reduce((a, t) => a + Number(t.Rows || 0), 0);
+  if (sum !== master.length) err(`registers/tally-genesis-class.csv sums to ${sum}, the register holds ${master.length} rows`);
+  for (const k of ["rows_total", "rows_exactly_one_class"]) if (Number(metric(k)) !== master.length) err(`registers/genesis-metrics.csv: ${k} states ${metric(k)}, the register holds ${master.length}`);
+  if (Number(metric("approved_classes")) !== 0) err(`registers/genesis-metrics.csv: approved_classes is ${metric("approved_classes")}; no approval process exists in this repository, so it must read 0`);
+  for (const [cls2, key] of [["genesis-mandatory", "genesis_mandatory"], ["genesis-optional", "genesis_optional"], ["subsequent-product-release", "subsequent_product_release"], ["experimental-research", "experimental_research"], ["hardware-dependent", "hardware_dependent"], ["external-qualification-dependent", "external_qualification_dependent"], ["not-applicable-to-initial-supported-release", "not_applicable_initial_release"]]) {
+    if (Number(metric(key)) !== (counts[cls2] || 0)) err(`registers/genesis-metrics.csv: ${key} states ${metric(key)}, the classification holds ${counts[cls2] || 0}`);
+  }
+  if (Number(metric("release_scoped")) !== scoped.length) err(`registers/genesis-metrics.csv: release_scoped states ${metric("release_scoped")}, the classification holds ${scoped.length}`);
+  // 6. nothing may be promoted on the strength of this classification
+  for (const c of cls) {
+    if (c.Status !== "DRAFT") err(`registers/genesis-classification.csv: ${c.ID} is ${c.Status}; the Genesis baseline is proposed and stays DRAFT until an approval process completes`);
+    if (c.Evidence !== "NOT RUN") err(`registers/genesis-classification.csv: ${c.ID} carries Evidence=${c.Evidence}; classification is not evidence`);
+  }
+  for (const t of trace) {
+    if (t.Evidence_Disposition !== "NOT RUN") err(`registers/genesis-traceability.csv: ${t.ID} evidence disposition '${t.Evidence_Disposition}' — nothing has been run`);
+    if (/^M[456]$/.test(t.Maturity)) err(`registers/genesis-traceability.csv: ${t.ID} claims maturity ${t.Maturity} while its evidence state is NOT RUN`);
+  }
+  note("genesis-classes", closed.length);
+  stats.genesis = { classes: closed, rows: cls.length, release_scoped: scoped.length, "refs-resolved": resolved, "refs-unmeasured": unmeasured };
+}
+
 // ---------- run ----------
 checkVocab();
 if (ONLY === "--lanes") checkLanes();
 else if (ONLY === "--master") { checkMaster(); checkAnchorLines(); checkMutableAnchors(); }
 else if (ONLY === "--docs") checkDocs();
 else if (ONLY === "--inputs") { /* vocabulary self-checks above */ }
-else { checkLanes(); checkMaster(); checkGenerated(); checkDocs(); checkAnchorLines(); checkMutableAnchors(); }
+else { checkLanes(); checkMaster(); checkGenerated(); checkGenesis(); checkDocs(); checkAnchorLines(); checkMutableAnchors(); }
 if (ONLY === "--docs" || !ONLY) { checkPartTable(); checkCensusDoc(); checkStudyCoupling(); checkGapTallies(); checkLicenceClaims(); checkNotice(); checkReleaseIdentity(); checkReadmeScale(); checkStudyMethod(); checkRecordIds(); checkStudyTrailFigures(); checkLicenceCoverage(); checkContactData(); checkHarnessVocab(); checkRenderedLabels(); }
 
 const byClass = {};
