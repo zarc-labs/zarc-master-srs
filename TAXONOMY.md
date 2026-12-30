@@ -221,3 +221,23 @@ A domain boundary is normative text with downstream citations, so it moves slowl
 4. Splitting a multi-obligation row creates new identifiers from the authored block (`201+`) and retires
    nothing; the flagged counts in `registers/defect-metrics.csv` are expected to fall as this work is
    done.
+
+## 7. Release scope is a projection, not a domain
+
+Domain assignment answers *which engineering area owns this obligation*. The Genesis release class answers a
+different question — *does the first supported release take this obligation on* — and the two axes never
+substitute for each other:
+
+- A row keeps its domain, identifier, part, gate, scope, owner and applicability whatever its Genesis class
+  is. `hardware-dependent` does not move a row out of its domain, and `genesis-mandatory` does not promote
+  it out of `Status=DRAFT`.
+- The class lives only in generated tables (`registers/genesis-classification.csv` and the matrices derived
+  from it), produced by the ordered ladder in `registers/genesis-rules.csv`. It is deliberately absent from
+  `registers/master.csv`: a release slice has to be deletable without touching the normative register.
+- `tools/check.js` refuses a row carrying two classes or none, and `tests/registers.test.js` pins the seven
+  class names independently of the ladder, so widening or narrowing the set in data cannot agree with itself.
+- Where a boundary question is genuinely about release scope — whether an AI capability is research or
+  product, whether a portfolio duty is a release obligation — the answer is an owner decision recorded in
+  `registers/genesis-open-decisions.csv`, not a domain edit made here.
+- Splitting a row to move only part of it into Genesis is the same act as any other split: it takes a new
+  identifier from the authored block, retires nothing, and is governed by §6.3 and §6.4 above.
