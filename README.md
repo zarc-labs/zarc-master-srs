@@ -166,6 +166,16 @@ the supplied set.
 
 The Genesis blob above is a supplied target whose existence, contents and correspondence have not been
 independently verified here. Publication, rights clearance and reviews remain pending.
+
+**Dated correction, 2026-12-30 (Genesis lane).** That gap was closed by measurement rather than by
+assertion. `git cat-file -t 83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9` reports `blob` in the local
+`OAIF`, `ZARC` and `ZARC-Studio` checkouts, and `git ls-tree` at OAIF `9d48210b6fa6d75092d448657a5715a930abe3d0`
+lists exactly that object id for `edition6/genesis-zonal.json` — the same 25,288-byte JSON whose node and
+service counts are recorded above. The supplied Genesis blob identifier is therefore the pinned OAIF zonal
+declaration, not a separate artifact, and its correspondence is now established at that revision. Still not
+established: publication, rights clearance and review, which stay pending. The `OAIF-verification`,
+`zarc-master-srs` and `.github` checkouts hold no such object, which is expected for a content-addressed
+blob and is stated rather than smoothed over.
 This README does not authorize distribution, claim conformance or acceptance, record a signature
 or approval, or change any estate baseline state. The candidate remains `CANDIDATE_NOT_AUTHORIZED`;
 this register's rows remain `Status=DRAFT` and `Evidence=NOT RUN`.
