@@ -235,6 +235,19 @@ ZARC_WORKSPACE=/path/to/estate node tools/check.js --strict-estate   # fail if a
 `--strict-estate` is what turns "this workspace does not hold ZARC" from a reported gap into an error; a
 run that cannot resolve a pinned reference must not be reported as a run that verified it.
 
+### Follow-up allocation and reference review
+
+[`registers/genesis-reference-proposals.csv`](registers/genesis-reference-proposals.csv) is a hand-maintained
+review input for GD-02 through GD-04, not a generated allocation or a new requirements authority. It names
+proposed components for 16 previously unallocated release-scoped rows, using full commit and Git blob
+identities checked against the owning repositories' pinned source files on 2026-12-31. The proposals
+record what each file shows and the remaining acceptance activity. A source blob reference establishes
+neither a passing requirement nor an implementation satisfying the criterion. Each proposal remains
+`PROPOSED_UNREVIEWED` / `NOT RUN`; generated allocation/traceability matrices are unchanged pending
+accountable selection and approval. The invariant suite checks identities, release-scope membership,
+non-promotion and exact blob resolution when a sibling estate checkout is available; absent checkouts
+are reported as unmeasured rather than as verified references.
+
 ### Authority boundary, stated rather than implied
 
 Three requirement surfaces coexist in the estate, and this repository changes none of their states:
