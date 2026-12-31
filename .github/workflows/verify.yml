@@ -8,9 +8,12 @@ name: Consolidated verification
 
 on:
   push:
-    branches: [main]
+    # pre-main is the branch Genesis is assembled on, so it needs the same suite as main. Before this it had
+    # pull_request coverage only, which meant a candidate tip could be merged into pre-main with no push-triggered
+    # run ever having executed the consolidated suite at that revision.
+    branches: [main, pre-main]
   pull_request:
-    branches: [main]
+    branches: [main, pre-main]
   workflow_dispatch:
 
 permissions:

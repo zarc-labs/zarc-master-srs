@@ -715,6 +715,25 @@ test("the suite is run through a launcher that sees every test file, on the same
   const wf = fs.readFileSync(path.join(ROOT, ".github", "workflows", "verify.yml"), "utf8");
   assert.match(wf, /run: npm test/, "verify.yml does not run npm test, so CI and the author execute different suites");
   assert.doesNotMatch(wf, /node --test/, "verify.yml spells the test runner itself instead of going through the launcher");
+
+  // The assembly branch is where candidates actually accumulate, so a suite that fires only on main proves
+  // nothing about the revision a promotion carries. Both triggers must name pre-main, or the gap that this
+  // assertion closes reopens silently.
+  const covered = {};
+  let trigger = null;
+  for (const line of wf.split("\n")) {
+    const key = line.match(/^  (push|pull_request):/);
+    if (key) { trigger = key[1]; continue; }
+    if (trigger && /^  \S/.test(line)) trigger = null;
+    const branches = trigger ? line.match(/^    branches: \[([^\]]*)\]/) : null;
+    if (branches) covered[trigger] = branches[1].split(",").map((s) => s.trim());
+  }
+  assert.deepEqual(Object.keys(covered).sort(), ["pull_request", "push"],
+    `verify.yml names branches for [${Object.keys(covered).join(", ")}]; both push and pull_request are expected`);
+  for (const name of ["push", "pull_request"]) {
+    assert.ok(covered[name].includes("main") && covered[name].includes("pre-main"),
+      `verify.yml ${name} covers [${covered[name].join(", ")}]; the consolidated suite must run on pre-main too`);
+  }
 });
 
 test("the estate fixture's repair round can read the checker's report", () => {
