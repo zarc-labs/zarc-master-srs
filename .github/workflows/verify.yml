@@ -38,6 +38,12 @@ jobs:
     steps:
       - name: Check out this commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # registers/genesis-sources.csv pins revisions, and the gate reads each one back with
+        # `git cat-file` so a stale or invented pin cannot pass. The default depth-1 checkout
+        # does not hold any ancestor commit, which would report a real pin as COMMIT-ABSENT,
+        # so the history has to be fetched for that assertion to mean anything.
+        with:
+          fetch-depth: 0
 
       - name: Install Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -101,6 +107,26 @@ jobs:
             echo ""
             echo "- $(node --version) on ${{ matrix.os }}"
             echo "- build, render, check, both --verify drift gates, the gate suite, and a clean tree after regeneration"
+            echo ""
+            echo "## Genesis baseline"
+            echo ""
+            echo '```'
+            node -e '
+            const CSV = require("./tools/csv.js");
+            const rows = CSV.read("registers/genesis-classification.csv").records;
+            const counts = {};
+            for (const r of rows) counts[r.Genesis_Class] = (counts[r.Genesis_Class] || 0) + 1;
+            console.log("classes (one per row): " + Object.keys(counts).length + " · rows: " + rows.length);
+            for (const k of Object.keys(counts).sort()) console.log("  " + k + " " + counts[k]);
+            const m = Object.fromEntries(CSV.read("registers/genesis-metrics.csv").records.map((x) => [x.Metric, x.Value]));
+            console.log("approved_classes: " + m.approved_classes + " · rows_maturity_m4_or_above: " + m.rows_maturity_m4_or_above);
+            '
+            echo '```'
+            echo ""
+            echo 'A class is a release-scoping proposal. `approved_classes: 0` is the register stating that no'
+            echo 'approval process has run, and `rows_maturity_m4_or_above: 0` is the register stating that no'
+            echo 'verification evidence exists in this repository. Neither number is a defect and neither is fixed'
+            echo 'by editing this workflow.'
             echo ""
             echo "## Estate citations"
             echo ""

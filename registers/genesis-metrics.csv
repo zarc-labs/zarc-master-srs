@@ -1,0 +1,19 @@
+Metric,Value,Meaning
+rows_total,1183,register rows the Genesis ladder graded
+rows_exactly_one_class,1183,rows carrying exactly one Genesis class
+genesis_mandatory,107,rows proposed as mandatory for the Genesis release baseline
+genesis_optional,6,rows proposed as optional for Genesis
+release_scoped,113,rows the allocation and traceability matrices cover
+subsequent_product_release,644,product objectives Genesis does not take on
+experimental_research,44,research-scope rows kept as objectives rather than release obligations
+hardware_dependent,123,rows that a software-only virtual configuration cannot discharge
+external_qualification_dependent,122,rows gated on an act by a party outside this organization
+not_applicable_initial_release,137,portfolio and commercial-envelope rows that make no release claim
+selection_register_rows,83,rows whose class came from registers/genesis-selections.csv
+rule_ladder_rows,1100,rows whose class was derived by rule and is unreviewed
+external_text_signal_rows,128,rows whose prose names an external actor while the ladder reads only columns
+approved_classes,0,"classifications carrying an accountable approval — none, because no approval process exists in this repository"
+rows_maturity_m4_or_above,0,rows with recorded verification evidence in this register
+rows_maturity_m3,95,rows with a recorded reference but no evidence
+genesis_sources_declared,19,pinned estate sources recorded in registers/genesis-sources.csv
+genesis_rules_declared,16,"rules in the Genesis ladder, last one total"

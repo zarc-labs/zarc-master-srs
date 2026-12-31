@@ -166,6 +166,16 @@ the supplied set.
 
 The Genesis blob above is a supplied target whose existence, contents and correspondence have not been
 independently verified here. Publication, rights clearance and reviews remain pending.
+
+**Dated correction, 2026-12-30 (Genesis lane).** That gap was closed by measurement rather than by
+assertion. `git cat-file -t 83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9` reports `blob` in the local
+`OAIF`, `ZARC` and `ZARC-Studio` checkouts, and `git ls-tree` at OAIF `9d48210b6fa6d75092d448657a5715a930abe3d0`
+lists exactly that object id for `edition6/genesis-zonal.json` — the same 25,288-byte JSON whose node and
+service counts are recorded above. The supplied Genesis blob identifier is therefore the pinned OAIF zonal
+declaration, not a separate artifact, and its correspondence is now established at that revision. Still not
+established: publication, rights clearance and review, which stay pending. The `OAIF-verification`,
+`zarc-master-srs` and `.github` checkouts hold no such object, which is expected for a content-addressed
+blob and is stated rather than smoothed over.
 This README does not authorize distribution, claim conformance or acceptance, record a signature
 or approval, or change any estate baseline state. The candidate remains `CANDIDATE_NOT_AUTHORIZED`;
 this register's rows remain `Status=DRAFT` and `Evidence=NOT RUN`.
@@ -174,6 +184,76 @@ Hosted CI for this repository checks the register only; a passing run would not 
 verification of the demonstration candidate, its rights, or its readiness for publication. See
 [`GOVERNANCE.md`](GOVERNANCE.md) §§1–2 and 6 for the limits of this register's authority.
 
+## Genesis release baseline (proposed, generated)
+
+Genesis is the initiative to ship a supported engineering release of the estate without waiting for the
+whole register to be discharged. The scope slice used to be a hand-written table in this file: 83 rows and
+six prose categories, with "1,100 untriaged" asserted rather than measured. It is now derived, and every
+figure lives in generated registers rather than in this paragraph.
+
+The first supported engineering release is intended for software-only evaluation of an explicit virtual
+reference configuration. **It is not qualification of a physical vehicle, and nothing here is an approval.**
+The classification is a proposed review input: it supersedes no requirements authority, changes no row's
+applicability, owner, gate or acceptance criterion, and promotes nothing. Every row stays `Status=DRAFT`
+with `Evidence=NOT RUN`, including the rows this slice marks mandatory.
+
+### What is generated, and from what
+
+Three hand-maintained inputs and nine generated artifacts, all under `registers/`:
+
+| File | Hand-maintained or generated | Holds |
+| --- | --- | --- |
+| `genesis-rules.csv` | input | the ordered release-class ladder: 16 rules, the last one total |
+| `genesis-selections.csv` | input | the 83-row review slice migrated out of this file, with a named decider and a decision status |
+| `genesis-sources.csv` | input | the pinned estate sources the slice cites: repository, full revision, path, what was read |
+| `genesis-classification.csv` | generated | one row per register row: class, the rule that fired, the signal it matched |
+| `genesis-applicability-matrix.csv` | generated | Genesis applicability matrix: class crossed with rows, domains, parts, origin, prose signals |
+| `genesis-applicability-by-part.csv` | generated | the same crossed with the twelve parts |
+| `genesis-allocation-matrix.csv` | generated | requirement allocation matrix for the release-scoped rows |
+| `genesis-traceability.csv` | generated | requirements traceability matrix: source, rationale, acceptance, verification, evidence, maturity, dependencies |
+| `genesis-verification-applicability.csv` | generated | which verification methods a Genesis host can discharge, per class |
+| `genesis-future-development.csv` | generated | future-development requirements register: every row outside the release scope, with its re-entry condition |
+| `genesis-open-decisions.csv` | generated | open-decision register: the eight questions this lane cannot close by rule |
+| `genesis-metrics.csv` | generated | the counts, in the shape `defect-metrics.csv` already uses |
+
+Re-measured from `registers/master.csv` at the current tip: the register holds 1,183 rows across 57 domains,
+and the ladder partitions all of them into exactly one of the seven classes the Genesis directive fixes.
+No class count is repeated in this file on purpose — `node tools/build.js --verify` regenerates the tables
+and a green drift gate is the statement that the numbers in `SRS.md` Part VI are the numbers the register
+holds. Read them there.
+
+### Regenerate
+
+```bash
+node tools/build.js            # derives registers/genesis-*.csv from the three genesis inputs + master.csv
+node tools/render.js           # renders SRS.md Part VI from those tables
+node tools/check.js            # grades the classification, the matrices and the pinned source revisions
+npm test                       # the invariant suite, including "every requirement carries exactly one class"
+ZARC_WORKSPACE=/path/to/estate node tools/check.js --strict-estate   # fail if a pinned source path no longer resolves
+```
+
+`--strict-estate` is what turns "this workspace does not hold ZARC" from a reported gap into an error; a
+run that cannot resolve a pinned reference must not be reported as a run that verified it.
+
+### Authority boundary, stated rather than implied
+
+Three requirement surfaces coexist in the estate, and this repository changes none of their states:
+
+1. **`ZARC/docs/requirements/`** — the estate's own controlled register, source of the 382 carried rows
+   (`annexes/lineage.csv` maps the identifiers). Its approval state at the revision the census measured was
+   `PENDING`. This repository restates those rows; it does not supersede them, and where the two disagree on
+   requirement text the estate register governs while this register's identifier governs trace.
+2. **`registers/master.csv`** — this master register: the carried rows plus the authored ones. It is the
+   requirements surface with the widest scope, and it is still `DRAFT` throughout.
+3. **`registers/genesis-*.csv`** — a projection of surface 2 for one release, not a fourth register. Delete
+   it and the register is unchanged; a class is an annotation, never a renumbering or a weakened criterion.
+
+The controlled transition between them is written out in `SRS.md` Part VI.7: a row changes class in the
+generated table and nowhere else, identifiers never move, acceptance thresholds are not edited to obtain a
+pass, and no row is promoted on the strength of a document — including this one. An AI-agent review of this
+slice is internal engineering review; it is not independent or third-party qualification, and the
+`external-qualification-dependent` and `hardware-dependent` classes exist precisely because those
+qualifications have not happened.
 ## License
 
 Apache-2.0, matching every other repository in the organization. See [`LICENSE`](LICENSE),

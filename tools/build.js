@@ -553,6 +553,271 @@ putAnnex("lineage.csv", ["ID", "Prior_ID", "Domain"], lineage);
 putAnnex("study-coverage.csv", Object.keys(studyCoverage[0] || { Object: "", Kind: "", Rows_citing: "", Domains: "" }), studyCoverage);
 putAnnex("vocabulary-gaps.csv", ["Kind", "Token", "Rows", "Domains", "Row_ids"], vocabularyGaps);
 
+// ---------- Genesis release baseline (derived; registers/genesis-*.csv) ----------
+// The Genesis classification is a projection of the register through a declared rule ladder, never a second
+// list of rows somebody typed. Two properties are load-bearing here and both are mechanical:
+//   1. every row receives EXACTLY ONE class — the ladder is ordered and total, so the last rule is a
+//      fallback and no rule may fire twice;
+//   2. the class of a row is reproducible from committed data alone. The rule that fired and the signal it
+//      matched are recorded per row, so a reviewer can dispute one rule instead of re-reading 1,183 rows.
+// Nothing in this block may depend on the estate checkouts: build.js output is byte-gated by --verify, and a
+// verdict that changed with the workspace would make the gate measure the machine. Reference resolution
+// therefore lives in check.js and tests/, which report an absent estate as a gap rather than as a defect.
+const GEN_READ = (f) => {
+  const p = path.join(REG, f);
+  if (!fs.existsSync(p)) throw new Error(`genesis input absent: registers/${f}`);
+  return CSV.read(p).records;
+};
+const GEN_CLASSES = [
+  "genesis-mandatory", "genesis-optional", "subsequent-product-release", "experimental-research",
+  "hardware-dependent", "external-qualification-dependent", "not-applicable-to-initial-supported-release",
+];
+const genRules = GEN_READ("genesis-rules.csv");
+const genSel = GEN_READ("genesis-selections.csv");
+const genSrc = GEN_READ("genesis-sources.csv");
+const selById = new Map(genSel.map((s) => [s.ID, s]));
+const srcByKey = new Map(genSrc.map((s) => [s.Key, s]));
+const genTokens = (r) => String(r.Applicability || "").split(" / ").map((t) => t.trim()).filter(Boolean);
+// Predicate names are enumerated; an unrecognised name in registers/genesis-rules.csv fails the build rather
+// than classifying nothing, which would silently send every row to the fallback bucket.
+const GEN_PRED = {
+  "predicate-explicit-selection": (r, _v, ctx) => (ctx.sel.has(r.ID) ? "selection " + ctx.sel.get(r.ID).Genesis_Class : ""),
+  "predicate-scope-in": (r, v) => (v.includes(r.Scope) ? "Scope=" + r.Scope : ""),
+  "predicate-gate-in": (r, v) => (v.includes(r.Gate) ? "Gate=" + r.Gate : ""),
+  "predicate-claim-in": (r, v) => (v.includes(r.Claim_scope) ? "Claim_scope=" + r.Claim_scope : ""),
+  "predicate-part-in": (r, v) => (v.includes(r.Part) ? "Part=" + r.Part : ""),
+  "predicate-method-contains": (r, v) => (v.filter((t) => String(r.Verification_Method || "").includes(t))[0] || ""),
+  "predicate-applicability-token": (r, v) => (genTokens(r).filter((t) => v.includes(t)).join("+")),
+  "predicate-conjunction": (r) => (r.Scope === "P" && (r.Gate === "G0" || r.Gate === "G1") && r.Claim_scope === "Core configuration"
+    ? `Scope=P + Gate=${r.Gate} + Claim_scope=Core configuration` : ""),
+  "predicate-default": () => "fallback",
+};
+// Prose signals for an external actor. Deliberately NOT a classification input: the class ladder reads only
+// structured columns, and a phrase such as "independently revised engineering inputs" would otherwise put a
+// row into the qualification bucket by accident. Rows carrying the signal are counted and listed as review
+// candidates, which is where the disagreement between the columns and the prose becomes visible.
+const GEN_EXT_TEXT = /\b(third[- ]party|certification|certified|homologation|regulator|regulatory|assessor|assessor-approved|licensed standard|external partner|authority)\b/i;
+const classify = (r) => {
+  const tokens = genTokens(r);
+  const ext = GEN_EXT_TEXT.test([r.Requirement, r.Acceptance, r.Rationale, r.Notes].join(" "));
+  const base = { External_Signal: ext ? "yes" : "no", Applicability_Tokens: String(r.Applicability || "") };
+  for (const rule of [...genRules].sort((a, b) => Number(a.Order) - Number(b.Order))) {
+    const fn = GEN_PRED[rule.Predicate];
+    if (!fn) throw new Error(`genesis rule ${rule.Rule_ID}: unknown predicate '${rule.Predicate}'`);
+    const values = String(rule.Values || "").split(";").map((s) => s.trim()).filter(Boolean);
+    const matched = fn(r, rule.Predicate === "predicate-applicability-token" ? values.filter((v) => tokens.includes(v)) : values, { sel: selById });
+    if (!matched) continue;
+    const cls = rule.Genesis_Class === "explicit-selection" ? (selById.get(r.ID) || {}).Genesis_Class : rule.Genesis_Class;
+    if (!GEN_CLASSES.includes(cls)) throw new Error(`${r.ID}: rule ${rule.Rule_ID} produced class '${cls}', outside the controlled set`);
+    const s = selById.get(r.ID);
+    return { ...base, Genesis_Class: cls, Rule_ID: rule.Rule_ID, Rule_Order: rule.Order, Matched_Signal: matched,
+      Class_Source: s ? "selection register" : "rule ladder", Decision_Status: s ? s.Decision_Status : "DERIVED_UNREVIEWED" };
+  }
+  throw new Error(`${r.ID}: the rule ladder classified no row — it is not total`);
+};
+// An implementation reference is only worth recording if the row itself names it. Two real sources exist: the
+// row's own Source_Anchor when it carries an estate repository prefix, and a source key on a selection row.
+const ESTATE_REPOS = ["ZARC", "ZARC-Studio", "OAIF", "OAIF-verification", ".github", "zarc-master-srs"];
+const anchorRef = (r) => {
+  const a = String(r.Source_Anchor || "");
+  const hit = ESTATE_REPOS.find((p) => a.startsWith(p + "/") || a.startsWith("./" + p + "/"));
+  if (!hit) return { repo: "", path: "", kind: a.startsWith("annexes/") || a.startsWith("registers/") ? "in-repo" : a ? "other" : "none" };
+  const bare = a.replace(/^\.\//, "");
+  return { repo: hit, path: bare.slice(hit.length + 1).split("#")[0], kind: "estate-anchor" };
+};
+const releaseScoped = new Set(["genesis-mandatory", "genesis-optional"]);
+const classified = built.map((r) => ({ row: r, ...classify(r) }));
+
+// maturity: the highest level whose predicate is mechanically true. M4..M6 are gated on recorded evidence and
+// approval, which this register does not contain for any row, so the scale states its ceiling rather than
+// inventing a level a row cannot reach.
+const maturityOf = (r, c) => {
+  const sel = selById.get(r.ID);
+  const ref = anchorRef(r);
+  const s = {
+    M0: true,
+    M1: !!(String(r.Requirement).trim() && String(r.Acceptance).trim()),
+    M2: !!(c.Genesis_Class && (sel || {}).Responsible_Repository && String(r.Part) && String(r.Domain)),
+    M3: !!((sel && String(sel.Source_Keys || "").trim()) || ref.kind === "estate-anchor"),
+    M4: r.Evidence !== "NOT RUN",
+    M5: r.Evidence !== "NOT RUN" && String(r.Evidence || "").trim() !== "",
+    M6: r.Status !== "DRAFT",
+  };
+  let level = "M0";
+  for (const k of ["M1", "M2", "M3", "M4", "M5", "M6"]) if (s[k]) level = k;
+  const ceiling = s.M4 ? "" : "M3 — registers/verification.csv holds Evidence=NOT RUN for every row, so no row reaches M4 (verified) from this register alone";
+  return { level, ceiling, flags: s };
+};
+const depIds = (r) => String(r.Needs || "").split(",").map((x) => x.trim()).filter(Boolean).join(";");
+const needTitles = new Map((CSV.read(path.join(REG, "needs.csv")).records).map((n) => [n.ID, n.Need]));
+
+// 1. the classification itself: one row per register row, with the rule that produced the class
+const classification = classified.map(({ row: r, ...c }) => {
+  const sel = selById.get(r.ID);
+  const ref = anchorRef(r);
+  return {
+    ID: r.ID, Domain: r.Domain, Part: r.Part, Genesis_Class: c.Genesis_Class, Rule_ID: c.Rule_ID,
+    Rule_Order: c.Rule_Order, Matched_Signal: c.Matched_Signal, Class_Source: c.Class_Source,
+    Decision_Status: c.Decision_Status, Release_Scoped: releaseScoped.has(c.Genesis_Class) ? "yes" : "no",
+    Origin: r.Origin, Status: r.Status, Evidence: r.Evidence, Gate: r.Gate, Scope: r.Scope,
+    Claim_scope: r.Claim_scope, Basis: r.Basis, Anchor_grade: r.Anchor_grade,
+    Anchor_Repository: ref.repo || "none", Anchor_Kind: ref.kind,
+    External_Text_Signal: c.External_Signal, Responsible_Repository: (sel || {}).Responsible_Repository || "UNASSIGNED",
+    Source_Keys: (sel || {}).Source_Keys || "", README_Label: (sel || {}).README_Label || "",
+  };
+});
+put("genesis-classification.csv", Object.keys(classification[0]), classification);
+
+// 2. Genesis applicability matrix: class x register counts, and the same class crossed with each part
+const classRows = (cls) => classified.filter((c) => c.Genesis_Class === cls);
+const applicabilityMatrix = GEN_CLASSES.map((cls) => {
+  const rs = classRows(cls);
+  return {
+    Genesis_Class: cls, Rows: String(rs.length),
+    Percent_of_register: (rs.length ? Math.round((rs.length / classified.length) * 1000) / 10 : 0).toFixed(1),
+    Domains: String(new Set(rs.map((c) => c.row.Domain)).size), Parts: String(new Set(rs.map((c) => c.row.Part)).size),
+    Adopted_rows: String(rs.filter((c) => c.row.Origin === "ADOPTED").length),
+    Authored_rows: String(rs.filter((c) => c.row.Origin === "AUTHORED").length),
+    Rows_with_external_text_signal: String(rs.filter((c) => c.External_Signal === "yes").length),
+    Decision: rs.length && rs.every((c) => c.Class_Source === "selection register") ? "selection register" : "mixed",
+  };
+});
+put("genesis-applicability-matrix.csv", Object.keys(applicabilityMatrix[0]), applicabilityMatrix);
+const applicabilityByPart = [];
+for (const p of [...new Set(built.map((r) => Number(r.Part)))].sort((a, b) => a - b)) {
+  const row = { Part: String(p) };
+  for (const cls of GEN_CLASSES) row[cls] = String(classified.filter((c) => Number(c.row.Part) === p && c.Genesis_Class === cls).length);
+  row.Total = String(classified.filter((c) => Number(c.row.Part) === p).length);
+  applicabilityByPart.push(row);
+}
+put("genesis-applicability-by-part.csv", Object.keys(applicabilityByPart[0]), applicabilityByPart);
+
+// 3. requirement allocation matrix — every release-scoped row, with what is actually recorded for it
+const allocationMatrix = classified.filter((c) => releaseScoped.has(c.Genesis_Class)).map(({ row: r, ...c }) => {
+  const sel = selById.get(r.ID);
+  const ref = anchorRef(r);
+  const keys = String((sel || {}).Source_Keys || "").split(",").map((k) => k.trim()).filter(Boolean);
+  const pinned = keys.map((k) => srcByKey.get(k)).filter(Boolean);
+  const repos = (sel || {}).Responsible_Repository || "UNASSIGNED";
+  return {
+    ID: r.ID, Genesis_Class: c.Genesis_Class, Responsible_Repository: repos,
+    Proposed_Repository: repos !== "UNASSIGNED" ? "recorded" : ref.repo || "UNRESOLVED",
+    Architecture_Part: r.Part, Architecture_Domain: r.Domain, Domain_Title: (domains.find((d) => d.Domain === r.Domain) || {}).Title || "",
+    Architecture_Allocation_Basis: "registers/master.csv Part+Domain columns",
+    Responsible_Component: pinned.length ? [...new Set(pinned.map((s) => s.Path.split("/").slice(0, 2).join("/")))].join(";") : "UNASSIGNED",
+    Implementation_Reference: pinned.length ? [...new Set(pinned.map((s) => `${s.Repository}@${s.Revision.slice(0, 12)}:${s.Path}`))].join(" · ")
+      : ref.kind === "estate-anchor" ? `${ref.repo}:${ref.path}` : "NONE RECORDED",
+    Reference_Source_Keys: keys.join(";") || "none",
+    Verification_Method: r.Verification_Method, Verification_Record: `V-${r.ID}`,
+    Open_Dependencies: depIds(r) || "none",
+  };
+}).sort((a, b) => cmpNum(a.ID, b.ID));
+put("genesis-allocation-matrix.csv", Object.keys(allocationMatrix[0]), allocationMatrix);
+
+// 4. requirements traceability matrix — source -> requirement -> acceptance -> verification -> evidence
+const traceability = classified.filter((c) => releaseScoped.has(c.Genesis_Class)).map(({ row: r, ...c }) => {
+  const sel = selById.get(r.ID);
+  const ref = anchorRef(r);
+  const m = maturityOf(r, c);
+  const needIds = depIds(r).split(";").filter(Boolean);
+  return {
+    ID: r.ID, Permanent_ID: r.ID, Genesis_Class: c.Genesis_Class, Classification_Rule: c.Rule_ID,
+    Decision_Status: c.Decision_Status,
+    Source_Register: r.Basis === "estate-register" ? "ZARC/docs/requirements (carried)" : r.Basis === "estate-census" ? "census/ measurement passes" : "studies/sdv ecosystem study",
+    Source_Anchor: r.Source_Anchor, Anchor_Grade: r.Anchor_grade, Anchor_Kind: ref.kind,
+    Source_Keys: (sel || {}).Source_Keys || "",
+    Rationale_State: String(r.Rationale || "").trim() ? "stated in register" : "absent in source register — carried verbatim, not back-filled",
+    Requirement_Text_State: String(r.Requirement || "").includes("shall") ? "normative shall" : "no shall — flagged",
+    Acceptance_Criterion: String(r.Acceptance || "").trim() ? "present in registers/master.csv" : "ABSENT",
+    Verification_Method: r.Verification_Method, Verification_Reference: `V-${r.ID}`,
+    Verification_Record_Status: (verification.find((v) => v.Requirement_ID === r.ID) || {}).Status || "missing",
+    Evidence_Disposition: r.Evidence, Maturity: m.level, Maturity_Ceiling: m.ceiling,
+    M0_identified: m.flags.M0 ? "yes" : "no", M1_specified: m.flags.M1 ? "yes" : "no", M2_allocated: m.flags.M2 ? "yes" : "no",
+    M3_referenced: m.flags.M3 ? "yes" : "no", M4_verified: m.flags.M4 ? "yes" : "no", M5_evidenced: m.flags.M5 ? "yes" : "no",
+    M6_accepted: m.flags.M6 ? "yes" : "no",
+    Stakeholder_Needs: needIds.map((n) => `${n} (${needTitles.get(n) || "unknown need"})`).join(" · "),
+    Open_Dependencies: depIds(r) || "none",
+  };
+}).sort((a, b) => cmpNum(a.ID, b.ID));
+put("genesis-traceability.csv", Object.keys(traceability[0]), traceability);
+
+// 5. verification applicability register — which verification methods a Genesis host can actually discharge
+const HOSTABLE = { Review: "yes", Analysis: "yes", Test: "yes", Inspection: "yes", Simulation: "conditional", HIL: "no" };
+const verificationApplicability = [];
+for (const cls of GEN_CLASSES) {
+  const t = {};
+  for (const c of classRows(cls)) t[c.row.Verification_Method] = (t[c.row.Verification_Method] || 0) + 1;
+  for (const method of Object.keys(t).sort(cmp)) {
+    const parts = method.split(/ and |, /).map((s) => s.trim());
+    const verdicts = parts.map((p) => HOSTABLE[p] === undefined ? "unknown-atom" : HOSTABLE[p]);
+    verificationApplicability.push({
+      Genesis_Class: cls, Verification_Method: method, Rows: String(t[method]),
+      Dischargeable_On_Genesis_Host: verdicts.includes("no") ? "no" : verdicts.includes("conditional") ? "conditional" : verdicts.includes("unknown-atom") ? "unknown" : "yes",
+      Limiting_Atomic_Method: verdicts.includes("no") ? "HIL" : verdicts.includes("unknown-atom") ? parts.find((p, i) => verdicts[i] === "unknown-atom") || "" : "",
+      Note: cls === "hardware-dependent" ? "class is outside a software-only release regardless of method" : "",
+    });
+  }
+}
+put("genesis-verification-applicability.csv", Object.keys(verificationApplicability[0]), verificationApplicability);
+
+// 6. future-development requirements register — everything not taken into Genesis, with its route back
+const futureDevelopment = classified.filter((c) => !releaseScoped.has(c.Genesis_Class)).map(({ row: r, ...c }) => ({
+  ID: r.ID, Genesis_Class: c.Genesis_Class, Rule_ID: c.Rule_ID, Matched_Signal: c.Matched_Signal,
+  Domain: r.Domain, Part: r.Part, Gate: r.Gate, Scope: r.Scope, Origin: r.Origin,
+  Reentry_Condition: c.Genesis_Class === "hardware-dependent" ? "a physical target and an instrumented fixture are allocated and the row's method can run against it"
+    : c.Genesis_Class === "external-qualification-dependent" ? "an external actor's evidence, authorization or pilot agreement exists and is recorded"
+    : c.Genesis_Class === "experimental-research" ? "the capability is allocated to a product configuration rather than studied"
+    : c.Genesis_Class === "not-applicable-to-initial-supported-release" ? "the row's portfolio or commercial scope becomes a release obligation, or the capability is allocated"
+    : "a later product release takes the obligation; the Genesis class ladder then re-grades it",
+  Status: r.Status, Evidence: r.Evidence, External_Text_Signal: c.External_Signal,
+})).sort((a, b) => cmpNum(a.ID, b.ID));
+put("genesis-future-development.csv", Object.keys(futureDevelopment[0]), futureDevelopment);
+
+// 7. open-decision register — the questions this lane can settle by rule and the ones it cannot
+const needsReleaseRepo = allocationMatrix.filter((a) => a.Responsible_Repository === "UNASSIGNED").length;
+const needsComponent = allocationMatrix.filter((a) => a.Responsible_Component === "UNASSIGNED").length;
+const noImplRef = allocationMatrix.filter((a) => a.Implementation_Reference === "NONE RECORDED").length;
+const extSignalRows = classified.filter((c) => c.External_Signal === "yes").length;
+const extSignalRelease = classified.filter((c) => releaseScoped.has(c.Genesis_Class) && c.External_Signal === "yes").map((c) => c.row.ID);
+const openDecisions = [
+  { Decision_ID: "GD-01", Question: "Does the Genesis review slice (83 rows) become the approved scope, or is it superseded by owner review?", Blocks: String(classified.filter((c) => c.Class_Source === "selection register").length), Owner_Role: "Program Owner", Status: "OPEN", Evidence_Needed: "an accountable approval against a named register revision; none exists in this repository" },
+  { Decision_ID: "GD-02", Question: "Which repository is responsible for each rule-derived release-scoped row?", Blocks: String(needsReleaseRepo), Owner_Role: "Program Owner", Status: "OPEN", Evidence_Needed: "a recorded allocation; this lane records the anchor repository as a proposal only" },
+  { Decision_ID: "GD-03", Question: "Which component within the responsible repository carries each release-scoped row?", Blocks: String(needsComponent), Owner_Role: "Platform Owner", Status: "OPEN", Evidence_Needed: "a component register; registers/allocations.csv is an identifier ledger and holds no component column" },
+  { Decision_ID: "GD-04", Question: "Which release-scoped rows still lack any implementation reference into an estate repository?", Blocks: String(noImplRef), Owner_Role: "Verification Owner", Status: "OPEN", Evidence_Needed: "a reference verified to resolve at a pinned revision, or an explicit statement that none exists" },
+  { Decision_ID: "GD-05", Question: "Rows whose prose names an external actor while their structured columns do not: are they qualification-dependent?", Blocks: String(extSignalRelease.length), Owner_Role: "Quality Owner", Status: "OPEN", Evidence_Needed: "row-by-row review; the class ladder deliberately reads columns, not prose" },
+  { Decision_ID: "GD-06", Question: "Is the M0-M6 scale defined anywhere the estate publishes it?", Blocks: String(classified.length), Owner_Role: "Quality Owner", Status: "OPEN", Evidence_Needed: "the pinned coordination record states maturity_target M4 and maturity_achieved NOT_ASSESSED but publishes no scale; this register defines one and marks it as this lane's reading" },
+  { Decision_ID: "GD-07", Question: "Who approves the Genesis baseline, and against which register revision?", Blocks: String(classified.length), Owner_Role: "Program Owner", Status: "OPEN", Evidence_Needed: "an approval process that does not exist yet in this repository; every row stays DRAFT until it does" },
+  { Decision_ID: "GD-08", Question: "Does the master SRS supersede the estate's own controlled requirements register?", Blocks: "382", Owner_Role: "Program Owner", Status: "OPEN", Evidence_Needed: "the carried rows remain the estate's text; the estate register's approval state is PENDING at its own revision, so neither document is approved and no supersession is recorded here" },
+];
+put("genesis-open-decisions.csv", Object.keys(openDecisions[0]), openDecisions);
+
+// 8. Genesis metrics, in the shape defect-metrics.csv already uses
+const genMetric = (Metric, Value, Meaning) => ({ Metric, Value: String(Value), Meaning });
+const genesisMetrics = [
+  genMetric("rows_total", classified.length, "register rows the Genesis ladder graded"),
+  genMetric("rows_exactly_one_class", classified.length, "rows carrying exactly one Genesis class"),
+  genMetric("genesis_mandatory", classRows("genesis-mandatory").length, "rows proposed as mandatory for the Genesis release baseline"),
+  genMetric("genesis_optional", classRows("genesis-optional").length, "rows proposed as optional for Genesis"),
+  genMetric("release_scoped", classified.filter((c) => releaseScoped.has(c.Genesis_Class)).length, "rows the allocation and traceability matrices cover"),
+  genMetric("subsequent_product_release", classRows("subsequent-product-release").length, "product objectives Genesis does not take on"),
+  genMetric("experimental_research", classRows("experimental-research").length, "research-scope rows kept as objectives rather than release obligations"),
+  genMetric("hardware_dependent", classRows("hardware-dependent").length, "rows that a software-only virtual configuration cannot discharge"),
+  genMetric("external_qualification_dependent", classRows("external-qualification-dependent").length, "rows gated on an act by a party outside this organization"),
+  genMetric("not_applicable_initial_release", classRows("not-applicable-to-initial-supported-release").length, "portfolio and commercial-envelope rows that make no release claim"),
+  genMetric("selection_register_rows", selById.size, "rows whose class came from registers/genesis-selections.csv"),
+  genMetric("rule_ladder_rows", classified.length - selById.size, "rows whose class was derived by rule and is unreviewed"),
+  genMetric("external_text_signal_rows", extSignalRows, "rows whose prose names an external actor while the ladder reads only columns"),
+  genMetric("approved_classes", 0, "classifications carrying an accountable approval — none, because no approval process exists in this repository"),
+  genMetric("rows_maturity_m4_or_above", classified.filter((c) => maturityOf(c.row, c).flags.M4).length, "rows with recorded verification evidence in this register"),
+  genMetric("rows_maturity_m3", classified.filter((c) => maturityOf(c.row, c).level === "M3").length, "rows with a recorded reference but no evidence"),
+  genMetric("genesis_sources_declared", genSrc.length, "pinned estate sources recorded in registers/genesis-sources.csv"),
+  genMetric("genesis_rules_declared", genRules.length, "rules in the Genesis ladder, last one total"),
+];
+put("genesis-metrics.csv", ["Metric", "Value", "Meaning"], genesisMetrics);
+// A class-by-class ledger a reviewer can mark up without touching the ladder.
+const genTally = (k) => GEN_CLASSES.map((cls) => ({ Genesis_Class: cls, Rows: String(classRows(cls).length) }));
+put("tally-genesis-class.csv", ["Genesis_Class", "Rows"], genTally());
+
 if (verify) {
   if (out.length) { console.error("DRIFT — committed artifacts are not the byte output of the inputs:\n  " + out.join("\n  ")); process.exit(3); }
   console.log(`no drift: ${built.length} rows, ${compared} generated files byte-identical to their inputs`);

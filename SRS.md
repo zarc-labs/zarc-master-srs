@@ -16,6 +16,7 @@
 
 ```bash
 node tools/build.js            # assemble master.csv and every derived table from registers/
+node tools/build.js            # the same run also derives registers/genesis-*.csv from the three genesis input registers
 node tools/check.js            # fail-closed validation; exit 1 on any error, exit 2 when a measurement cannot be taken
 node tools/render.js           # regenerate SRS.md
 npm test                       # node tools/test.js
@@ -16110,6 +16111,239 @@ Recorded as inputs, not decisions. Nothing below is resolved by this document an
 
 ---
 
+# Part VI — Genesis release baseline (proposed)
+
+Genesis is the initiative to ship a supported engineering release of the estate without waiting for the
+whole register to be discharged. This part is that slice expressed as data: every row of the register is
+assigned **exactly one** release class, and the class of a row is reproducible from the register alone.
+
+**Authority boundary.** This is a *proposed* baseline and nothing more. It does not supersede the estate's
+own controlled requirements register, it does not change any row's applicability, owner, gate or
+acceptance criterion, and it records no approval: 0 classifications carry an
+accountable approval, every row here stays `Status=DRAFT` with `Evidence=NOT RUN`, and the approval
+process that would change that does not exist yet. The carried rows remain governed by the register they
+came from — see `GOVERNANCE.md` §§1–2 and the transition note in this part's last section.
+
+Re-measured at the register digest of this document (`4b41f2c22e6f28d4`): 1183 rows across
+57 domains, of which 113 are release-scoped and
+1070 are not. The kickoff figure of "about 1,183 requirements across about 57 domains" is
+therefore true of this tree, and it is now a gate rather than an assertion.
+
+## VI.1 Release classes
+
+| Class | Rows | % of register | Domains | Parts | Carried | Authored | Prose names an external actor |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| genesis-mandatory | 107 | 9.0 % | 30 | 12 | 25 | 82 | 9 |
+| genesis-optional | 6 | 0.5 % | 3 | 3 | 3 | 3 | 0 |
+| subsequent-product-release | 644 | 54.4 % | 56 | 12 | 187 | 457 | 71 |
+| experimental-research | 44 | 3.7 % | 14 | 9 | 21 | 23 | 3 |
+| hardware-dependent | 123 | 10.4 % | 34 | 11 | 66 | 57 | 6 |
+| external-qualification-dependent | 122 | 10.3 % | 31 | 12 | 19 | 103 | 14 |
+| not-applicable-to-initial-supported-release | 137 | 11.6 % | 42 | 11 | 61 | 76 | 25 |
+
+The classes are the seven the Genesis directive fixes. `hardware-dependent`, `experimental-research`,
+`external-qualification-dependent` and `not-applicable-to-initial-supported-release` are *kept*, not
+deleted: the obligation, its acceptance criterion and its permanent identifier all stay in the register
+unchanged, and section VI.6 states what would move a row back into scope.
+
+## VI.2 How each row was classified
+
+Ordered rules, first match wins, last rule total. The rule and the signal it matched are recorded per row
+in `registers/genesis-classification.csv`, so a disputed class is one row of a table rather than a re-read
+of 1183 requirements. The ladder reads structured columns only — scope, gate, verification
+method, applicability tokens, part, claim scope — never prose, because prose matching would reclassify a
+row for a phrase such as "independently revised engineering inputs".
+
+| # | Rule | Class | Predicate | Values | Why | Review state |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `GR-01` | from selection register | `predicate-explicit-selection` | — | A row the Genesis review slice already carries a proposed class for keeps that class. The slice migrated out of README.md into registers/genesis-selections.csv so the decision is data with a named decider and a decision status rather than prose. | PROPOSED_UNREVIEWED |
+| 2 | `GR-02` | hardware-dependent | `predicate-scope-in` | 2 value(s) | Scope H0 and H1 are the hardening levels declared in registers/vocabulary.csv. A row scoped at a hardening level cannot be discharged by a software-only virtual reference configuration. | OWNER_CONFIRMATION_REQUESTED |
+| 3 | `GR-03` | hardware-dependent | `predicate-gate-in` | 2 value(s) | The same hardening reading applied to the gate column rather than the scope column: the vocabulary calls H0 and H1 hardening gates. | OWNER_CONFIRMATION_REQUESTED |
+| 4 | `GR-04` | hardware-dependent | `predicate-method-contains` | 1 value(s) | A verification method naming HIL requires a hardware-in-the-loop fixture. Genesis declares no physical target, so the method itself places the row outside the release. | OWNER_CONFIRMATION_REQUESTED |
+| 5 | `GR-05` | hardware-dependent | `predicate-applicability-token` | 22 value(s) | Each token carries a physical referent in its own vocabulary meaning: a bus, a peripheral, a power domain, a silicon diagnostic, or a physical fixture to correlate against. | OWNER_CONFIRMATION_REQUESTED |
+| 6 | `GR-06` | external-qualification-dependent | `predicate-applicability-token` | 14 value(s) | Each token requires an act by a party outside this organization: an agreed pilot partner, a supplier's evidence, a lawful import authorization, a peer for an interoperability claim, an allocated safety responsibility, or a regulator-attached vehicle scope. | OWNER_CONFIRMATION_REQUESTED |
+| 7 | `GR-07` | not-applicable-to-initial-supported-release | `predicate-scope-in` | 1 value(s) | Portfolio scope is the reference portfolio or governance review, which registers/vocabulary.csv states cannot be disabled by an individual target profile. It is not an obligation on a supported release artifact. | OWNER_CONFIRMATION_REQUESTED |
+| 8 | `GR-08` | not-applicable-to-initial-supported-release | `predicate-claim-in` | 1 value(s) | The row's own publication ceiling is the portfolio, so the row makes no claim about a release. | OWNER_CONFIRMATION_REQUESTED |
+| 9 | `GR-09` | not-applicable-to-initial-supported-release | `predicate-applicability-token` | 1 value(s) | Portfolio qualifier carried in the applicability field rather than in the scope or claim column. | OWNER_CONFIRMATION_REQUESTED |
+| 10 | `GR-10` | not-applicable-to-initial-supported-release | `predicate-part-in` | 1 value(s) | Part 12 is the market, supply and commercial envelope. It bounds whether the estate can be built, licensed or sold; it is not a requirement on the released software. | OWNER_CONFIRMATION_REQUESTED |
+| 11 | `GR-11` | experimental-research | `predicate-scope-in` | 1 value(s) | Research scope as declared in registers/vocabulary.csv. Genesis is an engineering release, so a research-scope row records an objective of the study rather than an obligation of the release. | OWNER_CONFIRMATION_REQUESTED |
+| 12 | `GR-12` | experimental-research | `predicate-applicability-token` | 4 value(s) | AI and perception capability the register declares without a measured baseline or an allocated evaluation fixture. The honest Genesis posture for these is research rather than a competence claim. | OWNER_CONFIRMATION_REQUESTED |
+| 13 | `GR-13` | not-applicable-to-initial-supported-release | `predicate-applicability-token` | 1 value(s) | The vocabulary meaning is to allocate the specific capability before applying the row. No such allocation exists for Genesis, so the row is not applicable to the initial supported release rather than deferred to a later one. | OWNER_CONFIRMATION_REQUESTED |
+| 14 | `GR-14` | genesis-mandatory | `predicate-applicability-token` | 1 value(s) | The RELEASE qualifier means each supported release at the row's declared scope. Once the hardware, qualification and portfolio readings are removed, what remains is an obligation Genesis inherits by being a release. | OWNER_CONFIRMATION_REQUESTED |
+| 15 | `GR-15` | genesis-optional | `predicate-conjunction` | 3 value(s) | A product-scope row at gate G0 or G1 whose publication ceiling is the core configuration is release-adjacent without being inherited by every release: optional for Genesis and mandatory for a later release. | OWNER_CONFIRMATION_REQUESTED |
+| 16 | `GR-16` | subsequent-product-release | `predicate-default` | — | Everything an earlier rule does not reach is a product objective Genesis does not take on. This is the register's long-term surface rather than a rejection: the row stays DRAFT with its acceptance criterion intact and its identifier permanent. | UNTRIAGED_DEFAULT |
+
+Applied counts: `GR-01` 83 · `GR-02` 30 · `GR-03` 8 · `GR-04` 21 · `GR-05` 56 · `GR-06` 115 · `GR-07` 80 · `GR-08` 14 · `GR-09` 31 · `GR-10` 0 · `GR-11` 19 · `GR-12` 25 · `GR-13` 12 · `GR-14` 45 · `GR-15` 3 · `GR-16` 641.
+83 rows came from the migrated review slice and
+1100 from the ladder; every one of them is marked unreviewed.
+
+## VI.3 Requirement allocation matrix
+
+One row per release-scoped requirement in `registers/genesis-allocation-matrix.csv`: permanent identifier,
+responsible repository, architecture allocation (part plus domain, with the domain's own title and owning
+role), responsible component, implementation reference, verification method and record, and open
+dependencies. Identifiers are never renumbered — the register's permanent-block law holds across this
+slice, and `registers/allocations.csv` is untouched by it.
+
+| Responsible repository as recorded | Release-scoped rows |
+| --- | --- |
+| UNASSIGNED | 48 |
+| ZARC | 25 |
+| ZARC-Studio | 19 |
+| zarc-master-srs | 7 |
+| ZARC, ZARC-Studio | 3 |
+| .github, ZARC-Studio | 3 |
+| .github, ZARC | 2 |
+| OAIF | 2 |
+| OAIF, ZARC, ZARC-Studio | 1 |
+| OAIF-verification | 1 |
+| ZARC-Studio, ZARC | 1 |
+| zarc-master-srs, ZARC | 1 |
+
+Unassigned is reported rather than filled in. 48 release-scoped rows name no
+responsible repository, 48 name no component, and
+46 carry no implementation reference at all; those are
+open decisions GD-02, GD-03 and GD-04 in section VI.6, not silent gaps.
+
+## VI.4 Requirements traceability and maturity
+
+`registers/genesis-traceability.csv` carries, for each release-scoped row: permanent identifier, source
+register and anchor with its grade, rationale state, requirement and acceptance state, verification
+method with its verification record identifier, evidence disposition, maturity and open dependencies. The
+maturity scale is this lane's reading — no M0–M6 definition is published anywhere in the estate at the
+pinned revisions, which is open decision GD-06:
+
+- **M0** — identified — the row exists in the register under a permanent identifier
+- **M1** — specified — requirement text and an acceptance criterion are both recorded
+- **M2** — allocated — a Genesis class, a responsible repository and an architecture allocation are recorded
+- **M3** — referenced — at least one implementation reference into an estate repository is recorded
+- **M4** — verified — a verification record exists whose evidence state is not `NOT RUN`
+- **M5** — evidenced — the acceptance criterion's evidence is retained and dispositioned
+- **M6** — accepted — an approval exists against a named revision
+
+| Maturity | Release-scoped rows | What holds it there |
+| --- | --- | --- |
+| M0 | 0 | identifier present in the register |
+| M1 | 46 | requirement text and an acceptance criterion are both recorded |
+| M2 | 0 | a class, a responsible repository and an architecture allocation are recorded |
+| M3 | 67 | an implementation reference is recorded for the row |
+| M4 | 0 | a verification record exists whose evidence state is not `NOT RUN` |
+| M5 | 0 | the acceptance evidence is retained and dispositioned |
+| M6 | 0 | an approval exists — see the authority boundary above |
+
+The ceiling is not a modelling choice: `registers/verification.csv` holds `Evidence=NOT RUN` for all
+1183 records, so no row in this register can be at M4 or above on the strength of this
+repository, and `genesis-metrics.csv` publishes `rows_maturity_m4_or_above = 0`.
+
+## VI.5 Verification applicability register
+
+Which verification methods a Genesis engineering host can actually discharge, per class. `HIL` needs a
+hardware fixture this release declares none of; `Simulation` is conditional on a provider being
+allocated. A "yes" here means the method is runnable in principle on a software host — it does **not**
+mean any of it has been run.
+
+| Class | Verification method | Rows | Dischargeable on a Genesis host | Limiting atom |
+| --- | --- | --- | --- | --- |
+| genesis-mandatory | Analysis and Test | 3 | yes |  |
+| genesis-mandatory | Independent review and test when the acceptance criterion specifies a fixture | 2 | unknown | Independent review |
+| genesis-mandatory | Review | 3 | yes |  |
+| genesis-mandatory | Review and Analysis | 9 | yes |  |
+| genesis-mandatory | Review and Test | 7 | yes |  |
+| genesis-mandatory | Simulation | 4 | conditional |  |
+| genesis-mandatory | Test | 11 | yes |  |
+| genesis-mandatory | Test and Analysis | 5 | yes |  |
+| genesis-mandatory | Test and Inspection | 59 | yes |  |
+| genesis-mandatory | Test and Review | 4 | yes |  |
+| genesis-optional | Independent review and test when the acceptance criterion specifies a fixture | 1 | unknown | Independent review |
+| genesis-optional | Test | 1 | yes |  |
+| genesis-optional | Test and Analysis | 3 | yes |  |
+| genesis-optional | Test and HIL | 1 | no | HIL |
+| subsequent-product-release | Analysis and Test | 30 | yes |  |
+| subsequent-product-release | Independent review and test when the acceptance criterion specifies a fixture | 13 | unknown | Independent review |
+| subsequent-product-release | Review | 29 | yes |  |
+| subsequent-product-release | Review and Analysis | 48 | yes |  |
+| subsequent-product-release | Review and Test | 19 | yes |  |
+| subsequent-product-release | Simulation | 1 | conditional |  |
+| subsequent-product-release | Test | 57 | yes |  |
+| subsequent-product-release | Test and Analysis | 51 | yes |  |
+| subsequent-product-release | Test and Inspection | 348 | yes |  |
+| subsequent-product-release | Test and Review | 44 | yes |  |
+| subsequent-product-release | Test and Simulation | 4 | conditional |  |
+| experimental-research | Analysis and Test | 1 | yes |  |
+| experimental-research | Independent review and test when the acceptance criterion specifies a fixture | 5 | unknown | Independent review |
+| experimental-research | Review | 1 | yes |  |
+| experimental-research | Review and Analysis | 2 | yes |  |
+| experimental-research | Review and Test | 1 | yes |  |
+| experimental-research | Test | 4 | yes |  |
+| experimental-research | Test and Analysis | 1 | yes |  |
+| experimental-research | Test and Inspection | 11 | yes |  |
+| experimental-research | Test and Review | 3 | yes |  |
+| experimental-research | Test and Simulation | 15 | conditional |  |
+| hardware-dependent | Analysis and Test | 1 | yes |  |
+| hardware-dependent | Analysis, Test and HIL | 19 | no | HIL |
+| hardware-dependent | Independent review and test when the acceptance criterion specifies a fixture | 2 | unknown | Independent review |
+| hardware-dependent | Review | 4 | yes |  |
+| hardware-dependent | Review and Analysis | 22 | yes |  |
+| hardware-dependent | Review and Test | 11 | yes |  |
+| hardware-dependent | Simulation | 2 | conditional |  |
+| hardware-dependent | Test | 5 | yes |  |
+| hardware-dependent | Test and Analysis | 6 | yes |  |
+| hardware-dependent | Test and HIL | 5 | no | HIL |
+| hardware-dependent | Test and Inspection | 37 | yes |  |
+| hardware-dependent | Test and Review | 9 | yes |  |
+| external-qualification-dependent | Analysis and Test | 2 | yes |  |
+| external-qualification-dependent | Review | 5 | yes |  |
+| external-qualification-dependent | Review and Analysis | 21 | yes |  |
+| external-qualification-dependent | Review and Test | 5 | yes |  |
+| external-qualification-dependent | Simulation | 3 | conditional |  |
+| external-qualification-dependent | Test | 24 | yes |  |
+| external-qualification-dependent | Test and Analysis | 1 | yes |  |
+| external-qualification-dependent | Test and Inspection | 43 | yes |  |
+| external-qualification-dependent | Test and Review | 16 | yes |  |
+| external-qualification-dependent | Test and Simulation | 2 | conditional |  |
+| not-applicable-to-initial-supported-release | Analysis and Test | 3 | yes |  |
+| not-applicable-to-initial-supported-release | Review | 13 | yes |  |
+| not-applicable-to-initial-supported-release | Review and Analysis | 71 | yes |  |
+| not-applicable-to-initial-supported-release | Review and Test | 4 | yes |  |
+| not-applicable-to-initial-supported-release | Test | 1 | yes |  |
+| not-applicable-to-initial-supported-release | Test and Analysis | 2 | yes |  |
+| not-applicable-to-initial-supported-release | Test and Inspection | 35 | yes |  |
+| not-applicable-to-initial-supported-release | Test and Review | 8 | yes |  |
+
+## VI.6 Open-decision register
+
+| ID | Question | Rows blocked | Owner role | Status | What would close it |
+| --- | --- | --- | --- | --- | --- |
+| GD-01 | Does the Genesis review slice (83 rows) become the approved scope, or is it superseded by owner review? | 83 | Program Owner | OPEN | an accountable approval against a named register revision; none exists in this repository |
+| GD-02 | Which repository is responsible for each rule-derived release-scoped row? | 48 | Program Owner | OPEN | a recorded allocation; this lane records the anchor repository as a proposal only |
+| GD-03 | Which component within the responsible repository carries each release-scoped row? | 48 | Platform Owner | OPEN | a component register; registers/allocations.csv is an identifier ledger and holds no component column |
+| GD-04 | Which release-scoped rows still lack any implementation reference into an estate repository? | 46 | Verification Owner | OPEN | a reference verified to resolve at a pinned revision, or an explicit statement that none exists |
+| GD-05 | Rows whose prose names an external actor while their structured columns do not: are they qualification-dependent? | 9 | Quality Owner | OPEN | row-by-row review; the class ladder deliberately reads columns, not prose |
+| GD-06 | Is the M0-M6 scale defined anywhere the estate publishes it? | 1183 | Quality Owner | OPEN | the pinned coordination record states maturity_target M4 and maturity_achieved NOT_ASSESSED but publishes no scale; this register defines one and marks it as this lane's reading |
+| GD-07 | Who approves the Genesis baseline, and against which register revision? | 1183 | Program Owner | OPEN | an approval process that does not exist yet in this repository; every row stays DRAFT until it does |
+| GD-08 | Does the master SRS supersede the estate's own controlled requirements register? | 382 | Program Owner | OPEN | the carried rows remain the estate's text; the estate register's approval state is PENDING at its own revision, so neither document is approved and no supersession is recorded here |
+
+## VI.7 Controlled transition between the registers that coexist
+
+Three requirement surfaces exist in the estate at the revisions this document was measured against, and
+Genesis changes none of their states:
+
+1. **The estate's own controlled requirements register** (`ZARC/docs/requirements/`) holds
+382 rows that this specification carries, with `annexes/lineage.csv` mapping each identifier. Its
+approval state at the revision census/`requirement-model.md` measured was `PENDING`, which is why every
+carried row here is `Status=DRAFT`. This document does not supersede it; it restates it. Where the two
+disagree, the estate register's text governs the requirement and this register's identifier governs trace.
+2. **This master register** (`registers/master.csv`, 1183 rows) is the union: the carried rows plus
+801 rows written against measured estate conditions (407) and the ecosystem study (394).
+3. **The Genesis slice** (`registers/genesis-classification.csv`) is a *projection* of surface 2, not a
+fourth register. It adds a class and nothing else; removing it entirely would leave the register complete.
+
+Transition rule for a row that changes class: the class changes in the generated table and nowhere else.
+An identifier never moves, an acceptance criterion is never softened to obtain a pass, and a row is never
+promoted on the strength of a document — including this one.
+
+---
+
 # Annexes
 
 | Annex | Artifact | Contents |
@@ -16120,7 +16354,7 @@ Recorded as inputs, not decisions. Nothing below is resolved by this document an
 | D | `annexes/vocabulary-gaps.csv` | Declared token gaps awaiting an owner amendment |
 | E | `census/` | 7 measured census files over the estate repositories — the evidence base for every `estate-census` row |
 | F | `studies/sdv/` | The layered ecosystem study: 60 subject dossiers, the cross-layer reference, and 4 machine registers under `studies/sdv/registers/` |
-| G | `registers/*.csv` | Machine form of every table in this document |
+| G | `registers/*.csv` | Machine form of every table in this document — 12 Genesis artifacts among them: `genesis-allocation-matrix.csv`, `genesis-applicability-by-part.csv`, `genesis-applicability-matrix.csv`, `genesis-classification.csv`, `genesis-future-development.csv`, `genesis-metrics.csv`, `genesis-open-decisions.csv`, `genesis-rules.csv`, `genesis-selections.csv`, `genesis-sources.csv`, `genesis-traceability.csv`, `genesis-verification-applicability.csv` |
 | H | `TAXONOMY.md`, `GOVERNANCE.md` | Domain boundaries; which estate rules this register adopts and which it tightens |
 
 *(generated from `registers/master.csv` digest `4b41f2c22e6f28d4`; 1183 rows; 57 domains; 12 parts)*

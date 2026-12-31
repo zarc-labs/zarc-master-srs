@@ -110,6 +110,10 @@ const tbl = (cols, rows) => [
   `| ${cols.map(() => "---").join(" | ")} |`,
   ...rows.map((r) => `| ${cols.map((c) => esc(r[c])).join(" | ")} |`),
 ].join("\n");
+// tbl() keys rows by column name, which is what the register-shaped tables in Parts I–V need. The
+// Genesis tables are positional (class x count), so they go through this projector instead of silently
+// rendering as empty cells — the failure mode this helper exists to prevent.
+const arrTbl = (cols, rows) => tbl(cols, rows.map((r) => Object.fromEntries(cols.map((c, k) => [c, r[k]]))));
 const chunk = (arr, size) => { const o = []; for (let i = 0; i < arr.length; i += size) o.push(arr.slice(i, i + size)); return o; };
 const pct = (a, b) => (b ? `${Math.round((a / b) * 100)} %` : "n/a");
 
@@ -161,6 +165,7 @@ p(`## Reproducing this document`);
 p();
 p(`\`\`\`bash`);
 p(`node tools/build.js            # assemble master.csv and every derived table from registers/`);
+p(`node tools/build.js            # the same run also derives registers/genesis-*.csv from the three genesis input registers`);
 p(`node tools/check.js            # fail-closed validation; exit 1 on any error, exit 2 when a measurement cannot be taken`);
 p(`node tools/render.js           # regenerate SRS.md`);
 p(`npm test                       # ${PKG.scripts.test}`);
@@ -487,6 +492,153 @@ p(OPEN_INPUTS.map((o, i) => o.split("\n").map((l, j) => (j === 0 ? `${i + 1}. ${
 p();
 p(`---`);
 p();
+const GEN_LEVELS = [
+  { k: "M0", d: "identified — the row exists in the register under a permanent identifier" },
+  { k: "M1", d: "specified — requirement text and an acceptance criterion are both recorded" },
+  { k: "M2", d: "allocated — a Genesis class, a responsible repository and an architecture allocation are recorded" },
+  { k: "M3", d: "referenced — at least one implementation reference into an estate repository is recorded" },
+  { k: "M4", d: "verified — a verification record exists whose evidence state is not `NOT RUN`" },
+  { k: "M5", d: "evidenced — the acceptance criterion's evidence is retained and dispositioned" },
+  { k: "M6", d: "accepted — an approval exists against a named revision" },
+];
+// ---------- Part VI: the Genesis release baseline, read out of the generated registers ----------
+// Every figure below comes from registers/genesis-*.csv, which tools/build.js derives from
+// registers/master.csv through the ladder in registers/genesis-rules.csv. Nothing here is typed twice: the
+// document restates the register, and the drift gate makes a disagreement between the two visible.
+const gCls = readCsv("registers", "genesis-classification.csv");
+const gRules = readCsv("registers", "genesis-rules.csv");
+const gMatrix = readCsv("registers", "genesis-applicability-matrix.csv");
+const gAlloc = readCsv("registers", "genesis-allocation-matrix.csv");
+const gTrace = readCsv("registers", "genesis-traceability.csv");
+const gVerify = readCsv("registers", "genesis-verification-applicability.csv");
+const gFuture = readCsv("registers", "genesis-future-development.csv");
+const gOpen = readCsv("registers", "genesis-open-decisions.csv");
+const gMetrics = readCsv("registers", "genesis-metrics.csv");
+const gMetric = (k) => { const r = gMetrics.find((m) => m.Metric === k); return r ? r.Value : "UNMEASURED"; };
+const GEN_SET = ["genesis-mandatory", "genesis-optional", "subsequent-product-release", "experimental-research", "hardware-dependent", "external-qualification-dependent", "not-applicable-to-initial-supported-release"];
+const genOf = (id) => gCls.find((c) => c.ID === id) || {};
+p(`# Part VI — Genesis release baseline (proposed)`);
+p();
+p(`Genesis is the initiative to ship a supported engineering release of the estate without waiting for the`);
+p(`whole register to be discharged. This part is that slice expressed as data: every row of the register is`);
+p(`assigned **exactly one** release class, and the class of a row is reproducible from the register alone.`);
+p();
+p(`**Authority boundary.** This is a *proposed* baseline and nothing more. It does not supersede the estate's`);
+p(`own controlled requirements register, it does not change any row's applicability, owner, gate or`);
+p(`acceptance criterion, and it records no approval: ${gMetric("approved_classes")} classifications carry an`);
+p(`accountable approval, every row here stays \`Status=DRAFT\` with \`Evidence=NOT RUN\`, and the approval`);
+p(`process that would change that does not exist yet. The carried rows remain governed by the register they`);
+p(`came from — see \`GOVERNANCE.md\` §§1–2 and the transition note in this part's last section.`);
+p();
+p(`Re-measured at the register digest of this document (\`${DIGEST}\`): ${gCls.length} rows across`);
+p(`${domains.length} domains, of which ${gMetric("release_scoped")} are release-scoped and`);
+p(`${gFuture.length} are not. The kickoff figure of "about 1,183 requirements across about 57 domains" is`);
+p(`therefore true of this tree, and it is now a gate rather than an assertion.`);
+p();
+p(`## VI.1 Release classes`);
+p();
+p(arrTbl(["Class", "Rows", "% of register", "Domains", "Parts", "Carried", "Authored", "Prose names an external actor"],
+  gMatrix.map((m) => [m.Genesis_Class, m.Rows, `${m.Percent_of_register} %`, m.Domains, m.Parts, m.Adopted_rows, m.Authored_rows, m.Rows_with_external_text_signal])));
+p();
+p(`The classes are the seven the Genesis directive fixes. \`hardware-dependent\`, \`experimental-research\`,`);
+p(`\`external-qualification-dependent\` and \`not-applicable-to-initial-supported-release\` are *kept*, not`);
+p(`deleted: the obligation, its acceptance criterion and its permanent identifier all stay in the register`);
+p(`unchanged, and section VI.6 states what would move a row back into scope.`);
+p();
+p(`## VI.2 How each row was classified`);
+p();
+p(`Ordered rules, first match wins, last rule total. The rule and the signal it matched are recorded per row`);
+p(`in \`registers/genesis-classification.csv\`, so a disputed class is one row of a table rather than a re-read`);
+p(`of ${gCls.length} requirements. The ladder reads structured columns only — scope, gate, verification`);
+p(`method, applicability tokens, part, claim scope — never prose, because prose matching would reclassify a`);
+p(`row for a phrase such as "independently revised engineering inputs".`);
+p();
+p(arrTbl(["#", "Rule", "Class", "Predicate", "Values", "Why", "Review state"],
+  gRules.map((r) => [r.Order, `\`${r.Rule_ID}\``, r.Genesis_Class === "explicit-selection" ? "from selection register" : r.Genesis_Class, `\`${r.Predicate}\``, r.Values ? `${r.Values.split(";").length} value(s)` : "—", r.Rationale, r.Review_Status])));
+p();
+p(`Applied counts: ${gRules.map((r) => `\`${r.Rule_ID}\` ${gCls.filter((c) => c.Rule_ID === r.Rule_ID).length}`).join(" · ")}.`);
+p(`${gMetric("selection_register_rows")} rows came from the migrated review slice and`);
+p(`${gMetric("rule_ladder_rows")} from the ladder; every one of them is marked unreviewed.`);
+p();
+p(`## VI.3 Requirement allocation matrix`);
+p();
+p(`One row per release-scoped requirement in \`registers/genesis-allocation-matrix.csv\`: permanent identifier,`);
+p(`responsible repository, architecture allocation (part plus domain, with the domain's own title and owning`);
+p(`role), responsible component, implementation reference, verification method and record, and open`);
+p(`dependencies. Identifiers are never renumbered — the register's permanent-block law holds across this`);
+p(`slice, and \`registers/allocations.csv\` is untouched by it.`);
+p();
+const byRepo = {};
+for (const a of gAlloc) byRepo[a.Responsible_Repository] = (byRepo[a.Responsible_Repository] || 0) + 1;
+p(arrTbl(["Responsible repository as recorded", "Release-scoped rows"], Object.entries(byRepo).sort((x, y) => y[1] - x[1]).map(([k, v]) => [k, v])));
+p();
+p(`Unassigned is reported rather than filled in. ${gAlloc.filter((a) => a.Responsible_Repository === "UNASSIGNED").length} release-scoped rows name no`);
+p(`responsible repository, ${gAlloc.filter((a) => a.Responsible_Component === "UNASSIGNED").length} name no component, and`);
+p(`${gAlloc.filter((a) => a.Implementation_Reference === "NONE RECORDED").length} carry no implementation reference at all; those are`);
+p(`open decisions GD-02, GD-03 and GD-04 in section VI.6, not silent gaps.`);
+p();
+p(`## VI.4 Requirements traceability and maturity`);
+p();
+p(`\`registers/genesis-traceability.csv\` carries, for each release-scoped row: permanent identifier, source`);
+p(`register and anchor with its grade, rationale state, requirement and acceptance state, verification`);
+p(`method with its verification record identifier, evidence disposition, maturity and open dependencies. The`);
+p(`maturity scale is this lane's reading — no M0–M6 definition is published anywhere in the estate at the`);
+p(`pinned revisions, which is open decision GD-06:`);
+p();
+GEN_LEVELS.forEach((l) => p(`- **${l.k}** — ${l.d}`));
+p();
+const mat = {};
+for (const t of gTrace) mat[t.Maturity] = (mat[t.Maturity] || 0) + 1;
+p(arrTbl(["Maturity", "Release-scoped rows", "What holds it there"], [
+  ["M0", String(mat.M0 || 0), "identifier present in the register"],
+  ["M1", String(mat.M1 || 0), "requirement text and an acceptance criterion are both recorded"],
+  ["M2", String(mat.M2 || 0), "a class, a responsible repository and an architecture allocation are recorded"],
+  ["M3", String(mat.M3 || 0), "an implementation reference is recorded for the row"],
+  ["M4", String(mat.M4 || 0), "a verification record exists whose evidence state is not \`NOT RUN\`"],
+  ["M5", String(mat.M5 || 0), "the acceptance evidence is retained and dispositioned"],
+  ["M6", String(mat.M6 || 0), "an approval exists — see the authority boundary above"],
+]));
+p();
+p(`The ceiling is not a modelling choice: \`registers/verification.csv\` holds \`Evidence=NOT RUN\` for all`);
+p(`${verification.length} records, so no row in this register can be at M4 or above on the strength of this`);
+p(`repository, and \`genesis-metrics.csv\` publishes \`rows_maturity_m4_or_above = ${gMetric("rows_maturity_m4_or_above")}\`.`);
+p();
+p(`## VI.5 Verification applicability register`);
+p();
+p(`Which verification methods a Genesis engineering host can actually discharge, per class. \`HIL\` needs a`);
+p(`hardware fixture this release declares none of; \`Simulation\` is conditional on a provider being`);
+p(`allocated. A "yes" here means the method is runnable in principle on a software host — it does **not**`);
+p(`mean any of it has been run.`);
+p();
+p(arrTbl(["Class", "Verification method", "Rows", "Dischargeable on a Genesis host", "Limiting atom"],
+  gVerify.map((v) => [v.Genesis_Class, v.Verification_Method, v.Rows, v.Dischargeable_On_Genesis_Host, v.Limiting_Atomic_Method])));
+p();
+p(`## VI.6 Open-decision register`);
+p();
+p(arrTbl(["ID", "Question", "Rows blocked", "Owner role", "Status", "What would close it"],
+  gOpen.map((o) => [o.Decision_ID, o.Question, o.Blocks, o.Owner_Role, o.Status, o.Evidence_Needed])));
+p();
+p(`## VI.7 Controlled transition between the registers that coexist`);
+p();
+p(`Three requirement surfaces exist in the estate at the revisions this document was measured against, and`);
+p(`Genesis changes none of their states:`);
+p();
+p(`1. **The estate's own controlled requirements register** (\`ZARC/docs/requirements/\`) holds`);
+p(`${ADOPTED} rows that this specification carries, with \`annexes/lineage.csv\` mapping each identifier. Its`);
+p(`approval state at the revision census/\`requirement-model.md\` measured was \`PENDING\`, which is why every`);
+p(`carried row here is \`Status=DRAFT\`. This document does not supersede it; it restates it. Where the two`);
+p(`disagree, the estate register's text governs the requirement and this register's identifier governs trace.`);
+p(`2. **This master register** (\`registers/master.csv\`, ${N} rows) is the union: the carried rows plus`);
+p(`${AUTHORED} rows written against measured estate conditions (${CENSUS}) and the ecosystem study (${STUDY}).`);
+p(`3. **The Genesis slice** (\`registers/genesis-classification.csv\`) is a *projection* of surface 2, not a`);
+p(`fourth register. It adds a class and nothing else; removing it entirely would leave the register complete.`);
+p();
+p(`Transition rule for a row that changes class: the class changes in the generated table and nowhere else.`);
+p(`An identifier never moves, an acceptance criterion is never softened to obtain a pass, and a row is never`);
+p(`promoted on the strength of a document — including this one.`);
+p();
+p(`---`);
+p();
 p(`# Annexes`);
 p();
 p(`| Annex | Artifact | Contents |`);
@@ -502,7 +654,10 @@ const CENSUS_DOCS = fs.readdirSync(path.join(ROOT, "census")).filter((f) => f.en
 const STUDY_REGS = fs.readdirSync(path.join(ROOT, "studies", "sdv", "registers")).filter((f) => /\.(csv|json)$/.test(f)).length;
 p(`| E | \`census/\` | ${CENSUS_DOCS} measured census files over the estate repositories — the evidence base for every \`estate-census\` row |`);
 p(`| F | \`studies/sdv/\` | The layered ecosystem study: ${studyCov.filter((s) => s.Kind === "dossier").length} subject dossiers, the cross-layer reference, and ${STUDY_REGS} machine registers under \`studies/sdv/registers/\` |`);
-p(`| G | \`registers/*.csv\` | Machine form of every table in this document |`);
+// Derived from the directory, not typed: the count in this row is the same class of claim the census
+// annex row was fixed for, and a hand-typed list here would survive losing a file.
+const GEN_ART = fs.readdirSync(path.join(ROOT, "registers")).filter((n) => /^genesis-.*\.csv$/.test(n)).sort();
+p(`| G | \`registers/*.csv\` | Machine form of every table in this document — ${GEN_ART.length} Genesis artifacts among them: ${GEN_ART.map((n) => "`" + n + "`").join(", ")} |`);
 p(`| H | \`TAXONOMY.md\`, \`GOVERNANCE.md\` | Domain boundaries; which estate rules this register adopts and which it tightens |`);
 p();
 p(`*(generated from \`registers/master.csv\` digest \`${DIGEST}\`; ${N} rows; ${domains.length} domains; ${PARTS_USED.length} parts)*`);
