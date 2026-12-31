@@ -263,14 +263,14 @@ enumerated with their measured counts at the end of `SRS.md`:
 | Multi-obligation splits | 45 rows, 24 flagged |
 | Baseline signature and acceptance run | NOT RECORDED / NOT RUN (§2) |
 | Private vulnerability reporting for this repository | measured `false`; see [`SECURITY.md`](SECURITY.md) |
-| SPDX coverage across the estate | measured 2026-12-27: 0 of 168 tracked `*.py` files in `OAIF` carry an SPDX header (`git -C OAIF grep -l SPDX-License-Identifier -- '*.py' \| wc -l`); this repository's 8 script files do (`ls tools/*.js tests/*.js \| wc -l`, and `tools/check.js` refuses the sentence if either half stops being true) |
+| SPDX coverage across the estate | measured 2026-12-27: 0 of 168 tracked `*.py` files in `OAIF` carry an SPDX header (`git -C OAIF grep -l SPDX-License-Identifier -- '*.py' \| wc -l`); this repository's 9 script files do (`ls tools/*.js tests/*.js \| wc -l`, and `tools/check.js` refuses the sentence if either half stops being true) |
 
 ## 12. Licensing
 
 Apache-2.0 only, matching `ZARC`, `ZARC-Studio`, `OAIF`, `OAIF-verification` and `.github`. There is no
 second grant and no legacy dual-license carve-out: this repository holds no material whose terms differ.
 The text is in [`LICENSE`](LICENSE), the attribution and third-party-text posture in [`NOTICE`](NOTICE), and
-per-path SPDX data in [`REUSE.toml`](REUSE.toml); the eight files under `tools/` and `tests/` carry SPDX
+per-path SPDX data in [`REUSE.toml`](REUSE.toml); the nine files under `tools/` and `tests/` carry SPDX
 headers of their own. The copyright holder named in `NOTICE` is the holder `REUSE.toml` declares, and the
 source files say the same in their headers — one holder, stated three ways, which is why `tools/check.js`
 re-reads all three rather than trusting the sentence. Requirements text and registers are data rather than

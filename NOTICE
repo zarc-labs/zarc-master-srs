@@ -17,7 +17,7 @@ holder. That is stated twice, on purpose:
 
   - REUSE.toml declares it per path, so a machine can read the grant without parsing
     this file, and
-  - the eight script files under tools/ and tests/ also carry an
+  - the nine script files under tools/ and tests/ also carry an
     SPDX-License-Identifier header, because source files are read individually.
 
 Requirements text, registers, census measurements and study dossiers are data rather
