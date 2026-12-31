@@ -38,6 +38,12 @@ jobs:
     steps:
       - name: Check out this commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # registers/genesis-sources.csv pins revisions, and the gate reads each one back with
+        # `git cat-file` so a stale or invented pin cannot pass. The default depth-1 checkout
+        # does not hold any ancestor commit, which would report a real pin as COMMIT-ABSENT,
+        # so the history has to be fetched for that assertion to mean anything.
+        with:
+          fetch-depth: 0
 
       - name: Install Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
