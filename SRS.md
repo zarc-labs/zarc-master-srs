@@ -16354,7 +16354,7 @@ promoted on the strength of a document — including this one.
 | D | `annexes/vocabulary-gaps.csv` | Declared token gaps awaiting an owner amendment |
 | E | `census/` | 7 measured census files over the estate repositories — the evidence base for every `estate-census` row |
 | F | `studies/sdv/` | The layered ecosystem study: 60 subject dossiers, the cross-layer reference, and 4 machine registers under `studies/sdv/registers/` |
-| G | `registers/*.csv` | Machine form of every table in this document — 12 Genesis artifacts among them: `genesis-allocation-matrix.csv`, `genesis-applicability-by-part.csv`, `genesis-applicability-matrix.csv`, `genesis-classification.csv`, `genesis-future-development.csv`, `genesis-metrics.csv`, `genesis-open-decisions.csv`, `genesis-rules.csv`, `genesis-selections.csv`, `genesis-sources.csv`, `genesis-traceability.csv`, `genesis-verification-applicability.csv` |
+| G | `registers/*.csv` | Machine form of every table in this document — 13 Genesis artifacts among them: `genesis-allocation-matrix.csv`, `genesis-applicability-by-part.csv`, `genesis-applicability-matrix.csv`, `genesis-classification.csv`, `genesis-future-development.csv`, `genesis-metrics.csv`, `genesis-open-decisions.csv`, `genesis-reference-proposals.csv`, `genesis-rules.csv`, `genesis-selections.csv`, `genesis-sources.csv`, `genesis-traceability.csv`, `genesis-verification-applicability.csv` |
 | H | `TAXONOMY.md`, `GOVERNANCE.md` | Domain boundaries; which estate rules this register adopts and which it tightens |
 
 *(generated from `registers/master.csv` digest `4b41f2c22e6f28d4`; 1183 rows; 57 domains; 12 parts)*
