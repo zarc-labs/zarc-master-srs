@@ -141,7 +141,7 @@ const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"))
 const RELEASE = String(PKG.version || "");
 if (!/^\d+\.\d+\.\d+$/.test(RELEASE)) { console.error(`render.js: package.json version '${RELEASE}' is not a release identifier`); process.exit(2); }
 const CHANGELOG = fs.readFileSync(path.join(ROOT, "CHANGELOG.md"), "utf8");
-const relLine = CHANGELOG.split("\n").find((l) => new RegExp(`^##\\s+\\[?${RELEASE.replace(/\./g, "\\.")}\\]?`).test(l)) || null;
+const relLine = CHANGELOG.split("\n").find((l) => new RegExp(`^##\\s+\\[?${RELEASE.replace(/\./g, "\\.")}\\]?(?=\\s|$)`).test(l)) || null;
 if (!relLine) { console.error(`render.js: package.json declares version ${RELEASE}, but CHANGELOG.md has no '## ${RELEASE}' section — the document would publish a version no committed record describes`); process.exit(2); }
 const REL_DATE = (/\d{4}-\d{2}-\d{2}/.exec(relLine) || [])[0] || null;
 if (!REL_DATE) { console.error(`render.js: the CHANGELOG.md section for ${RELEASE} carries no YYYY-MM-DD date, so the document cannot publish a release date`); process.exit(2); }
@@ -151,8 +151,8 @@ p(`# ZARC-Labs Master Software Requirements Specification`);
 p();
 p(`| | |`);
 p(`| --- | --- |`);
-p(`| **Document version** | ${RELEASE} — released ${REL_DATE}; the identity held in \`package.json\` and \`CHANGELOG.md\`, which this render refuses to contradict |`);
-p(`| **Document status** | Published for customer review — ${UNMARKED} of ${N} rows carry \`Status=DRAFT\` and \`Evidence=NOT RUN\` |`);
+p(`| **Document version** | ${RELEASE} — baseline dated ${REL_DATE}; the identity held in \`package.json\` and \`CHANGELOG.md\`, which this render refuses to contradict |`);
+p(`| **Document status** | Prepared for customer review — ${UNMARKED} of ${N} rows carry \`Status=DRAFT\` and \`Evidence=NOT RUN\` |`);
 p(`| **Register digest** | \`${DIGEST}\` — SHA-256 over \`registers/master.csv\`, first 16 hex characters |`);
 p(`| **Rows** | ${N} — ${ADOPTED} carried from the estate's controlled register, ${AUTHORED} newly written |`);
 p(`| **Basis of the new rows** | ${CENSUS} against measured conditions in the estate repositories, ${STUDY} against the ecosystem study |`);

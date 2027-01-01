@@ -24,7 +24,7 @@ The estate's delegated-authority record holds that agent delegation *"does not a
 | `approval.json` | Unsigned, `PENDING` | Untouched. |
 | Acceptance run | NOT RUN | Untouched. All rows carry `Evidence = NOT RUN`. |
 | Conformance band | C0 | Preserved, not advanced. |
-| Release tags | estate `v1.0.0`, unsigned | Untouched: this register mints no estate tag. Its own release identity is `5.0.0`, carried identically by `package.json`, `CHANGELOG.md` and the `SRS.md` header; a tag cut from this repository is annotated and unsigned, because no signing key is held here and the ceiling above is unchanged by releasing. |
+| Release tags | ZARC `v1.0.0`, `v6.0.0`, `v6.0.1` — annotated, none signed | Untouched: this register mints no estate tag. Its own candidate identity is `7.0.0`, carried identically by `package.json`, `CHANGELOG.md` and the `SRS.md` header; a tag cut from this repository is annotated and unsigned, because no signing key is held here and the ceiling above is unchanged by releasing. |
 
 Formal states (`PENDING`, `APPROVED`) belong to the controlled approval record, so a requirement may
 *regulate* those tokens — rows `ZRS-CHG-201` through `ZRS-CHG-205` exist to do exactly that — but may

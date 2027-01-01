@@ -1,6 +1,6 @@
 # zarc-master-srs
 
-The complete software requirements specification for the **`zarc-labs`** organization, version 5.0.0: one
+The complete software requirements specification for the **`zarc-labs`** organization, version 7.0.0 release candidate: one
 register, every capability the organization owns or intends to own, and no implementation code.
 
 The register answers three questions for each capability: what is required, why it is required, and
@@ -59,7 +59,7 @@ Nothing in `SRS.md` is hand-numbered and no sentence in it is hand-written. `npm
 non-zero when a committed artifact is not the exact byte output of its inputs, so the document
 cannot quietly disagree with the register it describes.
 
-The same sequence runs on every push to `main`, every pull request and on demand in
+The read-only `npm run verify` sequence runs on every push to `main`, every pull request and on demand in
 [`.github/workflows/verify.yml`](.github/workflows/verify.yml) — three legs over two operating systems
 and two Node majors, plus a derived verdict job. The toolchain has no dependencies, so there is nothing
 to install and no supply chain to pin beyond the two actions the workflow names by commit.
@@ -110,6 +110,13 @@ number quoted out of a report is a number that can go stale.
 | `OAIF` | Interoperability contract family |
 | `OAIF-verification` | Conformance mechanics whose `NOT_RUN` posture the rows here preserve |
 | `.github` | Organization-wide community health files and reusable workflows |
+
+Historical source anchors that no longer exist in the active contract tree are resolved through
+`registers/genesis-sources.csv#HISTnn`. A numeric suffix addresses the pinned source blob's lines,
+not the CSV. These pins preserve the origin of requirements without reinstating predecessor product
+implementations. Their absence in a complete workspace is a failed source-identity check; retrieve
+the listed exact commit before running `node tools/check.js --strict-estate`. They do not prove a
+requirement is satisfied.
 
 Requirements live here. Implementation, the estate's own CI configuration, baselines, releases and
 evidence stay in those repositories — the workflow in this one verifies this register and has no

@@ -5,6 +5,29 @@ repository keeps no reviewer, approver or verdict log, because a register that c
 approval would be worthless as evidence. Change history is Git history; this file is a readable index of
 it.
 
+## 7.0.0 — 2027-01-01
+
+Coordinated production-baseline candidate. This identity aligns the requirements register with the sole
+normative OAIF 7.0.0 contract; it does not assert release authorization or verification of requirements.
+Every row retains `Status = DRAFT` and `Evidence = NOT RUN`. Historical source observations and stable
+requirement identifiers remain engineering evidence, not alternative product baselines. See
+[`GOVERNANCE.md`](GOVERNANCE.md) for controlled approval and evidence boundaries.
+
+Measured against `5.0.0` at this branch's base, so the scope of this identity is auditable rather than
+asserted: `registers/master.csv` holds 1,183 rows before and after, with zero rows added, zero removed,
+and zero differences in `Title`, `Requirement`, `Acceptance`, `Status`, `Evidence`, `Gate`, `Scope`,
+`Owner` or `Domain`. What changed is the citation surface and the verification order, not the evidence
+state:
+
+- 26 rows re-expressed their `Source_Anchor` to cite retired estate paths through the pinned blobs
+  `HIST01`–`HIST17` in `registers/genesis-sources.csv`, so a historical citation resolves against the
+  exact revision it was measured at instead of a path that no longer exists. A pin records where a
+  requirement came from; it proves nothing about satisfaction.
+- `node tools/check.js` refuses an unknown pin key, a malformed line range, and a range that runs past
+  the end of the resolved blob.
+- CI now verifies generated artifacts read-only (`tools/build.js --verify`, `tools/render.js --verify`)
+  instead of regenerating them and then comparing, which graded the same bytes twice.
+
 ## 5.0.0 — 2026-12-27
 
 First published version. The version number is the estate's publication identity for this register, not
