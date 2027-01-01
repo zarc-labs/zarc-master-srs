@@ -4,7 +4,7 @@
 | --- | --- |
 | **Document version** | 5.0.0 — released 2026-12-27; the identity held in `package.json` and `CHANGELOG.md`, which this render refuses to contradict |
 | **Document status** | Published for customer review — 1183 of 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
-| **Register digest** | `4b41f2c22e6f28d4` — SHA-256 over `registers/master.csv`, first 16 hex characters |
+| **Register digest** | `4f97dce51c32b475` — SHA-256 over `registers/master.csv`, first 16 hex characters |
 | **Rows** | 1183 — 382 carried from the estate's controlled register, 801 newly written |
 | **Basis of the new rows** | 407 against measured conditions in the estate repositories, 394 against the ecosystem study |
 | **Structure** | 12 parts · 57 domains · 62 stakeholder needs · 46 sub-clauses · 1183 verification records |
@@ -73,15 +73,15 @@ bases exist, and they are exhaustive:
 | Basis | Rows | What it means | Anchor grade in use |
 | --- | --- | --- | --- |
 | `estate-register` | 382 | the row is the estate's own controlled text, re-identified and preserved | `register` 382 |
-| `estate-census` | 407 | authored against measurement taken from the estate repositories | `measured` 347, `cited` 60 |
+| `estate-census` | 407 | authored against measurement taken from the estate repositories | `measured` 348, `cited` 59 |
 | `sdv-study` | 394 | authored against the ecosystem study shipped under `studies/sdv/` | `measured` 394 |
 
 An anchor grade is computed from the *shape* of the anchor text, never from a filesystem lookup, so the
 grade cannot depend on which repositories happen to be checked out on the machine running the build:
 
 - `register` — carried from a controlled register; the anchor is the lineage row in `annexes/lineage.csv` (382 rows)
-- `measured` — names a file and a line or line range that was read while the row was written (741 rows)
-- `cited` — names a file without a location (60 rows)
+- `measured` — names a file and a line or line range that was read while the row was written (742 rows)
+- `cited` — names a file without a location (59 rows)
 - `documentary` — names a standard, publication or prose source with no path in the estate (0 rows)
 - `none` — no anchor — permitted for adopted rows only, because their anchor is the register itself (0 rows)
 
@@ -8391,14 +8391,14 @@ Gate `G3` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / Standard governance and interoperability / P-LEGACY · Need `ZRN-013` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** Each contract generation in use shall be declared open or closed to new consumer binding in one published list.
+**Requirement.** Each consumer shall expose only the frozen contract release as its active authority and refuse portable documents outside the released schema inventory.
 
-**Rationale.** ZARC validates exactly oaif/2.0.0 while the upstream tip declares 4.0.0 and 3.0.0 and Studio cites the namespace-two address.
+**Rationale.** The frozen release assigns normative status to its schema inventory and declares no additional admission authority.
 
-**Acceptance.** Require every token observed across the estate to appear in the admissibility list with a state; an unlisted token fails.
+**Acceptance.** Enumerate production admission routes and exercise an unsupported document format; require every route to refuse rather than translate it.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:E.2, E.5 + ZARC/docs/governance/oaif-200-compatibility-matrix-2026-12-19.json:285
+- Anchor: OAIF/release.json:10 + OAIF/contract/ENCODING.md:1
 
 #### ZRS-LEG-202 — Superseded Pin Record Stability
 
@@ -8470,14 +8470,14 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / P-LEGACY / P-MIGRATION · Need `ZRN-013` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** A migration release shall leave the bytes of a superseded contract corpus unchanged while altering only its recorded standing.
+**Requirement.** A migration shall remove superseded contract corpus files from the active checkout while preserving their immutable source identities in repository history.
 
-**Rationale.** Owner decision G-1 states the demotion is of standing and never of bytes, and 98 of 102 relocated blobs were byte-identical.
+**Rationale.** The frozen release inventories only current normative and conformance artifacts, and repository history identifies earlier source revisions.
 
-**Acceptance.** Compare corpus digests before and after the migration and require byte equality; any changed blob fails the migration.
+**Acceptance.** Compare the active corpus inventory to the frozen release and confirm that retired artifacts are absent without rewriting source history.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/interoperability.md:D.1 + census/interoperability.md:D.4 + census/interoperability.md:245
+- Anchor: OAIF/release.json:10 + OAIF/contract/trace.json:1
 - Notes: estate-anchor: OAIF/governance/relocation/collection-relocation-2026-12-23.md was removed at OAIF ff401c3 (Remove obsolete relocation report and validate XML, YAML, JavaScript and expected negative fixtures, 2026-12-26), before the rest of the relocation directory went at OAIF 74637c0; its :9-16 byte-preservation wording is transcribed verbatim at census/interoperability.md:245
 
 #### ZRS-LEG-208 — Unreviewed Ledger Honesty
@@ -8514,55 +8514,55 @@ Gate `H1` · Scope `H1` · Owner Platform Owner · Method Test and Inspection ·
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / Standard governance and interoperability / P-INTEROP · Need `ZRN-003,ZRN-014` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** Each consumer pin shall declare the single contract generation it binds to as a bare format token, never as the site namespace segment of a schema identifier.
+**Requirement.** Each consumer pin shall identify the exact frozen contract release commit and tree without deriving a product release version from individual document format tokens.
 
-**Rationale.** OAIF tests/OAIF/tests/test_artifact_classes.py:49 derives the namespace segment from __version__, so namespace 4 is not a grammar identity.
+**Rationale.** The release inventory designates VERSION as the sole product identity while ten separate schema documents declare format constants.
 
-**Acceptance.** Parse every consumer pin and require exactly one bare format token and no namespace-derived generation; a pin naming an unlisted generation fails.
+**Acceptance.** Compare the consumer commit and tree against the frozen release, and refuse a differing authority or an inferred product version.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:A.2 + census/interoperability.md:78 + OAIF/schemas/interface.schema.json:5
+- Anchor: OAIF/release.json:3 + OAIF/VERSION:1
 - Notes: estate-anchor: OAIF/tests/test_artifact_classes.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27) with no successor; the ID_BASE derivation that made the site namespace the grammar identity is quoted at census/interoperability.md:78 and the live schema row remains OAIF/schemas/interface.schema.json:5
 
 #### ZRS-OAIF-202 — Grammar Authority Exclusivity
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / Standard governance and interoperability / P-INTEROP · Need `ZRN-003,ZRN-047` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** Each bare format token in a published generation shall be claimed by exactly one schema and validator pair recorded in the authority table.
+**Requirement.** Each portable document format shall resolve to exactly one digest-verified normative schema and its native admission implementation within the frozen release.
 
-**Rationale.** Owner decision G-1 of 2026-12-23 split the tokens after two schemas both declared oaif/4.0.0 with disjoint required sets.
+**Rationale.** The release inventory identifies ten normative schemas and separates schema definition from portable conformance examples.
 
-**Acceptance.** Assert the authority table row count equals the declared dialect count and that no format constant appears in two schema files.
+**Acceptance.** Enumerate the schema formats and reject duplicate format constants, substituted schema bytes or an unsupported document format.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:A.5 + census/interoperability.md:80 + census/interoperability.md:87
+- Anchor: OAIF/release.json:14 + OAIF/contract/semantic-library.schema.json:1
 - Notes: estate-anchor: OAIF/tests/test_artifact_classes.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27) with no successor; the declared GRAMMAR_AUTHORITY table is transcribed verbatim at census/interoperability.md:80 and its non-vacuity assertion at census/interoperability.md:87
 
 #### ZRS-OAIF-203 — Schema Index Token Agreement
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / Public specification · Need `ZRN-014,ZRN-036` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** Each schema index entry shall state the grammar identity that its own schema file declares in a format constant.
+**Requirement.** Each admitted document format shall match the format constant of its selected frozen schema before any semantic admission or context resolution occurs.
 
-**Rationale.** OAIF/schemas/README.md:3 describes ZARC/src/engineering/integration/oaif_candidate/vectors/oaif200-candidate/schemas/interface.schema.json as the definition of oaif/4.0.0 while its constant says oaif/3.0.0.
+**Rationale.** The semantic library schema distinguishes the document format from the product version recorded by the release inventory.
 
-**Acceptance.** Extract the format constant from every published schema and diff it against the index sentence for that file; any mismatch fails.
+**Acceptance.** Submit a document with a changed format constant and require deterministic refusal without mapping it to an alternate format.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: index text contradicts indexed file; census/interoperability.md:A.2 + OAIF/schemas/README.md:3, OAIF/schemas/interface.schema.json:7,1459
+- Anchor: OAIF/contract/semantic-library.schema.json:1 + OAIF/contract/ENCODING.md:1
 
 #### ZRS-OAIF-204 — Dialect Count Derivation
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / Public specification · Need `ZRN-036` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** Any document asserting a dialect count shall derive that count from the grammar authority table rather than restating a number in prose.
+**Requirement.** Any inventory asserting a portable document format count shall derive that count from the released schema format constants rather than repeating an unverified number.
 
-**Rationale.** The authority table pins two bare-token dialects while adjacent formats oaif.profiles/4.0.0 and oaif.binding-catalog/4.0.0 invite a larger count.
+**Rationale.** The release artifact inventory assigns normative roles to schema documents and requires the complete inventory to be checked.
 
-**Acceptance.** Read every dialect count in the documentation set and require it to equal the table length measured at the same revision.
+**Acceptance.** Extract the format constants from the release schema artifacts and compare the distinct count to the published consumer inventory.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: prose count drift; census/interoperability.md:B.2 + census/interoperability.md:87 + census/interoperability.md:93 + census/interoperability.md:115
+- Anchor: OAIF/release.json:10 + OAIF/contract/trace.json:1
 - Notes: estate-anchor: OAIF/tests/test_artifact_classes.py was removed at OAIF 7197f26 (Deep clean OAIF 5.0.0 contract-only release surface, 2026-12-27), and OAIF/grammar/identity-token-model.md was rewritten to a three-line edition-5 note, so the :40 pointer named a line that no longer exists; the pinned count and its derivation are at census/interoperability.md:87, census/interoperability.md:93 and census/interoperability.md:115
 
 #### ZRS-OAIF-205 — Vendored Schema Set Delta
@@ -8624,28 +8624,28 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / P-TOOLING · Need `ZRN-001,ZRN-006` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** Every consumer pin on an upstream revision shall be derived from one authoritative identifier module rather than written into consumer source by hand.
+**Requirement.** Every consumer pin on the frozen contract release shall derive its version and source identity from one authoritative declaration rather than duplicated version definitions.
 
-**Rationale.** core/oaif-revision.mjs:9-13 records the revision was hand-written in ten modules, which made a cutover an unguarded string edit.
+**Rationale.** The native admission modules import their release identity from the same authoritative module as the exact-value operations.
 
-**Acceptance.** Search consumer modules for the pinned revision literal and fail on any occurrence outside the authoritative module.
+**Acceptance.** Search production modules for divergent version declarations and compare the two native consumer authority reports to the frozen release.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: census/studio.md:G item 10 + census/studio.md:315 + ZARC-Studio/core/oaif-revision.mjs:20-21
+- Anchor: ZARC/src/engineering/integration/oaif_native.py:1 + ZARC-Studio/next/src/oaif-values.mjs:1
 - Notes: estate-anchor: ZARC-Studio/core/oaif2-pin.mjs was removed at ZARC-Studio 7ef61406 (chore(oaif): retire the 2.0.0 consumption island, 2026-12-27); the authoritative identifier module ZARC-Studio/core/oaif-revision.mjs survives at the stated lines, and the derivation-not-hand-assertion rule it enforced is recorded at census/studio.md:315
 
 #### ZRS-OAIF-210 — Pin Staleness Publication
 
-Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / Standard governance and interoperability / P-INTEROP · Need `ZRN-022,ZRN-036` · Basis `estate-census` · Anchor `cited`
+Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · Profile Core / Standard governance and interoperability / P-INTEROP · Need `ZRN-022,ZRN-036` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** A consumer pin shall publish its own staleness as a recorded distance from the upstream branch at the time of measurement.
+**Requirement.** A consumer pin shall state the exact frozen release source identity and refuse admission when the supplied source differs from the declared identity.
 
-**Rationale.** docs/oaif-2.0.0-candidate-pin.json carries candidate_commits_behind_upstream_main 130 with a measured timestamp; no other estate pin does.
+**Rationale.** A moving branch distance does not identify a frozen release; the release inventory and consumer module establish exact identity.
 
-**Acceptance.** Read each consumer pin and require a commits-behind value together with a measurement time; absence of either fails.
+**Acceptance.** Supply source bytes that differ from the declared schema digest and require refusal with no fallback to another revision.
 
 - Applicability: `ALL / CONFIGURATION`
-- Anchor: GAP: single pin self-reports staleness; census/interoperability.md:E.1 + ZARC/docs/oaif-2.0.0-candidate-pin.json
+- Anchor: OAIF/release.json:1 + ZARC/src/engineering/integration/oaif_admission.py:1
 
 #### ZRS-OAIF-211 — Requirement Identity Namespace Compatibility
 
@@ -8678,14 +8678,14 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test and Inspection · 
 
 Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / Standard governance and interoperability / P-MIGRATION · Need `ZRN-044,ZRN-013` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** A projection between contract generations shall refuse an unmapped field by name instead of dropping it from the output record.
+**Requirement.** A consumer presented with an unsupported contract format shall refuse the document without projecting fields or invoking a compatibility translation or fallback.
 
-**Rationale.** collection/dialect4/OAIF/collection/dialect4/project.py refuses profiles, facets, extensions and member-level unit or range rather than discarding them.
+**Rationale.** The native byte admission boundary selects a supported schema using its declared format and refuses unknown formats.
 
-**Acceptance.** Submit a record carrying an unmapped key and require a named refusal; a record that projects without error fails the check.
+**Acceptance.** Submit a document using an unsupported format and require a schema refusal before any declaration is interpreted or transformed.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:B.3 + OAIF-verification/archive/oaif-legacy/collection/dialect4/project.py:9-59 + census/interoperability.md:93
+- Anchor: ZARC/src/engineering/integration/oaif_admission.py:1 + OAIF/contract/ENCODING.md:1
 - Notes: estate-anchor: OAIF/collection/dialect4/project.py was removed at OAIF 74637c0 (Merge OAIF 5.0.0 contract-only cleanup, 2026-12-27); the archive copy is the identical blob, confirmed by git object id, so the projection span is unchanged. OAIF/grammar/identity-token-model.md:103-114 named lines past the end of the three-line edition-5 rewrite, so the naming claim is carried by census/interoperability.md:93
 
 #### ZRS-OAIF-214 — Interface-Breaking Change Classification
@@ -8760,14 +8760,14 @@ Gate `G1` · Scope `P` · Owner Platform Owner · Method Test · Profile Core / 
 
 Gate `G2` · Scope `PORT` · Owner Platform Owner · Method Independent review and test when the acceptance criterion specifies a fixture · Profile Core / Standard governance and interoperability / P-INTEROP · Need `ZRN-039,ZRN-043` · Basis `estate-census` · Anchor `measured`
 
-**Requirement.** A conformance result shall name the exact source revision executed and qualify no other revision of the implementation.
+**Requirement.** A conformance result shall name the exact contract release and implementation revisions executed and qualify no other revision or runtime behavior.
 
-**Rationale.** OAIF-verification/OAIF-verification/stage.py:26-28 refuses a transfer whose source identities are not exact object names, and its README states other revisions do not qualify.
+**Rationale.** The frozen checker reports portable semantic conformance separately from independent implementation and consumer acceptance.
 
-**Acceptance.** Require each result record to carry a 40-character revision and fail a result whose revision differs from the revision checked out for its run.
+**Acceptance.** Execute the released corpus and compare each evidence subject to its checkout identity; reject a missing or mismatched revision.
 
 - Applicability: `SELECTED:INTEROPERABILITY / CONFIGURATION`
-- Anchor: census/interoperability.md:I.1, I.3 + OAIF-verification/stage.py:24-29, OAIF-verification/README.md:9-13
+- Anchor: OAIF/release.json:1 + OAIF/contract/trace.json:1
 
 #### ZRS-OAIF-220 — Consumer Projection Fail-Closed Bound
 
@@ -15967,8 +15967,8 @@ the smallest remaining headroom before an authored overflow fails the build is *
 | `rows_need_unassigned` | 0 | rows not yet bound to a stakeholder need |
 | `needs_with_zero_rows` | 0 | stakeholder needs no requirement currently serves |
 | `clauses_without_parent` | 0 | sub-clauses whose parent row is absent |
-| `rows_anchor_measured` | 741 | rows citing a file with a line reference |
-| `rows_anchor_cited` | 60 | rows citing a file without a line reference |
+| `rows_anchor_measured` | 742 | rows citing a file with a line reference |
+| `rows_anchor_cited` | 59 | rows citing a file without a line reference |
 | `rows_anchor_documentary` | 0 | rows citing prose or a section only |
 | `rows_anchor_register` | 382 | rows whose anchor is the lineage register |
 | `rows_without_rationale` | 382 | rows whose source register states no rationale; carried verbatim rather than back-filled |
@@ -16124,7 +16124,7 @@ accountable approval, every row here stays `Status=DRAFT` with `Evidence=NOT RUN
 process that would change that does not exist yet. The carried rows remain governed by the register they
 came from — see `GOVERNANCE.md` §§1–2 and the transition note in this part's last section.
 
-Re-measured at the register digest of this document (`4b41f2c22e6f28d4`): 1183 rows across
+Re-measured at the register digest of this document (`4f97dce51c32b475`): 1183 rows across
 57 domains, of which 113 are release-scoped and
 1070 are not. The kickoff figure of "about 1,183 requirements across about 57 domains" is
 therefore true of this tree, and it is now a gate rather than an assertion.
@@ -16133,7 +16133,7 @@ therefore true of this tree, and it is now a gate rather than an assertion.
 
 | Class | Rows | % of register | Domains | Parts | Carried | Authored | Prose names an external actor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| genesis-mandatory | 107 | 9.0 % | 30 | 12 | 25 | 82 | 9 |
+| genesis-mandatory | 107 | 9.0 % | 30 | 12 | 25 | 82 | 10 |
 | genesis-optional | 6 | 0.5 % | 3 | 3 | 3 | 3 | 0 |
 | subsequent-product-release | 644 | 54.4 % | 56 | 12 | 187 | 457 | 71 |
 | experimental-research | 44 | 3.7 % | 14 | 9 | 21 | 23 | 3 |
@@ -16318,7 +16318,7 @@ mean any of it has been run.
 | GD-02 | Which repository is responsible for each rule-derived release-scoped row? | 48 | Program Owner | OPEN | a recorded allocation; this lane records the anchor repository as a proposal only |
 | GD-03 | Which component within the responsible repository carries each release-scoped row? | 48 | Platform Owner | OPEN | a component register; registers/allocations.csv is an identifier ledger and holds no component column |
 | GD-04 | Which release-scoped rows still lack any implementation reference into an estate repository? | 46 | Verification Owner | OPEN | a reference verified to resolve at a pinned revision, or an explicit statement that none exists |
-| GD-05 | Rows whose prose names an external actor while their structured columns do not: are they qualification-dependent? | 9 | Quality Owner | OPEN | row-by-row review; the class ladder deliberately reads columns, not prose |
+| GD-05 | Rows whose prose names an external actor while their structured columns do not: are they qualification-dependent? | 10 | Quality Owner | OPEN | row-by-row review; the class ladder deliberately reads columns, not prose |
 | GD-06 | Is the M0-M6 scale defined anywhere the estate publishes it? | 1183 | Quality Owner | OPEN | the pinned coordination record states maturity_target M4 and maturity_achieved NOT_ASSESSED but publishes no scale; this register defines one and marks it as this lane's reading |
 | GD-07 | Who approves the Genesis baseline, and against which register revision? | 1183 | Program Owner | OPEN | an approval process that does not exist yet in this repository; every row stays DRAFT until it does |
 | GD-08 | Does the master SRS supersede the estate's own controlled requirements register? | 382 | Program Owner | OPEN | the carried rows remain the estate's text; the estate register's approval state is PENDING at its own revision, so neither document is approved and no supersession is recorded here |
@@ -16357,5 +16357,5 @@ promoted on the strength of a document — including this one.
 | G | `registers/*.csv` | Machine form of every table in this document — 13 Genesis artifacts among them: `genesis-allocation-matrix.csv`, `genesis-applicability-by-part.csv`, `genesis-applicability-matrix.csv`, `genesis-classification.csv`, `genesis-future-development.csv`, `genesis-metrics.csv`, `genesis-open-decisions.csv`, `genesis-reference-proposals.csv`, `genesis-rules.csv`, `genesis-selections.csv`, `genesis-sources.csv`, `genesis-traceability.csv`, `genesis-verification-applicability.csv` |
 | H | `TAXONOMY.md`, `GOVERNANCE.md` | Domain boundaries; which estate rules this register adopts and which it tightens |
 
-*(generated from `registers/master.csv` digest `4b41f2c22e6f28d4`; 1183 rows; 57 domains; 12 parts)*
+*(generated from `registers/master.csv` digest `4f97dce51c32b475`; 1183 rows; 57 domains; 12 parts)*
 

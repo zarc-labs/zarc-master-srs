@@ -526,7 +526,7 @@ ZRS-IMP-209,subsequent-product-release,GR-16,fallback,IMP,3,G1,P,AUTHORED,a late
 ZRS-IMP-210,subsequent-product-release,GR-16,fallback,IMP,3,G2,P,AUTHORED,a later product release takes the obligation; the Genesis class ladder then re-grades it,DRAFT,NOT RUN,no
 ZRS-LEG-001,hardware-dependent,GR-04,HIL,LEG,6,G3,P,ADOPTED,a physical target and an instrumented fixture are allocated and the row's method can run against it,DRAFT,NOT RUN,yes
 ZRS-LEG-002,external-qualification-dependent,GR-06,SELECTED:EXISTING_SYSTEM_IMPORT,LEG,6,G3,P,ADOPTED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,no
-ZRS-LEG-201,external-qualification-dependent,GR-06,SELECTED:INTEROPERABILITY,LEG,6,G1,P,AUTHORED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,no
+ZRS-LEG-201,external-qualification-dependent,GR-06,SELECTED:INTEROPERABILITY,LEG,6,G1,P,AUTHORED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,yes
 ZRS-LEG-202,subsequent-product-release,GR-16,fallback,LEG,6,G1,D,AUTHORED,a later product release takes the obligation; the Genesis class ladder then re-grades it,DRAFT,NOT RUN,no
 ZRS-LEG-203,external-qualification-dependent,GR-06,SELECTED:INTEROPERABILITY,LEG,6,G1,P,AUTHORED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,no
 ZRS-LEG-204,external-qualification-dependent,GR-06,SELECTED:INTEROPERABILITY,LEG,6,G2,P,AUTHORED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,no
@@ -578,7 +578,7 @@ ZRS-MID-227,subsequent-product-release,GR-16,fallback,MID,11,G2,P,AUTHORED,a lat
 ZRS-MID-228,subsequent-product-release,GR-16,fallback,MID,11,G3,P,AUTHORED,a later product release takes the obligation; the Genesis class ladder then re-grades it,DRAFT,NOT RUN,no
 ZRS-MID-229,external-qualification-dependent,GR-06,SELECTED:INTEROPERABILITY,MID,11,G2,P,AUTHORED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,no
 ZRS-OAIF-001,external-qualification-dependent,GR-01,selection external-qualification-dependent,OAIF,6,H1,H1,ADOPTED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,no
-ZRS-OAIF-202,external-qualification-dependent,GR-06,SELECTED:INTEROPERABILITY,OAIF,6,G1,P,AUTHORED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,yes
+ZRS-OAIF-202,external-qualification-dependent,GR-06,SELECTED:INTEROPERABILITY,OAIF,6,G1,P,AUTHORED,"an external actor's evidence, authorization or pilot agreement exists and is recorded",DRAFT,NOT RUN,no
 ZRS-OAIF-205,subsequent-product-release,GR-16,fallback,OAIF,6,G1,P,AUTHORED,a later product release takes the obligation; the Genesis class ladder then re-grades it,DRAFT,NOT RUN,no
 ZRS-OAIF-206,subsequent-product-release,GR-16,fallback,OAIF,6,G1,P,AUTHORED,a later product release takes the obligation; the Genesis class ladder then re-grades it,DRAFT,NOT RUN,no
 ZRS-OAIF-207,subsequent-product-release,GR-16,fallback,OAIF,6,G1,P,AUTHORED,a later product release takes the obligation; the Genesis class ladder then re-grades it,DRAFT,NOT RUN,no
