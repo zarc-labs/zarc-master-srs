@@ -1,6 +1,6 @@
 # zarc-master-srs
 
-The complete software requirements specification for the **`zarc-labs`** organization, version 5.0.0: one
+The complete software requirements specification for the **`zarc-labs`** organization, version 7.0.0 release candidate: one
 register, every capability the organization owns or intends to own, and no implementation code.
 
 The register answers three questions for each capability: what is required, why it is required, and

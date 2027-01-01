@@ -1260,7 +1260,7 @@ function checkReleaseIdentity() {
   if (!row) {
     err("SRS.md publishes no Document version row, so the released document cannot be identified from itself");
   } else {
-    agree(row.includes(v), `SRS.md's Document version row does not carry ${v}: ${row.trim()}`);
+    agree(row.split("|")[2].trim().split(/\s+/)[0] === v, `SRS.md's Document version row does not carry ${v}: ${row.trim()}`);
     const d = (/(\d{4}-\d{2}-\d{2})/.exec(row) || [])[1] || null;
     agree(d === (/(\d{4}-\d{2}-\d{2})/.exec(secs[0]) || [])[1], "SRS.md and CHANGELOG.md give different release dates");
   }

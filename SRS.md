@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| **Document version** | 5.0.0 — released 2026-12-27; the identity held in `package.json` and `CHANGELOG.md`, which this render refuses to contradict |
-| **Document status** | Published for customer review — 1183 of 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
+| **Document version** | 7.0.0 — baseline dated 2027-01-01; the identity held in `package.json` and `CHANGELOG.md`, which this render refuses to contradict |
+| **Document status** | Prepared for customer review — 1183 of 1183 rows carry `Status=DRAFT` and `Evidence=NOT RUN` |
 | **Register digest** | `4f97dce51c32b475` — SHA-256 over `registers/master.csv`, first 16 hex characters |
 | **Rows** | 1183 — 382 carried from the estate's controlled register, 801 newly written |
 | **Basis of the new rows** | 407 against measured conditions in the estate repositories, 394 against the ecosystem study |

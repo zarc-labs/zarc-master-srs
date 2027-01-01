@@ -5,13 +5,13 @@ repository keeps no reviewer, approver or verdict log, because a register that c
 approval would be worthless as evidence. Change history is Git history; this file is a readable index of
 it.
 
-## 5.0.0 — 2026-12-27
+## 7.0.0 — 2027-01-01
 
-First published version. The version number is the estate's publication identity for this register, not
-the fifth revision of this file: nothing was released before it, and there is no earlier section to read
-backwards to. Row status is unchanged by the release — every row is still `Status = DRAFT` and
-`Evidence = NOT RUN`, because this document is the demand side of the estate and no delegated authority can
-record an acceptance against it (§1 and §2 of [`GOVERNANCE.md`](GOVERNANCE.md) state the ceiling).
+Coordinated production-baseline candidate. This identity aligns the requirements register with the sole
+normative OAIF 7.0.0 contract; it does not assert release authorization or verification of requirements.
+Every row retains `Status = DRAFT` and `Evidence = NOT RUN`. Historical source observations and stable
+requirement identifiers remain engineering evidence, not alternative product baselines. See
+[`GOVERNANCE.md`](GOVERNANCE.md) for controlled approval and evidence boundaries.
 
 ### Created
 

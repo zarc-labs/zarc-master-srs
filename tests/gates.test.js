@@ -939,6 +939,12 @@ test("the release identity is one value that four published places must agree on
   assert.equal(ahead.status, 1, `a package version the CHANGELOG does not record passed as a release identity:\n${both(ahead)}`);
   assert.match(both(ahead), /package\.json declares 9\.9\.9, the newest CHANGELOG\.md section is /);
 
+  const wrongHeader = withMutation("SRS.md", (t) => t.replace(
+    `| **Document version** | ${v} `, `| **Document version** | ${v}1 `
+  ), () => run(["tools/check.js", "--docs"]));
+  assert.equal(wrongHeader.status, 1, `a prefix-matching document version passed:\n${both(wrongHeader)}`);
+  assert.match(both(wrongHeader), /Document version row does not carry/);
+
   // The entry page dropping the identity, which is the limb most likely to decay in an edit.
   const blind = withMutation("README.md", (t) => {
     assert.ok(t.includes(`version ${v}`), "the README version statement moved, so this mutation would prove nothing");
