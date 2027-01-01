@@ -959,9 +959,11 @@ test("historical source anchors refuse unknown pins and invalid ranges", () => {
   const unknown = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor", "registers/genesis-sources.csv#HIST_UNKNOWN:1"), () => run(["tools/check.js", "--lanes"]));
   assert.equal(unknown.status, 1);
   assert.match(both(unknown), /source anchor cites unknown pin 'HIST_UNKNOWN'/);
-  const invalid = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor", "registers/genesis-sources.csv#HIST01:4-2"), () => run(["tools/check.js", "--lanes"]));
-  assert.equal(invalid.status, 1);
-  assert.match(both(invalid), /pinned source 'HIST01' has invalid line range/);
+  for (const suffix of ["4-2", "abc", "1x", "", "0", "1,", "1,,3", "9007199254740992"]) {
+    const invalid = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor", "registers/genesis-sources.csv#HIST01:" + suffix), () => run(["tools/check.js", "--lanes"]));
+    assert.equal(invalid.status, 1, "invalid citation suffix: " + JSON.stringify(suffix));
+    assert.match(both(invalid), /pinned source 'HIST01' has invalid line range/);
+  }
 });
 
 // ---------- the generated annexes must be there, and must say something ----------
