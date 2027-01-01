@@ -59,7 +59,7 @@ Nothing in `SRS.md` is hand-numbered and no sentence in it is hand-written. `npm
 non-zero when a committed artifact is not the exact byte output of its inputs, so the document
 cannot quietly disagree with the register it describes.
 
-The same sequence runs on every push to `main`, every pull request and on demand in
+The read-only `npm run verify` sequence runs on every push to `main`, every pull request and on demand in
 [`.github/workflows/verify.yml`](.github/workflows/verify.yml) — three legs over two operating systems
 and two Node majors, plus a derived verdict job. The toolchain has no dependencies, so there is nothing
 to install and no supply chain to pin beyond the two actions the workflow names by commit.
