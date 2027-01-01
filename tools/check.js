@@ -412,7 +412,7 @@ function extractPaths(text) {
 
 // Historical citations use the existing pinned source register, not a mutable checkout path.
 // A numbered suffix addresses the frozen blob's lines, never the source-register CSV's lines.
-const PIN_REF_RE = /registers\/genesis-sources\.csv#([\w-]+)(?::([0-9,-]+))?/g;
+const PIN_REF_RE = /registers\/genesis-sources\.csv#([\w-]+)(?::([^\s]*?)(?=,\s|\s|$))?/g;
 let sourceKeys;
 function checkPinnedAnchorKeys(anchor, where) {
   const refs = [...anchor.matchAll(PIN_REF_RE)];
@@ -420,10 +420,10 @@ function checkPinnedAnchorKeys(anchor, where) {
   if (!sourceKeys) sourceKeys = new Set((readCsv("registers/genesis-sources.csv") || []).map((r) => r.Key));
   for (const [, key, spans] of refs) {
     if (!sourceKeys.has(key)) err(`${where}: source anchor cites unknown pin '${key}'`);
-    if (spans && spans.split(",").some((x) => {
+    if (spans !== undefined && spans.split(",").some((x) => {
       if (!/^\d+(?:-\d+)?$/.test(x)) return true;
       const [a, b = a] = x.split("-").map(Number);
-      return a < 1 || b < a;
+      return !Number.isSafeInteger(a) || !Number.isSafeInteger(b) || a < 1 || b < a;
     })) err(`${where}: pinned source '${key}' has invalid line range '${spans}'`);
   }
 }
