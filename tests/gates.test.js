@@ -954,6 +954,16 @@ test("the release identity is one value that four published places must agree on
   assert.match(both(blind), new RegExp(`README\.md's opening lines do not carry version ${v.replace(/\./g, "\.")}`));
 });
 
+test("historical source anchors refuse unknown pins and invalid ranges", () => {
+  const i = laneLine();
+  const unknown = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor", "registers/genesis-sources.csv#HIST_UNKNOWN:1"), () => run(["tools/check.js", "--lanes"]));
+  assert.equal(unknown.status, 1);
+  assert.match(both(unknown), /source anchor cites unknown pin 'HIST_UNKNOWN'/);
+  const invalid = withMutation(LANE, (t) => editLane(t, i, "Source_Anchor", "registers/genesis-sources.csv#HIST01:4-2"), () => run(["tools/check.js", "--lanes"]));
+  assert.equal(invalid.status, 1);
+  assert.match(both(invalid), /pinned source 'HIST01' has invalid line range/);
+});
+
 // ---------- the generated annexes must be there, and must say something ----------
 // registers/*.csv were graded for absence and vacuity from the start; the four annexes under annexes/ were
 // not, and the one arithmetic check that touched them was written so that a missing file produced `null`

@@ -410,9 +410,28 @@ function extractPaths(text) {
     .match(PATH_RE) || [];
 }
 
+// Historical citations use the existing pinned source register, not a mutable checkout path.
+// A numbered suffix addresses the frozen blob's lines, never the source-register CSV's lines.
+const PIN_REF_RE = /registers\/genesis-sources\.csv#([\w-]+)(?::([0-9,-]+))?/g;
+let sourceKeys;
+function checkPinnedAnchorKeys(anchor, where) {
+  const refs = [...anchor.matchAll(PIN_REF_RE)];
+  if (!refs.length) return;
+  if (!sourceKeys) sourceKeys = new Set((readCsv("registers/genesis-sources.csv") || []).map((r) => r.Key));
+  for (const [, key, spans] of refs) {
+    if (!sourceKeys.has(key)) err(`${where}: source anchor cites unknown pin '${key}'`);
+    if (spans && spans.split(",").some((x) => {
+      if (!/^\d+(?:-\d+)?$/.test(x)) return true;
+      const [a, b = a] = x.split("-").map(Number);
+      return a < 1 || b < a;
+    })) err(`${where}: pinned source '${key}' has invalid line range '${spans}'`);
+  }
+}
+
 function checkCitations(row, where) {
   const anchor = String(row.Source_Anchor || "");
   if (!anchor.trim()) return;
+  checkPinnedAnchorKeys(anchor, where);
   // Split on ' + ' and on ', ' only. Splitting on a bare comma shredded identifiers such as
   // 'annexes/lineage.csv#ZARC-HOST-004,009' into fragments that could not resolve.
   const toks = anchor.split(/\s\+\s|,\s/).map((s) => s.trim()).filter(Boolean);
@@ -2065,6 +2084,11 @@ function checkGenesis() {
     }
   }
   const keys = new Set();
+  const pinnedSpans = new Map();
+  for (const row of master) for (const [, key, spans] of String(row.Source_Anchor || "").matchAll(PIN_REF_RE)) {
+    if (!pinnedSpans.has(key)) pinnedSpans.set(key, []);
+    if (spans) pinnedSpans.get(key).push({ id: row.ID, spans });
+  }
   let resolved = 0, unmeasured = 0;
   for (const s of src) {
     if (keys.has(s.Key)) err(`registers/genesis-sources.csv: source key '${s.Key}' repeats`);
@@ -2072,7 +2096,20 @@ function checkGenesis() {
     if (!/^[0-9a-f]{40}$/.test(s.Revision)) err(`registers/genesis-sources.csv: ${s.Key} revision '${s.Revision}' is not a full 40-character object id`);
     if (!s.Path.trim()) err(`registers/genesis-sources.csv: ${s.Key} names no path`);
     const r = resolvePinned(s.Repository, s.Revision, s.Path);
-    if (r.state === "RESOLVED") { resolved++; note("genesis-refs-resolved"); }
+    if (r.state === "RESOLVED") {
+      resolved++; note("genesis-refs-resolved");
+      if (pinnedSpans.get(s.Key)?.length) {
+        try {
+          const bytes = execFileSync("git", ["-C", path.join(WS, s.Repository), "show", `${s.Revision}:${s.Path}`], { encoding: "utf8", maxBuffer: 1 << 24 });
+          const lines = bytes.split("\n");
+          if (lines[lines.length - 1] === "") lines.pop();
+          for (const ref of pinnedSpans.get(s.Key)) for (const span of ref.spans.split(",")) {
+            const [a, b = a] = span.split("-").map(Number);
+            if (!/^\d+(?:-\d+)?$/.test(span) || a < 1 || b < a || b > lines.length) err(`${ref.id}: pinned source '${s.Key}' range ${span} is outside ${lines.length} lines`);
+          }
+        } catch { err(`registers/genesis-sources.csv: cannot read resolved source '${s.Key}'`); }
+      }
+    }
     else if (r.state === "CHECKOUT-ABSENT") { unmeasured++; note("genesis-refs-unmeasured"); warn("genesis-ref-unmeasured", `${s.Key}: ${s.Repository} is not in this workspace, so ${s.Path} was not resolved`); continue; }
     else if (STRICT_ESTATE) err(`registers/genesis-sources.csv: ${s.Key} ${s.Repository}@${s.Revision.slice(0, 12)}:${s.Path} is ${r.state} (--strict-estate)`);
     else err(`registers/genesis-sources.csv: ${s.Key} ${s.Repository}@${s.Revision.slice(0, 12)}:${s.Path} is ${r.state}`);

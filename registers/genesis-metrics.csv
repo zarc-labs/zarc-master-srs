@@ -15,5 +15,5 @@ external_text_signal_rows,129,rows whose prose names an external actor while the
 approved_classes,0,"classifications carrying an accountable approval — none, because no approval process exists in this repository"
 rows_maturity_m4_or_above,0,rows with recorded verification evidence in this register
 rows_maturity_m3,99,rows with a recorded reference but no evidence
-genesis_sources_declared,19,pinned estate sources recorded in registers/genesis-sources.csv
+genesis_sources_declared,36,pinned estate sources recorded in registers/genesis-sources.csv
 genesis_rules_declared,16,"rules in the Genesis ladder, last one total"

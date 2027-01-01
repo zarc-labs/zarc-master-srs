@@ -111,6 +111,13 @@ number quoted out of a report is a number that can go stale.
 | `OAIF-verification` | Conformance mechanics whose `NOT_RUN` posture the rows here preserve |
 | `.github` | Organization-wide community health files and reusable workflows |
 
+Historical source anchors that no longer exist in the active contract tree are resolved through
+`registers/genesis-sources.csv#HISTnn`. A numeric suffix addresses the pinned source blob's lines,
+not the CSV. These pins preserve the origin of requirements without reinstating predecessor product
+implementations. Their absence in a complete workspace is a failed source-identity check; retrieve
+the listed exact commit before running `node tools/check.js --strict-estate`. They do not prove a
+requirement is satisfied.
+
 Requirements live here. Implementation, the estate's own CI configuration, baselines, releases and
 evidence stay in those repositories — the workflow in this one verifies this register and has no
 authority over anything else. A `Source_Anchor` names the file that motivated a row — that is a citation,
