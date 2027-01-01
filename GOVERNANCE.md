@@ -92,8 +92,8 @@ the owner who allocated them.
 | Grade | Rows | Meaning |
 | --- | --- | --- |
 | `register` | 382 | the estate register row that states the requirement is itself the source |
-| `measured` | 741 | the anchor names a file whose tracked bytes were read |
-| `cited` | 60 | the anchor points at a study document that reports the observation |
+| `measured` | 742 | the anchor names a file whose tracked bytes were read |
+| `cited` | 59 | the anchor points at a study document that reports the observation |
 | `documentary` | 0 | nothing in this register rests on an uncited assertion |
 
 Canonical form: a path inside this repository is written relative to its root; any other path must begin

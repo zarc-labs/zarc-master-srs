@@ -29,7 +29,7 @@ SDK,5,SDK surface and offline workflow,Developer Experience Owner,14,5,9,0,3,G0 
 BND,5,Language bindings and code generation,Tooling Owner,11,0,11,0,6,D G1 G2
 BRG,5,Host to target bridge,Platform Owner,45,20,25,0,25,G1 G2 G3 P
 PLG,5,Extension and plugin model,Tooling Owner,13,1,12,4,10,G1 G2 G3
-OAIF,6,OAIF contract and conformance,Platform Owner,21,1,20,0,16,G1 G2 H1
+OAIF,6,OAIF contract and conformance,Platform Owner,21,1,20,0,17,G1 G2 H1
 STD,6,External standards alignment,Program Owner,23,7,16,9,16,D G1 G2 G3 G4 R
 LEG,6,Legacy coexistence and migration,Platform Owner,10,2,8,0,4,G1 G2 G3
 STU,7,ZARC-Studio,Product Owner,22,0,22,0,22,G1 G2 R

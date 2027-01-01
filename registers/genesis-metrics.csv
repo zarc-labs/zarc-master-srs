@@ -11,9 +11,9 @@ external_qualification_dependent,122,rows gated on an act by a party outside thi
 not_applicable_initial_release,137,portfolio and commercial-envelope rows that make no release claim
 selection_register_rows,83,rows whose class came from registers/genesis-selections.csv
 rule_ladder_rows,1100,rows whose class was derived by rule and is unreviewed
-external_text_signal_rows,128,rows whose prose names an external actor while the ladder reads only columns
+external_text_signal_rows,129,rows whose prose names an external actor while the ladder reads only columns
 approved_classes,0,"classifications carrying an accountable approval — none, because no approval process exists in this repository"
 rows_maturity_m4_or_above,0,rows with recorded verification evidence in this register
-rows_maturity_m3,95,rows with a recorded reference but no evidence
+rows_maturity_m3,99,rows with a recorded reference but no evidence
 genesis_sources_declared,19,pinned estate sources recorded in registers/genesis-sources.csv
 genesis_rules_declared,16,"rules in the Genesis ladder, last one total"
