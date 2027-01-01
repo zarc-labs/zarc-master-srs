@@ -26,7 +26,7 @@ measured, and only the host root the command ran from is dropped — the reposit
 
 ## Line-number coupling
 
-400 register rows carry 507 anchors into these files, so a census line is addressed by number. **Inserting
+396 register rows carry 487 anchors into these files, so a census line is addressed by number. **Inserting
 or deleting a line silently re-points a citation while leaving it resolvable**, which is the one failure
 mode a `path:line` register cannot detect for itself. Edit these files by substitution that preserves the
 line count, then run `npm run check`. To re-measure the coupling:
@@ -37,7 +37,7 @@ $ for f in governance implementation interfaces interoperability oaif-verificati
 governance 36
 implementation 64
 interfaces 103
-interoperability 50
+interoperability 46
 oaif-verification 0
 requirement-model 68
 studio 86
@@ -82,5 +82,5 @@ line; `interfaces.md` §D-CORRECTION and `studio.md` §B.3 carry the two others.
 §F are a third kind: they were appended on 2026-12-29 rather than substituted, because the estate had moved
 under them, and they leave the sentences they correct exactly as written. Where a census recorded something
 the estate has since corrected, the correction is noted at the line that carries it rather than in a
-changelog nobody reads; where the correction would renumber lines that 507 register anchors address, it is
+changelog nobody reads; where the correction would renumber lines that 487 register anchors address, it is
 appended instead.

@@ -15,8 +15,8 @@ rows_applicability_out_of_grammar,35,rows whose Applicability is one token or pr
 rows_need_unassigned,0,rows not yet bound to a stakeholder need
 needs_with_zero_rows,0,stakeholder needs no requirement currently serves
 clauses_without_parent,0,sub-clauses whose parent row is absent
-rows_anchor_measured,741,rows citing a file with a line reference
-rows_anchor_cited,60,rows citing a file without a line reference
+rows_anchor_measured,742,rows citing a file with a line reference
+rows_anchor_cited,59,rows citing a file without a line reference
 rows_anchor_documentary,0,rows citing prose or a section only
 rows_anchor_register,382,rows whose anchor is the lineage register
 rows_without_rationale,382,rows whose source register states no rationale; carried verbatim rather than back-filled
